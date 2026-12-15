@@ -85,11 +85,16 @@ export const offer = {
     oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is planned to carry on from there: compare the options, recommend one and write it up as a Decision Brief.',
     format: 'A pack of files you use in your own AI account, like Frame Free',
     undecided: 'Exactly what is in the pack, and when it goes on sale.',
-    /** Joining is an email until the waitlist has a Kit form of its own (docs/decisions.md, 15 December 2026). */
+    /** Kit form 10334546, 'Frame Pro waitlist', separate from the Frame Free list. */
     waitlist: {
       joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
-      subject: 'Join the Frame Pro waitlist',
-      after: 'We add your address to the waitlist and email you about Frame Pro, including when it goes on sale. To leave, reply and say so.',
+      /** Shown beside the form, before submission. */
+      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm your address from the email we send. Unsubscribe at any time.',
+      /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
+      ready: {
+        heading: 'One step left: confirm your address.',
+        body: 'Confirm from the email we send, and you are on the Frame Pro waitlist. No payment is taken.',
+      },
     },
   },
 } as const;

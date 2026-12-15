@@ -147,8 +147,7 @@ for (const viewport of viewports) {
       if (!/Frame Pro/i.test(state.body) || !/in development/i.test(state.body)) errors.push('Pro boundary missing');
     }
     if (route === '/pro/') {
-      if (await page.locator('a[href^="mailto:hello@greensquare.ai?subject=Join%20the%20Frame%20Pro%20waitlist"]').count() !== 1) errors.push('/pro/ needs exactly one waitlist email link');
-      if (await page.getByLabel('Email address').count() !== 0) errors.push('/pro/ shows an email field with no list behind it');
+      if (await page.getByRole('button', { name: /Join the waitlist/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
       if (!/A\$149/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro price, status or payment line missing');
     }
     if (route === '/research/') {

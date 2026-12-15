@@ -14,7 +14,6 @@ captureLanding();
 const byKey: Record<string, EventName> = {
   pdf_requested: EVENTS.pdfRequested,
   example_selected: EVENTS.exampleSelected,
-  waitlist_email: EVENTS.waitlistEmail,
 };
 
 document.addEventListener('click', (event) => {
