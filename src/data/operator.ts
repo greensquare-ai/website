@@ -28,5 +28,5 @@ export const operator = {
  */
 export const practice = {
   heading: 'The small Australian business behind Frame',
-  summary: 'GreenSquare AI writes and maintains Frame. We publish worked examples and the full record of an earlier study, and we answer for all of it as a registered business.',
+  summary: 'GreenSquare AI writes and maintains Frame. We publish worked examples and the record of an earlier study, including the result that went against it, and we answer for all of it as a registered business.',
 } as const;

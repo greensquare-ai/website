@@ -18,7 +18,7 @@ export interface Props {
 const { claim, result, confidence, open, reviewed, relevance, title = 'Evidence status' } = Astro.props;
 ---
 <div class="d-panel d-panel--ink evidence-status">
-  <div class="d-panel__head"><strong>{title}</strong><span>Reviewed {reviewed}</span></div>
+  <div class="d-panel__head"><strong>{title}</strong><span>Figures as at {reviewed}</span></div>
   <dl class="d-meta evidence-status__list">
     <div><dt>Claim tested</dt><dd>{claim}</dd></div>
     <div><dt>Result</dt><dd>{result}</dd></div>

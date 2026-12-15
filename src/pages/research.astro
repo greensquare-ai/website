@@ -18,8 +18,8 @@ const nOpen = deviations().filter((i) => i.status === 'open').length;
 const nLim = limitations().length;
 const corrections = [
   { on: '10 September 2026', what: 'This page previously reversed the judgement result, crediting the loaded condition with matching or exceeding the informed baseline. The benchmark record says the opposite, and the counts support the record. The sentence is corrected here and in every place it was repeated.' },
-  { on: '10 August 2026', what: `The published grid was re-cut from ${g.retired.runs_total} runs to ${g.runs_total} by removing ${spell(g.excluded.pilot_runs)} design-phase pilot runs the protocol excluded, and every disputed cell was adjudicated against the sealed answers. Every count on the benchmark page reports the ${g.runs_total}.` },
   { on: '11 August 2026', what: 'The preregistration commit identifier was corrected. The one previously published exists in no ref; the real commit is linked from the benchmark record.' },
+  { on: '10 August 2026', what: `The published grid was re-cut from ${g.retired.runs_total} runs to ${g.runs_total} by removing ${spell(g.excluded.pilot_runs)} design-phase pilot runs the protocol excluded, and every disputed cell was adjudicated against the sealed answers. Every count on the benchmark page reports the ${g.runs_total}.` },
 ];
 ---
 <BaseLayoutV2
@@ -31,12 +31,12 @@ const corrections = [
     <div class="v-container">
       <h1>What has been tested, and what has not</h1>
       <div class="d-panel research-short">
-        <div class="d-panel__head"><strong>In short</strong><span>Record current as at {d.currentAsAt}</span></div>
+        <div class="d-panel__head"><strong>In short</strong><span>Study figures as at {d.currentAsAt}</span></div>
         <dl class="d-meta">
           <div><dt>Frame Free</dt><dd>Not tested in a study. Five examples show how it behaves on fictional decisions. None is a customer result.</dd></div>
           <div><dt>Frame Pro</dt><dd>Not tested. It is still in development.</dd></div>
           <div><dt>What the study found</dt><dd>The study compared {g.runs_total} runs, with and without an earlier version of the method. The method changed how the AI worked: it asked before answering, compared real options and marked its evidence. It did not make the AI a better judge. The same AI, given all the facts without the method, did as well or better.</dd></div>
-          <div><dt>How far to trust it</dt><dd>With caution. One scorer ran it, scored it and held the answer key, and {nOpen} of its {nDev} recorded problems are still open.</dd></div>
+          <div><dt>How far to trust it</dt><dd>With caution. One scorer ran it, scored it and held the answer key, and {nOpen} of its {nDev} recorded problems are still open. It did not test someone who starts with only part of the facts.</dd></div>
         </dl>
       </div>
     </div>
@@ -74,7 +74,7 @@ const corrections = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>The earlier study</h2>
-        <p>One preregistered study, {g.runs_total} scored runs, two models, three fictional cases, {spell(cmp.total)} checks. Everything below is stated so that a reader can hold GreenSquare AI to it.</p>
+        <p>One preregistered study, {g.runs_total} scored runs, two models, three fictional cases, {spell(cmp.total)} checks. It compared three set-ups, {g.n_per_arm} runs each: the question alone, the question with all the facts (the informed baseline), and the question with the method loaded (the loaded condition). The comparison that matters is the last two.</p>
       </div>
       <dl class="d-meta research-boundary">
         <div><dt>Observed</dt><dd>Process behaviours. Under the tested conditions the loaded method changed how the model worked: it asked before answering, compared real options including doing nothing, and tagged its evidence on every run. The first of those is definitional, because a single-turn baseline cannot ask.</dd></div>
@@ -100,7 +100,7 @@ const corrections = [
   <section class="v-section v-section--rule" id="finding">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>The result, stated once</h2>
+        <h2>The result</h2>
         <p>The counts that carry it are below, taken from the benchmark record. Every figure on this page renders from the same data file as the record, so the two cannot disagree again.</p>
         <a class="v-link" href={withBase('/benchmark/')}>Read the full record</a>
       </div>
@@ -154,7 +154,7 @@ const corrections = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Corrections</h2>
-        <p>Kept here in date order so a reader can see what changed and when, rather than finding a page that quietly says something different from the last time they read it.</p>
+        <p>Newest first, so a reader can see what changed and when, rather than finding a page that quietly says something different from the last time they read it.</p>
       </div>
       <dl class="d-meta research-corrections">
         {corrections.map((row) => (

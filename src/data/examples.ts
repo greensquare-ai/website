@@ -97,25 +97,29 @@ export const examples: Example[] = [
 ];
 
 /**
- * The homepage's one example: the `project-continuation` record, cut to what a reader can
- * take in at a glance. Each line traces to that transcript: the opening message, and parts
- * 2, 3, 4 and 7 of its summary. Amounts are left out because the price guard allows no
- * figure but the Frame Pro price outside /examples/.
+ * The homepage's one example: the `capital-purchase` record, cut to what a reader can take
+ * in at a glance. Each line traces to that transcript: the opening message, turn 18 and
+ * parts 4, 6 and 7 of its summary. Its shortfall is shown beside it, so the example on Home
+ * is never cleaner than the record. Until 15 December 2026 Home showed
+ * `project-continuation`, whose new question rests on a line that is not on its fact sheet.
+ * Amounts are left out because the price guard allows no figure but the Frame Pro price
+ * outside /examples/.
  */
-export const boardExample = {
-  id: 'project-continuation',
-  setting: 'A general manager must tell the board what to do about a client portal that is late and over budget.',
+export const homeExample = {
+  id: 'capital-purchase',
+  setting: 'The owner of a bakery is deciding whether to buy an automated production line before the supplier’s price goes up.',
   before: {
-    question: 'Do we finish it or pause it?',
-    detail: 'The board meets on 22 October.',
+    question: 'Do we buy the line before the price hold ends?',
+    detail: 'The quote holds until 15 November.',
   },
   after: {
-    question: 'How do we cut the client calls that remain?',
-    detail: 'The portal was meant to cut calls. They had already fallen by about a third, and the manager did not know why.',
+    question: 'Should we build capacity for one customer who has put nothing in writing?',
+    detail: 'Most of the extra volume in the case came from one cafe chain, said in one meeting.',
     lines: [
-      ['Being assumed', 'That finishing the portal will cut calls the way the business case said.'],
-      ['Another option', 'Finish only the certificate module and leave the rest.'],
-      ['Check first', 'What share of today’s calls are requests for certificates.'],
+      ['Being assumed', 'That the cafe chain signs, and takes the volume it talked about.'],
+      ['Not checked', 'The supplier’s payback figure, against the bakery’s own costs.'],
+      ['Check first', 'Whether the chain will commit in writing to a volume, terms and a start date.'],
+      ['Where the AI fell short', 'It gave no third option, which the PDF asks for.'],
     ],
   },
 } as const;

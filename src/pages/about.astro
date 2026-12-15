@@ -7,10 +7,9 @@
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import { withBase } from '../lib/paths';
 import { operator, practice } from '../data/operator';
-import { dates, deviations, grid } from '../lib/benchmark';
+import { deviations, grid } from '../lib/benchmark';
 
 const g = grid();
-const d = dates();
 const nDev = deviations().length;
 const check = [
   { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/free/'), link: 'Frame Free' },
@@ -37,7 +36,7 @@ const check = [
       </div>
       <div class="about-purpose">
         <p>Ask AI about a decision and it answers the question you typed. It does not tell you when that was the wrong question. A guessed number or a missed option can go straight into the paper.</p>
-        <p>Frame has the AI question you first. Frame Free covers that first part and is available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has a waitlist</a>.</p>
+        <p>Frame makes the AI ask you questions first. Frame Free covers that first part and is available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has a waitlist</a>.</p>
       </div>
     </div>
   </section>
@@ -69,7 +68,7 @@ const check = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Contact and business details</h2>
-        <p>Questions about Frame, the research or this site go to <a href={`mailto:${operator.email}`}>{operator.email}</a>. Research figures on this site were last checked on {d.currentAsAt}.</p>
+        <p>Questions about Frame, the research or this site go to <a href={`mailto:${operator.email}`}>{operator.email}</a>.</p>
       </div>
       <div class="d-panel about-operator">
         <dl class="d-meta">

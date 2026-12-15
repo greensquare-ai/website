@@ -19,7 +19,7 @@ export const offer = {
     name: 'Frame Free',
     status: 'Beta, available now',
     oneLine: 'A free six-page PDF for ChatGPT, Claude, Gemini or Microsoft Copilot. Enter your email and download it straight away.',
-    offerLine: 'Free six-page PDF. Download it straight away.',
+    offerLine: 'Free six-page PDF, in beta. Download it straight away.',
     delivery: {
       object: 'A six-page PDF guide.',
       how: 'Attach it to a new chat and describe one decision. The AI asks six questions, one at a time.',
@@ -46,7 +46,7 @@ export const offer = {
       'Who owns the decision and when it is due.',
       'The facts, figures and constraints you already hold. Where you do not know something, say so; the guide treats a stated unknown as evidence.',
     ],
-    session: 'One decision takes about ten minutes. Frame Free stops once the question is clear: it does not rank options or recommend what to do.',
+    session: 'The PDF is written to take about ten minutes for one decision. Frame Free stops once the question is clear: it does not rank options or recommend what to do.',
     output: 'A seven-part summary: the decision as you brought it, the real question, the option nobody had considered, the assumption everything rests on, the limits nobody had checked, what is known and what is guessed, and the one thing to check first.',
     /** The canonical boundary. scripts/check-copy.mjs requires its second sentence on /free/. */
     boundary: 'Frame Free works on the question before anyone weighs the options. It does not compare options, recommend a course of action or produce a Decision Brief.',
@@ -104,15 +104,15 @@ export const offer = {
  */
 export const faq = [
   { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'Only the AI provider you choose, under its terms. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
-  { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The guide saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
-  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. It changed how the AI worked: it asked before answering and marked its evidence. It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The PDF saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
+  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. It changed how the AI worked: it compared real options and marked its evidence. It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are five complete examples.', link: { href: '/free/', label: 'See how it works' } },
   { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
   { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
   { id: 'cost', on: ['free'], q: 'What does it cost?', a: 'Frame Free costs nothing and asks for no payment details. Frame Pro, the paid version, is not on sale yet and has a waitlist.', link: { href: '/pro/', label: 'Read about Frame Pro' } },
   { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. An earlier version of the method, which did write a Decision Brief, was tested in a published study. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
-  { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame Free. It covers the first part, getting the question right, and it costs nothing.', link: { href: '/free/', label: 'See how Frame Free works' } },
+  { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame Free. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/free/', label: 'See how Frame Free works' } },
 ] as const;
 
 export type FaqPage = 'home' | 'free' | 'pro';

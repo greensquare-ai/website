@@ -5,7 +5,7 @@ import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import PlanComparison from '../components/PlanComparison.astro';
 import Faq from '../components/Faq.astro';
-import { boardExample as ex } from '../data/examples';
+import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
 
 const { free, pro } = offer;
@@ -39,7 +39,7 @@ const leaves = [
   <section class="v-section v-section--wash" id="worked-example">
     <div class="v-container">
       <div class="home-head">
-        <h2>One board decision, before and after</h2>
+        <h2>One decision, before and after</h2>
         <p>{ex.setting}</p>
       </div>
       <div class="home-example">
@@ -61,7 +61,7 @@ const leaves = [
           </div>
         </div>
       </div>
-      <p class="home-note">A fictional business. Two AI agents ran this example with the guide, so it is not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange, including where the AI fell short</a></p>
+      <p class="home-note">A fictional business. Two AI agents ran this example with the PDF, so it is not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></p>
     </div>
   </section>
 
@@ -69,7 +69,7 @@ const leaves = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Three steps, about 15 minutes</h2>
-        <p>Under five minutes to set up and about ten for one decision. The decision stays yours: Frame Free does not rank options or tell you what to do.</p>
+        <p>Setting up takes under five minutes, and the PDF is written to take about ten for one decision. The decision stays yours: Frame Free does not rank options or tell you what to do.</p>
         <a class="v-link" href={withBase('/free/')}>See how it works</a>
       </div>
       <ol class="d-list d-list--indexed">
@@ -84,7 +84,7 @@ const leaves = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>For decisions you have to defend</h2>
-        <p>Each of these links to a worked example, open to read without an email address.</p>
+        <p>Each of these links to a worked example on a fictional business, open to read without an email address.</p>
       </div>
       <ul class="home-situations">
         {situations.map((s) => (
@@ -103,7 +103,7 @@ const leaves = [
     <div class="v-container">
       <div class="home-head">
         <h2>Start free. Join the waitlist for Frame Pro</h2>
-        <p>Frame Free gets the question right. Frame Pro is planned to take it through to a recommendation, for {pro.price}, {pro.terms}.</p>
+        <p>Frame Free questions the decision before anyone weighs the options. Frame Pro is planned to take it through to a recommendation, for {pro.price}, {pro.terms}.</p>
       </div>
       <PlanComparison />
     </div>
