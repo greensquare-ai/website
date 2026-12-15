@@ -204,9 +204,8 @@ const included = [
   .free-pdf__marks .is-inferred { color: var(--v-inferred); }
   .free-pdf__marks .is-unknown { color: var(--v-signal); }
   .free-pdf__folio { align-self: flex-end; font-size: 0.85em; color: var(--v-ink-faint); }
-  /* Six questions between hairlines, each with a leaf numeral. */
-  .free-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6) var(--v-6); }
-  .free-qs li { border-top: 1px solid var(--v-ink); padding-top: var(--v-5); }
+  /* Six questions, each with a leaf numeral, with no rule above them (as the home steps). */
+  .free-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-8) var(--v-6); }
   .free-qs .v-num { margin-bottom: var(--v-4); }
   .free-qs h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
   .free-qs p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
