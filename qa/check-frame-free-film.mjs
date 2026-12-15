@@ -110,10 +110,18 @@ const ratioError = (box, ratio, label) => {
 /* Layout shifts recorded from the moment the reader scrolls towards the film. */
 const watchShifts = (page) => page.evaluate(() => {
   window.__filmShifts = [];
+  window.__filmShiftSources = [];
+  const name = (n) => (n && n.nodeType === 1 ? n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).join('.') : '') : n ? n.nodeName : '?');
   new PerformanceObserver((list) => {
-    for (const e of list.getEntries()) if (!e.hadRecentInput) window.__filmShifts.push(e.value);
+    for (const e of list.getEntries()) {
+      if (e.hadRecentInput) continue;
+      window.__filmShifts.push(e.value);
+      for (const s of e.sources || []) window.__filmShiftSources.push(`${name(s.node)} y ${Math.round(s.previousRect.y)}->${Math.round(s.currentRect.y)} h ${Math.round(s.previousRect.height)}->${Math.round(s.currentRect.height)}`);
+    }
   }).observe({ type: 'layout-shift' });
 });
+/* What moved, so a failure in CI names the element rather than only the score. */
+const shiftSources = (page) => page.evaluate(() => (window.__filmShiftSources || []).slice(0, 4).join('; '));
 const shifts = (page) => page.evaluate(() => (window.__filmShifts || []).reduce((a, b) => a + b, 0));
 const scrollToFilm = (page) => page.locator('[data-film-frame]').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 const scrollTop = (page) => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
@@ -502,7 +510,7 @@ for (const viewport of viewports) {
     }
     await settle(page);
     const cls = await shifts(page);
-    if (cls > 0) errors.push(`Layout shift ${cls.toFixed(4)} as the video ${outcome === 'arrives' ? 'arrived' : 'failed'}`);
+    if (cls > 0) errors.push(`Layout shift ${cls.toFixed(4)} as the video ${outcome === 'arrives' ? 'arrived' : 'failed'}: ${await shiftSources(page)}`);
     record(`no layout shift as the video ${outcome}`, name, errors, { cls });
     await context.close();
   }
