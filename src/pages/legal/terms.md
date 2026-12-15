@@ -13,7 +13,7 @@ The site describes Frame, lets you request the Frame Free beta and lets you join
 
 ## The Frame Pro waitlist
 
-You join the waitlist by emailing us. Joining asks us to email you about Frame Pro, including when it goes on sale. It is not an order or a deposit. No payment is taken, and you are not committed to buy. To leave the waitlist, reply to any of our emails and say so.
+Joining the waitlist asks us to email you about Frame Pro, including when it goes on sale. It is not an order or a deposit. No payment is taken, and you are not committed to buy. The emails start only once you confirm your address from the email we send, and every one carries an unsubscribe link.
 
 ## The Frame Free beta
 
@@ -47,7 +47,7 @@ We aim to keep the site available, but we do not guarantee it will always be rea
 
 ## Third-party services
 
-The site relies on third-party providers, including Kit for the beta list, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
+The site relies on third-party providers, including Kit for the beta list and the waitlist, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
 
 ## Our responsibility to you
 
