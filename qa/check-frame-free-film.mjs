@@ -347,7 +347,7 @@ for (const viewport of viewports) {
     /* The control exists before the film does, and is the next stop after the sample
        summary's last link, so a keyboard reader can pause before the film starts. */
     if (!(await toggleShown(page))) errors.push('Control not shown before the video was inserted');
-    await page.locator('#free-handoff a').last().focus();
+    await page.locator('.ff-handoff a').last().focus();
     await page.keyboard.press('Tab');
     const tabbed = await page.evaluate(() => document.activeElement?.matches('[data-film-toggle]') ?? false);
     if (!tabbed) errors.push(`One Tab from the summary's last link reaches ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80))}, not the film control`);
