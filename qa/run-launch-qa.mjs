@@ -129,16 +129,17 @@ for (const viewport of viewports) {
 
     if (route === '/') {
       /* The hero is the offer with the page's one form. Since 15 December 2026 the board
-         example follows it, and the film sits on /free/. */
+         example is exhibit 1, beside the form in the hero itself (or, in the earlier
+         layout, the section straight after it), and the film sits on /free/. */
       if (await page.getByRole('button', { name: /Get Frame Free PDF/i }).count() !== 1) errors.push('Home needs exactly one Frame Free form');
       if (await page.locator('[data-film]').count()) errors.push('The film belongs on /free/');
       const order = await page.evaluate(() => {
         const sections = [...document.querySelectorAll('main > section, main > div > section')];
         const hero = sections.findIndex((s) => s.querySelector('h1'));
-        const example = sections.findIndex((s) => s.id === 'worked-example');
+        const example = sections.findIndex((s) => s.id === 'worked-example' || !!s.querySelector('#worked-example'));
         return { hero, example };
       });
-      if (order.example !== order.hero + 1) errors.push(`The example is not the section after the opening offer (hero ${order.hero}, example ${order.example})`);
+      if (order.example !== order.hero && order.example !== order.hero + 1) errors.push(`The example is not the section after the opening offer (hero ${order.hero}, example ${order.example})`);
     }
     if (route === '/free/') {
       if (await page.getByLabel('Email address').count() !== 1) errors.push('/free/ needs exactly one email field');
