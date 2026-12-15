@@ -1,40 +1,38 @@
 ---
 /**
- * Frame Free: the single product page. Since 10 November 2026 it also carries what
- * /product/ explained (the plans, the six steps and Frame Pro), and /product/ redirects
- * here. The Decision Brief demonstration moved to /research/.
+ * How Frame Free works: the one page that explains the product in full. Home sells it in
+ * a glance and sends readers here. Frame Pro has its own page (docs/decisions.md,
+ * 15 December 2026); the `pro` anchor stays because it was published.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
-import Signup from '../components/Signup.astro';
 import CaptureForm from '../components/CaptureForm.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import FrameFreeFilm from '../components/FrameFreeFilm.astro';
 import FreeHandoff from '../components/FreeHandoff.astro';
-import PlanComparison from '../components/PlanComparison.astro';
 import Faq from '../components/Faq.astro';
 import { withBase } from '../lib/paths';
+import { frameFreeFilm } from '../data/frame-free-film';
 import { freeQuestions, offer } from '../data/offer';
 import { plainQuestionNames } from '../data/worked-example';
 import release from '../data/frame-free-release.json';
 
-const free = offer.free;
+const { free, pro } = offer;
 const included = [
-  ['The file', `${free.delivery.object} ${free.delivery.how}`],
-  ['What you need', 'A ChatGPT, Claude or Gemini account that lets you attach a file to a chat, and one decision you are facing.'],
-  ['Time', `${free.delivery.setup} ${free.session}`],
-  ['Cost', `Free. ${free.status}.`],
+  ['What you need', 'An AI account that lets you attach a file to a chat, and one decision you are facing. There is no app to install.'],
   ['Works with', free.compatibility.boundary],
   ['Your rights', free.rights],
 ];
 ---
 <BaseLayoutV2
-  title="Frame Free | GreenSquare AI"
-  description="Frame Free is a free six-page PDF for ChatGPT, Claude or Gemini. The AI asks you six questions about one decision and gives you a seven-part summary: the real question, what you are assuming and what to check first."
+  title="How Frame Free works | GreenSquare AI"
+  description="Frame Free is a free six-page PDF for ChatGPT, Claude, Gemini or Microsoft Copilot. The AI asks you six questions about one decision, then writes a seven-part summary: the real question, what you are assuming and what to check first."
   current="free"
 >
   <section class="v-hero free-hero" id="get-free">
     <div class="v-container free-hero__grid">
       <div>
-        <h1>A free guide that makes AI ask before it answers</h1>
-        <p class="v-lead">Frame Free is a six-page PDF. Attach it to ChatGPT, Claude or Gemini and describe one decision. The AI asks you six questions, one at a time, then gives you a seven-part summary: the real question, what you are assuming and the one thing to check first.</p>
+        <h1>How Frame Free works</h1>
+        <p class="v-lead">You attach a six-page PDF to a chat and describe one decision. The PDF tells the AI to ask you six questions, one at a time, before it says anything else. Then it writes a seven-part summary.</p>
         <p class="free-hero__boundary">{free.boundary} The decision stays yours.</p>
       </div>
       <div class="d-panel d-panel--ink free-hero__offer">
@@ -44,115 +42,129 @@ const included = [
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="sample">
-    <div class="v-container">
-      <div class="free-head">
-        <h2>What you get back</h2>
-        <p>This is the summary from the guide’s own worked example. Most decision tools start by weighing the options. Frame Free starts a step earlier, with the question, so the weighing is aimed at the right decision.</p>
-        <a class="v-link" href={withBase('/examples/')}>See five more examples</a>
-      </div>
-      <FreeHandoff id="free-handoff" />
-    </div>
-  </section>
-
-  <section class="v-section" id="questions">
+  <section class="v-section v-section--wash" id="questions">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>The six questions</h2>
-        <p>The AI asks them in this order, one at a time, and adapts each to what you have already told it. Below each is the question as the guide puts it.</p>
+        <h2>The six questions it asks</h2>
+        <p>Always in this order, one at a time. The AI adapts each one to what you have already said.</p>
       </div>
       <ol class="d-list d-list--indexed">
         {freeQuestions.map(([, q], i) => (
-          <li><span class="d-list__index">{String(i + 1).padStart(2, '0')}</span><div><h3>{plainQuestionNames[i]}</h3><p>{q}</p></div></li>
+          <li><span class="d-list__index">{i + 1}</span><div><h3>{plainQuestionNames[i]}</h3><p>{q}</p></div></li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <section class="v-section" id="sample">
+    <div class="v-container">
+      <div class="free-head">
+        <h2>The summary you get back</h2>
+        <p>This is the example printed in the guide. A manager was told to pick one of two rostering platforms. The real question was the shift rules.</p>
+        <a class="v-link" href={withBase('/examples/')}>See five more examples</a>
+      </div>
+      <FreeHandoff id="free-handoff" />
+      <div class="free-film" id={frameFreeFilm.id}>
+        <h3>Watch the same example</h3>
+        <FrameFreeFilm />
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash" id="setup">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>How to start</h2>
+        <p>Under five minutes to set up, then about ten minutes for one decision.</p>
+        <a class="v-link" href={withBase('/start/')}>Open the start guide</a>
+      </div>
+      <ol class="d-list d-list--indexed">
+        {free.setup.map((step, i) => (
+          <li><span class="d-list__index">{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="v-section" id="data">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>GreenSquare AI never sees your decision</h2>
+        <p>Frame Free runs inside the AI account you choose. We are not part of that chat.</p>
+      </div>
+      <div>
+        <dl class="d-meta free-meta">
+          {free.dataFlow.map((row) => (
+            <div><dt>{row.what}</dt><dd>{row.where}</dd></div>
+          ))}
+        </dl>
+        <p class="free-foot">The <a href={withBase('/legal/privacy/')}>privacy policy</a> covers your email address. Your AI provider’s terms cover everything you type into the chat.</p>
+      </div>
     </div>
   </section>
 
   <section class="v-section v-section--wash" id="included">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>What is included</h2>
-        <p>One file. No app, no account with us, and your decision is never sent to GreenSquare AI.</p>
+        <h2>What you need, and what you may do with it</h2>
       </div>
-      <div class="d-panel">
+      <div>
         <dl class="d-meta free-meta">
           {included.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-          <div><dt>File check</dt><dd class="free-release">This release is {release.pages} pages, {Math.round(release.bytes / 1024)} KB. The PDF carries no printed version, so this is its SHA-256 fingerprint: <code class="free-hash">{release.sha256}</code></dd></div>
         </dl>
+        <details class="free-file">
+          <summary>Verify your file</summary>
+          <p>This release is {release.pages} pages, {Math.round(release.bytes / 1024)} KB. The PDF carries no printed version, so this is its SHA-256 fingerprint: <code class="free-hash">{release.sha256}</code></p>
+          <p>The <a href={withBase('/legal/terms/')}>terms of use</a> cover the licence.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="v-section" id="setup">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>How to start</h2>
-        <p>Under five minutes to set up, then about ten minutes for one decision.</p>
-        <a class="v-link" href={withBase('/start/')}>Read the start guide, with the starter text and fixes</a>
-      </div>
-      <ol class="d-list d-list--indexed">
-        {free.setup.map((step, i) => (
-          <li><span class="d-list__index">{String(i + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="v-section v-section--wash" id="data">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>Your data</h2>
-        <p>Frame Free runs inside the AI account you choose. GreenSquare AI is not part of that chat.</p>
-      </div>
-      <div class="d-panel">
-        <dl class="d-meta free-data">
-          {free.dataFlow.map((row) => (
-            <div><dt>{row.what}</dt><dd>{row.where}</dd></div>
-          ))}
-        </dl>
-        <div class="d-panel__foot"><p>The <a href={withBase('/legal/privacy/')}>privacy policy</a> covers your email address and the <a href={withBase('/legal/terms/')}>terms of use</a> cover the licence. Your AI provider’s terms cover everything you type into the chat.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section" id="pro">
+  <section class="v-section" id="faq">
     <div class="v-container">
-      <div class="free-head">
-        <h2>Frame Free now, Frame Pro later</h2>
-        <p>The full method has six steps. Frame Free covers the first three, which get the question right. Frame Pro, the paid plan in development, is planned to cover all six.</p>
-      </div>
-      <PlanComparison />
+      <h2>Questions before you start</h2>
+      <Faq page="free" />
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="faq">
+  <section class="v-section v-section--rule v-section--tight" id="pro">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>Questions before you start</h2>
+        <h2>After Frame Free: Frame Pro</h2>
       </div>
-      <Faq />
+      <div>
+        <p>{pro.oneLine}</p>
+        <p>It is in development. The price is {pro.price}, {pro.terms}, and the waitlist is open.</p>
+        <a class="v-link" href={withBase('/pro/')}>Read about Frame Pro</a>
+      </div>
     </div>
   </section>
 
-  <Signup id="get-free-final" location="free_footer" />
+  <ClosingBand id="get-free-final" heading="Get the Frame Free PDF" text="Enter your email and it downloads straight away. No payment details.">
+    <div class="v-actions">
+      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free PDF</a>
+    </div>
+  </ClosingBand>
 </BaseLayoutV2>
 
 <style>
-  .free-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .free-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .free-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .free-hero h1 { max-width: 18ch; font-size: var(--vs-h1); }
   .free-hero .v-lead { max-width: 52ch; color: var(--v-ink); }
   .free-hero__boundary { margin: var(--v-5) 0 0; max-width: 56ch; padding-top: var(--v-4); border-top: 1px solid var(--v-line); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .free-hero__offer { padding: clamp(1.25rem, 3vw, 2rem); border-top: 4px solid var(--v-green); }
-  .free-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; color: var(--v-ink); }
+  .free-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; }
   @media (max-width: 860px) { .free-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
   .free-head { max-width: 64ch; margin-bottom: var(--v-6); }
   .free-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
-  .free-meta, .free-data { padding: var(--v-2) var(--v-5); }
-  .free-meta > div, .free-data > div { grid-template-columns: minmax(8rem, 10rem) 1fr; }
-  .free-meta dt, .free-data dt { color: var(--v-ink); font-weight: 600; }
-  .free-release { color: var(--v-ink-soft); }
+  .free-film { margin-top: var(--v-8); }
+  .free-film h3 { margin-bottom: var(--v-4); }
+  .free-meta > div { grid-template-columns: minmax(8rem, 10rem) 1fr; }
+  .free-meta dt { color: var(--v-ink); font-weight: 600; }
+  .free-foot { margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .free-file { margin-top: var(--v-4); border-top: 1px solid var(--v-line); }
+  .free-file p { font-size: var(--vs-small); color: var(--v-ink-soft); }
   .free-hash { font-size: var(--vs-meta); overflow-wrap: anywhere; word-break: break-all; }
-  @media (max-width: 480px) { .free-meta > div, .free-data > div { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .free-meta > div { grid-template-columns: 1fr; } }
 </style>

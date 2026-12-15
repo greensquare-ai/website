@@ -30,13 +30,12 @@ const corrections = [
   <section class="v-hero research-hero">
     <div class="v-container">
       <h1>What has been tested, and what has not</h1>
-      <p class="v-hero__dateline">Research overview. Benchmark record current as at {d.currentAsAt}.</p>
-      <p class="v-lead">Frame Free itself has not been tested in a study. An earlier version of the method was, in {g.runs_total} runs: it changed how the AI worked, but it did not make the AI a better judge than one given all the facts. Neither the study nor the examples is a customer result.</p>
       <div class="d-panel research-short">
-        <div class="d-panel__head"><strong>In short</strong><span>Plain summary of this page</span></div>
+        <div class="d-panel__head"><strong>In short</strong><span>Record current as at {d.currentAsAt}</span></div>
         <dl class="d-meta">
-          <div><dt>Frame Free</dt><dd>Not tested in a study. Five examples show how it behaves on fictional decisions, so judge it on your own.</dd></div>
-          <div><dt>What the study found</dt><dd>With the earlier method file, the AI asked before answering, compared real options and marked its evidence. On judgement, the same AI given all the facts without the method did as well or better.</dd></div>
+          <div><dt>Frame Free</dt><dd>Not tested in a study. Five examples show how it behaves on fictional decisions. None is a customer result.</dd></div>
+          <div><dt>Frame Pro</dt><dd>Not tested. It is still in development.</dd></div>
+          <div><dt>What the study found</dt><dd>The study compared {g.runs_total} runs, with and without an earlier version of the method. The method changed how the AI worked: it asked before answering, compared real options and marked its evidence. It did not make the AI a better judge. The same AI, given all the facts without the method, did as well or better.</dd></div>
           <div><dt>How far to trust it</dt><dd>With caution. One scorer ran it, scored it and held the answer key, and {nOpen} of its {nDev} recorded problems are still open.</dd></div>
         </dl>
       </div>

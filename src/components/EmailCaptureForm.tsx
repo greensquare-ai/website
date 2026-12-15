@@ -4,18 +4,36 @@ import release from '../data/frame-free-release.json';
 import { EVENTS, trackFrameFree } from '../lib/frameFreeEvents';
 import { withBase } from '../lib/paths';
 
-const KIT_FORM_ENDPOINT = 'https://api.convertkit.com/v3/forms/9283111/subscribe';
-// Public site embed key for Kit form 9283111 (GreenSquare launch list). This is the
-// same key ConvertKit browser embeds include in page source.
+// Public site embed key for the GreenSquare AI Kit account. This is the same key that
+// ConvertKit browser embeds include in page source.
 const KIT_PUBLIC_API_KEY = 'm707fr5_cPA1bExcvMKoEQ';
 /** A product choice, not a measured figure. Adjust after real traffic. */
 const TIMEOUT_MS = 15000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * The two lists the site can add an address to. Each is its own Kit form, so the people
+ * waiting for Frame Pro can be told apart from the people who took the free guide.
+ */
+const LISTS = {
+  free: {
+    kitForm: '9283111',
+    button: 'Get Frame Free PDF',
+    note: offer.free.emailExchange,
+    events: { attempt: EVENTS.signupAttempt, success: EVENTS.signupSuccess, error: EVENTS.signupError },
+  },
+  pro: {
+    kitForm: 'PENDING',
+    button: 'Join the waitlist',
+    note: offer.pro.waitlist.emailExchange,
+    events: { attempt: EVENTS.waitlistAttempt, success: EVENTS.waitlistSuccess, error: EVENTS.waitlistError },
+  },
+} as const;
+
 export interface Props {
+  list?: keyof typeof LISTS;
   /** Fixed identifier for where this form sits, used in analytics. Never user input. */
   location: string;
-  buttonLabel?: string;
   dark?: boolean;
 }
 
@@ -33,13 +51,14 @@ const failureText = {
 } as const;
 
 /**
- * The one conversion on the site. One field; on acceptance the PDF is offered on the
- * same page, with no inbox wait.
+ * The site's one form. One field. For Frame Free, acceptance offers the PDF on the same
+ * page with no inbox wait; for the Frame Pro waitlist it says what is left to do.
  *
  * Kit accepting the request means only that: it does not mean the address is
  * confirmed, that an email arrived or that the file was saved. Nothing here says so.
  */
-export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Free PDF', dark = false }: Props) {
+export default function EmailCaptureForm({ list = 'free', location, dark = false }: Props) {
+  const { kitForm, button, note, events } = LISTS[list];
   const uid = useId().replace(/:/g, '');
   const inputId = `email-${uid}`;
   const noteId = `email-note-${uid}`;
@@ -65,12 +84,12 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
     }
     inFlight.current = true;
     setStatus({ kind: 'submitting' });
-    trackFrameFree(EVENTS.signupAttempt, location);
+    trackFrameFree(events.attempt, location);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(KIT_FORM_ENDPOINT, {
+      const res = await fetch(`https://api.convertkit.com/v3/forms/${kitForm}/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // v3 names this field `email`. Sending `email_address` (the v4 name) returns 406.
@@ -78,20 +97,31 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
         signal: controller.signal,
       });
       if (!res.ok) {
-        trackFrameFree(EVENTS.signupError, location);
+        trackFrameFree(events.error, location);
         setStatus({ kind: 'failed', reason: 'rejected' });
         return;
       }
-      trackFrameFree(EVENTS.signupSuccess, location);
-      trackFrameFree(EVENTS.pdfReady, location);
+      trackFrameFree(events.success, location);
+      if (list === 'free') trackFrameFree(EVENTS.pdfReady, location);
       setStatus({ kind: 'accepted' });
     } catch (err) {
-      trackFrameFree(EVENTS.signupError, location);
+      trackFrameFree(events.error, location);
       setStatus({ kind: 'failed', reason: controller.signal.aborted ? 'timeout' : 'network' });
     } finally {
       clearTimeout(timer);
       inFlight.current = false;
     }
+  }
+
+  if (status.kind === 'accepted' && list === 'pro') {
+    const ready = offer.pro.waitlist.ready;
+    return (
+      <div className="capture-ready" role="status">
+        <h3 className="capture-ready__heading" tabIndex={-1} ref={readyRef}>{ready.heading}</h3>
+        <p className="capture-ready__body">{ready.body}</p>
+        <a className="v-link" href={withBase('/free/')}>Use Frame Free while you wait</a>
+      </div>
+    );
   }
 
   if (status.kind === 'accepted') {
@@ -140,7 +170,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
   const isError = status.kind === 'invalid' || status.kind === 'failed';
 
   return (
-    <form className="capture-form" onSubmit={handleSubmit} noValidate aria-label={buttonLabel}>
+    <form className="capture-form" onSubmit={handleSubmit} noValidate aria-label={button}>
       <label htmlFor={inputId} className="capture-form__label">Email address</label>
       <div className="field-row">
         <input
@@ -159,7 +189,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
           onChange={(e) => setEmail(e.target.value)}
         />
         <button className={dark ? 'btn btn-on-dark' : 'btn btn-primary'} type="submit" aria-disabled={submitting} disabled={submitting}>
-          <span>{buttonLabel}</span>
+          <span>{button}</span>
           {submitting ? <span className="form-spinner" aria-hidden="true" /> : null}
         </button>
       </div>
@@ -170,7 +200,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
         ) : null}
       </p>
       <p id={noteId} className="form-note">
-        {offer.free.emailExchange} <a href={withBase('/legal/privacy/')}>Privacy policy</a>.
+        {note} <a href={withBase('/legal/privacy/')}>Privacy policy</a>.
       </p>
     </form>
   );

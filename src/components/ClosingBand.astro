@@ -1,0 +1,27 @@
+---
+/**
+ * The deep-green band that ends a page: a heading, one line and what to do next. The
+ * default slot holds the action, either buttons or a form. A page with a form in its
+ * opening section closes with buttons, so no page asks for the address twice.
+ */
+export interface Props { id?: string; heading: string; text: string; }
+const { id, heading, text } = Astro.props;
+---
+<section class="v-section v-green closing" id={id}>
+  <div class="v-container closing__grid">
+    <div>
+      <h2>{heading}</h2>
+      <p class="v-lead">{text}</p>
+    </div>
+    <div class="closing__action"><slot /></div>
+  </div>
+</section>
+<style>
+  .closing { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  .closing__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .closing h2 { max-width: 20ch; }
+  .closing .v-lead { margin-bottom: 0; }
+  .closing__action :global(.v-actions) { margin-top: 0; }
+  .closing :global(.capture-noscript a) { color: var(--v-cream); }
+  @media (max-width: 800px) { .closing__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+</style>

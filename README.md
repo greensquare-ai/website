@@ -2,15 +2,15 @@
 
 Production source for [greensquare.ai](https://www.greensquare.ai/).
 
-The site is built with Astro and uses a small React island for email capture. It includes the public product pages, the Frame Free acquisition flow and the published benchmark evidence.
+The site is built with Astro and uses a small React island for email capture. It includes the public product pages, the Frame Free and Frame Pro waitlist forms and the published benchmark evidence.
 
 ## Product architecture
 
 - **GreenSquare AI** is the company, a registered Australian business.
-- **Frame** is the product: a method file loaded into a capable model.
-- **Frame Free** is the current beta, delivered by email.
-- **Frame Pro** is the future paid plan and remains in development.
-- **Decision Brief** is the product output.
+- **Frame** is the product: files a reader uses in their own AI account.
+- **Frame Free** is the current beta, a six-page PDF downloaded on the page.
+- **Frame Pro** is the future paid plan. It is in development and has a waitlist at `/pro/`.
+- **Decision Brief** is the output planned for Frame Pro. Frame Free does not produce one.
 
 Earlier product names are retired from marketing surfaces. Frozen evidence remains unchanged, and the benchmark carries the required historical naming disclosure.
 

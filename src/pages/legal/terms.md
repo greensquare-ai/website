@@ -2,14 +2,18 @@
 layout: ../../layouts/LegalLayout.astro
 title: Terms of use
 description: The terms governing use of the GreenSquare AI website and the Frame Free beta.
-updated: 9 October 2026
+updated: 15 December 2026
 ---
 
 These terms govern your use of www.greensquare.ai, run by GreenSquare AI, and of the Frame Free beta. By using the site or requesting the beta, you agree to them. The [privacy policy](/legal/privacy/) and the [cookie notice](/legal/cookies/) form part of these terms.
 
 ## What the site is
 
-The site describes Frame and lets you request the Frame Free beta. Nothing is currently for sale. Frame Pro is in development; its scope, price, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
+The site describes Frame, lets you request the Frame Free beta and lets you join the waitlist for Frame Pro. Nothing is currently for sale. Frame Pro is in development. Its price will be A$149, one payment; its scope, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
+
+## The Frame Pro waitlist
+
+Joining the waitlist asks us to email you about Frame Pro, including when it goes on sale. It is not an order or a deposit. No payment is taken, and you are not committed to buy. The emails start only once you confirm your address from the email we send, and every one carries an unsubscribe link.
 
 ## The Frame Free beta
 
@@ -43,7 +47,7 @@ We aim to keep the site available, but we do not guarantee it will always be rea
 
 ## Third-party services
 
-The site relies on third-party providers, including Kit for the beta list and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
+The site relies on third-party providers, including Kit for the beta list and the waitlist, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
 
 ## Our responsibility to you
 

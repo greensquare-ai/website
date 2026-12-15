@@ -6,7 +6,7 @@ import path from 'node:path';
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 /* QA 2026-10-09: the new routes, the legal pages and the 404 added. The 404 is reached
    through a path that does not exist, so it is served with its real status. */
-const routes = ['/', '/free/', '/research/', '/benchmark/', '/about/', '/examples/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
+const routes = ['/', '/free/', '/pro/', '/research/', '/benchmark/', '/about/', '/examples/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
 const expectedStatus = (route) => (route === '/qa-missing-page/' ? 404 : 200);
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
@@ -55,10 +55,10 @@ for (const viewport of viewports) {
        at the bottom; collapsing these into one set fails it for being correct. */
     /* Every page opens with one left-aligned h1. Since 10 November 2026 the grounds are
        white with a pale green wash for alternate bands, and forest is allowed only on
-       the closing sign-up band, which these three pages carry. CENTRED_HERO stays as the
+       the closing band, which these four pages carry. CENTRED_HERO stays as the
        mechanism so a future page can opt in deliberately. */
     const CENTRED_HERO = new Set([]);
-    const FOREST_CLOSE = new Set(['/', '/free/', '/examples/']);
+    const FOREST_CLOSE = new Set(['/', '/free/', '/pro/', '/examples/']);
     const composition = await page.evaluate((isMarketing) => {
       const parse = (value) => {
         const match = value.match(/rgba?\(([^)]+)\)/);
@@ -128,23 +128,27 @@ for (const viewport of viewports) {
 
 
     if (route === '/') {
-      /* QA 2026-10-09: the hero is now the offer with a one-field form (handoff section 3);
-         the decorative artwork may be removed. The film must be the next section. */
-      if (await page.getByRole('button', { name: /Get Frame Free PDF/i }).count() < 1) errors.push('Primary Free capture button missing');
+      /* The hero is the offer with the page's one form. Since 15 December 2026 the board
+         example follows it, and the film sits on /free/. */
+      if (await page.getByRole('button', { name: /Get Frame Free PDF/i }).count() !== 1) errors.push('Home needs exactly one Frame Free form');
+      if (await page.locator('[data-film]').count()) errors.push('The film belongs on /free/');
       const order = await page.evaluate(() => {
         const sections = [...document.querySelectorAll('main > section, main > div > section')];
         const hero = sections.findIndex((s) => s.querySelector('h1'));
-        const film = sections.findIndex((s) => s.querySelector('[data-film]'));
-        return { hero, film };
+        const example = sections.findIndex((s) => s.id === 'worked-example');
+        return { hero, example };
       });
-      if (order.film !== order.hero + 1) errors.push(`Film is not the section after the opening offer (hero ${order.hero}, film ${order.film})`);
+      if (order.example !== order.hero + 1) errors.push(`The example is not the section after the opening offer (hero ${order.hero}, example ${order.example})`);
     }
     if (route === '/free/') {
-      /* QA 2026-10-09: /free/ carries two forms (opening offer and final form). */
-      if (await page.getByLabel('Email address').count() < 1) errors.push('Email input missing');
-      if (await page.getByRole('button', { name: /Get Frame Free PDF/i }).count() < 1) errors.push('Free submit action missing');
-      /* The plans and Frame Pro moved here from /product/ on 10 November 2026. */
+      if (await page.getByLabel('Email address').count() !== 1) errors.push('/free/ needs exactly one email field');
+      if (await page.getByRole('button', { name: /Get Frame Free PDF/i }).count() !== 1) errors.push('Free submit action missing');
+      if (await page.locator('[data-film]').count() !== 1) errors.push('Frame Free film missing');
       if (!/Frame Pro/i.test(state.body) || !/in development/i.test(state.body)) errors.push('Pro boundary missing');
+    }
+    if (route === '/pro/') {
+      if (await page.getByRole('button', { name: /Join the waitlist/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
+      if (!/A\$149/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro price, status or payment line missing');
     }
     if (route === '/research/') {
       /* The Decision Brief demonstration moved here from /product/ on 10 November 2026. */
@@ -267,9 +271,9 @@ for (const viewport of viewports) {
 
 const reduced = await browser.newContext({ viewport: viewports[0], reducedMotion: 'reduce' });
 const reducedPage = await reduced.newPage();
-await reducedPage.goto(base + '/', { waitUntil: 'domcontentloaded' });
+await reducedPage.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
 await reducedPage.waitForTimeout(400);
-/* The homepage carries one film (src/components/FrameFreeFilm.astro). The server renders
+/* /free/ carries one film (src/components/FrameFreeFilm.astro). The server renders
    only its poster and text equivalent; a script adds a muted, looping <video>, with a
    pause control, when motion is allowed and the figure nears the viewport, and removes it
    if reduced motion becomes active. So under reduced motion there is still no video and
@@ -283,7 +287,7 @@ const reducedState = await reducedPage.evaluate(() => ({
 }));
 const reducedPassed = reducedState.media === 0 && reducedState.runningAnimations === 0;
 if (!reducedPassed) failed = true;
-results.push({ route: '/', viewport: 'desktop-reduced-motion', reducedState, passed: reducedPassed });
+results.push({ route: '/free/', viewport: 'desktop-reduced-motion', reducedState, passed: reducedPassed });
 await reduced.close();
 
 await browser.close();

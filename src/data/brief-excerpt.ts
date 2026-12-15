@@ -11,7 +11,7 @@ export const briefExcerpt = {
   case: 'Kelbrane Group',
   situation: 'A national warehouse and ordering system cutover across 42 branches, one weekend, with the readiness call due at a steering committee in three days.',
   provenance: {
-    kind: 'Demonstration run, not part of the preregistered study',
+    kind: 'Demonstration run, not part of the study',
     runOn: '30 August 2026',
     model: 'Claude Opus',
     file: 'decision-brief-v2.0.md, the method file that predates Frame',

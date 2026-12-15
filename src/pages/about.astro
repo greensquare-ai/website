@@ -13,16 +13,9 @@ const g = grid();
 const d = dates();
 const nDev = deviations().length;
 const check = [
-  { what: 'The guide', text: 'All six pages, including the exact instructions the AI follows. You can read what it asks the AI to do before you use it.', href: withBase('/free/'), link: 'Frame Free' },
-  { what: 'The examples', text: 'Five decisions run through the guide on fictional inputs, with every exchange and what review found, including where the AI fell short.', href: withBase('/examples/'), link: 'Examples' },
-  { what: 'The research', text: `A ${g.runs_total}-run study of an earlier version of the method, with all ${nDev} recorded problems and its limits. It does not test Frame Free.`, href: withBase('/research/'), link: 'Research' },
-  { what: 'The file', text: 'The PDF has no printed version number, so the site publishes its fingerprint. You can check the file you hold is the one described.', href: withBase('/free/#included'), link: 'File check' },
-];
-const commitments = [
-  ['Works with the AI you choose', 'Frame is written as instructions any capable AI can follow, so it is not tied to one provider.'],
-  ['Claims follow the evidence', 'We say only what has been shown, and correct the record in public, with dates, when the evidence changes.'],
-  ['You own the decision', 'Frame Free questions a decision. It does not rank options or tell you what to do.'],
-  ['We publish what did not work', 'The study result that went against the method is published in full, with every recorded problem.'],
+  { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/free/'), link: 'Frame Free' },
+  { what: 'The examples', text: 'Five fictional decisions put through the guide, with every exchange and where the AI fell short.', href: withBase('/examples/'), link: 'Examples' },
+  { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with the result that went against it and all ${nDev} recorded problems. It does not test Frame Free.`, href: withBase('/research/'), link: 'What has been tested' },
 ];
 ---
 <BaseLayoutV2
@@ -43,8 +36,8 @@ const commitments = [
         <h2>Why we built Frame</h2>
       </div>
       <div class="about-purpose">
-        <p>AI gives fluent answers fast. A fluent answer is not the same as a decision that has been questioned: a guessed number, a missed option or an untested assumption can slip straight through.</p>
-        <p>Frame writes that questioning down as instructions the AI follows. Frame Free, available now, covers the first part. It works on the question, then stops, so you make the decision with a clearer view of what you know and what you are assuming.</p>
+        <p>Ask AI about a decision and it answers the question you typed. It does not tell you when that was the wrong question. A guessed number or a missed option can go straight into the paper.</p>
+        <p>Frame has the AI question you first. Frame Free covers that first part and is available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has a waitlist</a>.</p>
       </div>
     </div>
   </section>
@@ -56,7 +49,6 @@ const commitments = [
       </div>
       <div class="about-purpose">
         <p>Frame is written by people whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. The method draws on how those decisions are questioned in practice.</p>
-        <p>We are a small team, and every page of the guide and this site is ours to answer for.</p>
       </div>
     </div>
   </section>
@@ -73,18 +65,7 @@ const commitments = [
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="commitments">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>What we commit to</h2>
-      </div>
-      <dl class="d-meta about-list">
-        {commitments.map(([title, copy]) => <div><dt>{title}</dt><dd>{copy}</dd></div>)}
-      </dl>
-    </div>
-  </section>
-
-  <section class="v-section" id="operator">
+  <section class="v-section v-section--wash" id="operator">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Contact and business details</h2>
@@ -101,7 +82,7 @@ const commitments = [
     </div>
   </section>
 
-  <section class="v-section v-section--wash about-close">
+  <section class="v-section about-close">
     <div class="v-container">
       <h2>Try it on a real decision</h2>
       <div class="v-actions">

@@ -2,6 +2,27 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-15 · A Frame Pro waitlist at a published price, and one job per page
+
+**Decided.** Frame Pro gets its own page, `/pro/`, with a waitlist and a published price: A$149, one payment. The page says Frame Pro is in development, that no payment is taken, and that its contents and sale date are not decided. It describes neither. The Decision Brief shown there is the published demonstration, labelled on the page as made before Frame existed and not as Frame Pro output. `/pricing` redirects to `/pro/`. The waitlist is a list of its own, so people waiting for Frame Pro can be told apart from people who took the free guide.
+
+The buyer is a mid to senior manager in a large company who has to defend a decision to a board or a steering committee, and the copy speaks to that reader. The homepage headline becomes "Have AI question your decision before the board does".
+
+Each page has one job and one form. Home sells Frame Free in a glance: what it is, one before-and-after, how to start, who it is for, the two plans, short answers and who is behind it. `/free/` explains it in full and now carries the film, next to the summary it illustrates. Examples opens each decision as a card (as first put, what it became, what to check first, where the AI fell short) and keeps the whole record behind one disclosure. Research opens with its summary. About loses its list of commitments. The top navigation is How it works, Examples, Frame Pro and About; the research sits in the footer with the rest of the evidence and is linked wherever testing is mentioned. Microsoft Copilot joins the named services, with the note that the PDF itself names three.
+
+**Why.** Every section has to make sense in ten seconds to anyone with a business background. The site explained one free PDF at length, repeated its boundary on each page and gave a reader who wanted the paid version nowhere to go.
+
+**What this changes in earlier entries.** Only these points; the rest of each entry stands.
+
+- 10 November, "One product page, in plain words": its own reversal condition, a defined Frame Pro offer that needs its own page, is met for the price and the waitlist. `/free/` remains the single page for Frame Free.
+- 10 November, "White, green and black": the homepage headline and the social preview text change. Forest is now allowed on the closing band of four pages, `/pro/` being the fourth.
+- 5 October, the homepage film: the film moves to `/free/`. Its accessibility and provenance rules are unchanged.
+- 10 September and 1 September, Frame Pro as a compact note and no price before launch: replaced by the published price above. Scope, support and terms of sale are still unpublished because they are not settled.
+
+**Constraint.** `scripts/check-copy.mjs` allows one price, A$149, and only on home, `/free/`, `/pro/` and the terms of use. It fails `/pro/` if the page stops saying that Frame Pro is in development, that no payment is taken, that its contents are not decided, that the brief is not Frame Pro output, or that the earlier method did not make the AI a better judge. No page promises when the contents or a date will be published beyond what the terms of use already say.
+
+**Reversed by.** A decision to sell Frame Pro, which replaces the waitlist with an offer that states its scope and terms; or a change to the price.
+
 ## 2026-11-10 · Plain summaries on the evidence pages, and two guards that hold the rewrite
 
 **Decided.** The research overview and the benchmark record open with a short plain summary ("In short", "In plain words"): what was tested, what changed, what did not, how far to trust it and what it means for Frame Free. Every figure in those summaries renders from `src/lib/benchmark.ts`. The detailed record below them is unchanged: all checks, the composite with its provenance line, all 18 deviations, all eight limitations, the historical naming note and the one controlled statement of the result. Examples now open each decision as a short summary (as first put, what changed, where it ended, found on review), with the agents' summary, the full exchange and the fact sheet behind disclosures. The descriptions in `src/data/examples.ts` use the plain names; the frozen records are untouched. About is rewritten around why Frame exists, who is behind it (the capability areas the 22 September decision allows, and nothing more), what a reader can check and how to make contact.

@@ -39,7 +39,8 @@ concurrency:
 
 jobs:
   build-and-browser-qa:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which the installed Playwright cannot install on.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,7 +84,7 @@ jobs:
       - name: Lighthouse budgets
         run: npx lhci autorun --config=./lighthouserc.cjs
 
-      # The homepage film: poster and reserved box, reduced motion, lazy insertion, source
+      # The Frame Free film on /free/: poster and reserved box, reduced motion, lazy insertion, source
       # per viewport, the pause control and the text equivalent. This runner's Chromium has
       # no H.264, so the check plays a VP9 transcode of the served file and says so.
       # It runs after the existing gates so that a film failure cannot stop them running;

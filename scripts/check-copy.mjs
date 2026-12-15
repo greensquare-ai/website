@@ -49,6 +49,9 @@ function visibleText(html) {
   return text.replace(/\s+/g, ' ');
 }
 
+/** The pages that may show the Frame Pro price. */
+const PRICED = new Set(['home', 'free', 'pro', 'legal/terms']);
+
 /**
  * `test` returns an array of offending strings. An empty array passes.
  * `only` and `except` scope a rule to particular routes.
@@ -94,9 +97,11 @@ const RULES = [
     test: (text) => [...text.matchAll(/\b(?:Karim|Sokarno|EY|EY-Parthenon|UNSW|FMVA)\b|hundreds-of-millions/gi)].map((m) => m[0]),
   },
   {
-    name: 'a price, which is not published before launch',
-    decision: 'No price is surfaced at launch',
-    test: (text) => [...text.matchAll(/(?:A?\$|AUD\s?)\d/g)].map((m) => m[0]),
+    name: 'a price other than the approved Frame Pro price',
+    decision: 'The one published price is Frame Pro at A$149, on the pages that sell or govern it (2026-12-15)',
+    test: (text, route) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)]
+      .map((m) => m[0])
+      .filter((price) => !(price === 'A$149' && PRICED.has(route))),
     // The demonstration transcript is a fictional case containing fictional money.
     // It is quoted evidence, not a Frame price. The same holds for the five agent-run
     // examples (src/data/examples/), whose frozen fact sheets carry fictional amounts.
@@ -134,7 +139,7 @@ for (const file of htmlFiles(DIST)) {
     if (rule.except?.some((re) => re.test(route))) continue;
     if (rule.only && !rule.only.some((re) => re.test(route))) continue;
     if (rule.exempt?.(route)) continue;
-    const hits = rule.test(text);
+    const hits = rule.test(text, route);
     if (hits.length) {
       failures.push({ route, rule: rule.name, decision: rule.decision, hits: [...new Set(hits)].slice(0, 6), count: hits.length });
     }
@@ -167,6 +172,22 @@ try {
   }
 } catch {
   failures.push({ route: 'free', rule: 'the Frame Free page did not build', decision: '', hits: [], count: 1 });
+}
+
+/**
+ * Frame Pro is sold as a waitlist before it exists, so its page has to keep saying so: in
+ * development, no payment taken, contents and sale date not decided, and the earlier
+ * study's unfavourable finding beside any mention of testing.
+ */
+try {
+  const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
+  const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/];
+  const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
+  if (missing.length) {
+    failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist at a published price (2026-12-15)', hits: missing, count: missing.length });
+  }
+} catch {
+  failures.push({ route: 'pro', rule: 'the Frame Pro page did not build', decision: '', hits: [], count: 1 });
 }
 
 try {
@@ -256,7 +277,7 @@ function stripMarked(html) {
   }
   return out;
 }
-const MARKETING = new Set(['home', 'free', 'start', 'about', 'examples', '404.html']);
+const MARKETING = new Set(['home', 'free', 'pro', 'start', 'about', 'examples', '404.html']);
 const JARGON = /\b(?:handoff|load-bearing|decision underneath|interrogat\w*|preregister\w*|informed baseline|loaded (?:condition|method)|provenance|evidence gap)\b/gi;
 for (const file of htmlFiles(DIST)) {
   const route = relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\/$/, '') || 'home';
@@ -277,7 +298,7 @@ for (const file of htmlFiles(DIST)) {
 }
 
 if (failures.length === 0) {
-  console.log(`check-copy: ${RULES.length + 7} rules, no violations.`);
+  console.log(`check-copy: ${RULES.length + 8} rules, no violations.`);
   process.exit(0);
 }
 

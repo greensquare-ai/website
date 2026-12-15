@@ -1,26 +1,29 @@
 ---
 /**
  * The questions a reader asks before signing up, from src/data/offer.ts so every page
- * gives the same answer. `homeOnly` shows the shorter homepage set.
+ * gives the same answer. The answers are on the page, not behind a click: each page shows
+ * only the few it needs.
  */
 import { withBase } from '../lib/paths';
-import { faq } from '../data/offer';
+import { faq, type FaqPage } from '../data/offer';
 
-export interface Props { homeOnly?: boolean; }
-const { homeOnly = false } = Astro.props;
-const items = homeOnly ? faq.filter((item) => item.home) : faq;
+export interface Props { page: FaqPage; }
+const { page } = Astro.props;
+const items = faq.filter((item) => (item.on as readonly string[]).includes(page));
 ---
 <div class="faq">
   {items.map((item) => (
-    <details id={`faq-${item.id}`}>
-      <summary>{item.q}</summary>
-      <p>{item.a}{'link' in item && item.link && <> <a href={withBase(item.link.href)}>{item.link.label}</a></>}</p>
-    </details>
+    <div id={`faq-${item.id}`}>
+      <h3>{item.q}</h3>
+      <p>{item.a}{'link' in item && <> <a href={withBase(item.link.href)}>{item.link.label}</a></>}</p>
+    </div>
   ))}
 </div>
 
 <style>
-  .faq details:first-of-type { border-top: 1px solid var(--v-line); }
-  .faq summary { min-height: 44px; align-items: center; }
-  .faq p { color: var(--v-ink-soft); margin-bottom: var(--v-2); max-width: 64ch; }
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-6) clamp(2rem, 5vw, 5rem); margin-top: var(--v-6); }
+  .faq > div { border-top: 1px solid var(--v-ink); padding-top: var(--v-4); }
+  .faq h3 { font-size: var(--vs-h4); }
+  .faq p { margin: var(--v-2) 0 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
+  @media (max-width: 760px) { .faq { grid-template-columns: 1fr; gap: var(--v-5); } }
 </style>

@@ -1,86 +1,74 @@
 ---
 /**
- * Frame Free now, Frame Pro later: two plain columns and the six method steps beneath,
- * with the three each plan covers. Frame Pro is described only from offer.ts and is
- * marked in development wherever it appears.
+ * Frame Free and Frame Pro side by side. Everything said about Frame Pro comes from
+ * offer.ts: its price and its purpose are settled, its contents and ship date are not.
  */
-import { method, offer } from '../data/offer';
+import { offer } from '../data/offer';
+import { withBase } from '../lib/paths';
 
+export interface Props {
+  /** Leave the buttons out where the page already carries the same action. */
+  actions?: boolean;
+}
+const { actions = true } = Astro.props;
+const { free, pro } = offer;
 const plans = [
   {
-    name: offer.free.name,
-    status: offer.free.status,
+    name: free.name,
+    price: 'Free',
+    status: free.status,
     rows: [
-      ['What it is', offer.free.delivery.object],
-      ['What it covers', 'Clarify, Inspect and Test: getting the question right'],
-      ['What you get', 'A seven-part summary of the decision'],
-      ['Not included', 'Comparing options, a recommendation or a Decision Brief'],
+      ['What it does', 'Questions your decision before anyone weighs the options'],
+      ['What you get', 'A one-decision summary: the real question, what is known, what is assumed and what to check first'],
+      ['What it is', 'A six-page PDF you attach to your own AI'],
     ],
-    available: true,
+    action: { href: '/free/#get-free', label: 'Get Frame Free PDF', style: 'v-btn v-btn--green' },
   },
   {
-    name: offer.pro.name,
-    status: offer.pro.status,
+    name: pro.name,
+    price: `${pro.price}, ${pro.terms}`,
+    status: pro.status,
     rows: [
-      ['What it is', 'The paid plan. Format to be published'],
-      ['What it covers', 'All six steps, adding Compare, Decide and Execute'],
-      ['What you get', 'A Decision Brief with a recommendation'],
-      ['Price', 'Not set. Published with terms of sale before anything is offered'],
+      ['What it does', 'Planned to carry on from the question to a recommendation'],
+      ['What you get', 'Planned: a Decision Brief that compares the options and recommends one'],
+      ['What it is', pro.format],
     ],
-    available: false,
+    action: { href: '/pro/#waitlist', label: 'Join the waitlist', style: 'v-btn' },
   },
 ] as const;
 const slug = (name: string) => `plan-${name.toLowerCase().replaceAll(' ', '-')}`;
 ---
-
-<div class="plan-comparison" aria-label="Frame Free and Frame Pro comparison">
+<div class="plans">
   {plans.map((plan) => (
-    <div class:list={['d-panel', { 'd-panel--ink': plan.available }]} role="group" aria-labelledby={slug(plan.name)}>
+    <div class="d-panel d-panel--ink plans__plan" role="group" aria-labelledby={slug(plan.name)}>
       <div class="d-panel__head">
-        <strong id={slug(plan.name)}>{plan.name}</strong>
+        <strong>{plan.name}</strong>
         <span>{plan.status}</span>
       </div>
-      <dl class="d-meta plan-comparison__list">
-        {plan.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
+      <div class="d-panel__body">
+        <h3 id={slug(plan.name)}><span class="sr-only">{plan.name}: </span>{plan.price}</h3>
+        <dl class="d-meta">
+          {plan.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        {actions && <a class={plan.action.style} href={withBase(plan.action.href)}>{plan.action.label}</a>}
+      </div>
     </div>
   ))}
 </div>
-<ol class="plan-steps" aria-label="The six steps of the full method">
-  {method.map(([name, text, plan], i) => (
-    <li class:list={['plan-steps__step', `plan-steps__step--${plan}`]}>
-      <span class="plan-steps__n">{i + 1}</span>
-      <strong>{name}</strong>
-      <span class="plan-steps__text">{text}</span>
-      <span class="plan-steps__plan">{plan === 'free' ? 'Frame Free' : 'Frame Pro, in development'}</span>
-    </li>
-  ))}
-</ol>
 
 <style>
-  .plan-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-4); }
-  .plan-comparison__list { padding: var(--v-2) var(--v-5); }
-  .plan-comparison__list > div { grid-template-columns: minmax(7rem, 9rem) 1fr; }
-  .plan-comparison__list dt { color: var(--v-ink); font-weight: 600; }
-  .plan-comparison__list dd { overflow-wrap: anywhere; }
-
-  /* Six steps in one row: the first three on deep green (Frame Free), the last three on
-     the wash (Frame Pro, in development). */
-  .plan-steps { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: var(--v-6) 0 0; padding: 0; }
-  .plan-steps__step { display: grid; align-content: start; gap: var(--v-1); padding: var(--v-4); }
-  .plan-steps__step--free { background: var(--v-green-900); color: var(--v-cream); }
-  .plan-steps__step--pro { background: var(--v-green-50); color: var(--v-ink); }
-  .plan-steps__n { font-size: var(--vs-meta); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .plan-steps__step strong { font-size: 1.0625rem; }
-  .plan-steps__text { font-size: var(--vs-meta); line-height: 1.45; }
-  .plan-steps__step--free .plan-steps__text, .plan-steps__step--free .plan-steps__n { color: var(--v-cream-soft); }
-  .plan-steps__step--pro .plan-steps__text { color: var(--v-ink-soft); }
-  .plan-steps__plan { margin-top: var(--v-2); font-size: var(--vs-meta); font-weight: 600; }
-  .plan-steps__step--free .plan-steps__plan { color: var(--v-cream); }
-  .plan-steps__step--pro .plan-steps__plan { color: var(--v-green); }
-
-  @media (max-width: 960px) { .plan-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 760px) { .plan-comparison { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .plan-steps { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .plan-comparison__list > div { grid-template-columns: 1fr; } }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-5); }
+  .plans__plan { display: flex; flex-direction: column; }
+  .plans__plan .d-panel__head strong { font-size: var(--vs-small); }
+  .plans__plan .d-panel__body { display: flex; flex-direction: column; flex: 1; }
+  .plans h3 { font-size: 1.5rem; }
+  .plans .d-meta { margin-top: var(--v-3); flex: 1; }
+  .plans .d-meta > div { grid-template-columns: minmax(6rem, 7rem) 1fr; }
+  .plans .d-meta dt { color: var(--v-ink); font-weight: 600; }
+  .plans .v-btn { align-self: start; margin-top: var(--v-4); }
+  @media (max-width: 800px) { .plans { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .plans .d-meta > div { grid-template-columns: 1fr; }
+    .plans .v-btn { align-self: stretch; }
+  }
 </style>

@@ -1,5 +1,5 @@
 /**
- * The Frame Free film section on the homepage (src/components/FrameFreeFilm.astro).
+ * The Frame Free film on /free/ (src/components/FrameFreeFilm.astro).
  *
  * At 1440, 820 and 390 it checks that:
  *   - the poster is visible in a box reserved at the data file's aspect ratio, and the box
@@ -9,7 +9,7 @@
  *     and its source is the composition for that viewport;
  *   - the Pause/Play control is a real button, at least 44px tall, whose name follows
  *     state and whose clicks change the video's `paused` property; a keyboard reader
- *     tabbing down from the hero reaches it before the film starts, and pressing Pause
+ *     tabbing down from the sample summary reaches it before the film starts, and pressing Pause
  *     before the film arrives keeps it from starting; the film pauses off screen and when
  *     the document is hidden, and never resumes one the reader paused; if the control has
  *     focus when it must hide, focus stays in the section rather than falling to <body>;
@@ -148,7 +148,7 @@ function boxes(buffer) {
 /* ---------- 0. The served media: codec and dimensions match what the page reserves ---------- */
 {
   const page = await browser.newPage();
-  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
   const d = await declared(page);
   await page.close();
   if (!has('ffprobe')) {
@@ -194,7 +194,7 @@ let substitute = null;
 {
   const page = await browser.newPage();
   const h264 = await page.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'));
-  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
   const d = await declared(page);
   await page.close();
   if (!h264) {
@@ -245,7 +245,7 @@ for (const viewport of viewports) {
     const context = await newContext({ viewport, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
     const before = await frameBox(page);
     const d = await declared(page);
     const expected = d.isMobile ? d.mobile : d.desktop;
@@ -331,7 +331,7 @@ for (const viewport of viewports) {
     const context = await newContext({ viewport, reducedMotion: 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     const d = await declared(page);
     const expected = d.isMobile ? d.mobile : d.desktop;
@@ -344,13 +344,13 @@ for (const viewport of viewports) {
       if (await page.locator('[data-film-video]').count()) errors.push('Video inserted while the figure was far below the viewport');
     }
 
-    /* The control exists before the film does, and is the next stop after the hero's
-       last action, so a keyboard reader can pause before the film starts. */
+    /* The control exists before the film does, and is the next stop after the sample
+       summary's last link, so a keyboard reader can pause before the film starts. */
     if (!(await toggleShown(page))) errors.push('Control not shown before the video was inserted');
-    await page.getByRole('link', { name: 'Watch the example first' }).first().focus();
+    await page.locator('#free-handoff a').last().focus();
     await page.keyboard.press('Tab');
     const tabbed = await page.evaluate(() => document.activeElement?.matches('[data-film-toggle]') ?? false);
-    if (!tabbed) errors.push(`One Tab from the hero's last action reaches ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80))}, not the film control`);
+    if (!tabbed) errors.push(`One Tab from the summary's last link reaches ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80))}, not the film control`);
     await page.evaluate(() => document.activeElement?.blur());
     await scrollTop(page);
 
@@ -458,7 +458,7 @@ for (const viewport of viewports) {
     const context = await newContext({ viewport, reducedMotion: 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
     if (!(await toggleShown(page))) errors.push('Control not shown before the video was inserted');
     else {
       await page.locator('[data-film-toggle]').focus();
@@ -486,7 +486,7 @@ for (const viewport of viewports) {
     if (outcome === 'fails') await context.route('**/media/*.mp4', async (route) => { await new Promise((r) => setTimeout(r, 800)); await route.fulfill({ status: 404, body: 'not found' }); });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     await watchShifts(page);
     /* The film's lower edge and the summary are both in view before insertion. */
@@ -515,7 +515,7 @@ for (const viewport of viewports) {
     const errors = [];
     const context = await newContext({ viewport });
     const page = await context.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/free/', { waitUntil: 'load' });
     const boxes = await page.evaluate(() => {
       const t = document.querySelector('[data-film-toggle]');
       const out = [];
@@ -539,7 +539,7 @@ for (const viewport of viewports) {
     const errors = [];
     const context = await browser.newContext({ viewport, javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.goto(base + '/free/', { waitUntil: 'load' });
     await page.locator('[data-film-frame]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     const state = await page.evaluate(() => {
@@ -567,7 +567,7 @@ for (const viewport of [{ width: 740, height: 360 }, { width: 667, height: 375 }
   const errors = [];
   const context = await newContext({ viewport, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
   const page = await context.newPage();
-  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
   const d = await declared(page);
   if (d.isMobile) errors.push('A landscape phone is served the portrait composition');
   await scrollToFilm(page);

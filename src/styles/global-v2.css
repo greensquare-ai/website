@@ -289,7 +289,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v2 form.is-leaving { opacity: 0; transition: opacity var(--v-fast) var(--v-ease); }
 .v2 .form-status--error, .v2 [class*='form-status'][role='alert'] { color: var(--v-error); }
 .v2 .form-status--success { color: var(--v-green); }
-.v2 .field-row .btn, .v2 .field-row button[type='submit'] { border-radius: 0; background: var(--v-green); color: var(--v-cream); border: 1px solid var(--v-green); font-family: var(--vf-body); font-weight: 600; font-size: var(--vs-small); min-height: 48px; padding: 0 20px; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; gap: var(--v-2); transition: background-color var(--v-fast) var(--v-ease); }
+.v2 .field-row .btn, .v2 .field-row button[type='submit'] { border-radius: 0; background: var(--v-green); color: var(--v-cream); border: 1px solid var(--v-green); font-family: var(--vf-body); font-weight: 600; font-size: var(--vs-small); min-height: 48px; padding: 0 20px; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: var(--v-2); transition: background-color var(--v-fast) var(--v-ease); }
 .v2 .field-row .btn:hover, .v2 .field-row button[type='submit']:hover { background: var(--v-green-bright); }
 .v2 .field-row .btn:focus-visible, .v2 .field-row button[type='submit']:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--v-paper), 0 0 0 4px var(--v-green); }
 .v2 .field-row button[type='submit']:disabled { opacity: 0.72; cursor: progress; }
@@ -301,7 +301,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 }
 /* On green the input keeps its own ink edge and the button flips to cream. */
 .v2 .v-green input[type='email'] { border-color: var(--v-cream); }
-.v2 .v-green .field-row .btn, .v2 .v-green .field-row button[type='submit'] { background: var(--v-cream); color: var(--v-green); border-color: var(--v-cream); }
+.v2 .v-green .field-row .btn, .v2 .v-green .field-row button[type='submit'] { background: var(--v-cream); color: var(--v-green); border-color: var(--v-cream); border-left-color: var(--v-green); }
 .v2 .v-green .field-row .btn:hover, .v2 .v-green .field-row button[type='submit']:hover { background: #fff; }
 .v2 .v-green .field-row .btn:focus-visible, .v2 .v-green .field-row button[type='submit']:focus-visible { box-shadow: 0 0 0 2px var(--v-green), 0 0 0 4px var(--v-cream); }
 .v2 .v-green input[type='email']:focus-visible { box-shadow: inset 0 0 0 1px var(--v-cream); }

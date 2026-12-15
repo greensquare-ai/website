@@ -16,6 +16,9 @@ import fs from 'node:fs';
 
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const KIT = 'https://api.convertkit.com/v3/forms/9283111/subscribe';
+/** The waitlist form, read from the component so the test follows the configured form. */
+const PRO_FORM = fs.readFileSync('src/components/EmailCaptureForm.tsx', 'utf8').match(/pro: \{\s*kitForm: '([^']+)'/)?.[1];
+const KIT_PRO = `https://api.convertkit.com/v3/forms/${PRO_FORM}/subscribe`;
 const manifest = JSON.parse(fs.readFileSync('src/data/frame-free-release.json', 'utf8'));
 const browser = await chromium.launch();
 const results = [];
@@ -39,8 +42,8 @@ async function formPage({ kit, route = '/free/', context: ctxOptions = {}, init 
   if (init) await context.addInitScript(init);
   const page = await context.newPage();
   const calls = [];
-  await page.route(KIT, async (r) => {
-    calls.push(r.request().postDataJSON());
+  await page.route('https://api.convertkit.com/**', async (r) => {
+    calls.push({ ...r.request().postDataJSON(), url: r.request().url() });
     if (kit) await kit(r, calls.length);
     else await r.fulfill({ status: 200, contentType: 'application/json', body: '{"subscription":{"id":1}}' });
   });
@@ -166,6 +169,51 @@ await check('provider rejection (MOCK 400) then corrected address succeeds', asy
   await context.close();
 });
 
+await check('waitlist: configured with its own numeric Kit form', async () => {
+  assert(/^\d+$/.test(PRO_FORM ?? ''), `waitlist form id is "${PRO_FORM}"`);
+  assert(KIT_PRO !== KIT, 'waitlist shares the Frame Free form');
+});
+
+await check('waitlist accepted (MOCK 200): own list, no PDF, confirmation step stated, heading focused', async () => {
+  const { context, page, form, calls } = await formPage({ route: '/pro/' });
+  await form.locator('input').fill('qa@example.com');
+  await form.locator('button[type=submit]').click();
+  const ready = page.locator('.capture-ready').first();
+  await ready.waitFor({ timeout: 3000 });
+  const focused = await page.evaluate(() => document.activeElement?.className);
+  const text = await ready.innerText();
+  assert(calls.length === 1 && calls[0].url === KIT_PRO, `sent to ${calls.map((c) => c.url)}`);
+  assert(calls[0].email === 'qa@example.com', 'request body wrong');
+  assert(await ready.locator('a[href$=".pdf"]').count() === 0, 'waitlist panel offers the PDF');
+  assert(/Confirm/.test(text) && /No payment is taken/.test(text), `panel text: ${text}`);
+  assert(/capture-ready__heading/.test(focused ?? ''), 'focus not moved to the ready heading');
+  const events = (await vaq(page)).filter((e) => e[0] === 'event').map((e) => e[1]?.name);
+  assert(events.includes('frame_pro_waitlist_success') && !events.some((e) => /Free Signup|pdf/.test(e)), `events: ${events}`);
+  await context.close();
+  return `events queued: ${JSON.stringify(events)}`;
+});
+
+await check('waitlist rejection (MOCK 400): error shown, value kept, support address shown', async () => {
+  const { context, page, form } = await formPage({ route: '/pro/', kit: (r) => r.fulfill({ status: 400, body: '{}' }) });
+  await form.locator('input').fill('typo@example.con');
+  await form.locator('button[type=submit]').click();
+  await form.locator('.form-status--error').waitFor({ timeout: 3000 });
+  assert(/hello@greensquare\.ai/.test(await form.locator('.form-status').innerText()), 'no support address');
+  assert((await form.locator('input').inputValue()) === 'typo@example.con', 'value lost');
+  assert(await page.locator('.capture-ready').count() === 0, 'ready panel shown after rejection');
+  await context.close();
+});
+
+await check('waitlist, no script: email route offered instead of a dead form', async () => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(base + '/pro/', { waitUntil: 'load' });
+  const visibleSubmit = await page.locator('.capture-island button[type=submit]').evaluateAll((els) => els.filter((el) => el.offsetParent !== null).length);
+  assert(visibleSubmit === 0, `${visibleSubmit} visible submit buttons without scripts`);
+  assert(await page.locator('a[href*="subject=Frame%20Pro%20waitlist"]').first().isVisible(), 'email route missing');
+  await context.close();
+});
+
 await check('repeat contact (MOCK 200 for an existing subscriber) is not rejected', async () => {
   const { context, page, form } = await formPage({
     kit: (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"subscription":{"id":1,"state":"active"}}' }),
@@ -236,7 +284,7 @@ await check('unique input ids on every route', async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
   const dupes = [];
-  for (const route of ['/', '/free/', '/research/', '/about/', '/start/', '/examples/', '/404']) {
+  for (const route of ['/', '/free/', '/pro/', '/research/', '/about/', '/start/', '/examples/', '/404']) {
     await page.goto(base + route, { waitUntil: 'networkidle' }).catch(() => {});
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(400);
