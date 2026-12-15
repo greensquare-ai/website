@@ -14,14 +14,6 @@
   descent-override: 27.56%;
   line-gap-override: 0%;
 }
-@font-face {
-  font-family: 'Manrope Fallback';
-  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 98.31%;
-  ascent-override: 108.43%;
-  descent-override: 30.51%;
-  line-gap-override: 0%;
-}
 
 .v2 * { box-sizing: border-box; }
 .v2 { scrollbar-width: thin; scrollbar-color: var(--v-line) transparent; }
@@ -249,8 +241,11 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v-nav { position: sticky; top: 0; z-index: 60; background: var(--v-paper); color: var(--v-ink); border-bottom: 1px solid var(--v-line); transition: border-color var(--v-mid) var(--v-ease); }
 .v-nav.is-solid { border-bottom-color: var(--v-line); box-shadow: 0 1px 0 var(--v-line); }
 .v-nav__row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding-block: var(--v-2); }
-.v-nav__brand { display: flex; align-items: center; gap: var(--v-3); text-decoration: none; color: var(--v-ink); font-family: var(--vf-brand); font-weight: 600; letter-spacing: -0.015em; font-size: 1rem; }
-.v-nav__brand img { height: 22px; width: auto; }
+/* The brand is the lockup master from the brand kit (gs-lockup-forest, outlined), so the
+   wordmark needs no web font. 16 December 2026. */
+.v-nav__brand { display: flex; align-items: center; text-decoration: none; }
+.v-nav__brand img { height: 20px; width: auto; }
+@media (max-width: 420px) { .v-nav__brand img { height: 17px; } }
 .v-nav__links { display: flex; align-items: center; gap: var(--v-6); }
 .v-nav__links a { color: var(--v-ink-soft); text-decoration: none; font-size: var(--vs-small); font-weight: 500; padding-block: 4px; transition: color var(--v-fast), box-shadow var(--v-fast); }
 .v-nav__links a:hover, .v-nav__links a[aria-current='page'] { color: var(--v-ink); box-shadow: inset 0 -1px 0 var(--v-ink); }
@@ -267,8 +262,8 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v-footer__col h4 { font-family: var(--vf-body); font-size: var(--vs-meta); font-weight: 500; color: var(--v-cream-faint); margin-bottom: var(--v-1); }
 .v-footer__col a { color: var(--v-cream-soft); text-decoration: none; font-size: var(--vs-small); transition: color var(--v-fast); }
 .v-footer__col a:hover { color: var(--v-cream); text-decoration: underline; }
-.v-footer__brand { color: var(--v-cream); font-family: var(--vf-brand); font-weight: 600; display: flex; align-items: center; gap: var(--v-3); text-decoration: none; }
-.v-footer__brand img { filter: brightness(0) invert(1); height: 22px; width: auto; }
+.v-footer__brand { display: inline-flex; align-items: center; text-decoration: none; }
+.v-footer__brand img { height: 20px; width: auto; }
 .v-footer__legal { margin-top: var(--v-8); padding-top: var(--v-4); border-top: 1px solid var(--v-line-green); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--v-3); font-size: var(--vs-meta); color: var(--v-cream-faint); }
 .v-footer__legal a { color: inherit; }
 @media (max-width: 800px) {

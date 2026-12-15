@@ -2,8 +2,9 @@
    White pages, black text and a five-step green scale. Deep green carries emphasis
    bands, panel heads and the footer; black carries table heads. One signal colour
    marks the things a reader must not miss (an unknown, a condition, a correction).
-   IBM Plex Sans carries headings, reading, data and controls; Manrope stays in the
-   wordmark. See docs/decisions.md, 10 November 2026. */
+   IBM Plex Sans carries reading, data and controls; Source Serif 4 carries h1 and h2.
+   The wordmark is the outlined lockup SVG. See docs/decisions.md, 10 November and
+   15 and 16 December 2026. */
 :root {
   /* surfaces: white for the page and panels, one pale green wash for bands and heads */
   --v-paper: #ffffff;
@@ -45,6 +46,17 @@
   --v-line-green: rgba(255, 255, 255, 0.2);
   --v-error: var(--v-signal);
   --v-error-on-green: #f3c9b8;
+  /* Lime, from the brand kit. On dark grounds only (forest or deep green), where it is
+     at least 9:1; it never sets text or marks on white. 16 December 2026. */
+  --v-lime: #dff49f;
+
+  /* Two corner styles. Controls, panels and rules are square; surfaces that hold an
+     exhibit, a plan or a card take one radius. 16 December 2026. */
+  --v-radius: 16px;
+  /* The leaf: the filled bottom-left quadrant of the mark (round top-left and
+     bottom-right, sharp top-right and bottom-left). Bullets, numerals and evidence
+     marks take this shape. 16 December 2026. */
+  --v-leaf: 50% 0 50% 0;
 
   /* table heads: white text on a black fill */
   --v-table-head: var(--v-black);
@@ -53,7 +65,8 @@
   /* typography. One family for everything a reader reads. */
   --vf-display: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
   --vf-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
-  --vf-brand: 'Manrope', 'Manrope Fallback', Arial, sans-serif;
+  /* Manrope is no longer loaded: the wordmark is an outlined SVG (16 December 2026). */
+  --vf-brand: var(--vf-body);
   /* Headings (h1, h2) only, for an editorial register. 15 December 2026. */
   --vf-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --v-font-display: var(--vf-display);
