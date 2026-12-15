@@ -25,32 +25,45 @@ const included = [
 ---
 <BaseLayoutV2
   title="How Frame Free works | GreenSquare AI"
-  description="Frame Free is a free six-page PDF for ChatGPT, Claude, Gemini or Microsoft Copilot. The AI asks you six questions about one decision, then writes a seven-part summary: the real question, what you are assuming and what to check first."
+  description="A free six-page PDF for ChatGPT, Claude, Gemini or Copilot. The AI asks six questions about one decision, then writes a summary of what to check first."
   current="free"
 >
   <section class="v-hero free-hero" id="get-free">
     <div class="v-container free-hero__grid">
       <div>
+        <span class="v-pill">Frame Free · beta</span>
         <h1>How Frame Free works</h1>
+        <p class="v-metarow"><strong>Field guide</strong><span>Six pages</span><span>ChatGPT, Claude, Gemini or Microsoft Copilot</span></p>
         <p class="v-lead">You attach a six-page PDF to a chat and describe one decision. The PDF tells the AI to ask you six questions, one at a time, before it says anything else. Then it writes a seven-part summary.</p>
+        <div class="free-hero__form"><CaptureForm location="free_hero" eager /></div>
         <p class="free-hero__boundary">{free.boundary} The decision stays yours.</p>
       </div>
-      <div class="d-panel d-panel--ink free-hero__offer">
-        <p class="free-hero__offer-line">{free.offerLine}</p>
-        <CaptureForm location="free_hero" eager />
-      </div>
+      <figure class="v-exhibit free-pdf">
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The six questions, as the guide sets them</p>
+        <div class="free-pdf__stack" aria-hidden="true">
+          <div class="free-pdf__page free-pdf__page--back"></div>
+          <div class="free-pdf__page">
+            <span class="free-pdf__brand">Frame Free</span>
+            <span class="free-pdf__title">Question the decision before you weigh the options</span>
+            <ol>
+              {plainQuestionNames.map((name) => <li>{name}</li>)}
+            </ol>
+          </div>
+        </div>
+        <figcaption class="v-exhibit__source">An illustration of the guide, not a page reproduced from it.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="v-section v-section--wash" id="questions">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
+    <div class="v-container">
+      <div class="free-head">
         <h2>The six questions it asks</h2>
         <p>The PDF tells the AI to ask them in this order, one at a time, and to fit each one to what you have already said.</p>
       </div>
-      <ol class="d-list d-list--indexed">
+      <ol class="free-qs">
         {freeQuestions.map(([, q], i) => (
-          <li><span class="d-list__index">{i + 1}</span><div><h3>{plainQuestionNames[i]}</h3><p>{q}</p></div></li>
+          <li><span class="free-qs__n">{i + 1}</span><h3>{plainQuestionNames[i]}</h3><p>{q}</p></li>
         ))}
       </ol>
     </div>
@@ -63,6 +76,7 @@ const included = [
         <p>This is the example printed in the guide. A manager was told to pick one of two rostering platforms. The real question was the shift rules.</p>
         <a class="v-link" href={withBase('/examples/')}>See five more examples</a>
       </div>
+      <p class="v-exhibit__label"><strong>Exhibit 2</strong>The real question was the shift rules, not the software</p>
       <FreeHandoff id="free-handoff" />
       <p class="free-note">Two points in this printed example go further than the guide’s own rules. The better question reads as advice, and ‘about 15 hours a week’ is marked Derived, though it cannot be worked out from the facts given.</p>
       <div class="free-film" id={frameFreeFilm.id}>
@@ -72,7 +86,7 @@ const included = [
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="setup">
+  <section class="v-section" id="setup">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>How to start</h2>
@@ -87,7 +101,7 @@ const included = [
     </div>
   </section>
 
-  <section class="v-section" id="data">
+  <section class="v-section v-section--wash" id="data">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>GreenSquare AI never sees your decision</h2>
@@ -100,27 +114,18 @@ const included = [
           ))}
         </dl>
         <p class="free-foot">The <a href={withBase('/legal/privacy/')}>privacy policy</a> covers your email address. Your AI provider’s terms cover everything you type into the chat.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section v-section--wash" id="included">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>What you need, and what you may do with it</h2>
-      </div>
-      <div>
-        <dl class="d-meta free-meta">
-          {included.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-        </dl>
-        <details class="free-file">
-          <summary>Verify your file</summary>
+        <details class="free-file" id="included">
+          <summary>What you need, and what you may do with it</summary>
+          <dl class="d-meta free-meta">
+            {included.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
           <p>This release is {release.pages} pages, {Math.round(release.bytes / 1024)} KB. The PDF carries no printed version, so this is its SHA-256 fingerprint: <code class="free-hash">{release.sha256}</code></p>
           <p>The <a href={withBase('/legal/terms/')}>terms of use</a> cover the licence.</p>
         </details>
       </div>
     </div>
   </section>
+
 
   <section class="v-section" id="faq">
     <div class="v-container">
@@ -144,7 +149,7 @@ const included = [
 
   <ClosingBand id="get-free-final" heading="Get the Frame Free PDF" text="Enter your email and it downloads straight away. No payment details.">
     <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free PDF</a>
+      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
     </div>
   </ClosingBand>
 </BaseLayoutV2>
@@ -154,8 +159,20 @@ const included = [
   .free-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .free-hero .v-lead { max-width: 52ch; color: var(--v-ink); }
   .free-hero__boundary { margin: var(--v-5) 0 0; max-width: 56ch; padding-top: var(--v-4); border-top: 1px solid var(--v-line); font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .free-hero__offer { padding: clamp(1.25rem, 3vw, 2rem); border-top: 4px solid var(--v-green); }
-  .free-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; }
+  .free-hero__form { max-width: 32rem; margin-top: var(--v-5); }
+  .free-pdf__stack { position: relative; max-width: 26rem; margin-inline: auto; isolation: isolate; }
+  .free-pdf__page { background: var(--v-panel); aspect-ratio: 210 / 297; border-radius: 6px; box-shadow: 0 30px 60px -20px rgba(11, 46, 28, 0.4), 0 0 0 1px var(--v-line); padding: 9%; display: flex; flex-direction: column; gap: 4%; font-size: clamp(0.7rem, 0.55rem + 0.45vw, 0.875rem); }
+  .free-pdf__page--back { position: absolute; inset: 0; transform: rotate(4deg) translate(6%, 2%); z-index: -1; }
+  .free-pdf__brand { font-family: var(--vf-brand); font-weight: 600; color: var(--v-green); }
+  .free-pdf__title { font-family: var(--vf-serif); font-size: 1.9em; line-height: 1.1; color: var(--v-green-ink); }
+  .free-pdf__page ol { margin: 0; padding-left: 1.3em; display: grid; gap: 0.75em; font-weight: 600; }
+  .free-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-4); }
+  .free-qs li { background: var(--v-panel); border: 1px solid var(--v-line); border-radius: 14px; padding: var(--v-5); }
+  .free-qs__n { width: 34px; height: 34px; border-radius: 50%; background: var(--v-green); color: var(--v-cream); display: grid; place-items: center; font-weight: 600; font-size: var(--vs-meta); margin-bottom: var(--v-4); }
+  .free-qs h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
+  .free-qs p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
+  @media (max-width: 1000px) { .free-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .free-qs { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .free-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
   .free-head { max-width: 64ch; margin-bottom: var(--v-6); }
   .free-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }

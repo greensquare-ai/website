@@ -23,14 +23,9 @@ const year = new Date().getFullYear();
           <a href={withBase('/start/')}>Start guide</a>
         </div>
         <div class="v-footer__col">
-          <h4>Evidence</h4>
-          <a href={withBase('/research/')}>What has been tested</a>
-          <a href={withBase('/benchmark/')}>Benchmark record</a>
-          <a href={withBase('/methodology/')}>Methodology</a>
-        </div>
-        <div class="v-footer__col">
           <h4>Company</h4>
           <a href={withBase('/about/')}>About</a>
+          <a href={withBase('/research/')}>Research</a>
           <a href="mailto:hello@greensquare.ai">hello@greensquare.ai</a>
         </div>
         <div class="v-footer__col">
@@ -49,5 +44,6 @@ const year = new Date().getFullYear();
 </footer>
 <style>
   .v-footer__line { margin-top: var(--v-4); color: var(--v-cream-soft); font-size: var(--vs-small); max-width: 36ch; }
+  .v-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .v-footer__operator { color: var(--v-cream-faint); font-size: var(--vs-meta); max-width: 40ch; margin: 0; }
 </style>

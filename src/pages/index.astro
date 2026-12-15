@@ -1,117 +1,223 @@
 ---
+/**
+ * Home: the 10-second page. The product is shown working in the first screen (exhibit 1),
+ * an "at a glance" panel carries the whole offer for a reader who stops there, and the
+ * research record is one link away rather than in the sales path (15 December 2026).
+ */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
-import PlanComparison from '../components/PlanComparison.astro';
 import Faq from '../components/Faq.astro';
 import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
 
 const { free, pro } = offer;
-const leaves = [
-  'The question you are really deciding',
-  'What you know, and what you are only assuming',
-  'The one thing to check first',
+const glance = [
+  'Six questions, in a set order, one at a time',
+  'Every point marked as known, worked out, inferred or unknown',
+  'A one-page summary that names the one thing to check first',
+  'It stops before recommending. The decision stays yours.',
 ];
+/* The fictional bakery's question before Frame, as the case brought it. */
+const beforeLines = [
+  ['Options', 'Buy now, or pay more later'],
+  ['Pressure', 'A deadline set by the seller'],
+  ['Missing', 'Who the extra volume is for'],
+];
+/* The three worked examples shown as cards; the other two are on /examples/. */
+const cardArt: Record<string, { title: string; path: string }> = {
+  'vendor-renewal': { title: 'The software was the surface', path: 'M0 160 C 80 120 140 170 220 110 S 340 60 400 90' },
+  'capital-purchase': { title: 'Capacity for a customer who signed nothing', path: 'M0 150 L 90 140 L 160 100 L 250 115 L 400 40' },
+  'project-continuation': { title: 'Money spent, dressed as momentum', path: 'M0 60 C 120 60 160 150 260 150 S 360 120 400 140' },
+};
+const cards = situations.filter((s) => s.id in cardArt);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'GreenSquare AI',
+  url: 'https://www.greensquare.ai/',
+  email: 'hello@greensquare.ai',
+  address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressCountry: 'AU' },
+};
 ---
 <BaseLayoutV2
-  title="GreenSquare AI | Have AI question your decision before the board does"
-  description="Frame Free is a free six-page PDF for managers who take decisions to a board or steering committee. Attach it to ChatGPT, Claude, Gemini or Microsoft Copilot and the AI asks you six questions about one decision."
+  title="Frame: have AI question your decision before the board does | GreenSquare AI"
+  description="Frame gives ChatGPT, Claude, Gemini or Copilot six questions that find the real decision and what to check first. Frame Free is a free six-page PDF."
   current="home"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+
   <section class="v-hero home-hero" id="get-free">
     <div class="v-container home-hero__grid">
       <div class="home-hero__copy">
+        <span class="v-pill">For managers who take decisions to a board</span>
         <h1>Have AI question your decision before the board does</h1>
-        <p class="v-lead">Frame Free is a six-page PDF for managers who take decisions to a board or steering committee. Attach it to ChatGPT, Claude, Gemini or Microsoft Copilot. The AI asks you six questions, then sets out:</p>
-        <ul class="home-leaves">
-          {leaves.map((line) => <li>{line}</li>)}
-        </ul>
+        <p class="v-metarow"><strong>Frame Free</strong><span>Six-page field guide</span><span>About 15 minutes, one decision</span></p>
+        <p class="v-lead">Frame gives ChatGPT, Claude, Gemini or Microsoft Copilot six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
+        <div class="home-hero__form">
+          <CaptureForm location="home_hero" eager />
+        </div>
       </div>
-      <div class="d-panel d-panel--ink home-hero__offer">
-        <p class="home-hero__offer-line">{free.offerLine}</p>
-        <CaptureForm location="home_hero" eager />
-      </div>
+      <figure class="v-exhibit">
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The same decision, before and after Frame</p>
+        <div class="v-sheet" data-compare>
+          <div class="v-sheet__bar" aria-hidden="true"><i></i><i></i><i></i><span>Your AI chat, with Frame attached</span></div>
+          <div class="v-sheet__body">
+            <div class="v-toggle" role="group" aria-label="Show the question">
+              <button type="button" data-view="before" aria-pressed="false">Your question</button>
+              <button type="button" data-view="after" aria-pressed="true">After Frame</button>
+            </div>
+            <div data-pane="before" hidden>
+              <p class="v-sheet__kicker">{ex.setting}</p>
+              <p class="v-sheet__q">{ex.before.question}</p>
+              <p class="v-sheet__sub">{ex.before.detail}</p>
+              <dl class="d-meta">
+                {beforeLines.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+              </dl>
+            </div>
+            <div data-pane="after">
+              <p class="v-sheet__kicker">The question worth asking</p>
+              <p class="v-sheet__q">{ex.after.question}</p>
+              <p class="v-sheet__sub">{ex.after.detail}</p>
+              <dl class="d-meta">
+                {ex.after.lines.slice(0, 3).map(([label, text]) => <div><dt class={label === 'Check first' ? 'is-signal' : undefined}>{label}</dt><dd>{text}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+        </div>
+        <figcaption class="v-exhibit__source">Source: Frame Free run on a fictional bakery by two AI agents, not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="worked-example">
+  <div class="v-strip">
     <div class="v-container">
-      <div class="home-head">
-        <h2>One decision, before and after</h2>
-        <p>{ex.setting}</p>
-      </div>
-      <div class="home-example">
-        <div class="d-panel home-example__before">
-          <div class="d-panel__head"><strong>Before: the question on the table</strong></div>
-          <div class="d-panel__body">
-            <p class="home-example__question">{ex.before.question}</p>
-            <p>{ex.before.detail}</p>
-          </div>
+      <p class="v-strip__works"><strong>Works in the AI you already use</strong><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft Copilot</span></p>
+      <span class="v-strip__chip">GreenSquare AI never sees your chat</span>
+    </div>
+  </div>
+
+  <section class="v-section home-glance-wrap" id="at-a-glance">
+    <div class="v-container">
+      <div class="v-glance">
+        <div>
+          <p class="v-glance__kicker">At a glance</p>
+          <h2 class="v-glance__line">Frame makes the AI you already use do what a good board does: question the decision before weighing the options</h2>
         </div>
-        <div class="d-panel d-panel--ink">
-          <div class="d-panel__head"><strong>After: the question worth asking</strong></div>
-          <div class="d-panel__body">
-            <p class="home-example__question">{ex.after.question}</p>
-            <p>{ex.after.detail}</p>
-            <dl class="d-meta">
-              {ex.after.lines.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-            </dl>
-          </div>
-        </div>
+        <ul>{glance.map((line) => <li>{line}</li>)}</ul>
       </div>
-      <p class="home-note">A fictional business. Two AI agents ran this example with the PDF, so it is not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></p>
     </div>
   </section>
 
   <section class="v-section" id="setup">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>Three steps, about 15 minutes</h2>
-        <p>Setting up takes under five minutes, and the PDF is written to take about ten for one decision. The decision stays yours: Frame Free does not rank options or tell you what to do.</p>
+    <div class="v-container">
+      <div class="home-head">
+        <h2>Fifteen minutes, one decision</h2>
+        <p>Under five minutes to set up, and about ten for the decision. Frame Free does not rank options or tell you what to do.</p>
         <a class="v-link" href={withBase('/free/')}>See how it works</a>
       </div>
-      <ol class="d-list d-list--indexed">
+      <ol class="home-steps">
         {free.setup.map((step, i) => (
-          <li><span class="d-list__index">{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
+          <li><span class="home-steps__n">{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="situations">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>For decisions you have to defend</h2>
-        <p>Each of these links to a worked example on a fictional business, open to read without an email address.</p>
+  <section class="v-section v-green" id="summary">
+    <div class="v-container home-summary">
+      <div>
+        <h2>What you take into the meeting</h2>
+        <p class="v-lead">One page that separates what you know from what you are hoping. Every point is marked, so you can see what is fact and what is guesswork.</p>
+        <ul class="home-legend" aria-label="The four marks">
+          <li>Given</li><li>Derived</li><li>Inferred</li><li class="is-signal">Unknown</li>
+        </ul>
       </div>
-      <ul class="home-situations">
-        {situations.map((s) => (
-          <li>
+      <figure class="v-exhibit">
+        <p class="v-exhibit__label"><strong>Exhibit 2</strong>The real question was the shift rules, not the software</p>
+        <div class="v-sheet">
+          <div class="v-sheet__body">
+            <p class="v-sheet__kicker">Frame Free summary: a rostering platform renewal</p>
+            <p class="v-sheet__q">What should the shift rules be?</p>
+            <dl class="d-meta">
+              <div><dt>Brought as</dt><dd>Choose vendor A or vendor B by the end of the month</dd></div>
+              <div><dt>Missing option</dt><dd>Extend month to month, fix the roster rules, then choose</dd></div>
+              <div><dt>Rests on</dt><dd>‘The pain is the software.’ If it is the rules, no platform helps.</dd></div>
+              <div><dt class="is-signal">Unknown</dt><dd>Whether award compliance is already exposed</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption class="v-exhibit__source">Source: the worked example on page 5 of the Frame Free guide. A fictional business. <a href={withBase('/free/#sample')}>See the full summary</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash" id="situations">
+    <div class="v-container">
+      <div class="home-head">
+        <h2>Built for decisions you have to defend</h2>
+        <p>Each one opens a full worked example on a fictional business. No email needed.</p>
+      </div>
+      <ul class="v-cards">
+        {cards.map((s) => (
+          <li class="v-card">
             <a href={withBase(`/examples/#${s.id}`)} data-ff-event="example_selected" data-ff-location={`home_${s.id}`}>
-              <strong>{s.title}</strong>
-              <span>{s.issue}</span>
+              <span class="v-card__art">
+                <svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={cardArt[s.id].path} fill="none" stroke="#2b6a45" stroke-width="2" />
+                  <path d={`${cardArt[s.id].path} L400 250 L0 250Z`} fill="#0b2e1c" opacity="0.35" />
+                  <rect x="300" y="24" width="72" height="72" rx="10" fill="none" stroke="#d7ebc4" stroke-width="1.5" opacity="0.7" />
+                  <rect x="318" y="42" width="36" height="36" rx="6" fill="#d7ebc4" opacity="0.85" />
+                </svg>
+                <span>{cardArt[s.id].title}</span>
+              </span>
+              <span class="v-card__type">Worked example · {s.title}</span>
+              <span class="v-card__q">{s.issue}</span>
             </a>
           </li>
         ))}
       </ul>
+      <p class="home-more"><a class="v-link" href={withBase('/examples/')}>See all five worked examples</a></p>
     </div>
   </section>
 
   <section class="v-section" id="plans">
     <div class="v-container">
       <div class="home-head">
-        <h2>Start free. Join the waitlist for Frame Pro</h2>
-        <p>Frame Free questions the decision before anyone weighs the options. Frame Pro is planned to take it through to a recommendation, for {pro.price}, {pro.terms}.</p>
+        <h2>Start free. Frame Pro is on its way</h2>
+        <p>Frame Free questions the decision. Frame Pro is planned to take it through to a recommendation.</p>
       </div>
-      <PlanComparison />
+      <div class="v-plans">
+        <div class="v-plan">
+          <span class="v-plan__tag">{free.status}</span>
+          <h3>Frame Free</h3>
+          <p class="v-plan__price">Free</p>
+          <ul>
+            <li>Six questions that find the real decision</li>
+            <li>A one-page summary: known, assumed, check first</li>
+            <li>A six-page PDF for your own AI</li>
+          </ul>
+          <a class="v-btn v-btn--green" href="#get-free">Get Frame Free</a>
+        </div>
+        <div class="v-plan v-plan--pro">
+          <span class="v-plan__tag">{pro.status}, waitlist open</span>
+          <h3>Frame Pro</h3>
+          <p class="v-plan__price">{pro.price} <small>{pro.terms}</small></p>
+          <ul>
+            <li>Planned to compare the options and recommend one</li>
+            <li>Planned to write it up as a Decision Brief</li>
+            <li>Contents and sale date not decided yet</li>
+          </ul>
+          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>Join the waitlist</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="v-section v-section--rule" id="questions">
     <div class="v-container">
-      <h2>Questions before you start</h2>
+      <h2>Questions</h2>
       <Faq page="home" />
     </div>
   </section>
@@ -123,43 +229,54 @@ const leaves = [
     </div>
   </section>
 
-  <ClosingBand heading="Try it on a decision you are facing now" text="Six pages, free, and it runs in the AI account you already have.">
+  <ClosingBand heading="Try it on the decision in front of you" text="Six pages, free, and it runs in the AI account you already have.">
     <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free PDF</a>
+      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
       <a class="v-btn v-btn--ghost-on-green" href={withBase('/pro/')}>See Frame Pro</a>
     </div>
   </ClosingBand>
 </BaseLayoutV2>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
+    const buttons = box.querySelectorAll<HTMLButtonElement>('[data-view]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        box.querySelectorAll<HTMLElement>('[data-pane]').forEach((pane) => {
+          pane.hidden = pane.dataset.pane !== button.dataset.view;
+        });
+      });
+    });
+  });
+</script>
+
 <style>
-  .home-hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
-  .home-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .home-hero__copy h1 { max-width: 15ch; font-size: clamp(2.375rem, 1.7rem + 2.8vw, 3.75rem); line-height: 1.06; letter-spacing: -0.03em; }
-  .home-hero__copy .v-lead { max-width: 46ch; color: var(--v-ink); }
-  .home-leaves { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-2); }
-  .home-leaves li { position: relative; padding-left: 1.75rem; font-size: var(--vs-lead); font-weight: 500; line-height: 1.4; }
-  .home-leaves li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.75rem; height: 0.75rem; background: var(--v-green); }
-  .home-hero__offer { padding: clamp(1.25rem, 3vw, 2rem); border-top: 4px solid var(--v-green); }
-  .home-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; }
-  @media (max-width: 860px) { .home-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+  .home-hero { padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--v-line); }
+  .home-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .home-hero__copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.04; }
+  .home-hero__copy .v-lead { max-width: 46ch; color: var(--v-ink); margin-top: var(--v-5); }
+  .home-hero__form { max-width: 32rem; margin-top: var(--v-5); }
+  @media (max-width: 860px) { .home-hero__grid { grid-template-columns: 1fr; gap: var(--v-8); } }
+
+  .home-glance-wrap { padding-bottom: 0; }
 
   .home-head { max-width: 62ch; margin-bottom: var(--v-6); }
   .home-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
+  .home-more { margin: var(--v-6) 0 0; }
 
-  .home-example { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--v-5); align-items: start; }
-  .home-example .d-panel__head { font-size: var(--vs-small); }
-  .home-example .d-panel__body > p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
-  .home-example .d-panel__body .home-example__question { margin-bottom: var(--v-2); color: var(--v-ink); font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
-  .home-example .d-meta { margin-top: var(--v-4); border-top: 1px solid var(--v-line); }
-  .home-example .d-meta dt { color: var(--v-ink); font-weight: 600; }
-  .home-note { margin: var(--v-5) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
-  @media (max-width: 760px) { .home-example { grid-template-columns: 1fr; } }
+  .home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-4); }
+  .home-steps li { background: var(--v-off); border-radius: 14px; padding: var(--v-5); }
+  .home-steps__n { width: 34px; height: 34px; border-radius: 50%; background: var(--v-green); color: var(--v-cream); display: grid; place-items: center; font-weight: 600; font-size: var(--vs-meta); margin-bottom: var(--v-6); }
+  .home-steps h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
+  .home-steps p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
+  @media (max-width: 1000px) { .home-steps { grid-template-columns: 1fr; } .home-steps__n { margin-bottom: var(--v-3); } }
 
-  .home-situations { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-line); }
-  .home-situations a { display: grid; gap: var(--v-1); padding: var(--v-4) 0; border-bottom: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; }
-  .home-situations a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-  .home-situations strong { font-weight: 600; color: var(--v-green); }
-  .home-situations span { color: var(--v-ink-soft); font-size: var(--vs-small); }
+  .home-summary { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .home-legend { list-style: none; margin: var(--v-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
+  .home-legend li { font-size: var(--vs-meta); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--v-line-green); }
+  .home-legend li.is-signal { background: var(--v-error-on-green); color: var(--v-green-ink); border-color: var(--v-error-on-green); font-weight: 600; }
+  @media (max-width: 860px) { .home-summary { grid-template-columns: 1fr; } }
 
   .home-who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 6vw, 6rem); align-items: baseline; }
   .home-who p { margin: 0; }

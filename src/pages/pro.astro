@@ -12,7 +12,6 @@ import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
-import PlanComparison from '../components/PlanComparison.astro';
 import { offer } from '../data/offer';
 import { withBase } from '../lib/paths';
 
@@ -34,6 +33,7 @@ const brief = [
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
+        <span class="v-pill">Frame Pro · waitlist open</span>
         <h1>Frame Pro: from the question to a recommendation</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <dl class="d-meta pro-facts">
@@ -42,45 +42,44 @@ const brief = [
           <div><dt>Format</dt><dd>{pro.format}</dd></div>
           <div><dt>Not decided</dt><dd>{pro.undecided}</dd></div>
         </dl>
+        <div class="pro-hero__form">
+          <p class="pro-hero__offer-line">{pro.waitlist.joining}</p>
+          <CaptureForm list="pro" location="pro_hero" eager />
+        </div>
       </div>
-      <div class="d-panel d-panel--ink pro-hero__offer">
-        <p class="pro-hero__offer-line">{pro.waitlist.joining}</p>
-        <CaptureForm list="pro" location="pro_hero" eager />
-      </div>
+      <figure class="v-exhibit" id="brief">
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>A Decision Brief recommends, and shows what it rests on</p>
+        <div class="v-sheet">
+          <div class="v-sheet__head"><span>Decision Brief</span><span>Fictional example</span></div>
+          <div class="v-sheet__body">
+            <p class="v-sheet__kicker">{brief[0][0]}</p>
+            <p class="v-sheet__q">{brief[0][1]}</p>
+            <dl class="d-meta pro-brief">
+              {brief.slice(1).map(([label, text]) => <div><dt class={label === 'What would change it' ? 'is-signal' : undefined}>{label}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+        <figcaption class="v-exhibit__source">A fictional company with 42 branches, deciding whether to switch warehouse systems in one weekend. An earlier version of the method wrote this, before Frame existed. It is not Frame Pro output, and Frame Pro may look different. <a href={withBase('/research/?demo=brief#demonstration')}>Read the original wording</a></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="compare">
+  <section class="v-section" id="compare">
     <div class="v-container">
       <div class="pro-head">
-        <h2>What Frame Pro adds to Frame Free</h2>
+        <h2>One method, two plans</h2>
         <p>Frame Free is available now and stops before anyone weighs the options. Frame Pro is planned to carry on from there.</p>
       </div>
-      <PlanComparison actions={false} />
+      <ol class="v-path">
+        <li><small>Frame Free</small><strong>Clarify</strong><span>Find the real question</span></li>
+        <li><small>Frame Free</small><strong>Separate</strong><span>What is known from what is assumed</span></li>
+        <li class="is-pro"><small>Frame Pro, planned</small><strong>Compare</strong><span>Weigh the real options</span></li>
+        <li class="is-pro"><small>Frame Pro, planned</small><strong>Recommend</strong><span>A Decision Brief you can table</span></li>
+      </ol>
     </div>
   </section>
 
-  <section class="v-section" id="brief">
-    <div class="v-container">
-      <div class="pro-head">
-        <h2>What a Decision Brief says</h2>
-        <p>Here is one from a published demonstration, in our plain words. A fictional company with 42 branches is deciding whether it is ready to switch warehouse systems in one weekend.</p>
-      </div>
-      <div class="d-panel d-panel--ink">
-        <div class="d-panel__head"><strong>Decision Brief</strong><span>Fictional example</span></div>
-        <div class="d-panel__body">
-          <dl class="d-meta pro-brief">
-            {brief.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-          </dl>
-        </div>
-        <div class="d-panel__foot">
-          <p>An earlier version of the method wrote this, before Frame existed. It is not Frame Pro output, and Frame Pro may look different. <a href={withBase('/research/?demo=brief#demonstration')}>Read the original wording</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section" id="questions">
+  <section class="v-section v-section--wash" id="questions">
     <div class="v-container">
       <h2>Questions about Frame Pro</h2>
       <Faq page="pro" />
@@ -89,7 +88,7 @@ const brief = [
 
   <ClosingBand heading="Start with the question today" text="Frame Free is the first part of the same method. It is free and available now.">
     <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href={withBase('/free/#get-free')}>Get Frame Free PDF</a>
+      <a class="v-btn v-btn--on-green" href={withBase('/free/#get-free')}>Get Frame Free</a>
       <a class="v-btn v-btn--ghost-on-green" href="#waitlist">Join the waitlist</a>
     </div>
   </ClosingBand>
@@ -102,8 +101,8 @@ const brief = [
   .pro-hero .v-lead { max-width: 50ch; color: var(--v-ink); }
   .pro-facts { margin-top: var(--v-5); border-top: 1px solid var(--v-line); max-width: 36rem; }
   .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: 600; }
-  .pro-hero__offer { padding: clamp(1.25rem, 3vw, 2rem); border-top: 4px solid var(--v-green); }
-  .pro-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; }
+  .pro-hero__form { max-width: 32rem; margin-top: var(--v-6); }
+  .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: 600; font-size: var(--vs-small); }
   @media (max-width: 860px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
   .pro-head { max-width: 64ch; margin-bottom: var(--v-6); }
   .pro-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
