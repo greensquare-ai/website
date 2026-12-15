@@ -65,11 +65,11 @@ export const offer = {
     ],
     compatibility: {
       tested: 'Frame Free itself has not been tested in a study. An earlier version of the method was, and the research pages report the result in full.',
-      boundary: 'ChatGPT, Claude, Gemini and Microsoft Copilot. The PDF itself names the first three; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
+      boundary: 'ChatGPT, Claude, Gemini and Microsoft Copilot. The PDF is written for the first three and names them; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
     },
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Kit. Unsubscribing stops the emails; we delete your record on request.' },
-      { what: 'Your decision', where: 'Goes only to the AI provider you choose (OpenAI, Anthropic, Google, Microsoft or another), under its terms. GreenSquare AI never sees it.' },
+      { what: 'Your decision', where: 'Goes to the AI provider you choose (OpenAI, Anthropic, Google, Microsoft or another), under its terms, and to anyone your account lets see it, such as your company’s administrators. GreenSquare AI never sees it.' },
       { what: 'Retention and training', where: 'Set by your AI provider and your account. Check your data settings before a confidential decision.' },
       { what: 'What not to share', where: 'Anything you may not share with that provider, such as client names under NDA, personal information, or price-sensitive or privileged material, unless your account and the provider’s terms allow it.' },
     ],
@@ -85,15 +85,11 @@ export const offer = {
     oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is planned to carry on from there: compare the options, recommend one and write it up as a Decision Brief.',
     format: 'A pack of files you use in your own AI account, like Frame Free',
     undecided: 'Exactly what is in the pack, and when it goes on sale.',
+    /** Joining is an email until the waitlist has a Kit form of its own (docs/decisions.md, 15 December 2026). */
     waitlist: {
       joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
-      /** Shown beside the form, before submission. */
-      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm your address from the email we send. Unsubscribe at any time.',
-      /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
-      ready: {
-        heading: 'One step left: confirm your address.',
-        body: 'Confirm from the email we send, and you are on the Frame Pro waitlist. No payment is taken.',
-      },
+      subject: 'Join the Frame Pro waitlist',
+      after: 'We add your address to the waitlist and email you about Frame Pro, including when it goes on sale. To leave, reply and say so.',
     },
   },
 } as const;
@@ -103,14 +99,14 @@ export const offer = {
  * an answer that the page already gives elsewhere is not repeated there.
  */
 export const faq = [
-  { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'Only the AI provider you choose, under its terms. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
+  { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
   { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The PDF saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
-  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. It changed how the AI worked: it compared real options and marked its evidence. It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. {study} It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are five complete examples.', link: { href: '/free/', label: 'See how it works' } },
   { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
   { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
   { id: 'cost', on: ['free'], q: 'What does it cost?', a: 'Frame Free costs nothing and asks for no payment details. Frame Pro, the paid version, is not on sale yet and has a waitlist.', link: { href: '/pro/', label: 'Read about Frame Pro' } },
-  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. An earlier version of the method, which did write a Decision Brief, was tested in a published study. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
   { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame Free. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/free/', label: 'See how Frame Free works' } },
 ] as const;

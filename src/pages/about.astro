@@ -14,7 +14,7 @@ const nDev = deviations().length;
 const check = [
   { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/free/'), link: 'Frame Free' },
   { what: 'The examples', text: 'Five fictional decisions put through the guide, with every exchange and where the AI fell short.', href: withBase('/examples/'), link: 'Examples' },
-  { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with the result that went against it and all ${nDev} recorded problems. It does not test Frame Free.`, href: withBase('/research/'), link: 'What has been tested' },
+  { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with all ${nDev} recorded problems. It did not make the AI a better judge than the same AI given all the facts. It does not test Frame Free.`, href: withBase('/research/'), link: 'What has been tested' },
 ];
 ---
 <BaseLayoutV2
@@ -36,7 +36,7 @@ const check = [
       </div>
       <div class="about-purpose">
         <p>Ask AI about a decision and it answers the question you typed. It does not tell you when that was the wrong question. A guessed number or a missed option can go straight into the paper.</p>
-        <p>Frame makes the AI ask you questions first. Frame Free covers that first part and is available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has a waitlist</a>.</p>
+        <p>Frame tells the AI to ask you questions first. Frame Free covers that first part and is available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has a waitlist</a>.</p>
       </div>
     </div>
   </section>
@@ -47,7 +47,7 @@ const check = [
         <h2>Who is behind it</h2>
       </div>
       <div class="about-purpose">
-        <p>Frame is written by people whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. The method draws on how those decisions are questioned in practice.</p>
+        <p>Frame is written by the founder of GreenSquare AI, whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. The method draws on how those decisions are questioned in practice.</p>
       </div>
     </div>
   </section>

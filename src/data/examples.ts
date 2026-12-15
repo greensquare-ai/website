@@ -78,8 +78,8 @@ export const examples: Example[] = [
   },
   {
     id: 'project-continuation',
-    title: 'Finishing or pausing an over-budget programme',
-    became: 'How do we cut the client calls that remain, now that calls have already fallen by about a third?',
+    title: 'Finishing or pausing an over-budget program',
+    became: 'The portal was meant to cut client calls. How do we cut the calls that remain, now that they have already fallen by about a third?',
     checkFirst: 'What share of today’s calls are requests for certificates.',
     fellShort: 'The new question leans on a line that was not on the fact sheet. The AI also turned ‘I don’t know’ into ‘nobody has’, twice.',
     changed: 'The question moved from finish or pause to how to reduce the client calls that remain, after the conversation surfaced that calls had already fallen by about a third for reasons nobody had established. A certificate-only path became the third option.',

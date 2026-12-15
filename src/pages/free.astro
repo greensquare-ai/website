@@ -64,8 +64,9 @@ const included = [
         <a class="v-link" href={withBase('/examples/')}>See five more examples</a>
       </div>
       <FreeHandoff id="free-handoff" />
+      <p class="free-note">Two points in this printed example go further than the guide’s own rules. The better question reads as advice, and ‘about 15 hours a week’ is marked Derived, though it cannot be worked out from the facts given.</p>
       <div class="free-film" id={frameFreeFilm.id}>
-        <h3>The same example, as a short film</h3>
+        <h3>If you would rather watch: the same example in 90 seconds</h3>
         <FrameFreeFilm />
       </div>
     </div>
@@ -158,6 +159,7 @@ const included = [
   @media (max-width: 860px) { .free-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
   .free-head { max-width: 64ch; margin-bottom: var(--v-6); }
   .free-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
+  .free-note { margin: var(--v-4) 0 0; max-width: 72ch; font-size: var(--vs-small); color: var(--v-ink-soft); }
   .free-film { margin-top: var(--v-8); }
   .free-film h3 { margin-bottom: var(--v-4); }
   .free-meta > div { grid-template-columns: minmax(8rem, 10rem) 1fr; }

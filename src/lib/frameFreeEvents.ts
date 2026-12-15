@@ -32,9 +32,7 @@ export const EVENTS = {
   startViewed: 'frame_free_start_viewed',
   starterCopied: 'frame_free_starter_copied',
   exampleSelected: 'frame_free_example_selected',
-  waitlistAttempt: 'frame_pro_waitlist_attempt',
-  waitlistSuccess: 'frame_pro_waitlist_success',
-  waitlistError: 'frame_pro_waitlist_error',
+  waitlistEmail: 'frame_pro_waitlist_email_opened',
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];

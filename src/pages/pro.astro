@@ -9,7 +9,7 @@
  * as Frame Pro output.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
-import CaptureForm from '../components/CaptureForm.astro';
+import WaitlistByEmail from '../components/WaitlistByEmail.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
 import PlanComparison from '../components/PlanComparison.astro';
@@ -45,7 +45,7 @@ const brief = [
       </div>
       <div class="d-panel d-panel--ink pro-hero__offer">
         <p class="pro-hero__offer-line">{pro.waitlist.joining}</p>
-        <CaptureForm list="pro" location="pro_hero" eager />
+        <WaitlistByEmail location="pro_hero" />
       </div>
     </div>
   </section>

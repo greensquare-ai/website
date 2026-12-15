@@ -2,7 +2,7 @@
 
 Production source for [greensquare.ai](https://www.greensquare.ai/).
 
-The site is built with Astro and uses a small React island for email capture. It includes the public product pages, the Frame Free and Frame Pro waitlist forms and the published benchmark evidence.
+The site is built with Astro and uses a small React island for email capture. It includes the public product pages, the Frame Free form, the Frame Pro waitlist and the published benchmark evidence.
 
 ## Product architecture
 
