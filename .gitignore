@@ -43,3 +43,6 @@ Thumbs.db
 /.design-sync/node_modules
 .env*
 qa/shots/
+
+# Social preview, generated at build time by scripts/generate-og.mjs from its SVG source.
+/public/assets/og-image-v2.png
