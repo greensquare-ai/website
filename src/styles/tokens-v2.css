@@ -54,6 +54,8 @@
   --vf-display: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
   --vf-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
   --vf-brand: 'Manrope', 'Manrope Fallback', Arial, sans-serif;
+  /* Headings (h1, h2) only, for an editorial register. 15 December 2026. */
+  --vf-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --v-font-display: var(--vf-display);
 
   /* fewer sizes, larger floor: body 18px on desktop, nothing a reader needs below 14px */

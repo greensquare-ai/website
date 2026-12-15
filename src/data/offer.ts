@@ -27,7 +27,7 @@ export const offer = {
       setup: 'Under five minutes to set up.',
     },
     /** Shown beside every form, before submission. */
-    emailExchange: 'You get the PDF straight away. Occasional Frame emails, including Frame Pro launch news, start only once you confirm your address from the email we send. Unsubscribe at any time.',
+    emailExchange: 'The PDF downloads straight away. Frame emails, including Frame Pro news, start only if you confirm your address. Unsubscribe at any time.',
     /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
     ready: {
       heading: 'Your PDF is ready.',
@@ -106,7 +106,8 @@ export const offer = {
 export const faq = [
   { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
   { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The PDF saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
-  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. {study} It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'tested-short', on: ['home'], q: 'Has it been tested?', a: 'Frame Free has not been tested in a study yet. An earlier version of the method was, and the full record is public.', link: { href: '/research/', label: 'Research' } },
+  { id: 'tested', on: ['free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. {study} It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are five complete examples.', link: { href: '/free/', label: 'See how it works' } },
   { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
   { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
