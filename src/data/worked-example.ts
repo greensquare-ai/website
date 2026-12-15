@@ -30,7 +30,7 @@ export interface ExamplePart {
   lines: ExampleLine[];
 }
 
-export const workedExample = {
+export const workedExample: { title: string; situation: string; parts: ExamplePart[]; stop: string } = {
   title: 'The software was the surface',
   situation:
     'An operations manager at a 60-person home-services business is told to choose between two rostering platforms before the current contract expires.',
@@ -81,7 +81,7 @@ export const workedExample = {
         { lead: 'Check first', text: 'Confirm whether an award-compliance exposure already exists. If it does, the timing and scope of the next step change.' },
       ],
     },
-  ] satisfies ExamplePart[],
+  ],
   stop: 'Framing prepares a decision; it does not make the decision.',
 };
 

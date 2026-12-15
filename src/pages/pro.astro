@@ -1,0 +1,110 @@
+---
+/**
+ * The Frame Pro waitlist. The price, the format and the purpose are settled; the contents
+ * and the sale date are not, so this page says that and describes neither
+ * (docs/decisions.md, 15 December 2026).
+ *
+ * The Decision Brief shown here is a plain-words reading of the published demonstration,
+ * made with the method file that predates Frame. The exhibit says so, so it is never read
+ * as Frame Pro output.
+ */
+import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import WaitlistByEmail from '../components/WaitlistByEmail.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import Faq from '../components/Faq.astro';
+import PlanComparison from '../components/PlanComparison.astro';
+import { offer } from '../data/offer';
+import { withBase } from '../lib/paths';
+
+const { pro } = offer;
+/* Plain-words reading of the brief quoted in src/data/brief-excerpt.ts. It restates the
+   excerpt and adds nothing to it; the original wording is one click away. */
+const brief = [
+  ['Recommendation', 'Do not ask the committee to call the switch ready this week. Ask it to set a formal go or no-go check for 15 January.'],
+  ['How sure it is', 'Medium on what to ask for this week. Low on which switch date is right, February or June.'],
+  ['What it rests on', 'Six serious defects being fixed and retested by mid-January. Nobody knows yet whether they can be.'],
+  ['What would change it', 'Finding that support for the old system cannot be extended, or costs too much.'],
+];
+---
+<BaseLayoutV2
+  title="Frame Pro waitlist | GreenSquare AI"
+  description="Frame Pro is the paid version of Frame, in development. A$149, one payment, when it goes on sale. Join the waitlist: no payment is taken and joining is not an order."
+  current="pro"
+>
+  <section class="v-hero pro-hero" id="waitlist">
+    <div class="v-container pro-hero__grid">
+      <div>
+        <h1>Frame Pro: from the question to a recommendation</h1>
+        <p class="v-lead">{pro.oneLine}</p>
+        <dl class="d-meta pro-facts">
+          <div><dt>Price</dt><dd><strong>{pro.price}</strong>, {pro.terms}</dd></div>
+          <div><dt>Status</dt><dd>{pro.status}. The waitlist is open.</dd></div>
+          <div><dt>Format</dt><dd>{pro.format}</dd></div>
+          <div><dt>Not decided</dt><dd>{pro.undecided}</dd></div>
+        </dl>
+      </div>
+      <div class="d-panel d-panel--ink pro-hero__offer">
+        <p class="pro-hero__offer-line">{pro.waitlist.joining}</p>
+        <WaitlistByEmail location="pro_hero" />
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash" id="compare">
+    <div class="v-container">
+      <div class="pro-head">
+        <h2>What Frame Pro adds to Frame Free</h2>
+        <p>Frame Free is available now and stops before anyone weighs the options. Frame Pro is planned to carry on from there.</p>
+      </div>
+      <PlanComparison actions={false} />
+    </div>
+  </section>
+
+  <section class="v-section" id="brief">
+    <div class="v-container">
+      <div class="pro-head">
+        <h2>What a Decision Brief says</h2>
+        <p>Here is one from a published demonstration, in our plain words. A fictional company with 42 branches is deciding whether it is ready to switch warehouse systems in one weekend.</p>
+      </div>
+      <div class="d-panel d-panel--ink">
+        <div class="d-panel__head"><strong>Decision Brief</strong><span>Fictional example</span></div>
+        <div class="d-panel__body">
+          <dl class="d-meta pro-brief">
+            {brief.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
+        <div class="d-panel__foot">
+          <p>An earlier version of the method wrote this, before Frame existed. It is not Frame Pro output, and Frame Pro may look different. <a href={withBase('/research/?demo=brief#demonstration')}>Read the original wording</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section" id="questions">
+    <div class="v-container">
+      <h2>Questions about Frame Pro</h2>
+      <Faq page="pro" />
+    </div>
+  </section>
+
+  <ClosingBand heading="Start with the question today" text="Frame Free is the first part of the same method. It is free and available now.">
+    <div class="v-actions">
+      <a class="v-btn v-btn--on-green" href={withBase('/free/#get-free')}>Get Frame Free PDF</a>
+      <a class="v-btn v-btn--ghost-on-green" href="#waitlist">Join the waitlist</a>
+    </div>
+  </ClosingBand>
+</BaseLayoutV2>
+
+<style>
+  .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .pro-hero h1 { max-width: 17ch; }
+  .pro-hero .v-lead { max-width: 50ch; color: var(--v-ink); }
+  .pro-facts { margin-top: var(--v-5); border-top: 1px solid var(--v-line); max-width: 36rem; }
+  .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: 600; }
+  .pro-hero__offer { padding: clamp(1.25rem, 3vw, 2rem); border-top: 4px solid var(--v-green); }
+  .pro-hero__offer-line { margin: 0 0 var(--v-4); font-weight: 600; }
+  @media (max-width: 860px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+  .pro-head { max-width: 64ch; margin-bottom: var(--v-6); }
+  .pro-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
+</style>

@@ -1,0 +1,31 @@
+---
+/**
+ * How to join the Frame Pro waitlist: an email to the support address with a set subject.
+ *
+ * The Frame Free form cannot take waitlist sign-ups. It would send the free guide's
+ * confirmation email and could not tell the two lists apart. A Kit form of the
+ * waitlist's own needs a change inside the Kit account, which waits on the account
+ * owner (docs/decisions.md, 15 December 2026). An email needs no script and no third
+ * party, so it works the same with or without JavaScript.
+ */
+import { offer } from '../data/offer';
+import { operator } from '../data/operator';
+import { withBase } from '../lib/paths';
+
+export interface Props {
+  /** Fixed analytics identifier for this placement. Never user input. */
+  location: string;
+}
+const { location } = Astro.props;
+const { subject, after } = offer.pro.waitlist;
+const href = `mailto:${operator.email}?subject=${encodeURIComponent(subject)}`;
+---
+<div class="waitlist-email">
+  <a class="v-btn v-btn--green waitlist-email__btn" href={href} data-ff-event="waitlist_email" data-ff-location={location}>Join the waitlist by email</a>
+  <p class="waitlist-email__note">The button opens an email to {operator.email}. Send it as it is, or write to that address with the subject ‘{subject}’. {after} <a href={withBase('/legal/privacy/')}>Privacy policy</a>.</p>
+</div>
+<style>
+  .waitlist-email__btn { width: 100%; }
+  .waitlist-email__note { margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .waitlist-email__note a { color: inherit; }
+</style>

@@ -5,14 +5,14 @@ This repository contains the production GreenSquare AI website and intentionally
 ## Scope
 
 - Keep changes limited to the public website, acquisition flow, legal pages and published benchmark.
-- Do not add internal strategy, roadmaps, pricing experiments, judgement-system source or private design guidance.
+- Do not add internal strategy, roadmaps, pricing experiments, price reasoning, judgement-system source or private design guidance.
 - Treat `evidence/preregistration/` and `src/data/demonstrations/` as evidence records. Do not rewrite frozen material to match later product language.
 - Internal reasoning and product artefacts belong in the private `greensquare-ops` repository.
 
 ## Production rules
 
 - Use Australian English and the established restrained, evidence-led voice.
-- Do not invent benchmark figures, testimonials, prices, availability dates or performance claims.
+- Do not invent benchmark figures, testimonials, prices, availability dates or performance claims. The one approved price is Frame Pro at A$149, one payment (`offer.pro` in `src/data/offer.ts`).
 - Keep colour and typography changes in `src/styles/tokens-v2.css`.
 - Reuse the active V2 components and styles rather than creating a parallel design system.
 - Validate with `npm run build` before merging. It compiles the site and runs the editorial guards.
@@ -22,7 +22,7 @@ This repository contains the production GreenSquare AI website and intentionally
 - Company: **GreenSquare AI**.
 - Product: **Frame**.
 - Current beta plan: **Frame Free**.
-- Future paid plan: **Frame Pro**, described only as “in development”.
+- Future paid plan: **Frame Pro**, in development, with a published price and a waitlist at `/pro/`. Its contents and sale date are not decided: say so, and describe neither.
 - Output: **Decision Brief**.
 - A bare **GreenSquare** is a retired product name and is guarded. `GreenSquare AI` is the only permitted form of the word; the guard is a negative lookahead on ` AI`, so do not simplify it.
 - **Frame** names the product and nothing else. It is not a method step: the first step is **Clarify**.

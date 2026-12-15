@@ -39,7 +39,7 @@ function token(value: string | null, known: readonly string[]): string | null {
 }
 
 /** The site's own top-level sections. A landing path outside them is recorded as /other. */
-const SECTIONS = ['', 'free', 'examples', 'start', 'product', 'research', 'benchmark', 'methodology', 'about', 'legal'];
+const SECTIONS = ['', 'free', 'pro', 'examples', 'start', 'product', 'research', 'benchmark', 'methodology', 'about', 'legal'];
 
 function safePath(pathname: string): string {
   const section = pathname.split('/')[1] ?? '';

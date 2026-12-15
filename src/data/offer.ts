@@ -10,13 +10,16 @@
  * plain-text method file that produces a Decision Brief. The artefact that is
  * actually delivered is a six-page PDF field guide that stops before evaluation.
  * The Decision Brief belongs to Frame Pro, which is in development.
+ *
+ * 15 December 2026. Frame Pro has an approved price and an open waitlist. Its contents
+ * and ship date are not decided, so `pro` says so and describes neither.
  */
 export const offer = {
   free: {
     name: 'Frame Free',
     status: 'Beta, available now',
-    oneLine: 'A free six-page PDF guide for ChatGPT, Claude or Gemini. Enter your email and download it straight away.',
-    offerLine: 'Free six-page PDF. Use it in ChatGPT, Claude or Gemini.',
+    oneLine: 'A free six-page PDF for ChatGPT, Claude, Gemini or Microsoft Copilot. Enter your email and download it straight away.',
+    offerLine: 'Free six-page PDF, in beta. Download it straight away.',
     delivery: {
       object: 'A six-page PDF guide.',
       how: 'Attach it to a new chat and describe one decision. The AI asks six questions, one at a time.',
@@ -43,19 +46,15 @@ export const offer = {
       'Who owns the decision and when it is due.',
       'The facts, figures and constraints you already hold. Where you do not know something, say so; the guide treats a stated unknown as evidence.',
     ],
-    session: 'One decision takes about ten minutes. Frame Free stops once the question is clear: it does not rank options or recommend what to do.',
+    session: 'The PDF is written to take about ten minutes for one decision. Frame Free stops once the question is clear: it does not rank options or recommend what to do.',
     output: 'A seven-part summary: the decision as you brought it, the real question, the option nobody had considered, the assumption everything rests on, the limits nobody had checked, what is known and what is guessed, and the one thing to check first.',
     /** The canonical boundary. scripts/check-copy.mjs requires its second sentence on /free/. */
     boundary: 'Frame Free works on the question before anyone weighs the options. It does not compare options, recommend a course of action or produce a Decision Brief.',
-    /** The short scope line set beside the opening offer. */
-    scope: 'It does not make the decision for you. It helps you check that you are answering the right question.',
-    /** What the email address is for, in one place for the pages that explain it. */
-    emailMeaning: 'Your email unlocks the PDF on the page straight away. Frame product emails, including Frame Pro launch news, start only after you confirm your address from the email we send, and each one has an unsubscribe link. Our email provider, Kit, holds your address; we delete it on request.',
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
       { title: 'Get the PDF', text: 'Enter your email. The PDF downloads on the page straight away.' },
-      { title: 'Attach it to a new chat', text: 'Open ChatGPT, Claude or Gemini and attach the PDF to a new chat. Use an account you are allowed to use for this decision.' },
-      { title: 'Describe one decision', text: 'Paste the starter line and describe your decision. The AI asks six questions, one at a time, then gives you a seven-part summary.' },
+      { title: 'Attach it to a new chat', text: 'Open ChatGPT, Claude, Gemini or Microsoft Copilot and attach the PDF. Use an account your company lets you use for this decision.' },
+      { title: 'Describe one decision', text: 'The AI asks you six questions, one at a time, then writes a short summary of what it found.' },
     ],
     /** The guide's four evidence labels (page 4). The meanings are the site's plain reading. */
     evidenceLabels: [
@@ -66,11 +65,11 @@ export const offer = {
     ],
     compatibility: {
       tested: 'Frame Free itself has not been tested in a study. An earlier version of the method was, and the research pages report the result in full.',
-      boundary: 'The guide is written for ChatGPT, Claude or Gemini and is not tied to one provider. It is an instruction to the AI, not a guarantee: if a session drifts, the start page has replies that bring it back. Whether you can attach a PDF depends on your account and plan.',
+      boundary: 'ChatGPT, Claude, Gemini and Microsoft Copilot. The PDF is written for the first three and names them; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
     },
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Kit. Unsubscribing stops the emails; we delete your record on request.' },
-      { what: 'Your decision', where: 'Goes only to the AI provider you choose (OpenAI, Anthropic, Google or another), under its terms. GreenSquare AI never sees it.' },
+      { what: 'Your decision', where: 'Goes to the AI provider you choose (OpenAI, Anthropic, Google, Microsoft or another), under its terms, and to anyone your account lets see it, such as your company’s administrators. GreenSquare AI never sees it.' },
       { what: 'Retention and training', where: 'Set by your AI provider and your account. Check your data settings before a confidential decision.' },
       { what: 'What not to share', where: 'Anything you may not share with that provider, such as client names under NDA, personal information, or price-sensitive or privileged material, unless your account and the provider’s terms allow it.' },
     ],
@@ -79,37 +78,51 @@ export const offer = {
   pro: {
     name: 'Frame Pro',
     status: 'In development',
-    note: 'The paid plan, in development. It is planned to continue where Frame Free stops: comparing options, recommending a course of action and writing a Decision Brief. Scope, price and support are not fixed yet. They will be published together, with terms of sale, before anything is offered for purchase.',
+    /** Approved 15 December 2026. The only price scripts/check-copy.mjs lets a page show. */
+    price: 'A$149',
+    terms: 'one payment',
+    /** What Pro is for. Its contents are not decided, so this is as far as any page goes. */
+    oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is planned to carry on from there: compare the options, recommend one and write it up as a Decision Brief.',
+    format: 'A pack of files you use in your own AI account, like Frame Free',
+    undecided: 'Exactly what is in the pack, and when it goes on sale.',
+    /** Joining is an email until the waitlist has a Kit form of its own (docs/decisions.md, 15 December 2026). */
+    waitlist: {
+      joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
+      subject: 'Join the Frame Pro waitlist',
+      after: 'We add your address to the waitlist and email you about Frame Pro, including when it goes on sale. To leave, reply and say so.',
+    },
   },
 } as const;
 
 /**
- * Questions a reader asks before signing up, answered once. The homepage shows those
- * marked `home`; /free/ shows all of them.
+ * Questions a reader asks before signing up, answered once. Each page shows its own few;
+ * an answer that the page already gives elsewhere is not repeated there.
  */
 export const faq = [
-  { id: 'cost', home: true, q: 'What does it cost?', a: 'Nothing. No payment details are asked for, and nothing is sold through this site.' },
-  { id: 'need', home: true, q: 'What do I need?', a: 'A ChatGPT, Claude or Gemini account that lets you attach a file to a chat, and one decision you are facing.' },
-  { id: 'time', home: true, q: 'How long does it take?', a: 'Under five minutes to set up, then about ten minutes for one decision.' },
-  { id: 'decide', home: true, q: 'Does it make the decision for me?', a: `No. ${offer.free.boundary} You decide what happens next.` },
-  { id: 'private', home: true, q: 'Who sees my decision?', a: 'Only the AI provider you choose, under its terms. GreenSquare AI never sees it. Before a confidential decision, check the data settings on your account.' },
-  { id: 'tested', home: true, q: 'Has it been tested?', a: 'Frame Free itself has not been tested in a study, so judge it on your own decision. An earlier version of the method was tested in a published study: it changed how the AI worked through a decision, asking before answering and marking its evidence, but it did not make the AI a better judge than one given all the facts.', link: { href: '/research/', label: 'Read the research' } },
-  { id: 'email', home: true, q: 'Why do you need my email?', a: 'Your email unlocks the PDF on the page straight away. Occasional Frame emails, including Frame Pro launch news, start only once you confirm your address. Unsubscribe at any time.' },
-  { id: 'questionnaire', home: false, q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
-  { id: 'which-ai', home: false, q: 'Which AI should I use?', a: offer.free.compatibility.boundary },
-  { id: 'pro', home: true, q: 'What is Frame Pro?', a: offer.pro.note },
+  { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
+  { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The PDF saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
+  { id: 'tested', on: ['home', 'free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. {study} It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are five complete examples.', link: { href: '/free/', label: 'See how it works' } },
+  { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
+  { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
+  { id: 'cost', on: ['free'], q: 'What does it cost?', a: 'Frame Free costs nothing and asks for no payment details. Frame Pro, the paid version, is not on sale yet and has a waitlist.', link: { href: '/pro/', label: 'Read about Frame Pro' } },
+  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
+  { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame Free. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/free/', label: 'See how Frame Free works' } },
 ] as const;
+
+export type FaqPage = 'home' | 'free' | 'pro';
 
 /**
  * Five recognisable decision situations. Each links to its worked example on /examples/,
  * by the anchor that page publishes; the ids double as the opaque analytics category.
  */
 export const situations = [
-  { id: 'vendor-renewal', title: 'Vendor renewal', situation: 'Choosing between platforms before a contract deadline.', issue: 'Is the software really the problem, and is the deadline real?' },
-  { id: 'capacity-hiring', title: 'Capacity and hiring', situation: 'Hiring to relieve repeated delays.', issue: 'Is the bottleneck people, the workflow or the scope?' },
-  { id: 'capital-purchase', title: 'Capital purchase', situation: 'Buying equipment for expected demand.', issue: 'Which demand or usage assumption is the case resting on?' },
-  { id: 'project-continuation', title: 'Project continuation', situation: 'Continuing or pausing a struggling programme.', issue: 'Has the goal changed, or is money already spent driving the choice?' },
-  { id: 'pricing-change', title: 'Pricing or service change', situation: 'Responding to margin pressure.', issue: 'How will customers respond, and which cost assumptions need checking?' },
+  { id: 'vendor-renewal', title: 'Vendor renewal', issue: 'Is the software really the problem, and is the deadline real?' },
+  { id: 'capacity-hiring', title: 'Capacity and hiring', issue: 'Is the bottleneck people, the workflow or the scope?' },
+  { id: 'capital-purchase', title: 'Capital purchase', issue: 'Which demand or usage assumption is the case resting on?' },
+  { id: 'project-continuation', title: 'Project continuation', issue: 'Has the goal changed, or is money already spent driving the choice?' },
+  { id: 'pricing-change', title: 'Pricing or service change', issue: 'How will customers respond, and which cost assumptions need checking?' },
 ] as const;
 
 /** The six questions Frame Free puts to the decision, in order, as the guide holds them. */
@@ -120,30 +133,4 @@ export const freeQuestions = [
   ['The load-bearing assumption', 'Which single belief would change the decision if it proved wrong?'],
   ['Untested constraints', 'Which deadlines, budgets or stakeholder positions are verified, and which are assumed?'],
   ['The evidence map', 'What is given, derived, inferred or unknown? Keep approximations visible.'],
-] as const;
-
-/**
- * The full method, stated once. Frame Free covers the first three moves and stops.
- * Compare, Decide and Execute are Frame Pro, which is in development.
- */
-export const method = [
-  ['Clarify', 'Pin down the decision that is actually live, who owns it and when it is due.', 'free'],
-  ['Inspect', 'Sort what is known from what is calculated, assumed or unknown, and say which unknowns matter.', 'free'],
-  ['Test', 'Challenge the logic and the starting assumptions, including your own, before confidence sets in.', 'free'],
-  ['Compare', 'Weigh the real options, including doing nothing, against the same criteria.', 'pro'],
-  ['Decide', 'Recommend a course of action, with a stated confidence and the assumptions behind it.', 'pro'],
-  ['Execute', 'Name the next steps, what would change the call, and when to review it.', 'pro'],
-] as const;
-
-/**
- * What a Decision Brief contains, section by section. The Decision Brief is the output
- * of the full method. Frame Free does not produce one; the published demonstration was
- * run on the earlier method file that predates Frame.
- */
-export const briefStructure = [
-  { section: 'The decision, and why now', carries: 'The live decision, distinguished from the topic, with the reason it is live today.' },
-  { section: 'The options, compared', carries: 'Each credible option including the current plan, with the evidence behind it and the exposure if it goes wrong.' },
-  { section: 'The recommendation', carries: 'One recommendation, the assumptions it rests on, and which of them is most likely to break it.' },
-  { section: 'Next steps', carries: 'Dated actions with owners, including the assessments to commission before the next gate.' },
-  { section: 'What would change this call', carries: 'The findings that would reverse the recommendation, what remains unresolved, a confidence statement and what to validate first.' },
 ] as const;

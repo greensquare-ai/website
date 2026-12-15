@@ -4,18 +4,21 @@ import release from '../data/frame-free-release.json';
 import { EVENTS, trackFrameFree } from '../lib/frameFreeEvents';
 import { withBase } from '../lib/paths';
 
-const KIT_FORM_ENDPOINT = 'https://api.convertkit.com/v3/forms/9283111/subscribe';
-// Public site embed key for Kit form 9283111 (GreenSquare launch list). This is the
-// same key ConvertKit browser embeds include in page source.
+// Public site embed key for the GreenSquare AI Kit account. This is the same key that
+// ConvertKit browser embeds include in page source.
 const KIT_PUBLIC_API_KEY = 'm707fr5_cPA1bExcvMKoEQ';
 /** A product choice, not a measured figure. Adjust after real traffic. */
 const TIMEOUT_MS = 15000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Kit form 9283111, the Frame Free list. */
+const KIT_FORM_ENDPOINT = 'https://api.convertkit.com/v3/forms/9283111/subscribe';
+const BUTTON = 'Get Frame Free PDF';
+const events = { attempt: EVENTS.signupAttempt, success: EVENTS.signupSuccess, error: EVENTS.signupError } as const;
+
 export interface Props {
   /** Fixed identifier for where this form sits, used in analytics. Never user input. */
   location: string;
-  buttonLabel?: string;
   dark?: boolean;
 }
 
@@ -33,13 +36,13 @@ const failureText = {
 } as const;
 
 /**
- * The one conversion on the site. One field; on acceptance the PDF is offered on the
- * same page, with no inbox wait.
+ * The site's one form. One field. Acceptance offers the PDF on the same page with no
+ * inbox wait.
  *
  * Kit accepting the request means only that: it does not mean the address is
  * confirmed, that an email arrived or that the file was saved. Nothing here says so.
  */
-export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Free PDF', dark = false }: Props) {
+export default function EmailCaptureForm({ location, dark = false }: Props) {
   const uid = useId().replace(/:/g, '');
   const inputId = `email-${uid}`;
   const noteId = `email-note-${uid}`;
@@ -65,7 +68,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
     }
     inFlight.current = true;
     setStatus({ kind: 'submitting' });
-    trackFrameFree(EVENTS.signupAttempt, location);
+    trackFrameFree(events.attempt, location);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -78,15 +81,15 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
         signal: controller.signal,
       });
       if (!res.ok) {
-        trackFrameFree(EVENTS.signupError, location);
+        trackFrameFree(events.error, location);
         setStatus({ kind: 'failed', reason: 'rejected' });
         return;
       }
-      trackFrameFree(EVENTS.signupSuccess, location);
+      trackFrameFree(events.success, location);
       trackFrameFree(EVENTS.pdfReady, location);
       setStatus({ kind: 'accepted' });
     } catch (err) {
-      trackFrameFree(EVENTS.signupError, location);
+      trackFrameFree(events.error, location);
       setStatus({ kind: 'failed', reason: controller.signal.aborted ? 'timeout' : 'network' });
     } finally {
       clearTimeout(timer);
@@ -140,7 +143,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
   const isError = status.kind === 'invalid' || status.kind === 'failed';
 
   return (
-    <form className="capture-form" onSubmit={handleSubmit} noValidate aria-label={buttonLabel}>
+    <form className="capture-form" onSubmit={handleSubmit} noValidate aria-label={BUTTON}>
       <label htmlFor={inputId} className="capture-form__label">Email address</label>
       <div className="field-row">
         <input
@@ -159,7 +162,7 @@ export default function EmailCaptureForm({ location, buttonLabel = 'Get Frame Fr
           onChange={(e) => setEmail(e.target.value)}
         />
         <button className={dark ? 'btn btn-on-dark' : 'btn btn-primary'} type="submit" aria-disabled={submitting} disabled={submitting}>
-          <span>{buttonLabel}</span>
+          <span>{BUTTON}</span>
           {submitting ? <span className="form-spinner" aria-hidden="true" /> : null}
         </button>
       </div>

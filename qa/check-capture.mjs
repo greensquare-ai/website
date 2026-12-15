@@ -39,8 +39,8 @@ async function formPage({ kit, route = '/free/', context: ctxOptions = {}, init 
   if (init) await context.addInitScript(init);
   const page = await context.newPage();
   const calls = [];
-  await page.route(KIT, async (r) => {
-    calls.push(r.request().postDataJSON());
+  await page.route('https://api.convertkit.com/**', async (r) => {
+    calls.push({ ...r.request().postDataJSON(), url: r.request().url() });
     if (kit) await kit(r, calls.length);
     else await r.fulfill({ status: 200, contentType: 'application/json', body: '{"subscription":{"id":1}}' });
   });
@@ -166,6 +166,33 @@ await check('provider rejection (MOCK 400) then corrected address succeeds', asy
   await context.close();
 });
 
+await check('waitlist: /pro/ offers the email route, sends nothing to Kit, and counts the click', async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const calls = [];
+  await page.route('https://api.convertkit.com/**', (r) => { calls.push(r.request().url()); return r.abort(); });
+  await page.goto(base + '/pro/', { waitUntil: 'networkidle' });
+  const link = page.locator('a[href^="mailto:hello@greensquare.ai?subject=Join%20the%20Frame%20Pro%20waitlist"]');
+  assert(await link.count() === 1 && await link.isVisible(), 'waitlist email link missing');
+  assert(await page.getByLabel('Email address').count() === 0, 'an email field is shown on /pro/');
+  assert(/No payment is taken/.test(await page.locator('#waitlist').innerText()), 'payment line missing beside the link');
+  await page.evaluate(() => { document.addEventListener('click', (e) => { if (e.target.closest('a[href^="mailto:"]')) e.preventDefault(); }); });
+  await link.click();
+  const events = (await vaq(page)).filter((e) => e[0] === 'event').map((e) => e[1]?.name);
+  assert(events.includes('frame_pro_waitlist_email_opened'), `events: ${events}`);
+  assert(calls.length === 0, `${calls.length} Kit requests from /pro/`);
+  await context.close();
+  return `events queued: ${JSON.stringify(events)}`;
+});
+
+await check('waitlist, no script: the email route still works', async () => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(base + '/pro/', { waitUntil: 'load' });
+  assert(await page.locator('a[href*="subject=Join%20the%20Frame%20Pro%20waitlist"]').first().isVisible(), 'email route missing');
+  await context.close();
+});
+
 await check('repeat contact (MOCK 200 for an existing subscriber) is not rejected', async () => {
   const { context, page, form } = await formPage({
     kit: (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"subscription":{"id":1,"state":"active"}}' }),
@@ -236,7 +263,7 @@ await check('unique input ids on every route', async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
   const dupes = [];
-  for (const route of ['/', '/free/', '/research/', '/about/', '/start/', '/examples/', '/404']) {
+  for (const route of ['/', '/free/', '/pro/', '/research/', '/about/', '/start/', '/examples/', '/404']) {
     await page.goto(base + route, { waitUntil: 'networkidle' }).catch(() => {});
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(400);

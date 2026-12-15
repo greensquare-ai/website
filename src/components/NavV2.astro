@@ -3,9 +3,9 @@ import { withBase } from '../lib/paths';
 export interface Props { current?: string; }
 const { current = '' } = Astro.props;
 const links = [
-  { href: withBase('/free/'), label: 'Frame Free', key: 'free' },
+  { href: withBase('/free/'), label: 'How it works', key: 'free' },
   { href: withBase('/examples/'), label: 'Examples', key: 'examples' },
-  { href: withBase('/research/'), label: 'Research', key: 'research' },
+  { href: withBase('/pro/'), label: 'Frame Pro', key: 'pro' },
   { href: withBase('/about/'), label: 'About', key: 'about' },
 ];
 ---

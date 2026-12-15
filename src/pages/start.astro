@@ -23,6 +23,7 @@ const providers = [
   { name: 'ChatGPT', href: 'https://chatgpt.com/' },
   { name: 'Claude', href: 'https://claude.ai/' },
   { name: 'Gemini', href: 'https://gemini.google.com/' },
+  { name: 'Microsoft Copilot', href: 'https://copilot.microsoft.com/' },
 ];
 const trouble = [
   {
@@ -57,14 +58,14 @@ const trouble = [
 ---
 <BaseLayoutV2
   title="Start using Frame Free | GreenSquare AI"
-  description="How to start Frame Free: open the PDF, attach it to a new chat in ChatGPT, Claude or Gemini, paste the starter and describe one decision. With the starter text, troubleshooting and the four evidence labels."
+  description="How to start Frame Free: open the PDF, attach it to a new chat in ChatGPT, Claude, Gemini or Microsoft Copilot, paste the starter and describe one decision. With the starter text, troubleshooting and the four evidence labels."
   current="free"
   ffPage="start"
 >
   <section class="v-hero start-hero">
     <div class="v-container">
       <h1>Start using Frame Free</h1>
-      <p class="v-lead">Three steps, then about ten minutes for one decision. Keep this page open beside the chat.</p>
+      <p class="v-lead">Three steps. The PDF is written to take about ten minutes for one decision. Keep this page open beside the chat.</p>
     </div>
   </section>
 
@@ -82,7 +83,7 @@ const trouble = [
           <span class="d-list__index">02</span>
           <div>
             <h2>Attach it to a new chat</h2>
-            <p>Start a new chat in an account you are allowed to use for this decision, and attach the PDF. The links below open each service; they do not attach the file.</p>
+            <p>Start a new chat in an account you are allowed to use for this decision, and attach the PDF. The links below open each public service; they do not attach the file. If your company has its own sign-in, use that.</p>
             <ul class="start-providers">
               {providers.map((p) => (
                 <li><a class="v-btn" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>

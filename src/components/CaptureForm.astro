@@ -12,17 +12,16 @@ import { withBase } from '../lib/paths';
 export interface Props {
   /** Fixed analytics identifier for this placement, e.g. 'home_hero'. */
   location: string;
-  buttonLabel?: string;
   dark?: boolean;
   /** Hydrate on load rather than when visible. Use for a form in the first screen. */
   eager?: boolean;
 }
-const { location, buttonLabel, dark = false, eager = false } = Astro.props;
+const { location, dark = false, eager = false } = Astro.props;
 ---
 <div class="capture-island">
   {eager
-    ? <EmailCaptureForm client:load location={location} buttonLabel={buttonLabel} dark={dark} />
-    : <EmailCaptureForm client:visible location={location} buttonLabel={buttonLabel} dark={dark} />}
+    ? <EmailCaptureForm client:load location={location} dark={dark} />
+    : <EmailCaptureForm client:visible location={location} dark={dark} />}
 </div>
 <noscript>
   <div class="capture-noscript">

@@ -1,4 +1,4 @@
-# Frame Free journey events
+# Site events
 
 What each analytics event means, and what it does not mean. Code: `src/lib/frameFreeEvents.ts`.
 
@@ -27,11 +27,12 @@ The served PDF is identified per deployment by its SHA-256 in `src/data/frame-fr
 | `frame_free_start_viewed` | The /start/ page loads | Guidance was viewed | A chat was started |
 | `frame_free_starter_copied` | The clipboard write succeeds | The starter was copied | It was pasted or used |
 | `frame_free_example_selected` | A decision situation link is followed | Interest in that situation | Relevance was confirmed |
+| `frame_pro_waitlist_email_opened` | The waitlist email link on /pro/ is activated | The visitor's email app was asked to open | An email was sent, or the person joined |
 
 The three signup event names keep the retired product name on purpose: they are the keys of a running time series.
 
 ## Counting people
 
-Kit is the record of distinct captured contacts and, separately, of confirmed contacts. A repeat submission by the same address is one contact in Kit and two `Signup Success` events here.
+Kit is the record of distinct captured contacts and, separately, of confirmed contacts. The Frame Pro waitlist is not in Kit: it is the set of waitlist emails received at the contact address, so the mailbox is the record of who joined. A repeat submission by the same address is one contact in Kit and two `Signup Success` events here.
 
 Vercel's anonymous visitor identifier resets daily, so event counts cannot be joined to Kit contacts or deduplicated across days. `frame_free_pdf_requested` counts link activations, not people. A unique downloader count is not established by these events. Downloads through the no-script fallback link, or by anyone opening `/frame-free.pdf` directly, are not email captures and are not attributed.
