@@ -33,7 +33,7 @@ const brief = [
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
-        <span class="v-pill">Frame Pro · waitlist open</span>
+        <p class="v-kicker">Frame Pro · waitlist open</p>
         <h1>Frame Pro: from the question to a recommendation</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <dl class="d-meta pro-facts">
@@ -64,24 +64,24 @@ const brief = [
     </div>
   </section>
 
-  <section class="v-section" id="compare">
+  <section class="v-section v-section--rule pro-compare" id="compare">
     <div class="v-container">
       <div class="pro-head">
-        <h2>One method, two plans</h2>
-        <p>Frame Free is available now and stops before anyone weighs the options. Frame Pro is planned to carry on from there.</p>
+        <h2>Frame Free covers the first two steps, and Frame Pro is being built for the last two</h2>
+        <p>Frame Free is available now and stops before anyone weighs the options.</p>
       </div>
       <ol class="v-path">
         <li><small>Frame Free</small><strong>Clarify</strong><span>Find the real question</span></li>
         <li><small>Frame Free</small><strong>Separate</strong><span>What is known from what is assumed</span></li>
-        <li class="is-pro"><small>Frame Pro, planned</small><strong>Compare</strong><span>Weigh the real options</span></li>
-        <li class="is-pro"><small>Frame Pro, planned</small><strong>Recommend</strong><span>A Decision Brief you can table</span></li>
+        <li class="is-pro"><small>Frame Pro, in development</small><strong>Compare</strong><span>Weigh the real options</span></li>
+        <li class="is-pro"><small>Frame Pro, in development</small><strong>Recommend</strong><span>A Decision Brief you can table</span></li>
       </ol>
     </div>
   </section>
 
   <section class="v-section v-section--wash" id="questions">
     <div class="v-container">
-      <h2>Questions about Frame Pro</h2>
+      <h2>Questions people ask about Frame Pro</h2>
       <Faq page="pro" />
     </div>
   </section>
@@ -95,7 +95,9 @@ const brief = [
 </BaseLayoutV2>
 
 <style>
-  .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--v-8); }
+  /* Both bands are white, so a hairline marks the change and the gap stays tight. */
+  .pro-compare { padding-top: var(--v-8); }
   .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .pro-hero h1 { max-width: 17ch; }
   .pro-hero .v-lead { max-width: 50ch; color: var(--v-ink); }

@@ -2,6 +2,18 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-16 · The leaf from the mark, the lockup master and findings as titles
+
+**Decided.** Bullets, numerals, evidence marks and status marks take the leaf: the filled bottom-left quadrant of the mark, `border-radius: 50% 0 50% 0` (`--v-leaf`). Corners come in two styles only: square for controls, panels and rules, and one radius (`--v-radius`, 16px) for the surfaces that hold an exhibit, a plan or a card. The topic pill above each h1 becomes a plain topic line with a leaf, and the meta row moves under the paragraph. The nav and footer use the outlined lockup masters from the brand kit (`gs-lockup-forest`, `gs-lockup-white`), so the footer's inverting filter and the Manrope load are removed. The favicon, `favicon.ico` and the touch icon move from ink to forest. Lime (`#dff49f`, `--v-lime`) is admitted on dark grounds only. The social preview is forest with the white lockup.
+
+On home, /free/ and /pro/, h2s state what the section shows (action titles) and exhibit titles state a finding. Home exhibit 2 shows the guide's own evidence map from page 5, so the four marks beside it are explained by the exhibit. The example thumbnails draw a summary page. The two plan cards span the container under the four-step method line. /free/ gains a contents row and a pull quote of the guide's own line on the assumption. The setup steps are shorter, the consent line under each form is shorter, and the chat-window dots are removed.
+
+**Why.** The 16 December review asked for one marker shape taken from the mark rather than plain squares, a consulting register in the headings and exhibits, and fewer devices that read as an AI template (pills, window dots, wavy thumbnails, repeated negations). The brand kit is used as an inventory to pick from, not as a guideline: the lockup and favicon colour come from it; its paper colour and Newsreader do not.
+
+**Constraint.** Lime never sets text or marks on white. The leaf is a marker, not a container: buttons, inputs and panels stay square. Exhibit 2's lines are the guide's, with a capital letter added; the note on the Derived mark travels with them. Every guarded sentence is unchanged.
+
+**Reversed by.** Evidence that the leaf markers or the action titles cost comprehension, or a brand decision that replaces the mark.
+
 ## 2026-12-15 · A Frame Pro waitlist at a published price, and one job per page
 
 **Decided.** Frame Pro gets its own page, `/pro/`, with a waitlist and a published price: A$149, one payment. The page says Frame Pro is in development, that no payment is taken, and that its contents and sale date are not decided. It describes neither. The Decision Brief shown there is the published demonstration, labelled on the page as made before Frame existed and not as Frame Pro output. `/pricing` redirects to `/pro/`. The waitlist is a list of its own, so people waiting for Frame Pro can be told apart from people who took the free guide. The waitlist has its own Kit form, 'Frame Pro waitlist' (10334546), created with the account owner's approval on 15 December 2026, so the people waiting for Frame Pro are told apart from the Frame Free list. Its confirmation email says Frame Pro is in development at A$149, one payment, that no payment is taken, and that its contents and sale date are not decided. The Frame Free form cannot take waitlist sign-ups, because it would send the free guide's confirmation email. For a few hours on 15 December joining was an email to the contact address while that form waited on approval; that route is removed.

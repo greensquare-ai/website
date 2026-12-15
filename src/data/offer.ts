@@ -27,7 +27,7 @@ export const offer = {
       setup: 'Under five minutes to set up.',
     },
     /** Shown beside every form, before submission. */
-    emailExchange: 'The PDF downloads straight away. Frame emails, including Frame Pro news, start only if you confirm your address. Unsubscribe at any time.',
+    emailExchange: 'Downloads straight away. Emails, including Frame Pro news, start only once you confirm. Unsubscribe any time.',
     /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
     ready: {
       heading: 'Your PDF is ready.',
@@ -53,8 +53,8 @@ export const offer = {
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
       { title: 'Get the PDF', text: 'Enter your email. The PDF downloads on the page straight away.' },
-      { title: 'Attach it to a new chat', text: 'Open ChatGPT, Claude, Gemini or Microsoft Copilot and attach the PDF. Use an account your company lets you use for this decision.' },
-      { title: 'Describe one decision', text: 'The AI asks you six questions, one at a time, then writes a short summary of what it found.' },
+      { title: 'Attach it to a new chat', text: 'Use ChatGPT, Claude, Gemini or Copilot, on an account your company allows.' },
+      { title: 'Describe one decision', text: 'The AI asks six questions, one at a time, then writes a one-page summary.' },
     ],
     /** The guide's four evidence labels (page 4). The meanings are the site's plain reading. */
     evidenceLabels: [
@@ -89,7 +89,7 @@ export const offer = {
     waitlist: {
       joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
       /** Shown beside the form, before submission. */
-      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm your address from the email we send. Unsubscribe at any time.',
+      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm. Unsubscribe any time.',
       /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
       ready: {
         heading: 'One step left: confirm your address.',

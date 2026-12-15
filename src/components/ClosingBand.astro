@@ -22,6 +22,10 @@ const { id, heading, text } = Astro.props;
   .closing h2 { max-width: 20ch; }
   .closing .v-lead { margin-bottom: 0; }
   .closing__action :global(.v-actions) { margin-top: 0; }
+  /* Buttons sit under the line they act on, left aligned, rather than floating in the
+     second column. A form keeps the two-column layout. 16 December 2026. */
+  .closing__grid:has(.v-actions) { grid-template-columns: minmax(0, 1fr); gap: var(--v-6); }
+  .closing__grid:has(.v-actions) h2 { max-width: 24ch; }
   .closing :global(.capture-noscript a) { color: var(--v-cream); }
   @media (max-width: 800px) { .closing__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
 </style>

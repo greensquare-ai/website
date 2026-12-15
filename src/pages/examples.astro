@@ -106,7 +106,7 @@ const records = await Promise.all(
               <div>
                 <dl class="d-meta example__summary">
                   <div><dt>What changed</dt><dd>{r.changed}</dd></div>
-                  <div><dt>Where it ended</dt><dd><p class="example__meta">The guide agent’s own words, using the guide’s terms.</p><div class="example__md" data-guide-terms set:html={r.remainsHtml} /></dd></div>
+                  <div><dt>Where it ended</dt><dd><p class="example__meta">The AI’s own words, using the guide’s terms.</p><div class="example__md" data-guide-terms set:html={r.remainsHtml} /></dd></div>
                   <div><dt>Found on review</dt><dd>{r.shortfall}</dd></div>
                   <div><dt>Length</dt><dd>{r.questions} questions over {r.turnCount} turns.</dd></div>
                 </dl>
@@ -121,7 +121,7 @@ const records = await Promise.all(
                   <ol class="example__turns">
                     {r.turnsHtml.map((t) => (
                       <li class={`example__turn example__turn--${t.role.toLowerCase()}`}>
-                        <p class="example__who">Turn {t.n}. {t.role === 'Assistant' ? 'Guide agent, following the guide' : 'Owner agent, answering from the fact sheet'}</p>
+                        <p class="example__who">Turn {t.n}. {t.role === 'Assistant' ? 'The AI with the guide' : 'The decision owner, played by an AI from the fact sheet'}</p>
                         <div class="example__md" set:html={t.html} />
                       </li>
                     ))}
@@ -130,7 +130,7 @@ const records = await Promise.all(
 
                 <details class="example__record" data-guide-terms>
                   <summary>The frozen fact sheet</summary>
-                  <p class="example__meta">Written before the run. The owner agent was told never to volunteer its last section.</p>
+                  <p class="example__meta">Written before the run. The AI playing the owner was told never to volunteer its last section.</p>
                   <div class="example__md" set:html={r.factsHtml} />
                 </details>
 
