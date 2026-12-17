@@ -10,6 +10,8 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Constraint.** The page guard now also requires the workspace to read as illustrative and the page to say that none of the agents has been tested. File output depends on the user's AI, and the page says so. The Decision Brief exhibit keeps its label: written by the earlier method, not Frame Pro output.
 
+Later the same day Karim asked for simpler pages after Rogo: short section headers, far fewer leaf markers, no "01" numbering and no dot separators. /pro/ now uses plain headers (The agents, How it works, The Decision Brief, Questions), which reverses the 16 December action titles on this page, and its lists carry no leaf markers, group numbers or numbered step badges.
+
 **Reversed by.** A change to the roster, a published price, or test results that change what the page may claim.
 
 ## 2026-12-17 · Frame Pro is coming soon, with no published price, and the agent suite is shown at work
