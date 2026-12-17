@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-17 · Simpler pages: short headers, the leaf only where it means something
+
+**Decided.** After Rogo, section headers are short ("Set up in five minutes", "Three decisions, worked through", "Questions") rather than full-sentence findings. The leaf marks an evidence class or a status and nothing else: it leaves the topic line, the meta row, the glance list, the strip note, the Frame Pro list, the example card art, the agent chips and the workspace sidebar. Numerals are plain figures in the heading face, not filled badges, and the home steps and agent groups lose theirs. No middle dot separates two labels. Home drops the topic line and meta row from the hero, the "At a glance" label and the four-step method line over the plans. /free/ drops its topic line, meta row and pull quote, and names the four AI services in its opening paragraph.
+
+**Why.** Karim, 17 December 2026: Rogo's section headers are simple and not overdone; the site had too many leaf icons, "01" numbering and dots between callout texts. Decoration that carries no meaning comes off.
+
+**What this changes in earlier entries.** The 16 December entry's leaf bullets and numerals, the topic line and the pull quote, and its action titles on home and /free/. Exhibit titles still state a finding. /pro/ is simplified separately.
+
+**Reversed by.** Evidence that the short headers cost comprehension in the ten-second test.
+
 ## 2026-12-17 · Frame Pro is coming soon, with no published price, and the agent suite is shown at work
 
 **Decided.** The A$149 price comes off every page, the legal terms included, and Frame Pro reads as coming soon. Its call to action is "Request early access", which joins the same Kit waitlist. The editorial guard now fails any visible price. Home gains a section after Rogo's sticky product panel: a generic AI workspace holds still while four groups of agents (decide, research, build, review) scroll past, and the workspace plays the agents of the group in view. A thin forest bar above the navigation announces Frame Pro on every page but /pro/. The footer ends with the lockup set large and faint.

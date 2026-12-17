@@ -7,7 +7,10 @@
  * opacity, so every line still meets contrast (h3 is large text, 3:1; the rest 4.5:1).
  *
  * Only Clarify is available, as Frame Free. Everything else is planned and says so, and the
- * first wave is marked apart from what follows it.
+ * first wave is marked apart from what follows it (a dashed outline).
+ *
+ * Simplified the same day, after Rogo: no topic line, no group numbers, no leaf markers
+ * and no key; one caption says what the outlines mean.
  */
 import { withBase } from '../lib/paths';
 import AgentWorkspace from './AgentWorkspace.astro';
@@ -16,29 +19,26 @@ import { agents, agentGroups } from '../data/agents';
 <section class="v-section as" id="agents" aria-labelledby="agents-title">
   <div class="v-container">
     <div class="as__head">
-      <p class="v-kicker">Frame Pro · coming soon</p>
-      <h2 id="agents-title">A suite of agents for the work around a decision</h2>
+      <h2 id="agents-title">Agents for the work around a decision</h2>
       <p class="v-lead">Frame starts with the question. Frame Pro is being built to carry on through the research, the papers and the review, in the AI account you already use.</p>
-      <p class="as__key"><span class="is-first"><span class="v-leaf" />First wave</span><span class="is-later"><span class="v-leaf" />To follow</span></p>
     </div>
     <div class="as__grid">
       <div class="as__panel">
         <AgentWorkspace mode="scroll" />
-        <p class="as__note">Illustrative. A fictional company. Frame Pro is in development, and the agents, their names and what they do may change.</p>
+        <p class="as__note">Illustrative, with a fictional company. Clarify is available now as Frame Free. The rest are Frame Pro, coming soon: the first wave, then those in a dashed outline. Names and scope may change.</p>
       </div>
       <ol class="as__list">
         {agentGroups.map((g, i) => (
           <li class={`as__item${i === 0 ? ' is-active' : ''}`} data-group={g.id}>
             <button type="button" class="as__trigger" aria-pressed={i === 0 ? 'true' : 'false'}>
-              <span class="as__num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{g.title}</h3>
             </button>
             <p>{g.line}</p>
             <ul class="as__agents">
               {agents.filter((a) => a.group === g.id).map((a) => (
                 <li class={a.wave === 0 ? 'is-available' : a.wave === 1 ? 'is-first' : 'is-later'}>
-                  <span class="v-leaf" />{a.name}
-                  {a.status === 'available' ? <em>Available now in Frame Free</em> : null}
+                  {a.name}
+                  {a.status === 'available' ? <em>Available now</em> : null}
                 </li>
               ))}
             </ul>
@@ -80,7 +80,6 @@ import { agents, agentGroups } from '../data/agents';
 
 <style>
   .as__head { max-width: 46rem; margin: 0 auto var(--v-10); text-align: center; }
-  .as__head .v-kicker { justify-content: center; }
   .as__head h2 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; }
   .as__head .v-lead { margin-inline: auto; max-width: 40rem; color: var(--v-ink-soft); }
   .as__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -89,30 +88,20 @@ import { agents, agentGroups } from '../data/agents';
 
   .as__list { list-style: none; margin: 0; padding: 0 0 12vh; }
   .as__item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); }
-  .as__item :is(h3, p, .as__num, .as__agents li, .as__agents em) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
+  .as__item :is(h3, p, .as__agents li, .as__agents em) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
   .as__item:first-child { border-top: 0; }
   .as__item:not(.is-active) h3 { color: #7a837d; }
-  .as__item:not(.is-active) :is(p, .as__num, .as__agents li, .as__agents em) { color: #6b726d; }
+  .as__item:not(.is-active) :is(p, .as__agents li, .as__agents em) { color: #6b726d; }
   .as__item:not(.is-active) .as__agents li { border-color: #e3e8e4; background: transparent; }
-  .as__item:not(.is-active) .as__agents .v-leaf { color: #c9d3cc; }
   .as__trigger { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--v-4); }
   .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
-  .as__num { font-size: var(--vs-meta); font-weight: 600; color: var(--v-green-bright); font-variant-numeric: tabular-nums; }
   .as__item h3 { font-family: var(--vf-serif); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--v-green-ink); }
-  .as__item > p { margin: var(--v-3) 0 0 calc(var(--v-4) + 1.4em); color: var(--v-ink-soft); max-width: 34ch; }
-  .as__agents { list-style: none; margin: var(--v-4) 0 0 calc(var(--v-4) + 1.4em); padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
-  .as__agents li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--v-line); border-radius: 999px; font-size: var(--vs-meta); font-weight: 500; }
-  .as__agents .v-leaf { width: 8px; height: 8px; color: var(--v-inferred); }
+  .as__item > p { margin: var(--v-3) 0 0; color: var(--v-ink-soft); max-width: 34ch; }
+  .as__agents { list-style: none; margin: var(--v-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
+  .as__agents li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border: 1px solid var(--v-line); border-radius: 999px; font-size: var(--vs-meta); font-weight: 500; }
   .as__agents .is-available { border-color: var(--v-green); background: var(--v-green-50); }
-  .as__agents .is-available .v-leaf { color: var(--v-green); }
   .as__agents em { font-style: normal; font-weight: 600; color: var(--v-green-bright); }
-  .as__agents .is-first .v-leaf, .as__key .is-first .v-leaf { color: var(--v-green); }
-  .as__agents .is-later, .as__key .is-later { color: var(--v-ink-soft); }
   .as__agents .is-later { border-style: dashed; }
-  .as__agents .is-later .v-leaf, .as__key .is-later .v-leaf { color: transparent; box-shadow: inset 0 0 0 1.5px var(--v-inferred); }
-  .as__key { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--v-5); margin: var(--v-5) 0 0; font-size: var(--vs-meta); font-weight: 500; }
-  .as__key > span { display: inline-flex; align-items: center; gap: 7px; }
-  .as__key .v-leaf { width: 8px; height: 8px; }
 
   .as__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--v-5); margin-top: var(--v-10); }
 
@@ -123,11 +112,8 @@ import { agents, agentGroups } from '../data/agents';
     .as__item { min-height: 0; padding-block: var(--v-5); }
     .as__item:not(.is-active) h3 { color: var(--v-green-ink); }
     .as__item:not(.is-active) :is(p, .as__agents li) { color: var(--v-ink-soft); }
-    .as__item:not(.is-active) .as__num, .as__item:not(.is-active) .as__agents em { color: var(--v-green-bright); }
-    .as__item:not(.is-active) .as__agents .v-leaf { color: var(--v-green); }
+    .as__item:not(.is-active) .as__agents em { color: var(--v-green-bright); }
     .as__head { text-align: left; margin-bottom: var(--v-6); }
-    .as__head .v-kicker { justify-content: flex-start; }
-    .as__key { justify-content: flex-start; }
     .as__head .v-lead { margin-inline: 0; }
   }
 </style>
