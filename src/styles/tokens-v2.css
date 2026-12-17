@@ -2,7 +2,7 @@
    White pages, black text and a five-step green scale. Deep green carries emphasis
    bands, panel heads and the footer; black carries table heads. One signal colour
    marks the things a reader must not miss (an unknown, a condition, a correction).
-   IBM Plex Sans carries reading, data and controls; Source Serif 4 carries h1 and h2.
+   Inter carries titles, reading, data and controls; Literata carries h1 and h2 (Rogo's levels, 17 December 2026).
    The wordmark is the outlined lockup SVG. See docs/decisions.md, 10 November and
    15 and 16 December 2026. */
 :root {
@@ -62,26 +62,51 @@
   --v-table-head: var(--v-black);
   --v-table-head-ink: var(--v-white);
 
-  /* typography. One family for everything a reader reads. */
-  --vf-display: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
-  --vf-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
-  /* Manrope is no longer loaded: the wordmark is an outlined SVG (16 December 2026). */
+  /* typography: Rogo's type system, level by level (17 December 2026).
+     Rogo sets h1 and h2 in a display serif (ABC Arizona Mix) and everything else,
+     titles, reading text and controls, in one grotesk (ABC Diatype). Both are Dinamo
+     commercial fonts licensed to Rogo, so the site uses the closest open-licence
+     matches: Literata (held at a low optical size, as Arizona Mix is low-contrast) and
+     Inter (Rogo's own fallback for Diatype). To move to the licensed fonts, change the
+     two families below and the font link in BaseLayoutV2.astro; sizes, weights and
+     tracking already follow Rogo's scale. The wordmark is an outlined SVG and does not
+     change. See docs/decisions.md. */
+  --vf-body: 'Inter', 'Inter Fallback', Arial, sans-serif;
+  --vf-display: var(--vf-body);
   --vf-brand: var(--vf-body);
-  /* Headings (h1, h2) only, for an editorial register. 15 December 2026. */
-  --vf-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --vf-serif: 'Literata', 'Literata Fallback', Georgia, 'Times New Roman', serif;
   --v-font-display: var(--vf-display);
+  --vf-serif-opsz: 'opsz' 12;
+  /* Literata is narrower than Arizona Mix, so Rogo's tracking would close its word
+     spaces. Serif tracking is Rogo's value plus this, with a little extra word space.
+     Set both to 0 and normal if the licensed fonts go in. */
+  --vt-serif-adjust: 0.015em;
+  --vw-serif-space: 0.04em;
 
-  /* fewer sizes, larger floor: body 18px on desktop, nothing a reader needs below 14px */
-  --vs-display: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
-  --vs-h1: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
-  --vs-h2: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
-  --vs-h3: 1.25rem;
-  --vs-h4: 1.0625rem;
-  --vs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --vs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --vs-small: 1rem;
-  --vs-label: 0.9375rem;
-  --vs-meta: 0.875rem;
+  /* weights: Rogo uses 360 to 400 for the serif, 480 for titles, 500 for controls
+     and labels, 400 for reading text. Nothing is set at 600 or 700 except emphasis. */
+  --vw-hero: 380;
+  --vw-display: 400;
+  --vw-title: 480;
+  --vw-medium: 500;
+
+  /* sizes, line heights and tracking per level, desktop first (1024px and up);
+     the two breakpoints below match Rogo's (746px and 1024px). */
+  --vs-hero: 72px;    --vl-hero: 1;     --vt-hero: calc(-0.07em + var(--vt-serif-adjust));   /* display-3xl */
+  --vs-h1: 64px;      --vl-h1: 1;       --vt-h1: calc(-0.06em + var(--vt-serif-adjust));     /* display-2xl */
+  --vs-h2: 56px;      --vl-h2: 1.05;    --vt-h2: calc(-0.06em + var(--vt-serif-adjust));     /* display-xl */
+  --vs-quote: 32px;   --vl-quote: 1.3;  --vt-quote: calc(-0.04em + var(--vt-serif-adjust));  /* blog-quote */
+  --vs-title-md: 40px; --vl-title-md: 1; --vt-title-md: -0.03em;
+  --vs-title-sm: 32px; --vl-title-sm: 1.1; --vt-title-sm: -0.03em;
+  --vs-title-xs: 24px; --vl-title-xs: 1.1; --vt-title-xs: -0.02em;
+  --vs-h3: 20px;      --vl-h3: 1.2;     --vt-h3: -0.02em;     /* title-xxxs */
+  --vs-h4: 18px;
+  --vs-display: var(--vs-hero);
+  --vs-lead: 20px;    --vt-lead: -0.02em;                     /* body-regular-xl */
+  --vs-body: 18px;    --vt-body: -0.02em;                     /* body-regular-lg */
+  --vs-small: 16px;   --vt-small: -0.02em;                    /* body-medium-md */
+  --vs-label: 14px;
+  --vs-meta: 14px;    --vt-meta: -0.01em;                     /* body-medium-sm */
 
   /* layout */
   --v-max: 1200px;
@@ -104,4 +129,28 @@
   --v-fast: 150ms;
   --v-mid: 280ms;
   --v-slow: 560ms;
+}
+
+/* Rogo's steps below 1024px and below 746px (17 December 2026). */
+@media (max-width: 1023px) {
+  :root {
+    --vw-hero: 400;
+    --vs-hero: 56px;    --vl-hero: 1.05;  --vt-hero: calc(-0.06em + var(--vt-serif-adjust));
+    --vs-h1: 56px;      --vl-h1: 1.05;
+    --vs-h2: 48px;      --vl-h2: 1.1;
+    --vs-title-md: 32px; --vl-title-md: 1.1;
+    --vs-title-sm: 28px;
+    --vs-title-xs: 20px; --vl-title-xs: 1.2;
+    --vs-lead: 18px;
+  }
+}
+@media (max-width: 745px) {
+  :root {
+    --vs-hero: 48px;    --vl-hero: 1.1;
+    --vs-h1: 48px;      --vl-h1: 1.1;
+    --vs-h2: 40px;      --vl-h2: 1.1;     --vt-h2: calc(-0.05em + var(--vt-serif-adjust));
+    --vs-quote: 24px;   --vt-quote: calc(-0.03em + var(--vt-serif-adjust));
+    --vs-title-md: 28px;
+    --vs-title-sm: 24px; --vt-title-sm: -0.02em;
+  }
 }

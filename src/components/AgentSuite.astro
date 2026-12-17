@@ -80,7 +80,7 @@ import { agents, agentGroups } from '../data/agents';
 
 <style>
   .as__head { max-width: 46rem; margin: 0 auto var(--v-10); text-align: center; }
-  .as__head h2 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; }
+  .as__head h2 { font-size: var(--vs-h2); line-height: var(--vl-h2); letter-spacing: var(--vt-h2); }
   .as__head .v-lead { margin-inline: auto; max-width: 40rem; color: var(--v-ink-soft); }
   .as__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .as__panel { position: sticky; top: max(88px, calc(50vh - 300px)); }
@@ -95,12 +95,13 @@ import { agents, agentGroups } from '../data/agents';
   .as__item:not(.is-active) .as__agents li { border-color: #e3e8e4; background: transparent; }
   .as__trigger { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--v-4); }
   .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
-  .as__item h3 { font-family: var(--vf-serif); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--v-green-ink); }
+  /* Rogo sets its sticky feature list in the grotesk at title size; one step down (title-sm) to fit the narrower column. */
+  .as__item h3 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); letter-spacing: var(--vt-title-sm); color: var(--v-green-ink); }
   .as__item > p { margin: var(--v-3) 0 0; color: var(--v-ink-soft); max-width: 34ch; }
   .as__agents { list-style: none; margin: var(--v-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
   .as__agents li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border: 1px solid var(--v-line); border-radius: 999px; font-size: var(--vs-meta); font-weight: 500; }
   .as__agents .is-available { border-color: var(--v-green); background: var(--v-green-50); }
-  .as__agents em { font-style: normal; font-weight: 600; color: var(--v-green-bright); }
+  .as__agents em { font-style: normal; font-weight: var(--vw-medium); color: var(--v-green-bright); }
   .as__agents .is-later { border-style: dashed; }
 
   .as__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--v-5); margin-top: var(--v-10); }

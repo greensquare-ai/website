@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-17 · Rogo's type levels: a display serif for h1 and h2, one grotesk for the rest
+
+**Decided.** Type follows Rogo's system level by level. Rogo sets h1 and h2 in ABC Arizona Mix (a low-contrast display serif) and titles, reading text, navigation and buttons in ABC Diatype. Both are commercial Dinamo fonts, licensed to Rogo for its own domain and not transferable, so the site uses the closest open-licence matches: Literata for the serif (held at optical size 12, as Arizona Mix is low-contrast) and Inter for the grotesk (Rogo's own fallback for Diatype). Sizes, weights, line heights and tracking copy Rogo's scale and its 746px and 1024px steps: hero 72/56/48px at weight 380 to 400, h1 64/56/48, h2 56/48/40, card and list titles in the grotesk at weight 480, lead 20/18px, reading text 18px, navigation and labels 14px at 500, buttons 16px at 500. Nothing is set at 600 except emphasis inside running text. Literata is narrower than Arizona Mix, so serif tracking is Rogo's value plus 0.015em, with 0.04em extra word space. Reading text keeps 1.6 leading, as Rogo uses for long-form; Rogo's 1.3 is kept for the lead. The wordmark is an outlined SVG and does not change.
+
+**Why.** Karim, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are.
+
+**What this changes in earlier entries.** The 10 November one-sans rule and the 15 December Source Serif 4 headings: IBM Plex Sans and Source Serif 4 are no longer loaded.
+
+**Reversed by.** A Dinamo web licence for ABC Arizona Mix and ABC Diatype: change the two families in tokens-v2.css and the font link in BaseLayoutV2.astro, and set the serif adjustment to zero.
+
 ## 2026-12-17 · Simpler pages: short headers, the leaf only where it means something
 
 **Decided.** After Rogo, section headers are short ("Set up in five minutes", "Three decisions, worked through", "Questions") rather than full-sentence findings. The leaf marks an evidence class or a status and nothing else: it leaves the topic line, the meta row, the glance list, the strip note, the Frame Pro list, the example card art, the agent chips and the workspace sidebar. Numerals are plain figures in the heading face, not filled badges, and the home steps and agent groups lose theirs. No middle dot separates two labels. Home drops the topic line and meta row from the hero, the "At a glance" label and the four-step method line over the plans. /free/ drops its topic line, meta row and pull quote, and names the four AI services in its opening paragraph.

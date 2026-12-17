@@ -280,7 +280,7 @@ const org = {
 <style>
   .home-hero { padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--v-line); }
   .home-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .home-hero__copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.04; }
+  .home-hero__copy h1 { max-width: 15ch; font-size: var(--vs-hero); font-weight: var(--vw-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .home-hero__copy .v-lead { max-width: 46ch; color: var(--v-ink); margin-top: var(--v-5); }
   .home-hero__form { max-width: 32rem; margin-top: var(--v-5); }
   @media (max-width: 860px) { .home-hero__grid { grid-template-columns: 1fr; gap: var(--v-8); } }
@@ -316,7 +316,7 @@ const org = {
      lime, and Unknown keeps the signal tint. */
   .home-legend { margin: var(--v-6) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--v-5); }
   .home-legend > div { padding: var(--v-3) 0; border-top: 1px solid var(--v-line-green); }
-  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: 600; color: var(--v-cream); }
+  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-cream); }
   .home-legend dt .v-leaf { color: var(--v-lime); }
   .home-legend .is-unknown dt .v-leaf { color: var(--v-error-on-green); }
   .home-legend dd { margin: 2px 0 0; font-size: var(--vs-meta); color: var(--v-cream-soft); }

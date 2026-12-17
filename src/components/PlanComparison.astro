@@ -64,7 +64,7 @@ const slug = (name: string) => `plan-${name.toLowerCase().replaceAll(' ', '-')}`
   .plans h3 { font-size: 1.5rem; }
   .plans .d-meta { margin-top: var(--v-3); flex: 1; }
   .plans .d-meta > div { grid-template-columns: minmax(6rem, 7rem) 1fr; }
-  .plans .d-meta dt { color: var(--v-ink); font-weight: 600; }
+  .plans .d-meta dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .plans .v-btn { align-self: start; margin-top: var(--v-4); }
   @media (max-width: 800px) { .plans { grid-template-columns: 1fr; } }
   @media (max-width: 480px) {
