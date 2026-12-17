@@ -3,7 +3,8 @@
  * The Frame agent suite on the home page, after Rogo's sticky product panel (17 December
  * 2026): the workspace holds still on the left while the four groups scroll past on the
  * right, and the group in the middle of the screen is the one the workspace plays. Inactive
- * groups fade back, so one thing is read at a time.
+ * groups step back to grey, so one thing is read at a time. The greys are colours, not
+ * opacity, so every line still meets contrast (h3 is large text, 3:1; the rest 4.5:1).
  *
  * Only Clarify is available, as Frame Free. Everything else is planned and says so, and the
  * first wave is marked apart from what follows it.
@@ -87,9 +88,13 @@ import { agents, agentGroups } from '../data/agents';
   .as__note { margin: var(--v-3) 0 0; font-size: var(--vs-meta); color: var(--v-ink-faint); }
 
   .as__list { list-style: none; margin: 0; padding: 0 0 12vh; }
-  .as__item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); transition: opacity var(--v-slow) var(--v-ease); }
+  .as__item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); }
+  .as__item :is(h3, p, .as__num, .as__agents li, .as__agents em) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
   .as__item:first-child { border-top: 0; }
-  .as__item:not(.is-active) { opacity: 0.32; }
+  .as__item:not(.is-active) h3 { color: #7a837d; }
+  .as__item:not(.is-active) :is(p, .as__num, .as__agents li, .as__agents em) { color: #6b726d; }
+  .as__item:not(.is-active) .as__agents li { border-color: #e3e8e4; background: transparent; }
+  .as__item:not(.is-active) .as__agents .v-leaf { color: #c9d3cc; }
   .as__trigger { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--v-4); }
   .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
   .as__num { font-size: var(--vs-meta); font-weight: 600; color: var(--v-green-bright); font-variant-numeric: tabular-nums; }
@@ -116,7 +121,10 @@ import { agents, agentGroups } from '../data/agents';
     .as__panel { position: static; }
     .as__list { padding-bottom: 0; }
     .as__item { min-height: 0; padding-block: var(--v-5); }
-    .as__item:not(.is-active) { opacity: 1; }
+    .as__item:not(.is-active) h3 { color: var(--v-green-ink); }
+    .as__item:not(.is-active) :is(p, .as__agents li) { color: var(--v-ink-soft); }
+    .as__item:not(.is-active) .as__num, .as__item:not(.is-active) .as__agents em { color: var(--v-green-bright); }
+    .as__item:not(.is-active) .as__agents .v-leaf { color: var(--v-green); }
     .as__head { text-align: left; margin-bottom: var(--v-6); }
     .as__head .v-kicker { justify-content: flex-start; }
     .as__key { justify-content: flex-start; }
