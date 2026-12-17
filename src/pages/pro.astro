@@ -157,9 +157,9 @@ const standards = [
   .pro-hero h1 { max-width: 16ch; }
   .pro-hero .v-lead { max-width: 48ch; color: var(--v-ink); }
   .pro-facts { margin-top: var(--v-5); border-top: 1px solid var(--v-line); max-width: 36rem; }
-  .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: 600; }
+  .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .pro-hero__form { max-width: 32rem; margin-top: var(--v-6); }
-  .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: 600; font-size: var(--vs-small); }
+  .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: var(--vw-medium); font-size: var(--vs-small); }
   .pro-hero__work { margin: 0; }
   .pro-hero__work figcaption { margin-top: var(--v-3); }
   @media (max-width: 960px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
@@ -169,10 +169,10 @@ const standards = [
 
   .pro-suite { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-6); }
   .pro-group { border-top: 1px solid var(--v-ink); padding-top: var(--v-4); }
-  .pro-group h3 { font-size: 1.0625rem; line-height: 1.3; margin: 0 0 var(--v-4); }
+  .pro-group h3 { margin: 0 0 var(--v-4); }
   .pro-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-5); }
   .pro-group li { display: grid; gap: 4px; }
-  .pro-group li strong { font-size: var(--vs-small); }
+  .pro-group li strong { font-size: var(--vs-small); font-weight: var(--vw-medium); }
   .pro-group li span { font-size: var(--vs-small); color: var(--v-ink-soft); line-height: 1.45; }
   .pro-group li em { font-style: normal; font-size: var(--vs-meta); color: var(--v-green); }
   .pro-group li em.is-later { color: var(--v-ink-soft); }
@@ -182,6 +182,7 @@ const standards = [
   .pro-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .pro-steps { list-style: none; margin: var(--v-6) 0 0; padding: 0; display: grid; gap: var(--v-5); }
   .pro-steps li { display: grid; gap: 2px; }
+  .pro-steps li strong { font-weight: var(--vw-medium); }
   .pro-steps li > span { color: var(--v-ink-soft); }
   .pro-note { margin-top: var(--v-6); color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 60ch; }
   .pro-standards { background: #fff; border: 1px solid var(--v-line); border-radius: var(--v-radius); padding: var(--v-6); }
