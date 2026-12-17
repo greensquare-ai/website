@@ -149,7 +149,8 @@ for (const viewport of viewports) {
     }
     if (route === '/pro/') {
       if (await page.getByRole('button', { name: /Join the waitlist/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
-      if (!/A\$149/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro price, status or payment line missing');
+      /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
+      if (!/Coming soon/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }
     if (route === '/research/') {
       /* The Decision Brief demonstration moved here from /product/ on 10 November 2026. */

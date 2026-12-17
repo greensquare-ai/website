@@ -209,7 +209,8 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__send { width: 24px; height: 24px; border-radius: 8px; background: var(--v-green); position: relative; }
   .aw__send::after { content: ''; position: absolute; left: 8px; top: 9px; width: 6px; height: 6px; border: solid #fff; border-width: 1.6px 1.6px 0 0; transform: rotate(-45deg); }
 
-  /* The run: the prompt arrives, each step resolves in turn, then the file draws in. */
+  /* The run: the prompt arrives, each step resolves in turn, then the file draws in. Text is
+     revealed by a clip, never faded, so it is at full contrast whenever it can be seen. */
   @media (prefers-reduced-motion: no-preference) {
     .is-playing .aw__prompt { animation: aw-in 420ms var(--v-ease) both; }
     .is-playing .aw__steps li { animation: aw-in 360ms var(--v-ease) both; animation-delay: calc(500ms + var(--i) * 650ms); }
@@ -218,7 +219,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
     .is-playing .aw__rows li, .is-playing .aw__slides li, .is-playing .aw__cell:not(.aw__cell--head) { animation: aw-in 360ms var(--v-ease) both; animation-delay: calc(2.8s + var(--i) * 160ms); }
     .is-playing .aw__line { animation: aw-draw 600ms var(--v-ease) both; animation-delay: calc(2.9s + var(--i, 0) * 160ms); transform-origin: left center; }
   }
-  @keyframes aw-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes aw-in { from { clip-path: inset(0 0 100% 0); transform: translateY(6px); } to { clip-path: inset(0 0 -4px 0); transform: none; } }
   @keyframes aw-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   /* Until the step resolves its mark is a hollow ring; then it fills and takes the tick. */
   @keyframes aw-tick { 0%, 70% { background: transparent; box-shadow: inset 0 0 0 1.6px #c9d3cc; } 100% { background: var(--v-green); box-shadow: none; } }
