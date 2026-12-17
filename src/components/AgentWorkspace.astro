@@ -31,11 +31,11 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
       <span class="aw__new">+ New chat</span>
       <span class="aw__sidehead">Frame agents</span>
       <ul>
-        {agents.map((a) => <li data-agent={a.id} data-group={a.group}><span class="aw__leaf" />{a.name}</li>)}
+        {agents.map((a) => <li data-agent={a.id} data-group={a.group}>{a.name}</li>)}
       </ul>
     </div>
     <div class="aw__main">
-      <p class="aw__case"><span class="aw__leaf" />{agentCase}</p>
+      <p class="aw__case">{agentCase}</p>
       <div class="aw__stage">
         {agents.map((a, n) => (
           <section class="aw__scene" data-scene={a.id} data-group={a.group}>
@@ -75,7 +75,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
               )}
               {a.scene.artefact.kind === 'review' && (
                 <ul class="aw__rows aw__rows--review">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.scene.artefact.flags?.includes(i) ? 'is-flag' : undefined}><span class="aw__leaf" /><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
+                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.scene.artefact.flags?.includes(i) ? 'is-flag' : undefined}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
                 </ul>
               )}
             </div>
@@ -155,8 +155,6 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
   .aw__side li { display: flex; align-items: center; gap: 7px; padding: 3px 8px; border-radius: 6px; color: var(--aw-soft); transition: background-color var(--v-mid) var(--v-ease), color var(--v-mid) var(--v-ease); }
   .aw__side li.is-active { background: var(--v-green-50); color: var(--v-green-ink); font-weight: 600; }
-  .aw__side li .aw__leaf { background: #c9d3cc; }
-  .aw__side li.is-active .aw__leaf { background: var(--v-green); }
 
   .aw__leaf { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--v-leaf); background: var(--v-green); }
   .aw__main { display: flex; flex-direction: column; padding: 14px 18px 14px; min-width: 0; }
@@ -189,7 +187,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__rows .is-unknown b, .aw__rows .is-flag b { color: var(--v-signal); }
   .aw__rows--doc li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 10px; padding: 8px 0; }
   .aw__rows--doc b { font-family: var(--vf-serif); font-weight: 600; font-size: 0.8125rem; color: var(--v-green-ink); }
-  .aw__rows--review li { grid-template-columns: auto 148px 1fr; }
+  .aw__rows--review li { grid-template-columns: 156px 1fr; }
 
   .aw__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border-top: 1px solid var(--aw-line); border-left: 1px solid var(--aw-line); font-size: 0.72rem; }
   .aw__cell { display: flex; align-items: center; min-height: 26px; padding: 4px 7px; border-right: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line); }

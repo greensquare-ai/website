@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-17 · Simpler pages: short headers, the leaf only where it means something
+
+**Decided.** After Rogo, section headers are short ("Set up in five minutes", "Three decisions, worked through", "Questions") rather than full-sentence findings. The leaf marks an evidence class or a status and nothing else: it leaves the topic line, the meta row, the glance list, the strip note, the Frame Pro list, the example card art, the agent chips and the workspace sidebar. Numerals are plain figures in the heading face, not filled badges, and the home steps and agent groups lose theirs. No middle dot separates two labels. Home drops the topic line and meta row from the hero, the "At a glance" label and the four-step method line over the plans. /free/ drops its topic line, meta row and pull quote, and names the four AI services in its opening paragraph.
+
+**Why.** Karim, 17 December 2026: Rogo's section headers are simple and not overdone; the site had too many leaf icons, "01" numbering and dots between callout texts. Decoration that carries no meaning comes off.
+
+**What this changes in earlier entries.** The 16 December entry's leaf bullets and numerals, the topic line and the pull quote, and its action titles on home and /free/. Exhibit titles still state a finding. /pro/ is simplified separately.
+
+**Reversed by.** Evidence that the short headers cost comprehension in the ten-second test.
+
 ## 2026-12-17 · /pro/ sells Frame Pro as one pack of agents
 
 **Decided.** /pro/ leads with the agent suite: a hero with the early access form beside the illustrative workspace cycling through every agent, the suite by group with Clarify, the first wave and what follows marked apart, how the pack is used (attach one file, say what you are working on, get the work back checked), the standard every agent is written to, and the earlier method's Decision Brief as the one exhibit of real output. The offer lines change to match: Frame Pro is one pack of agents, and what is not decided is the price and the sale date. Two questions are added: whether it makes Word, Excel and PowerPoint files, and what it will cost.

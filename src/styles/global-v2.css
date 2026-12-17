@@ -377,17 +377,19 @@ html:not(.js) .capture-island { display: none; }
    16 December 2026: bullets, numerals and markers take the leaf, the filled quadrant of
    the mark (--v-leaf). Two corner styles only: square for controls, panels and rules,
    and --v-radius for surfaces. The topic pill becomes a plain topic line, and the meta
-   row sits under the paragraph rather than against the h1. */
+   row sits under the paragraph rather than against the h1.
+
+   17 December 2026, after Rogo: the leaf marks an evidence class or a status and nothing
+   else. The topic line, the meta row, the glance list, the strip note and the Pro list lose
+   their leaves; numerals are plain figures, not filled badges; no dot separates two labels. */
 .v-kicker { display: flex; align-items: center; gap: 10px; font-size: var(--vs-meta); font-weight: 600; color: var(--v-green-bright); margin: 0 0 var(--v-5); max-width: none; }
-.v-kicker::before { content: ''; width: 10px; height: 10px; flex: none; border-radius: var(--v-leaf); background: var(--v-green); }
 .v-metarow { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--vs-meta); color: var(--v-ink-soft); margin: var(--v-4) 0 0; max-width: none; }
-.v-metarow > * { display: inline-flex; align-items: center; gap: 8px; }
-.v-metarow > *::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: var(--v-leaf); background: var(--v-green-bright); }
+.v-metarow > * { display: inline-flex; align-items: center; }
 .v-metarow strong { color: var(--v-ink); font-weight: 600; }
 /* A leaf mark set before a word, in the evidence-class colours. */
 .v-leaf { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: var(--v-leaf); background: currentColor; }
-/* Numerals in a leaf, for ordered steps and questions. */
-.v-num { width: 34px; height: 34px; flex: none; border-radius: var(--v-leaf); background: var(--v-green); color: var(--v-cream); display: grid; place-items: center; font-weight: 600; font-size: var(--vs-meta); font-variant-numeric: tabular-nums; }
+/* A plain figure for ordered steps and questions: the heading face, no badge. */
+.v-num { flex: none; display: block; min-width: 1.4em; font-family: var(--vf-serif); font-size: 1.5rem; line-height: 1; color: var(--v-green-bright); font-variant-numeric: lining-nums; }
 /* A pull quote taken from the guide, set in the heading face between hairlines. */
 .v-pullquote { margin: var(--v-8) 0 0; padding: var(--v-6) 0; border-block: 1px solid var(--v-line); }
 .v-pullquote blockquote { margin: 0; }
@@ -420,9 +422,9 @@ html:not(.js) .capture-island { display: none; }
 .v-glance__kicker { margin: 0 0 var(--v-2); font-size: var(--vs-meta); font-weight: 600; color: var(--v-green-bright); }
 .v-glance__line { font-family: var(--vf-serif); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.2; color: var(--v-green-ink); margin: 0; }
 .v-glance ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.v-glance li { position: relative; padding: 0 0 14px 24px; border-bottom: 1px solid var(--v-green-200); font-size: var(--vs-body); }
+.v-glance { align-items: start; }
+.v-glance li { position: relative; padding: 0 0 14px; border-bottom: 1px solid var(--v-green-200); font-size: var(--vs-body); }
 .v-glance li:last-child { border-bottom: 0; padding-bottom: 0; }
-.v-glance li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; border-radius: var(--v-leaf); background: var(--v-green); }
 .v-glance li strong { display: block; font-size: var(--vs-meta); color: var(--v-green-bright); margin-bottom: 2px; }
 @media (max-width: 760px) { .v-glance { grid-template-columns: 1fr; } }
 .v-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-5); }
@@ -448,7 +450,7 @@ html:not(.js) .capture-island { display: none; }
 /* Frame Free lists what you get, so it takes a drawn tick. Frame Pro lists what is
    planned, so it takes the lime leaf rather than a tick. */
 .v-plan li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 16px; height: 16px; background: var(--v-green); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.v-plan--pro li::before { top: 0.4em; width: 12px; height: 12px; -webkit-mask: none; mask: none; border-radius: var(--v-leaf); background: var(--v-lime); }
+.v-plan--pro li::before { top: 0.7em; width: 12px; height: 2px; -webkit-mask: none; mask: none; background: var(--v-lime); }
 .v-plan .v-btn { align-self: stretch; }
 @media (max-width: 760px) { .v-plans { grid-template-columns: 1fr; } }
 .v-path { list-style: none; margin: var(--v-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--v-5); }
@@ -463,8 +465,7 @@ html:not(.js) .capture-island { display: none; }
 .v-strip .v-container { display: flex; flex-wrap: wrap; gap: var(--v-3) var(--v-8); align-items: center; justify-content: space-between; }
 .v-strip__works { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-6); align-items: center; font-size: var(--vs-small); color: var(--v-ink-soft); }
 .v-strip__works strong { color: var(--v-ink); font-weight: 600; }
-.v-strip__note { display: inline-flex; align-items: center; gap: 8px; font-size: var(--vs-small); font-weight: 600; color: var(--v-green); margin: 0; }
-.v-strip__note::before { content: ''; width: 10px; height: 10px; flex: none; border-radius: var(--v-leaf); background: var(--v-green); }
+.v-strip__note { font-size: var(--vs-small); font-weight: 600; color: var(--v-green); margin: 0; }
 
 /* Announcement bar above the navigation, after Rogo (17 December 2026). Forest, one line,
    the whole bar is the link. Not shown on /pro/. */
