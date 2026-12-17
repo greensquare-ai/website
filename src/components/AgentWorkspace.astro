@@ -75,7 +75,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
               )}
               {a.scene.artefact.kind === 'review' && (
                 <ul class="aw__rows aw__rows--review">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.id === 'red-team' || r === 'Fix first' || (a.id === 'council' && i === 0) ? 'is-flag' : undefined}><span class="aw__leaf" /><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
+                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.scene.artefact.flags?.includes(i) ? 'is-flag' : undefined}><span class="aw__leaf" /><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
                 </ul>
               )}
             </div>
@@ -189,7 +189,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__rows .is-unknown b, .aw__rows .is-flag b { color: var(--v-signal); }
   .aw__rows--doc li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 10px; padding: 8px 0; }
   .aw__rows--doc b { font-family: var(--vf-serif); font-weight: 600; font-size: 0.8125rem; color: var(--v-green-ink); }
-  .aw__rows--review li { grid-template-columns: auto 110px 1fr; }
+  .aw__rows--review li { grid-template-columns: auto 148px 1fr; }
 
   .aw__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border-top: 1px solid var(--aw-line); border-left: 1px solid var(--aw-line); font-size: 0.72rem; }
   .aw__cell { display: flex; align-items: center; min-height: 26px; padding: 4px 7px; border-right: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line); }

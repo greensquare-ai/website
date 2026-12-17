@@ -5,7 +5,8 @@
  * right, and the group in the middle of the screen is the one the workspace plays. Inactive
  * groups fade back, so one thing is read at a time.
  *
- * Only Clarify is available, as Frame Free. Everything else is planned and says so.
+ * Only Clarify is available, as Frame Free. Everything else is planned and says so, and the
+ * first wave is marked apart from what follows it.
  */
 import { withBase } from '../lib/paths';
 import AgentWorkspace from './AgentWorkspace.astro';
@@ -17,6 +18,7 @@ import { agents, agentGroups } from '../data/agents';
       <p class="v-kicker">Frame Pro · coming soon</p>
       <h2 id="agents-title">A suite of agents for the work around a decision</h2>
       <p class="v-lead">Frame starts with the question. Frame Pro is being built to carry on through the research, the papers and the review, in the AI account you already use.</p>
+      <p class="as__key"><span class="is-first"><span class="v-leaf" />First wave</span><span class="is-later"><span class="v-leaf" />To follow</span></p>
     </div>
     <div class="as__grid">
       <div class="as__panel">
@@ -33,7 +35,7 @@ import { agents, agentGroups } from '../data/agents';
             <p>{g.line}</p>
             <ul class="as__agents">
               {agents.filter((a) => a.group === g.id).map((a) => (
-                <li class={a.status === 'available' ? 'is-available' : undefined}>
+                <li class={a.wave === 0 ? 'is-available' : a.wave === 1 ? 'is-first' : 'is-later'}>
                   <span class="v-leaf" />{a.name}
                   {a.status === 'available' ? <em>Available now in Frame Free</em> : null}
                 </li>
@@ -99,6 +101,13 @@ import { agents, agentGroups } from '../data/agents';
   .as__agents .is-available { border-color: var(--v-green); background: var(--v-green-50); }
   .as__agents .is-available .v-leaf { color: var(--v-green); }
   .as__agents em { font-style: normal; font-weight: 600; color: var(--v-green-bright); }
+  .as__agents .is-first .v-leaf, .as__key .is-first .v-leaf { color: var(--v-green); }
+  .as__agents .is-later, .as__key .is-later { color: var(--v-ink-soft); }
+  .as__agents .is-later { border-style: dashed; }
+  .as__agents .is-later .v-leaf, .as__key .is-later .v-leaf { color: transparent; box-shadow: inset 0 0 0 1.5px var(--v-inferred); }
+  .as__key { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--v-5); margin: var(--v-5) 0 0; font-size: var(--vs-meta); font-weight: 500; }
+  .as__key > span { display: inline-flex; align-items: center; gap: 7px; }
+  .as__key .v-leaf { width: 8px; height: 8px; }
 
   .as__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--v-5); margin-top: var(--v-10); }
 
@@ -110,6 +119,7 @@ import { agents, agentGroups } from '../data/agents';
     .as__item:not(.is-active) { opacity: 1; }
     .as__head { text-align: left; margin-bottom: var(--v-6); }
     .as__head .v-kicker { justify-content: flex-start; }
+    .as__key { justify-content: flex-start; }
     .as__head .v-lead { margin-inline: 0; }
   }
 </style>

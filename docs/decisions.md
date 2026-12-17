@@ -8,7 +8,7 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Why.** Karim, 17 December 2026: take the price off, use "coming soon" or language closer to Rogo's, make the site feel like a product, and show the product at work in a homogenised AI workspace across the work consultants and corporate professionals do (decks, models, memos, board papers, research, QA, adversarial review), as part of Frame Pro.
 
-**Constraint.** The roster in `src/data/agents.ts` is a draft and is not confirmed. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
+**Constraint.** Karim confirmed the roster in `src/data/agents.ts` and its first wave (Options, Decision Brief, Board paper, Partner Review, Numbers check, Pre-send QA) the same day, and renamed Council to Partner Review. The page marks what is available now, the first wave and what follows. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
 
 **Reversed by.** A decision to publish a price again, or a confirmed roster that changes what the section shows.
 

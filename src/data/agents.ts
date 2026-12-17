@@ -1,7 +1,10 @@
 /**
- * The Frame agent suite, as the site shows it. Draft roster, 17 December 2026: Karim asked
- * for the agents to be part of Frame Pro and shown at work; the names and lines are not
- * confirmed yet, so this one file is where they change.
+ * The Frame agent suite, as the site shows it (17 December 2026). Karim asked for the
+ * agents to be part of Frame Pro and shown at work, confirmed the roster and the first
+ * wave, and renamed Council to Partner Review. This one file is where they change.
+ *
+ * `wave` says when an agent is planned: 0 is available now (Clarify, as Frame Free), 1 is
+ * the first wave, 2 follows it.
  *
  * Every line describes what an agent is planned to do, not what it has been shown to do.
  * Only Clarify exists today, as Frame Free. Nothing here is tested, and the scenes the
@@ -15,12 +18,14 @@ export interface Agent {
   name: string;
   group: GroupId;
   status: AgentStatus;
+  wave: 0 | 1 | 2;
   line: string;
   /** One illustrative run in the workspace: what is asked, three steps, what comes back. */
   scene: {
     prompt: string;
     steps: [string, string, string];
-    artefact: { kind: ArtefactKind; title: string; rows: string[] };
+    /** `flags` marks rows by index in the signal colour: an objection, a gap, a fix. */
+    artefact: { kind: ArtefactKind; title: string; rows: string[]; flags?: number[] };
   };
 }
 
@@ -30,7 +35,7 @@ export const agentGroups: { id: GroupId; title: string; line: string }[] = [
   { id: 'decide', title: 'Decide on the real question', line: 'Find the question worth asking, weigh the real options and recommend one course, with what it rests on.' },
   { id: 'research', title: 'Research what is known', line: 'Gather the evidence and mark every fact as given, derived, inferred or unknown.' },
   { id: 'build', title: 'Build the papers the decision needs', line: 'Board papers, memos, decks and models, each leading with the decision.' },
-  { id: 'review', title: 'Review it before anyone else does', line: 'Have the draft challenged, its figures tied out and its pages checked before it circulates.' },
+  { id: 'review', title: 'Review it before anyone else does', line: 'Have a partner test the story, a red team attack it, the figures tied out and the pages checked before it circulates.' },
 ];
 
 /** The fictional case every scene works on, so the suite reads as one piece of work. */
@@ -38,7 +43,7 @@ export const agentCase = 'Northgate: switch warehouse systems this year?';
 
 export const agents: Agent[] = [
   {
-    id: 'clarify', name: 'Clarify', group: 'decide', status: 'available',
+    id: 'clarify', name: 'Clarify', group: 'decide', status: 'available', wave: 0,
     line: 'Finds the real question before anyone weighs the options. Available now as Frame Free.',
     scene: {
       prompt: 'We have to pick a new warehouse system by the end of the month.',
@@ -47,7 +52,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'options', name: 'Options', group: 'decide', status: 'planned',
+    id: 'options', name: 'Options', group: 'decide', status: 'planned', wave: 1,
     line: 'Weighs the real options against what matters to the decision.',
     scene: {
       prompt: 'Weigh the three switch dates against what the committee cares about.',
@@ -56,7 +61,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'brief', name: 'Decision Brief', group: 'decide', status: 'planned',
+    id: 'brief', name: 'Decision Brief', group: 'decide', status: 'planned', wave: 1,
     line: 'Recommends one course and states what it rests on and what would change it.',
     scene: {
       prompt: 'Recommend a course for the committee.',
@@ -65,7 +70,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'research', name: 'Researcher', group: 'research', status: 'planned',
+    id: 'research', name: 'Researcher', group: 'research', status: 'planned', wave: 2,
     line: 'Gathers the evidence and labels each fact given, derived, inferred or unknown.',
     scene: {
       prompt: 'What do we actually know about extending support on the old system?',
@@ -74,7 +79,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'board-paper', name: 'Board paper', group: 'build', status: 'planned',
+    id: 'board-paper', name: 'Board paper', group: 'build', status: 'planned', wave: 1,
     line: 'Writes a board or committee paper that leads with the decision sought.',
     scene: {
       prompt: 'Draft the committee paper from the Decision Brief.',
@@ -83,7 +88,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'memo', name: 'Memo', group: 'build', status: 'planned',
+    id: 'memo', name: 'Memo', group: 'build', status: 'planned', wave: 2,
     line: 'Drafts a numbered memo with the answer first.',
     scene: {
       prompt: 'Write a one-page memo to the CFO on the switch date.',
@@ -92,7 +97,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'deck', name: 'Deck', group: 'build', status: 'planned',
+    id: 'deck', name: 'Deck', group: 'build', status: 'planned', wave: 2,
     line: 'Builds a slide storyline with one message per slide.',
     scene: {
       prompt: 'Turn the paper into a short deck for the meeting.',
@@ -101,7 +106,7 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'model', name: 'Model', group: 'build', status: 'planned',
+    id: 'model', name: 'Model', group: 'build', status: 'planned', wave: 2,
     line: 'Structures a spreadsheet model with inputs, workings, outputs and a breakeven.',
     scene: {
       prompt: 'Build the model behind the switch date.',
@@ -110,25 +115,25 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'council', name: 'Council', group: 'review', status: 'planned',
-    line: 'Five advisors challenge the draft, and a chairman makes the call.',
+    id: 'partner-review', name: 'Partner Review', group: 'review', status: 'planned', wave: 1,
+    line: 'Reads the draft as a partner would: the story holds, the logic is MECE, the message is simple, every claim traces, and the next steps are actions.',
     scene: {
-      prompt: 'Challenge the recommendation before the meeting.',
-      steps: ['Five advisors read the draft', 'Each states the strongest objection', 'The chairman makes the call'],
-      artefact: { kind: 'review', title: 'Council: five views and a call', rows: ['Sceptic', 'Operator', 'Finance', 'Customer', 'Chairman'] },
+      prompt: 'Partner review the committee paper before it goes out.',
+      steps: ['Checking the story holds, answer first', 'Testing the logic is MECE and traceable', 'Tightening the language and next steps'],
+      artefact: { kind: 'review', title: 'Partner Review', rows: ['Story holds', 'MECE, answer first', 'One simple message', 'Traceable to source', 'Plain language', 'Next steps are actions'], flags: [3] },
     },
   },
   {
-    id: 'red-team', name: 'Red team', group: 'review', status: 'planned',
+    id: 'red-team', name: 'Red team', group: 'review', status: 'planned', wave: 2,
     line: 'Reads the draft as its toughest reader and lists what would sink it.',
     scene: {
       prompt: 'What would sink this paper in the room?',
       steps: ['Reading it as the toughest director', 'Finding the weakest claim', 'Ranking what would sink it'],
-      artefact: { kind: 'review', title: 'Red team: what would sink it', rows: ['Unproven fix date', 'No cost for delay', 'Owner not named'] },
+      artefact: { kind: 'review', title: 'Red team: what would sink it', rows: ['Unproven fix date', 'No cost for delay', 'Owner not named'], flags: [0, 1, 2] },
     },
   },
   {
-    id: 'numbers', name: 'Numbers check', group: 'review', status: 'planned',
+    id: 'numbers', name: 'Numbers check', group: 'review', status: 'planned', wave: 1,
     line: 'Re-derives every figure and ties it back to its source.',
     scene: {
       prompt: 'Tie every figure in the paper to its source.',
@@ -137,12 +142,12 @@ export const agents: Agent[] = [
     },
   },
   {
-    id: 'qa', name: 'Pre-send QA', group: 'review', status: 'planned',
+    id: 'qa', name: 'Pre-send QA', group: 'review', status: 'planned', wave: 1,
     line: 'Checks a document is consistent, sourced and ready to circulate.',
     scene: {
       prompt: 'Is the pack ready to circulate?',
       steps: ['Checking every source line', 'Checking terms match across the pack', 'Listing what to fix first'],
-      artefact: { kind: 'review', title: 'Pre-send QA', rows: ['Sources', 'Consistent terms', 'Page numbers', 'Fix first'] },
+      artefact: { kind: 'review', title: 'Pre-send QA', rows: ['Sources', 'Consistent terms', 'Page numbers', 'Fix first'], flags: [3] },
     },
   },
 ];
