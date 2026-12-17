@@ -1,7 +1,7 @@
 ---
 /**
  * Frame Free and Frame Pro side by side. Everything said about Frame Pro comes from
- * offer.ts: its purpose is settled; its price, contents and ship date are not published.
+ * offer.ts and agents.ts: its purpose and planned agents are settled; its price and ship date are not published.
  */
 import { offer } from '../data/offer';
 import { withBase } from '../lib/paths';
@@ -29,11 +29,11 @@ const plans = [
     price: pro.availability,
     status: pro.status,
     rows: [
-      ['What it does', 'Planned to carry on from the question to a recommendation'],
-      ['What you get', 'Planned: a Decision Brief that compares the options and recommends one'],
+      ['What it does', 'Planned to carry on from the question to a board paper, reviewed and checked'],
+      ['What you get', 'Planned: one pack of agents, from Options and the Decision Brief to Partner Review and Pre-send QA'],
       ['What it is', pro.format],
     ],
-    action: { href: '/pro/#waitlist', label: 'Join the waitlist', style: 'v-btn' },
+    action: { href: '/pro/#waitlist', label: offer.pro.cta, style: 'v-btn' },
   },
 ] as const;
 const slug = (name: string) => `plan-${name.toLowerCase().replaceAll(' ', '-')}`;

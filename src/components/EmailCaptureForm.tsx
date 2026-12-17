@@ -24,7 +24,7 @@ const LISTS = {
   },
   pro: {
     kitForm: '10334546',
-    button: 'Join the waitlist',
+    button: offer.pro.cta,
     note: offer.pro.waitlist.emailExchange,
     events: { attempt: EVENTS.waitlistAttempt, success: EVENTS.waitlistSuccess, error: EVENTS.waitlistError },
   },
