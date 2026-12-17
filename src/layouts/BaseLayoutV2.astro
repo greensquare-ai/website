@@ -54,6 +54,12 @@ const ogImage = new URL(withBase('/assets/og-image-v2.png'), Astro.site).toStrin
   </head>
   <body class="v2 brand-site" data-ff-page={ffPage}>
     <a class="skip-link" href="#main">Skip to content</a>
+    {current !== 'pro' && (
+      <a class="v-announce" href={withBase('/pro/')}>
+        <span><strong>Frame Pro is coming soon:</strong> a suite of agents for the research, papers and review around a decision.</span>
+        <span class="v-announce__cta">Request early access</span>
+      </a>
+    )}
     <NavV2 current={current} />
     <main id="main">
       <slot />

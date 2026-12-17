@@ -49,9 +49,6 @@ function visibleText(html) {
   return text.replace(/\s+/g, ' ');
 }
 
-/** The pages that may show the Frame Pro price. */
-const PRICED = new Set(['home', 'free', 'pro', 'legal/terms']);
-
 /**
  * `test` returns an array of offending strings. An empty array passes.
  * `only` and `except` scope a rule to particular routes.
@@ -97,11 +94,9 @@ const RULES = [
     test: (text) => [...text.matchAll(/\b(?:Karim|Sokarno|EY|EY-Parthenon|UNSW|FMVA)\b|hundreds-of-millions/gi)].map((m) => m[0]),
   },
   {
-    name: 'a price other than the approved Frame Pro price',
-    decision: 'The one published price is Frame Pro at A$149, on the pages that sell or govern it (2026-12-15)',
-    test: (text, route) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)]
-      .map((m) => m[0])
-      .filter((price) => !(price === 'A$149' && PRICED.has(route))),
+    name: 'a published price',
+    decision: 'No price is published; Frame Pro is coming soon (2026-12-17, replacing the A$149 price of 2026-12-15)',
+    test: (text) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)].map((m) => m[0]),
     // The demonstration transcript is a fictional case containing fictional money.
     // It is quoted evidence, not a Frame price. The same holds for the five agent-run
     // examples (src/data/examples/), whose frozen fact sheets carry fictional amounts.
@@ -184,7 +179,7 @@ try {
   const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/];
   const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
   if (missing.length) {
-    failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist at a published price (2026-12-15)', hits: missing, count: missing.length });
+    failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17)', hits: missing, count: missing.length });
   }
 } catch {
   failures.push({ route: 'pro', rule: 'the Frame Pro page did not build', decision: '', hits: [], count: 1 });

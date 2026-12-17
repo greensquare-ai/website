@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-17 · Frame Pro is coming soon, with no published price, and the agent suite is shown at work
+
+**Decided.** The A$149 price comes off every page, the legal terms included, and Frame Pro reads as coming soon. Its call to action is "Request early access", which joins the same Kit waitlist. The editorial guard now fails any visible price. Home gains a section after Rogo's sticky product panel: a generic AI workspace holds still while four groups of agents (decide, research, build, review) scroll past, and the workspace plays the agents of the group in view. A thin forest bar above the navigation announces Frame Pro on every page but /pro/. The footer ends with the lockup set large and faint.
+
+**Why.** Karim, 17 December 2026: take the price off, use "coming soon" or language closer to Rogo's, make the site feel like a product, and show the product at work in a homogenised AI workspace across the work consultants and corporate professionals do (decks, models, memos, board papers, research, QA, adversarial review), as part of Frame Pro.
+
+**Constraint.** The roster in `src/data/agents.ts` is a draft and is not confirmed. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
+
+**Reversed by.** A decision to publish a price again, or a confirmed roster that changes what the section shows.
+
 ## 2026-12-16 · The leaf from the mark, the lockup master and findings as titles
 
 **Decided.** Bullets, numerals, evidence marks and status marks take the leaf: the filled bottom-left quadrant of the mark, `border-radius: 50% 0 50% 0` (`--v-leaf`). Corners come in two styles only: square for controls, panels and rules, and one radius (`--v-radius`, 16px) for the surfaces that hold an exhibit, a plan or a card. The topic pill above each h1 becomes a plain topic line with a leaf, and the meta row moves under the paragraph. The nav and footer use the outlined lockup masters from the brand kit (`gs-lockup-forest`, `gs-lockup-white`), so the footer's inverting filter and the Manrope load are removed. The favicon, `favicon.ico` and the touch icon move from ink to forest. Lime (`#dff49f`, `--v-lime`) is admitted on dark grounds only. The social preview is forest with the white lockup.

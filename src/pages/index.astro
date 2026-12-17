@@ -13,6 +13,7 @@ import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
+import AgentSuite from '../components/AgentSuite.astro';
 import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
 import { workedExample } from '../data/worked-example';
@@ -124,7 +125,9 @@ const org = {
     </div>
   </section>
 
-  <section class="v-section" id="setup">
+  <AgentSuite />
+
+  <section class="v-section v-section--rule" id="setup">
     <div class="v-container">
       <div class="home-head">
         <h2>You can be answering the first question within five minutes</h2>
@@ -213,7 +216,7 @@ const org = {
   <section class="v-section" id="plans">
     <div class="v-container">
       <div class="home-head">
-        <h2>Frame Free is available now, and Frame Pro is in development at {pro.price}</h2>
+        <h2>Frame Free is available now, and Frame Pro is coming soon</h2>
       </div>
       <ol class="v-path home-path">
         <li><small>Frame Free</small><strong>Clarify</strong><span>Find the real question</span></li>
@@ -234,15 +237,15 @@ const org = {
           <a class="v-btn v-btn--green" href="#get-free">Get Frame Free</a>
         </div>
         <div class="v-plan v-plan--pro">
-          <span class="v-plan__tag">{pro.status}, waitlist open</span>
+          <span class="v-plan__tag">{pro.availability}, early access open</span>
           <h3>Frame Pro</h3>
-          <p class="v-plan__price">{pro.price} <small>{pro.terms}</small></p>
+          <p class="v-plan__price">{pro.availability}</p>
           <ul>
             <li>Planned to compare the options and recommend one</li>
             <li>Planned to write it up as a Decision Brief</li>
             <li>Contents and sale date not decided yet</li>
           </ul>
-          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>Join the waitlist</a>
+          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>{pro.cta}</a>
         </div>
       </div>
     </div>

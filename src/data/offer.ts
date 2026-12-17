@@ -13,6 +13,9 @@
  *
  * 15 December 2026. Frame Pro has an approved price and an open waitlist. Its contents
  * and ship date are not decided, so `pro` says so and describes neither.
+ *
+ * 17 December 2026. The price is no longer published: Frame Pro is coming soon, with an
+ * early access list (the same Kit waitlist).
  */
 export const offer = {
   free: {
@@ -78,9 +81,10 @@ export const offer = {
   pro: {
     name: 'Frame Pro',
     status: 'In development',
-    /** Approved 15 December 2026. The only price scripts/check-copy.mjs lets a page show. */
-    price: 'A$149',
-    terms: 'one payment',
+    /** 17 December 2026: the price comes off every page (Karim). Frame Pro reads as
+        coming soon, and scripts/check-copy.mjs now lets no page show a price. */
+    availability: 'Coming soon',
+    cta: 'Request early access',
     /** What Pro is for. Its contents are not decided, so this is as far as any page goes. */
     oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is planned to carry on from there: compare the options, recommend one and write it up as a Decision Brief.',
     format: 'A pack of files you use in your own AI account, like Frame Free',

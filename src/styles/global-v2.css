@@ -465,3 +465,12 @@ html:not(.js) .capture-island { display: none; }
 .v-strip__works strong { color: var(--v-ink); font-weight: 600; }
 .v-strip__note { display: inline-flex; align-items: center; gap: 8px; font-size: var(--vs-small); font-weight: 600; color: var(--v-green); margin: 0; }
 .v-strip__note::before { content: ''; width: 10px; height: 10px; flex: none; border-radius: var(--v-leaf); background: var(--v-green); }
+
+/* Announcement bar above the navigation, after Rogo (17 December 2026). Forest, one line,
+   the whole bar is the link. Not shown on /pro/. */
+.v-announce { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px var(--v-4); padding: 9px var(--v-gutter); background: var(--v-green-ink); color: var(--v-cream-soft); font-size: var(--vs-meta); line-height: 1.4; text-align: center; text-decoration: none; }
+.v-announce strong { color: var(--v-cream); font-weight: 600; }
+.v-announce__cta { color: var(--v-lime); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.v-announce:hover .v-announce__cta { color: var(--v-cream); }
+.v-announce:focus-visible { outline: 2px solid var(--v-lime); outline-offset: -4px; }
+@media (max-width: 640px) { .v-announce > span:first-child { display: none; } .v-announce::before { content: 'Frame Pro is coming soon.'; color: var(--v-cream); font-weight: 600; } }

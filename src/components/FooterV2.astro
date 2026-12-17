@@ -39,9 +39,16 @@ const year = new Date().getFullYear();
       <span>&copy; {year} GreenSquare AI</span>
     </div>
   </div>
+  <div class="v-footer__mark" aria-hidden="true">
+    <img src={withBase('/assets/gs-lockup-white.svg')} alt="" width="890" height="94" loading="lazy" />
+  </div>
 </footer>
 <style>
   .v-footer__line { margin-top: var(--v-4); color: var(--v-cream-soft); font-size: var(--vs-small); max-width: 36ch; }
   .v-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The lockup set large and faint at the foot of every page, after Rogo (17 December 2026). */
+  .v-footer { overflow: hidden; }
+  .v-footer__mark { max-width: var(--v-max); margin: var(--v-10) auto calc(-1 * clamp(0.5rem, 2vw, 1.5rem)); padding-inline: var(--v-gutter); opacity: 0.07; }
+  .v-footer__mark img { display: block; width: 100%; height: auto; }
   .v-footer__operator { color: var(--v-cream-faint); font-size: var(--vs-meta); max-width: 40ch; margin: 0; }
 </style>

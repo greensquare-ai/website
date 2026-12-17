@@ -1,0 +1,115 @@
+---
+/**
+ * The Frame agent suite on the home page, after Rogo's sticky product panel (17 December
+ * 2026): the workspace holds still on the left while the four groups scroll past on the
+ * right, and the group in the middle of the screen is the one the workspace plays. Inactive
+ * groups fade back, so one thing is read at a time.
+ *
+ * Only Clarify is available, as Frame Free. Everything else is planned and says so.
+ */
+import { withBase } from '../lib/paths';
+import AgentWorkspace from './AgentWorkspace.astro';
+import { agents, agentGroups } from '../data/agents';
+---
+<section class="v-section as" id="agents" aria-labelledby="agents-title">
+  <div class="v-container">
+    <div class="as__head">
+      <p class="v-kicker">Frame Pro · coming soon</p>
+      <h2 id="agents-title">A suite of agents for the work around a decision</h2>
+      <p class="v-lead">Frame starts with the question. Frame Pro is being built to carry on through the research, the papers and the review, in the AI account you already use.</p>
+    </div>
+    <div class="as__grid">
+      <div class="as__panel">
+        <AgentWorkspace mode="scroll" />
+        <p class="as__note">Illustrative. A fictional company. Frame Pro is in development, and the agents, their names and what they do may change.</p>
+      </div>
+      <ol class="as__list">
+        {agentGroups.map((g, i) => (
+          <li class={`as__item${i === 0 ? ' is-active' : ''}`} data-group={g.id}>
+            <button type="button" class="as__trigger" aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="as__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{g.title}</h3>
+            </button>
+            <p>{g.line}</p>
+            <ul class="as__agents">
+              {agents.filter((a) => a.group === g.id).map((a) => (
+                <li class={a.status === 'available' ? 'is-available' : undefined}>
+                  <span class="v-leaf" />{a.name}
+                  {a.status === 'available' ? <em>Available now in Frame Free</em> : null}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="as__actions">
+      <a class="v-btn v-btn--green" href={withBase('/pro/')}>Request early access</a>
+      <a class="v-link" href={withBase('/free/')}>Start with Clarify, free today</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.as').forEach((section) => {
+    const workspace = section.querySelector<HTMLElement>('[data-aw]');
+    const items = [...section.querySelectorAll<HTMLElement>('.as__item')];
+    const activate = (item: HTMLElement) => {
+      items.forEach((i) => {
+        const on = i === item;
+        i.classList.toggle('is-active', on);
+        i.querySelector('.as__trigger')?.setAttribute('aria-pressed', String(on));
+      });
+      workspace?.dispatchEvent(new CustomEvent('aw:group', { detail: { group: item.dataset.group } }));
+    };
+    items.forEach((item) => item.querySelector('.as__trigger')?.addEventListener('click', () => activate(item)));
+
+    /* On a wide screen the group crossing the middle of the viewport is the active one. */
+    const wide = window.matchMedia('(min-width: 961px)');
+    const observer = new IntersectionObserver((entries) => {
+      if (!wide.matches) return;
+      const hit = entries.find((e) => e.isIntersecting);
+      if (hit) activate(hit.target as HTMLElement);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    items.forEach((item) => observer.observe(item));
+  });
+</script>
+
+<style>
+  .as__head { max-width: 46rem; margin: 0 auto var(--v-10); text-align: center; }
+  .as__head .v-kicker { justify-content: center; }
+  .as__head h2 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; }
+  .as__head .v-lead { margin-inline: auto; max-width: 40rem; color: var(--v-ink-soft); }
+  .as__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .as__panel { position: sticky; top: max(88px, calc(50vh - 300px)); }
+  .as__note { margin: var(--v-3) 0 0; font-size: var(--vs-meta); color: var(--v-ink-faint); }
+
+  .as__list { list-style: none; margin: 0; padding: 0 0 12vh; }
+  .as__item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); transition: opacity var(--v-slow) var(--v-ease); }
+  .as__item:first-child { border-top: 0; }
+  .as__item:not(.is-active) { opacity: 0.32; }
+  .as__trigger { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--v-4); }
+  .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
+  .as__num { font-size: var(--vs-meta); font-weight: 600; color: var(--v-green-bright); font-variant-numeric: tabular-nums; }
+  .as__item h3 { font-family: var(--vf-serif); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--v-green-ink); }
+  .as__item > p { margin: var(--v-3) 0 0 calc(var(--v-4) + 1.4em); color: var(--v-ink-soft); max-width: 34ch; }
+  .as__agents { list-style: none; margin: var(--v-4) 0 0 calc(var(--v-4) + 1.4em); padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
+  .as__agents li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--v-line); border-radius: 999px; font-size: var(--vs-meta); font-weight: 500; }
+  .as__agents .v-leaf { width: 8px; height: 8px; color: var(--v-inferred); }
+  .as__agents .is-available { border-color: var(--v-green); background: var(--v-green-50); }
+  .as__agents .is-available .v-leaf { color: var(--v-green); }
+  .as__agents em { font-style: normal; font-weight: 600; color: var(--v-green-bright); }
+
+  .as__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--v-5); margin-top: var(--v-10); }
+
+  @media (max-width: 960px) {
+    .as__grid { grid-template-columns: 1fr; gap: var(--v-6); }
+    .as__panel { position: static; }
+    .as__list { padding-bottom: 0; }
+    .as__item { min-height: 0; padding-block: var(--v-5); }
+    .as__item:not(.is-active) { opacity: 1; }
+    .as__head { text-align: left; margin-bottom: var(--v-6); }
+    .as__head .v-kicker { justify-content: flex-start; }
+    .as__head .v-lead { margin-inline: 0; }
+  }
+</style>

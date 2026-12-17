@@ -1,8 +1,8 @@
 ---
 /**
- * The Frame Pro waitlist. The price, the format and the purpose are settled; the contents
- * and the sale date are not, so this page says that and describes neither
- * (docs/decisions.md, 15 December 2026).
+ * The Frame Pro waitlist. The format and the purpose are settled; the contents and the
+ * sale date are not, so this page says that and describes neither (docs/decisions.md,
+ * 15 December 2026). The price is no longer published (17 December 2026).
  *
  * The Decision Brief shown here is a plain-words reading of the published demonstration,
  * made with the method file that predates Frame. The exhibit says so, so it is never read
@@ -27,17 +27,17 @@ const brief = [
 ---
 <BaseLayoutV2
   title="Frame Pro waitlist | GreenSquare AI"
-  description="Frame Pro is the paid version of Frame, in development. A$149, one payment, when it goes on sale. Join the waitlist: no payment is taken and joining is not an order."
+  description="Frame Pro is the paid version of Frame, in development and coming soon. Request early access: no payment is taken and joining is not an order."
   current="pro"
 >
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
-        <p class="v-kicker">Frame Pro · waitlist open</p>
+        <p class="v-kicker">Frame Pro · coming soon</p>
         <h1>Frame Pro: from the question to a recommendation</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <dl class="d-meta pro-facts">
-          <div><dt>Price</dt><dd><strong>{pro.price}</strong>, {pro.terms}</dd></div>
+          <div><dt>Availability</dt><dd><strong>{pro.availability}</strong>. The price will be published before it goes on sale.</dd></div>
           <div><dt>Status</dt><dd>{pro.status}. The waitlist is open.</dd></div>
           <div><dt>Format</dt><dd>{pro.format}</dd></div>
           <div><dt>Not decided</dt><dd>{pro.undecided}</dd></div>
