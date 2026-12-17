@@ -280,9 +280,9 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   .bench-def { display: block; margin-top: 4px; font-size: var(--vs-meta); color: var(--v-ink-soft); }
   .bench-reading { margin-top: var(--v-6); }
   .bench-reading__list { padding: var(--v-2) var(--v-5); }
-  .bench-reading__list dt { color: var(--v-ink); font-weight: 600; }
+  .bench-reading__list dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .bench-go, .bench-design { margin-top: var(--v-6); }
-  .bench-go dt, .bench-design dt { color: var(--v-ink); font-weight: 600; }
+  .bench-go dt, .bench-design dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .bench-issues th[scope='row'] { min-width: 16rem; font-weight: 500; }
   .bench-issues th[scope='row'] a { color: var(--v-ink); text-decoration: none; }
   .bench-issues th[scope='row'] a:hover { text-decoration: underline; }
@@ -292,11 +292,11 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   .bench-issue-list summary { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--v-3); align-items: baseline; }
   .bench-issue-list summary::after { display: none; }
   .bench-issue-list__n { font-size: var(--vs-meta); font-weight: 500; color: var(--v-ink-soft); font-variant-numeric: tabular-nums; }
-  .bench-issue-list__title { font-weight: 600; }
+  .bench-issue-list__title { font-weight: var(--vw-medium); }
   .bench-issue-list p { color: var(--v-ink-soft); font-size: var(--vs-small); margin: 0; padding-left: calc(2.5rem + var(--v-3)); max-width: 80ch; }
   .bench-refresh { margin-top: var(--v-8); }
   .bench-limit { margin: 0; }
-  .bench-sources dt { color: var(--v-ink); font-weight: 600; }
+  .bench-sources dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .bench-sources dd { overflow-wrap: anywhere; }
   @media (max-width: 800px) {
     .bench-issue-list summary { grid-template-columns: 2rem 1fr; }
@@ -306,6 +306,6 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   .bench-plain { margin-top: var(--v-6); max-width: 76ch; }
   .bench-plain .d-meta { padding: var(--v-2) var(--v-5); }
   .bench-plain .d-meta > div { grid-template-columns: minmax(8rem, 12rem) 1fr; }
-  .bench-plain dt { color: var(--v-ink); font-weight: 600; }
+  .bench-plain dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   @media (max-width: 480px) { .bench-plain .d-meta > div { grid-template-columns: 1fr; } }
 </style>

@@ -79,7 +79,7 @@ const current = story.states[phase - 1];
 <style>
   .frame-process { margin: 0; color: var(--v-ink); background: var(--v-paper); font-family: var(--vf-body); }
   .fp-intro { max-width: 56rem; margin-bottom: var(--v-10); }
-  .fp-intro h2 { font: 600 var(--vs-h2)/1.16 var(--vf-display); letter-spacing: -.025em; text-wrap: balance; }
+  .fp-intro h2 { font: var(--vw-display) var(--vs-h2)/var(--vl-h2) var(--vf-serif); letter-spacing: var(--vt-h2); font-variation-settings: var(--vf-serif-opsz); word-spacing: var(--vw-serif-space); text-wrap: balance; }
   .fp-intro p { font-size: var(--vs-body); line-height: 1.6; color: var(--v-ink-soft); max-width: 65ch; margin-top: var(--v-5); }
   .fp-equivalent { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fp-canvas { position: relative; min-height: 540px; padding-bottom: var(--v-10); }
@@ -88,7 +88,7 @@ const current = story.states[phase - 1];
   .fp-canvas path { fill: none; stroke: var(--v-ink-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .fp-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-5); padding-top: var(--v-8); }
   .fp-input { border: 1px solid var(--v-ink-soft); padding: var(--v-5); display: flex; flex-direction: column; gap: var(--v-2); font-size: var(--vs-small); line-height: 1.45; background: var(--v-paper); }
-  .fp-input strong { font-weight: 600; margin-bottom: var(--v-3); }
+  .fp-input strong { font-weight: var(--vw-medium); margin-bottom: var(--v-3); }
   .fp-input span { color: var(--v-ink-soft); }
   [data-phase="1"] .fp-inputs { padding-top: var(--v-12); align-items: start; }
   [data-phase="1"] .fp-input:nth-child(2) { margin-top: var(--v-8); }
@@ -117,7 +117,7 @@ const current = story.states[phase - 1];
   .fp-criteria { display: flex; justify-content: space-between; gap: var(--v-5); align-items: center; border-block: 1px solid var(--v-line); padding-block: var(--v-4); margin-top: var(--v-6); }
   .fp-criteria > span { color: var(--v-ink-soft); font-size: var(--vs-label); }
   .fp-criteria ul { list-style: none; padding: 0; margin: 0; display: flex; gap: var(--v-5); font-size: var(--vs-small); }
-  .fp-criteria li.is-active { font-weight: 600; color: var(--v-green); border-bottom: 2px solid var(--v-green); }
+  .fp-criteria li.is-active { font-weight: var(--vw-medium); color: var(--v-green); border-bottom: 2px solid var(--v-green); }
   .fp-option-connections { display: block; width: 100%; height: 56px; }
   .fp-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-5); }
   .fp-option { border: 1px solid var(--v-ink-soft); padding: var(--v-5); background: var(--v-paper); min-height: 108px; }
@@ -137,7 +137,7 @@ const current = story.states[phase - 1];
   .fp-test { color: var(--v-ink-soft); }
   .fp-finding { font-weight: 500; color: var(--v-green); }
   .fp-fields { border-top: 2px solid var(--v-green); border-bottom: 1px solid var(--v-line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-5); padding-block: var(--v-5); }
-  .fp-field h3 { font: 600 var(--vs-label)/1.4 var(--vf-body); margin: 0 0 var(--v-4); }
+  .fp-field h3 { font: 500 var(--vs-label)/1.4 var(--vf-body); margin: 0 0 var(--v-4); }
   .fp-field p { font-size: var(--vs-h4); font-weight: 500; line-height: 1.4; }
   .fp-field > span { display: block; font-size: var(--vs-label); color: var(--v-ink-soft); line-height: 1.45; margin-top: var(--v-3); }
   .fp-field:first-child p { color: var(--v-green); }

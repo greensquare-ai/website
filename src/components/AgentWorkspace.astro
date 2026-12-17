@@ -146,32 +146,32 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__dots { display: flex; gap: 6px; }
   .aw__dots i { width: 9px; height: 9px; border-radius: 50%; background: #d6dbd7; }
   .aw__url { font-size: 0.75rem; color: var(--aw-soft); background: #fff; border: 1px solid var(--aw-line); border-radius: 999px; padding: 3px 14px; }
-  .aw__tag { justify-self: end; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--aw-soft); }
+  .aw__tag { justify-self: end; font-size: 0.6875rem; font-weight: var(--vw-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--aw-soft); }
 
   .aw__body { display: grid; grid-template-columns: 158px minmax(0, 1fr); min-height: 0; }
   .aw__side { border-right: 1px solid var(--aw-line); padding: 14px 10px; background: #fbfcfb; font-size: 0.75rem; }
-  .aw__new { display: block; padding: 5px 8px; border: 1px solid var(--aw-line); border-radius: 8px; background: #fff; font-weight: 600; margin-bottom: 12px; }
-  .aw__sidehead { display: block; padding: 0 8px 6px; color: var(--aw-soft); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .aw__new { display: block; padding: 5px 8px; border: 1px solid var(--aw-line); border-radius: 8px; background: #fff; font-weight: var(--vw-medium); margin-bottom: 12px; }
+  .aw__sidehead { display: block; padding: 0 8px 6px; color: var(--aw-soft); font-size: 0.6875rem; font-weight: var(--vw-medium); letter-spacing: 0.04em; text-transform: uppercase; }
   .aw__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
   .aw__side li { display: flex; align-items: center; gap: 7px; padding: 3px 8px; border-radius: 6px; color: var(--aw-soft); transition: background-color var(--v-mid) var(--v-ease), color var(--v-mid) var(--v-ease); }
-  .aw__side li.is-active { background: var(--v-green-50); color: var(--v-green-ink); font-weight: 600; }
+  .aw__side li.is-active { background: var(--v-green-50); color: var(--v-green-ink); font-weight: var(--vw-medium); }
 
   .aw__leaf { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--v-leaf); background: var(--v-green); }
   .aw__main { display: flex; flex-direction: column; padding: 14px 18px 14px; min-width: 0; }
-  .aw__case { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.75rem; font-weight: 600; color: var(--aw-soft); }
+  .aw__case { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.75rem; font-weight: var(--vw-medium); color: var(--aw-soft); }
   .aw__stage { display: grid; flex: 1; }
   .aw__scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 240ms var(--v-ease), visibility 0s linear 240ms; }
   .aw__scene.is-active { opacity: 1; visibility: visible; transition: opacity 240ms var(--v-ease); }
 
   .aw__prompt { justify-self: end; margin: 0 0 12px auto; max-width: 88%; width: fit-content; padding: 9px 12px; border-radius: 14px 14px 4px 14px; background: var(--aw-fill); border: 1px solid var(--aw-line); font-size: 0.8125rem; line-height: 1.45; }
-  .aw__chip { display: inline-block; padding: 1px 7px; margin-right: 2px; border-radius: 999px; background: var(--v-green); color: #fff; font-size: 0.75rem; font-weight: 600; }
+  .aw__chip { display: inline-block; padding: 1px 7px; margin-right: 2px; border-radius: 999px; background: var(--v-green); color: #fff; font-size: 0.75rem; font-weight: var(--vw-medium); }
   .aw__steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; font-size: 0.78rem; color: var(--aw-soft); }
   .aw__steps li { display: flex; align-items: center; gap: 8px; }
   .aw__tick { position: relative; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--v-green); }
   .aw__tick::after { content: ''; position: absolute; left: 4.5px; top: 2.5px; width: 3.5px; height: 6.5px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
 
   .aw__art { border: 1px solid var(--aw-line); border-radius: 10px; padding: 12px 14px 14px; background: #fff; }
-  .aw__arthead { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.8125rem; font-weight: 600; }
+  .aw__arthead { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.8125rem; font-weight: var(--vw-medium); }
   .aw__icon { flex: none; width: 18px; height: 22px; border-radius: 3px; background: var(--v-green-50); border: 1px solid var(--v-green-200); position: relative; }
   .aw__icon::after { content: ''; position: absolute; left: 3px; right: 3px; top: 5px; height: 2px; background: var(--v-green); box-shadow: 0 4px 0 var(--v-green-200), 0 8px 0 var(--v-green-200); }
   .aw__icon--sheet::after { top: 4px; bottom: 4px; height: auto; background: linear-gradient(90deg, transparent 45%, var(--v-green-200) 45% 55%, transparent 55%), linear-gradient(transparent 45%, var(--v-green-200) 45% 55%, transparent 55%); box-shadow: none; }
@@ -180,25 +180,25 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
 
   .aw__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .aw__rows li { display: grid; grid-template-columns: auto 80px 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--aw-line); font-size: 0.75rem; }
-  .aw__rows b { font-weight: 600; }
+  .aw__rows b { font-weight: var(--vw-medium); }
   .aw__rows .is-derived .aw__leaf { background: var(--v-derived); }
   .aw__rows .is-inferred .aw__leaf { background: var(--v-inferred); }
   .aw__rows .is-unknown .aw__leaf, .aw__rows .is-flag .aw__leaf { background: var(--v-signal); }
   .aw__rows .is-unknown b, .aw__rows .is-flag b { color: var(--v-signal); }
   .aw__rows--doc li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 10px; padding: 8px 0; }
-  .aw__rows--doc b { font-family: var(--vf-serif); font-weight: 600; font-size: 0.8125rem; color: var(--v-green-ink); }
+  .aw__rows--doc b { font-family: var(--vf-serif); font-weight: var(--vw-display); font-variation-settings: var(--vf-serif-opsz); font-size: 0.8125rem; color: var(--v-green-ink); }
   .aw__rows--review li { grid-template-columns: 156px 1fr; }
 
   .aw__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border-top: 1px solid var(--aw-line); border-left: 1px solid var(--aw-line); font-size: 0.72rem; }
   .aw__cell { display: flex; align-items: center; min-height: 26px; padding: 4px 7px; border-right: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line); }
   .aw__cell .aw__line { width: 70%; }
   .aw__cell--head { justify-content: center; min-height: 20px; background: var(--aw-fill); color: var(--aw-soft); font-size: 0.6875rem; }
-  .aw__cell--label { font-weight: 600; }
-  .aw__cell.is-flag { color: var(--v-signal); font-weight: 600; background: #fbeee8; }
+  .aw__cell--label { font-weight: var(--vw-medium); }
+  .aw__cell.is-flag { color: var(--v-signal); font-weight: var(--vw-medium); background: #fbeee8; }
 
   .aw__slides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .aw__slides li { aspect-ratio: 16 / 9; border: 1px solid var(--aw-line); border-radius: 4px; padding: 7px 8px; display: flex; flex-direction: column; gap: 5px; font-size: 0.6875rem; overflow: hidden; }
-  .aw__slides b { font-family: var(--vf-serif); font-weight: 600; color: var(--v-green-ink); }
+  .aw__slides b { font-family: var(--vf-serif); font-weight: var(--vw-display); font-variation-settings: var(--vf-serif-opsz); color: var(--v-green-ink); }
   .aw__chart { flex: 1; margin-top: 2px; border-radius: 2px; background: linear-gradient(to top, var(--v-green-200) 0 40%, transparent 40%) 0 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-green) 0 70%, transparent 70%) 30% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-green-200) 0 55%, transparent 55%) 60% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-green-200) 0 85%, transparent 85%) 90% 100% / 18% 100% no-repeat; }
   .aw__chart--1 { background: linear-gradient(var(--v-green-50), var(--v-green-50)); border-left: 3px solid var(--v-green); }
   .aw__chart--2 { background: radial-gradient(circle 15px at 24% 50%, var(--v-green) 0 14px, transparent 15px), linear-gradient(90deg, transparent 55%, #e6ebe7 55% 95%, transparent 95%) 0 30% / 100% 4px no-repeat, linear-gradient(90deg, transparent 55%, #e6ebe7 55% 85%, transparent 85%) 0 60% / 100% 4px no-repeat; }

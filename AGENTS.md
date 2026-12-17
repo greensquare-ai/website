@@ -13,7 +13,7 @@ This repository contains the production GreenSquare AI website and intentionally
 
 - Use Australian English and the established restrained, evidence-led voice.
 - Do not invent benchmark figures, testimonials, prices, availability dates or performance claims. No price is published: Frame Pro is coming soon (17 December 2026; the A$149 price of 15 December is no longer shown).
-- Keep colour and typography changes in `src/styles/tokens-v2.css`.
+- Keep colour and typography changes in `src/styles/tokens-v2.css`. Type follows Rogo's levels (docs/decisions.md, 17 December 2026): Literata for h1 and h2, Inter for everything else, at the token sizes and weights. Do not self-host Rogo's ABC Arizona or ABC Diatype files: they are licensed to Rogo.
 - Reuse the active V2 components and styles rather than creating a parallel design system.
 - Validate with `npm run build` before merging. It compiles the site and runs the editorial guards.
 
