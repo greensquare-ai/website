@@ -1,4 +1,8 @@
 /**
+ * RETIRED FROM THE SITE on 18 December 2026: the eight program examples in
+ * src/data/program-examples.ts replace these on /examples/ and Home. The records below stay
+ * as they were, as the public record of what the site showed until then.
+ *
  * Five agent-run demonstrations of the Frame Free guide, recorded on 9 October 2026.
  *
  * These are public records. The fact sheets (`examples/*.facts.md`) were written and

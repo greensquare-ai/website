@@ -19,13 +19,13 @@ const base = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:4321/');
 
 /* Links the handoff names explicitly. They are checked whether or not a page links them. */
 const REQUIRED = [
-  '/research/#demonstration', '/free/#pro', '/free/#sample', '/free/#included', '/free/#get-free', '/start/#terms',
+  '/free/#pro', '/free/#sample', '/free/#included', '/free/#get-free', '/start/#terms',
   '/pro/#waitlist',
-  '/examples/#vendor-renewal', '/examples/#capacity-hiring', '/examples/#capital-purchase',
-  '/examples/#project-continuation', '/examples/#pricing-change',
+  '/examples/#01-options', '/examples/#02-cost-case', '/examples/#03-vendor-plan', '/examples/#04-process-map',
+  '/examples/#05-governance', '/examples/#06-data-migration', '/examples/#07-board-paper', '/examples/#08-ai-delivery',
 ];
 /* Redirects that must land on a live page, with any fragment resolving there. */
-const REDIRECTS = { '/decision-frame': '/free', '/evidence': '/research', '/pricing': '/pro', '/product': '/free' };
+const REDIRECTS = { '/decision-frame': '/free', '/evidence': '/examples', '/research': '/examples', '/pricing': '/pro', '/product': '/free' };
 
 const cache = new Map();
 async function fetchFinal(pathname, hops = 0) {

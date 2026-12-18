@@ -112,13 +112,16 @@ export const offer = {
 export const faq = [
   { id: 'private', on: ['home', 'pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
   { id: 'prompt', on: ['home'], q: 'Can I just ask the AI to question me?', a: 'Yes. The PDF saves you working out what to ask. It sets the six questions and their order, has the AI mark what is known and what is guessed, and tells it to stop before recommending anything.' },
-  { id: 'tested-short', on: ['home'], q: 'Has it been tested?', a: 'Frame Free has not been tested in a study yet. An earlier version of the method was, and the full record is public.', link: { href: '/research/', label: 'Research' } },
-  { id: 'tested', on: ['free'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was. {study} It did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
-  { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are five complete examples.', link: { href: '/free/', label: 'See how it works' } },
+  /* Copy pack 3.1 and 3.2 (18 December 2026). Home carries the same answer, since the
+     research page it linked to is gone. */
+  { id: 'tested-short', on: ['home'], q: 'Has it been tested?', a: 'Not in a formal study. Eight worked examples, each run once through the current Frame Free guide by AI agents and reviewed against a frozen record, are published in full, including where the AI fell short.', link: { href: '/examples/', label: 'See the eight worked examples' } },
+  { id: 'tested', on: ['free'], q: 'Has it been tested?', a: 'Not in a formal study. Eight worked examples, each run once through the current Frame Free guide by AI agents and reviewed against a frozen record, are published in full, including where the AI fell short.', link: { href: '/examples/', label: 'See the eight worked examples' } },
+  { id: 'preview', on: ['home'], q: 'Can I see it before I give my email?', a: 'Yes. The six questions and a full sample summary are on this site, and so are eight complete examples.', link: { href: '/free/', label: 'See how it works' } },
   { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
   { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
   { id: 'cost', on: ['free'], q: 'What does it cost?', a: 'Frame Free costs nothing and asks for no payment details. Frame Pro, the paid version, is not on sale yet and has a waitlist.', link: { href: '/pro/', label: 'Read about Frame Pro' } },
-  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built, and none of its agents has been tested yet. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  /* Copy pack 4.4 (18 December 2026): the earlier study no longer sits beside Pro. */
+  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. When it is ready, it will be published with worked examples run and reviewed the same way as Frame Free’s.' },
   { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
   { id: 'pro-files', on: ['pro'], q: 'Will it make the Word, Excel and PowerPoint files?', a: 'Where your AI can create files, the agents are written to produce them. Where it cannot, you get the content ready to paste. Which one you get depends on your AI account and plan.' },
   { id: 'pro-price', on: ['pro'], q: 'What will it cost?', a: 'The price is not decided. It will be published before Frame Pro goes on sale. Requesting early access commits you to nothing.' },
@@ -128,8 +131,9 @@ export const faq = [
 export type FaqPage = 'home' | 'free' | 'pro';
 
 /**
- * Five recognisable decision situations. Each links to its worked example on /examples/,
- * by the anchor that page publishes; the ids double as the opaque analytics category.
+ * The five decision situations of the 9 October 2026 examples. Retired from the pages on
+ * 18 December 2026 with those examples (src/data/program-examples.ts replaces both), and
+ * kept because the retired records in src/data/examples.ts refer to them.
  */
 export const situations = [
   { id: 'vendor-renewal', title: 'Vendor renewal', issue: 'Is the software really the problem, and is the deadline real?' },

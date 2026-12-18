@@ -6,7 +6,7 @@ import path from 'node:path';
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 /* QA 2026-10-09: the new routes, the legal pages and the 404 added. The 404 is reached
    through a path that does not exist, so it is served with its real status. */
-const routes = ['/', '/free/', '/pro/', '/research/', '/benchmark/', '/about/', '/examples/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
+const routes = ['/', '/free/', '/pro/', '/benchmark/', '/about/', '/examples/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
 const expectedStatus = (route) => (route === '/qa-missing-page/' ? 404 : 200);
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
@@ -152,20 +152,6 @@ for (const viewport of viewports) {
       /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
       if (!/Coming soon/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }
-    if (route === '/research/') {
-      /* The Decision Brief demonstration moved here from /product/ on 10 November 2026. */
-      const tabs = page.getByRole('tab');
-      if (await tabs.count() !== 3) errors.push('Product demo tabs missing');
-      else {
-        await page.getByRole('tab', { name: /Decision Brief/i }).click();
-        if (!await page.getByRole('tabpanel', { name: /Decision Brief/i }).isVisible()) errors.push('Decision Brief panel did not activate');
-        if (!/demo=brief/.test(page.url())) errors.push('Product demo state not deep-linked');
-        await page.getByRole('tab', { name: /Decision Brief/i }).press('Home');
-        if (await page.locator('[data-demo-tab="brought"]').getAttribute('aria-selected') !== 'true') errors.push('Product demo keyboard navigation failed');
-      }
-      if (!/does not validate Frame Free/i.test(state.body)) errors.push('Research plan boundary missing');
-    }
-
     if (viewport.name === 'mobile') {
       // Use the stable control ID because the accessible name intentionally
       // changes between "Open menu" and "Close menu" as state changes.

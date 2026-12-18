@@ -6,7 +6,7 @@ module.exports = {
         'http://127.0.0.1:4321/free/',
         'http://127.0.0.1:4321/pro/',
         'http://127.0.0.1:4321/start/',
-        'http://127.0.0.1:4321/research/',
+        'http://127.0.0.1:4321/examples/',
       ],
       numberOfRuns: 1,
       settings: { chromeFlags: '--no-sandbox --headless=new' },

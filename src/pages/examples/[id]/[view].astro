@@ -1,0 +1,100 @@
+---
+/**
+ * The four record pages one click down from each example card (copy pack section 7):
+ * the AI's full summary (the final turn of the transcript), the full exchange, the frozen
+ * fact sheet and the review. Records render exactly as issued; programRecords.ts checks
+ * the fact sheet and transcript against their issued hashes before the page builds.
+ *
+ * The fact sheet includes the framing issue that was hidden from both agents. Its own
+ * heading marks it "for the record only" (Karim, 18 December 2026).
+ */
+import BaseLayoutV2 from '../../../layouts/BaseLayoutV2.astro';
+import { programExamples, recordViews, type ProgramExample, type RecordView } from '../../../data/program-examples';
+import { loadRecord, render } from '../../../lib/programRecords';
+import { withBase } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return programExamples.flatMap((example) => recordViews.map(({ view }) => ({ params: { id: example.id, view }, props: { example, view } })));
+}
+
+const { example, view } = Astro.props as { example: ProgramExample; view: RecordView };
+const record = loadRecord(example);
+const label = recordViews.find((v) => v.view === view)!.label;
+const title = `${example.job}: ${example.title.charAt(0).toLowerCase() + example.title.slice(1)}`;
+
+const intro: Record<RecordView, string> = {
+  summary: 'The last turn of the exchange, as the AI wrote it. Nothing has been edited.',
+  exchange: `All ${record.turns.length} turns, as recorded. The owner was played by a second AI from the fact sheet, with its framing issue left out.`,
+  'fact-sheet': 'Written before the run and frozen. The owner agent saw it without the framing issue at the end; the guide agent never saw it.',
+  review: 'A reviewer agent checked the run against the guide and the full fact sheet. Its findings are shown as written.',
+};
+
+let body = '';
+let turns: { n: number; role: string; html: string }[] = [];
+if (view === 'summary') body = await render(record.turns.at(-1)!.body);
+if (view === 'fact-sheet') body = await render(record.factSheet);
+if (view === 'review') body = await render(record.review);
+if (view === 'exchange') {
+  turns = await Promise.all(record.turns.map(async (t) => ({ n: t.n, role: t.role, html: await render(t.body.replace(/^#{1,6}\s+(.+)$/gm, '**$1**')) })));
+}
+---
+<BaseLayoutV2
+  title={`${label}: ${title} | Examples | GreenSquare AI`}
+  description={`${label} for a fictional program decision put through the Frame Free guide by AI agents: ${example.title.toLowerCase()}. Not a customer result.`}
+  current="examples"
+>
+  <section class="v-hero record-hero">
+    <div class="v-container">
+      <p class="record-back"><a href={withBase(`/examples/#${example.id}`)}>All eight examples</a></p>
+      <h1>{title}</h1>
+      <p class="record-role">{example.role}. Fictional example, not a customer result.</p>
+      <nav class="record-tabs" aria-label="This example's records">
+        <ul>
+          {recordViews.map((v) => (
+            <li><a href={withBase(`/examples/${example.id}/${v.view}/`)} aria-current={v.view === view ? 'page' : undefined}>{v.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="v-section record-body">
+    <div class="v-container">
+      <p class="record-intro">{intro[view]}</p>
+      {view === 'exchange' ? (
+        <ol class="record-turns" data-guide-terms>
+          {turns.map((t) => (
+            <li class={`record-turn record-turn--${t.role.toLowerCase()}`}>
+              <p class="record-who">Turn {t.n}. {t.role === 'Assistant' ? 'The AI with the guide' : 'The decision owner, played by an AI'}</p>
+              <div class="record-md" set:html={t.html} />
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div class={`record-md record-md--${view}`} data-guide-terms set:html={body} />
+      )}
+    </div>
+  </section>
+</BaseLayoutV2>
+
+<style>
+  .record-hero { padding-block: clamp(2rem, 4vw, 3.5rem) var(--v-5); border-bottom: 1px solid var(--v-line); }
+  .record-back { margin: 0 0 var(--v-4); font-size: var(--vs-small); }
+  .record-hero h1 { max-width: 24ch; }
+  .record-role { margin: var(--v-3) 0 0; color: var(--v-ink-soft); }
+  .record-tabs ul { list-style: none; margin: var(--v-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); font-size: var(--vs-small); }
+  .record-tabs a { font-weight: var(--vw-medium); text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .record-tabs a[aria-current='page'] { color: var(--v-ink); border-bottom-color: var(--v-green); }
+  .record-body { padding-top: var(--v-6); }
+  .record-intro { margin: 0 0 var(--v-6); color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 68ch; }
+  .record-md { max-width: 72ch; overflow-wrap: anywhere; }
+  .record-md :global(:where(p, ul, ol)) { margin: 0 0 var(--v-3); }
+  .record-md :global(:where(ul, ol)) { padding-left: 1.25rem; }
+  .record-md :global(li) { margin-bottom: var(--v-1); }
+  .record-md :global(h2) { font-family: var(--vf-body); font-weight: var(--vw-medium); font-size: var(--vs-h4); letter-spacing: 0; color: var(--v-ink); margin: var(--v-6) 0 var(--v-3); }
+  .record-turns { list-style: none; margin: 0; padding: 0; }
+  .record-turn { padding: var(--v-3) 0 var(--v-3) var(--v-4); border-left: 2px solid var(--v-line); margin-bottom: var(--v-3); }
+  .record-turn--assistant { border-left-color: var(--v-green); }
+  .record-turn .record-md { font-size: var(--vs-small); }
+  .record-who { margin: 0 0 var(--v-2); font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-ink-soft); }
+</style>

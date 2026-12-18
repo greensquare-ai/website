@@ -8,7 +8,9 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes('/frame-storyboard/') })],
   redirects: {
     '/decision-frame': '/free',
-    '/evidence': '/research',
+    '/evidence': '/examples',
+    /* The research page was cut on 18 December 2026; page 6 of the Frame Free PDF links to it. */
+    '/research': '/examples',
     '/pricing': '/pro',
     '/product': '/free',
   },

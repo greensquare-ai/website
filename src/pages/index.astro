@@ -11,6 +11,10 @@
  * 17 December 2026: simplified after Rogo. Short section headers, no topic line or meta row
  * in the hero, no step numerals, no method line over the plans, and the leaf kept only
  * where it marks an evidence class.
+ *
+ * 18 December 2026 (copy pack sections 2.1 to 2.7): the hero speaks to the leads who take
+ * papers to steering committees and boards, a new section lists the eight jobs, and the
+ * three cards and exhibit 1 come from the eight program examples (runs 04, 07 and 08).
  */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
@@ -18,8 +22,8 @@ import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
 import AgentSuite from '../components/AgentSuite.astro';
-import { homeExample as ex } from '../data/examples';
-import { offer, situations } from '../data/offer';
+import { offer } from '../data/offer';
+import { programExamples, programJobs, homeCards } from '../data/program-examples';
 import { workedExample } from '../data/worked-example';
 
 const { free, pro } = offer;
@@ -34,22 +38,14 @@ const glance = [
    explained by the exhibit itself. The lines are the guide's, with a capital added. */
 const evidenceMap = workedExample.parts.find((p) => p.guide === 'Evidence map')!.lines;
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-/* The fictional bakery's question before Frame, as the case brought it. */
-const beforeLines = [
-  ['Options', 'Buy now, or pay more later'],
-  ['Pressure', 'A deadline set by the seller'],
-  ['Missing', 'Who the extra volume is for'],
-];
-/* The three worked examples shown as cards; the other two are on /examples/. Each card
-   draws a summary page: a title and four marked rows. The bar widths only vary
-   the drawing; they encode nothing. */
-const cardArt: Record<string, number[]> = {
-  'vendor-renewal': [150, 118, 176, 132, 98],
-  'capital-purchase': [168, 96, 150, 170, 120],
-  'project-continuation': [136, 160, 108, 144, 150],
-};
-const cards = situations.filter((s) => s.id in cardArt);
-const marks = ['#133f26', '#3f6b4f', '#56635a', '#9a3a1c'];
+/* Exhibit 1 (18 December 2026): run 07, the board paper, replaces the bakery run of
+   9 October, which is no longer on /examples/. Every line is the card's on /examples/ or
+   its fact sheet's; the shortfall is shown beside it, so Home is never cleaner than the
+   record. The amount sits in a `data-fictional` span so the price guard can tell a
+   fictional record's figure from a price. */
+const ex = programExamples.find((e) => e.id === '07-board-paper')!;
+/* Copy pack 2.4 and 2.7: the eight jobs, and three cards (runs 04, 07 and 08, where the
+   next check bears on the record). */
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -60,8 +56,8 @@ const org = {
 };
 ---
 <BaseLayoutV2
-  title="Frame: have AI question your decision before the board does | GreenSquare AI"
-  description="Frame gives ChatGPT, Claude, Gemini or Copilot six questions that find the real decision and what to check first. Frame Free is a free six-page PDF."
+  title="Frame: have AI test your paper before the steering committee does | GreenSquare AI"
+  description="Frame gives the AI you already use six questions to ask before it answers, for the leads who take papers to steering committees and boards. Frame Free is a free six-page PDF."
   current="home"
 >
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
@@ -69,14 +65,14 @@ const org = {
   <section class="v-hero home-hero" id="get-free">
     <div class="v-container home-hero__grid">
       <div class="home-hero__copy">
-        <h1>Have AI question your decision before the board does</h1>
-        <p class="v-lead">Frame gives ChatGPT, Claude, Gemini or Microsoft Copilot six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
+        <h1>Have AI test your paper before the steering committee does</h1>
+        <p class="v-lead">Frame gives the AI you already use six questions to ask before it answers. It is built for the leads who take papers to steering committees and boards, and the working group leads who write them.</p>
         <div class="home-hero__form">
           <CaptureForm location="home_hero" eager />
         </div>
       </div>
       <figure class="v-exhibit" id="worked-example">
-        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The bakery’s real question was a customer who had put nothing in writing</p>
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The funding paper turned on how the board measures its condition</p>
         <div class="v-sheet" data-compare>
           <div class="v-sheet__bar" aria-hidden="true">Your chat, with Frame attached</div>
           <div class="v-sheet__body">
@@ -85,24 +81,22 @@ const org = {
               <button type="button" data-view="after" aria-pressed="true">After Frame</button>
             </div>
             <div data-pane="before" hidden>
-              <p class="v-sheet__kicker">{ex.setting}</p>
-              <p class="v-sheet__q">{ex.before.question}</p>
-              <p class="v-sheet__sub">{ex.before.detail}</p>
-              <dl class="d-meta">
-                {beforeLines.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-              </dl>
+              <p class="v-sheet__kicker">{ex.role}</p>
+              <p class="v-sheet__q">Release <span data-fictional>$18 million</span> of stage two funding?</p>
+              <p class="v-sheet__sub">The board meets in three weeks. Its condition: a 98% daily read rate before stage two is sought.</p>
             </div>
             <div data-pane="after">
               <p class="v-sheet__kicker">The question worth asking</p>
-              <p class="v-sheet__q">{ex.after.question}</p>
-              <p class="v-sheet__sub">{ex.after.detail}</p>
+              <p class="v-sheet__q">Can the pilot be shown to meet the board’s 98% read-rate condition when no period is stated?</p>
+              <p class="v-sheet__sub">It read 96.1% over eight weeks and 99.2% over the last two, after a network fix.</p>
               <dl class="d-meta">
-                {ex.after.lines.slice(0, 3).map(([label, text]) => <div><dt class={label === 'Check first' ? 'is-signal' : undefined}>{label}</dt><dd>{text}</dd></div>)}
+                <div><dt class="is-signal">Check first</dt><dd>{ex.checkFirst}</dd></div>
+                <div><dt>Where the AI fell short</dt><dd>It treated the measurement period as a fact to look up, when it is for the board and its audit and risk committee to settle.</dd></div>
               </dl>
             </div>
           </div>
         </div>
-        <figcaption class="v-exhibit__source">Source: Frame Free run on a fictional bakery, with AI playing the owner. Not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></figcaption>
+        <figcaption class="v-exhibit__source">Source: Frame Free run on a fictional water authority, with AI playing the sponsor. Not a customer result. <a href={withBase(`/examples/${ex.id}/exchange/`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></figcaption>
       </figure>
     </div>
   </section>
@@ -113,6 +107,20 @@ const org = {
       <p class="v-strip__note">GreenSquare AI never sees your chat</p>
     </div>
   </div>
+
+  <section class="v-section v-section--rule" id="where">
+    <div class="v-container">
+      <div class="home-head">
+        <h2>Eight jobs program leads do every month</h2>
+        <p>Frame does not build the model, the map or the paper. It checks that the one you build answers the right question.</p>
+      </div>
+      <ul class="home-jobs">
+        {programJobs.map((j) => (
+          <li><a href={withBase(`/examples/#${j.id}`)} data-ff-event="example_selected" data-ff-location={`home_job_${j.id}`}><strong>{j.label}:</strong> {j.text}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <section class="v-section home-glance-wrap" id="at-a-glance">
     <div class="v-container">
@@ -179,33 +187,21 @@ const org = {
     <div class="v-container">
       <div class="home-head">
         <h2>Three decisions, worked through</h2>
-        <p>Each one opens a full worked example on a fictional business. No email needed.</p>
+        <p>Each one opens a full worked example on a fictional program. No email needed.</p>
       </div>
-      <ul class="v-cards">
-        {cards.map((s) => (
+      <ul class="v-cards home-cards">
+        {homeCards.map((c) => (
           <li class="v-card">
-            <a href={withBase(`/examples/#${s.id}`)} data-ff-event="example_selected" data-ff-location={`home_${s.id}`}>
-              <span class="v-card__art">
-                <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect x="56" y="30" width="288" height="240" rx="6" fill="#ffffff" />
-                  <rect x="80" y="80" width={cardArt[s.id][0]} height="11" rx="2" fill="#0b2e1c" />
-                  <rect x="80" y="97" width={cardArt[s.id][0] * 0.6} height="11" rx="2" fill="#0b2e1c" />
-                  {marks.map((colour, i) => (
-                    <>
-                      <rect x="80" y={124 + i * 28} width="240" height="1" fill="#d5dcd7" />
-                      <rect x="80" y={133 + i * 28} width="4" height="10" fill={colour} />
-                      <rect x="94" y={135 + i * 28} width={cardArt[s.id][i + 1]} height="6" rx="1" fill={i === 3 ? '#f3c9b8' : '#cfe0d5'} />
-                    </>
-                  ))}
-                </svg>
-              </span>
-              <span class="v-card__type">{s.title}</span>
-              <span class="v-card__q">{s.issue}</span>
+            <a href={withBase(`/examples/#${c.id}`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`}>
+              <span class="v-card__type">{c.job}</span>
+              <span class="home-cards__role">{c.role}</span>
+              <span class="home-cards__row"><span class="home-cards__label">Asked</span>{c.askedAmount ? <>{c.askedAmount[0]}<span data-fictional>{c.askedAmount[1]}</span>{c.askedAmount[2]}</> : c.asked}</span>
+              <span class="home-cards__row"><span class="home-cards__label">Became</span><span class="v-card__q">{c.became}</span></span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="home-more"><a class="v-link" href={withBase('/examples/')}>See all five worked examples</a></p>
+      <p class="home-more"><a class="v-link" href={withBase('/examples/')}>See all eight worked examples</a></p>
     </div>
   </section>
 
@@ -297,6 +293,20 @@ const org = {
   }
 
   .home-glance-wrap { padding-bottom: 0; }
+
+  /* The eight jobs: unnumbered, between hairlines (no numerals, 17 December 2026). */
+  .home-jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+  .home-jobs li { border-top: 1px solid var(--v-line); }
+  .home-jobs a { display: block; padding: var(--v-3) 0; color: var(--v-ink-soft); text-decoration: none; font-size: var(--vs-small); }
+  .home-jobs a strong { color: var(--v-ink); font-weight: var(--vw-medium); }
+  .home-jobs a:hover strong, .home-jobs a:focus-visible strong { color: var(--v-green); text-decoration: underline; }
+  @media (max-width: 760px) { .home-jobs { grid-template-columns: 1fr; } }
+
+  .home-cards .v-card a { gap: 0; height: 100%; padding: var(--v-5); background: var(--v-panel); border: 1px solid var(--v-line); border-radius: var(--v-radius); }
+  .home-cards__role { display: block; margin-top: var(--v-2); font-size: var(--vs-meta); color: var(--v-ink-soft); }
+  .home-cards__row { display: block; margin-top: var(--v-4); font-size: var(--vs-small); color: var(--v-ink); }
+  .home-cards__row .v-card__q { display: block; font-size: 1.25rem; line-height: 1.3; }
+  .home-cards__label { display: block; font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-ink-soft); margin-bottom: 2px; }
 
   .home-head { max-width: 62ch; margin-bottom: var(--v-6); }
   .home-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }

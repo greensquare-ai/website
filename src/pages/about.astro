@@ -7,14 +7,11 @@
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import { withBase } from '../lib/paths';
 import { operator, practice } from '../data/operator';
-import { deviations, grid } from '../lib/benchmark';
-
-const g = grid();
-const nDev = deviations().length;
+/* Copy pack 5.2 and 5.3 (18 December 2026): the research item is gone with the research
+   page, and the examples item describes the eight program decisions. */
 const check = [
   { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/free/'), link: 'Frame Free' },
-  { what: 'The examples', text: 'Five fictional decisions put through the guide, with every exchange and where the AI fell short.', href: withBase('/examples/'), link: 'Examples' },
-  { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with all ${nDev} recorded problems. It did not make the AI a better judge than the same AI given all the facts. It does not test Frame Free.`, href: withBase('/research/'), link: 'What has been tested' },
+  { what: 'The examples', text: 'Eight program decisions on fictional inputs, each with the full exchange, the frozen fact sheet and the review findings, including where the AI fell short.', href: withBase('/examples/'), link: 'Examples' },
 ];
 ---
 <BaseLayoutV2
@@ -47,7 +44,7 @@ const check = [
         <h2>Who is behind it</h2>
       </div>
       <div class="about-purpose">
-        <p>Frame is written by the founder of GreenSquare AI, whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. The method draws on how those decisions are questioned in practice.</p>
+        <p>Frame is written by the founder of GreenSquare AI, whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. That includes programs run across several organisations: options and decision papers, cost cases, program plans, process and governance design, data migration and board papers. The method draws on how those decisions are questioned in practice.</p>
       </div>
     </div>
   </section>

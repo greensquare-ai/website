@@ -25,7 +25,8 @@ const groupNames: Record<string, string> = { decide: 'Decide', research: 'Resear
 /* House style spells out one to nine. */
 const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 /* Plain-words reading of the brief quoted in src/data/brief-excerpt.ts. It restates the
-   excerpt and adds nothing to it; the original wording is one click away. */
+   excerpt and adds nothing to it. The link to the original wording went with the research
+   page (copy pack 4.3, 18 December 2026). */
 const brief = [
   ['Recommendation', 'Do not ask the committee to call the switch ready this week. Ask it to set a formal go or no-go check for 15 January.'],
   ['How sure it is', 'Medium on what to ask for this week. Low on which switch date is right, February or June.'],
@@ -53,8 +54,8 @@ const standards = [
     <div class="v-container pro-hero__grid">
       <div>
         <p class="v-kicker">Frame Pro, coming soon</p>
-        <h1>From the question to a paper you can table</h1>
-        <p class="v-lead">{pro.oneLine}</p>
+        <h1>From the question to the decision paper</h1>
+        <p class="v-lead">Frame Free stops once the question is clear. Frame Pro is planned to take the same decision on: name the real options, compare them on stated criteria, recommend one and write it up as a decision paper a steering committee or board can act on.</p>
         <dl class="d-meta pro-facts">
           <div><dt>Availability</dt><dd><strong>{pro.availability}</strong>. {pro.status}, with the first {words[firstWave.length] ?? firstWave.length} agents being built now.</dd></div>
           <div><dt>Format</dt><dd>{pro.format}</dd></div>
@@ -131,7 +132,7 @@ const standards = [
             </dl>
           </div>
         </div>
-        <figcaption class="v-exhibit__source">A fictional company with 42 branches, deciding whether to switch warehouse systems in one weekend. An earlier version of the method wrote this, before Frame existed. It is not Frame Pro output, and Frame Pro may look different. <a href={withBase('/research/?demo=brief#demonstration')}>Read the original wording</a></figcaption>
+        <figcaption class="v-exhibit__source">Illustration from an earlier version of the method. Fictional. Frame Pro output may look different.</figcaption>
       </figure>
     </div>
   </section>

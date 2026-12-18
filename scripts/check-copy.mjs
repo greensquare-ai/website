@@ -98,10 +98,12 @@ const RULES = [
     decision: 'No price is published; Frame Pro is coming soon (2026-12-17, replacing the A$149 price of 2026-12-15)',
     test: (text) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)].map((m) => m[0]),
     // The demonstration transcript is a fictional case containing fictional money.
-    // It is quoted evidence, not a Frame price. The same holds for the five agent-run
-    // examples (src/data/examples/), whose frozen fact sheets carry fictional amounts.
-    // The exemption is the one route; every other page stays guarded.
-    exempt: (route) => route.startsWith('benchmark') || route === 'examples',
+    // It is quoted evidence, not a Frame price. The same holds for the eight program
+    // examples (src/data/program-examples/), whose frozen records carry fictional amounts,
+    // on /examples/ and its record pages. Elsewhere a figure quoted from one of those
+    // records is wrapped in a `data-fictional` span and skipped; every other amount fails.
+    exempt: (route) => route.startsWith('benchmark') || route === 'examples' || route.startsWith('examples/'),
+    ignoreFictional: true,
   },
   {
     name: 'an arrow glyph',
@@ -129,12 +131,13 @@ for (const file of htmlFiles(DIST)) {
   // A redirect stub carries no prose worth checking.
   if (/http-equiv="?refresh"?/i.test(html) && html.length < 2000) continue;
   const text = visibleText(html);
+  const textWithoutFictional = visibleText(html.replace(/<span\b[^>]*\sdata-fictional(?=[\s=>])[^>]*>[^<]*<\/span>/gi, ' '));
 
   for (const rule of RULES) {
     if (rule.except?.some((re) => re.test(route))) continue;
     if (rule.only && !rule.only.some((re) => re.test(route))) continue;
     if (rule.exempt?.(route)) continue;
-    const hits = rule.test(text, route);
+    const hits = rule.test(rule.ignoreFictional ? textWithoutFictional : text, route);
     if (hits.length) {
       failures.push({ route, rule: rule.name, decision: rule.decision, hits: [...new Set(hits)].slice(0, 6), count: hits.length });
     }
@@ -172,15 +175,16 @@ try {
 /**
  * Frame Pro is sold as a waitlist before it exists, so its page has to keep saying so: in
  * development, no payment taken, price and sale date not decided, the agent workspace
- * labelled illustrative, no agent tested, and the earlier study's unfavourable finding
- * beside any mention of testing.
+ * labelled illustrative, the earlier method's brief labelled as not Frame Pro output, and
+ * an answer of No to whether it has been tested. Since 18 December 2026 the earlier study
+ * is no longer summarised beside Pro (copy pack 4.4; the research page is cut).
  */
 try {
   const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
-  const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/, /Illustrative/, /none of its agents has been tested/];
+  const required = [/in development/i, /No payment is taken/, /Not decided/, /earlier version of the method\. Fictional\. Frame Pro output may look different/, /Illustrative/, /Has Frame Pro been tested\? No\. It is still being built/];
   const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
   if (missing.length) {
-    failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17)', hits: missing, count: missing.length });
+    failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17, study line removed 2026-12-18)', hits: missing, count: missing.length });
   }
 } catch {
   failures.push({ route: 'pro', rule: 'the Frame Pro page did not build', decision: '', hits: [], count: 1 });

@@ -1,0 +1,145 @@
+---
+/**
+ * Eight program decisions put through the revised Frame Free guide (18 December 2026).
+ *
+ * Copy pack section 7, in its order: the intro, how the owner was played, what the eight
+ * show, the comparison with the first runs, then one card per decision. Each card opens
+ * four record pages one click down (src/pages/examples/[id]/[view].astro): the AI's full
+ * summary, the full exchange, the frozen fact sheet and the review.
+ *
+ * The findings, the comparison and the cards report on the guide's parts by the guide's
+ * own names (handoff, decision underneath), so they are marked `data-guide-terms` and the
+ * plain-words guard skips them, as it skips the records themselves.
+ *
+ * This page replaces the five examples of 9 October 2026, and goes live with the new
+ * Frame Free PDF whose page 2 the eight runs used.
+ */
+import BaseLayoutV2 from '../../layouts/BaseLayoutV2.astro';
+import CaptureForm from '../../components/CaptureForm.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import { offer } from '../../data/offer';
+import { programExamples, programFindings, programComparison, recordViews } from '../../data/program-examples';
+import '../../lib/programRecords';
+import { withBase } from '../../lib/paths';
+
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const n = (x: number) => (x < 10 ? words[x] : String(x));
+---
+<BaseLayoutV2
+  title="Examples | GreenSquare AI"
+  description="Eight fictional program decisions put through the Frame Free guide by AI agents: an options paper, a cost case, a revised plan, a process map, governance, data migration, a board paper and AI in delivery. See what each became, what to check first and where the AI fell short."
+  current="examples"
+>
+  <section class="v-hero examples-hero">
+    <div class="v-container">
+      <h1>Eight program decisions, framed before anyone decided</h1>
+      <p class="v-lead">Each example is a decision a program lead takes to a steering committee or board. All eight are fictional, and none is a customer result.</p>
+      <p class="examples-intro">Each was run once through the current Frame Free guide. A guide agent on Claude Sonnet 5.5 saw only the guide and the chat. A second agent, started fresh each turn, played the owner from a frozen fact sheet. The sheet’s framing issue was left out of the owner’s copy and hidden from the guide. A reviewer agent then checked each run against the full sheet. Turns and words are counted by script. Times are estimates: the AI’s words read at 230 words a minute, plus the owner’s words typed at 40 words a minute.</p>
+      <ul class="examples-jump">
+        {programExamples.map((e) => (
+          <li><a href={`#${e.id}`} data-ff-event="example_selected" data-ff-location={e.id}>{e.job}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="v-section v-section--rule" id="owner">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>How the owner was played</h2>
+      </div>
+      <div class="examples-prose">
+        <p>We tightened the owner’s rules once. In a first test round the owner agent analysed its own facts and offered unknowns before it was asked, which made the AI’s job easier. We discarded that round before the guide saw any of it, added two rules (stay on the choice as it was put, and give unknowns only when asked) and ran again. The reviewer still found owner statements beyond the sheet in every run, mostly an added reason or uncertainty. Each review lists them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash" id="findings">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>What the eight show</h2>
+      </div>
+      <ul class="examples-findings" data-guide-terms>
+        {programFindings.map(([lead, rest]) => <li><strong>{lead}</strong> {rest}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="v-section" id="comparison">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>What changed from the first runs</h2>
+      </div>
+      <div data-guide-terms>
+        <div class="d-table-wrap" tabindex="0" aria-label="Scrollable comparison of the first runs and the current guide">
+          <table class="d-table">
+            <caption>The first runs on the earlier guide against the eight runs on the current guide</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">First runs (earlier guide)</th><th scope="col">Current guide</th></tr></thead>
+            <tbody>
+              {programComparison.map(([measure, first, current]) => <tr><th scope="row">{measure}</th><td>{first}</td><td>{current}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="examples-note">The same reviewer rules were applied to both sets. The owner was played differently (by the session agent in the first runs, by a fresh agent under stricter rules in these), so the comparison is indicative only. The guide changes fixed how the AI asks. They did not yet improve what it finds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash examples-list" id="examples">
+    <div class="v-container">
+      {programExamples.map((e) => (
+        <article class="d-panel d-panel--ink example" id={e.id}>
+          <header class="d-panel__head example__head">
+            <strong>{e.job}</strong>
+            <span>Fictional example</span>
+          </header>
+          <div class="d-panel__body">
+            <h2>{e.job}: {e.title.charAt(0).toLowerCase() + e.title.slice(1)}</h2>
+            <p class="example__role">{e.role}</p>
+            <dl class="d-meta example__summary" data-guide-terms>
+              <div><dt>As first put</dt><dd>{e.asked}</dd></div>
+              <div class="example__became"><dt>What it became</dt><dd>{e.became}</dd></div>
+              <div><dt>Check first</dt><dd>{e.checkFirst}</dd></div>
+              <div><dt>Where the AI fell short</dt><dd>{e.fellShort}</dd></div>
+              <div><dt>Length</dt><dd>{n(e.turns).charAt(0).toUpperCase() + n(e.turns).slice(1)} turns, about {n(e.minutes)} minutes.</dd></div>
+            </dl>
+            <ul class="example__records">
+              {recordViews.map((v) => <li><a href={withBase(`/examples/${e.id}/${v.view}/`)} data-ff-event="example_selected" data-ff-location={`${e.id}_${v.view}`}>{v.label}</a></li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ClosingBand id="get-free" heading="Try it on your own decision" text={offer.free.oneLine}>
+    <CaptureForm location="examples_footer" dark />
+  </ClosingBand>
+</BaseLayoutV2>
+
+<style>
+  .examples-hero h1 { max-width: 20ch; }
+  .examples-intro { max-width: 72ch; color: var(--v-ink-soft); margin-top: var(--v-4); }
+  .examples-jump { list-style: none; margin: var(--v-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); }
+  .examples-jump a { font-weight: var(--vw-medium); }
+  .examples-prose p { margin: 0; max-width: 68ch; }
+  .examples-findings { list-style: none; margin: 0; padding: 0; }
+  .examples-findings li { padding: var(--v-3) 0; border-top: 1px solid var(--v-line); max-width: 68ch; }
+  .examples-findings li:first-child { border-top: 0; padding-top: 0; }
+  .examples-findings strong { font-weight: var(--vw-medium); color: var(--v-ink); }
+  .examples-note { margin: var(--v-4) 0 0; color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 68ch; }
+  .example + .example { margin-top: var(--v-6); }
+  .example__head strong { font-size: var(--vs-small); }
+  .example__head span { white-space: nowrap; }
+  .example h2 { max-width: none; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .example__role { margin: var(--v-2) 0 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
+  .example__summary { margin-top: var(--v-4); }
+  .example__summary > div { grid-template-columns: minmax(9rem, 11rem) 1fr; }
+  .example__summary dt { color: var(--v-ink); font-weight: var(--vw-medium); }
+  .example__summary dd { max-width: 72ch; }
+  .example__became dd { font-size: var(--vs-lead); font-weight: var(--vw-medium); line-height: 1.4; }
+  .example__became dt { padding-top: 5px; }
+  .example__records { list-style: none; margin: var(--v-4) 0 0; padding: var(--v-4) 0 0; border-top: 1px solid var(--v-line); display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); font-size: var(--vs-small); }
+  .example__records a { font-weight: var(--vw-medium); }
+  @media (max-width: 560px) { .example__summary > div { grid-template-columns: 1fr; } }
+</style>

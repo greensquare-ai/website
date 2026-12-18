@@ -6,7 +6,7 @@ This repository contains the production GreenSquare AI website and intentionally
 
 - Keep changes limited to the public website, acquisition flow, legal pages and published benchmark.
 - Do not add internal strategy, roadmaps, pricing experiments, price reasoning, judgement-system source or private design guidance.
-- Treat `evidence/preregistration/` and `src/data/demonstrations/` as evidence records. Do not rewrite frozen material to match later product language.
+- Treat `evidence/preregistration/`, `src/data/demonstrations/` and `src/data/program-examples/` as evidence records. Do not rewrite frozen material to match later product language. The program examples' fact sheets and transcripts are checked against `src/data/program-examples/hashes.txt` at build time.
 - Internal reasoning and product artefacts belong in the private `greensquare-ops` repository.
 
 ## Production rules

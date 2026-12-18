@@ -2,8 +2,10 @@
   "redirects": [
     { "source": "/decision-frame", "destination": "/free/", "permanent": true },
     { "source": "/decision-frame/", "destination": "/free/", "permanent": true },
-    { "source": "/evidence", "destination": "/research/", "permanent": true },
-    { "source": "/evidence/", "destination": "/research/", "permanent": true },
+    { "source": "/evidence", "destination": "/examples/", "permanent": true },
+    { "source": "/evidence/", "destination": "/examples/", "permanent": true },
+    { "source": "/research", "destination": "/examples/", "permanent": true },
+    { "source": "/research/", "destination": "/examples/", "permanent": true },
     { "source": "/pricing", "destination": "/pro/", "permanent": true },
     { "source": "/pricing/", "destination": "/pro/", "permanent": true },
     { "source": "/product", "destination": "/free/", "permanent": true },
