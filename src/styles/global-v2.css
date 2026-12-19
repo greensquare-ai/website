@@ -479,7 +479,10 @@ html:not(.js) .capture-island { display: none; }
 .v-strip .v-container { display: flex; flex-wrap: wrap; gap: var(--v-3) var(--v-8); align-items: center; justify-content: space-between; }
 .v-strip__works { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-6); align-items: center; font-size: var(--vs-small); color: var(--v-ink-soft); }
 .v-strip__works strong { color: var(--v-ink); font-weight: var(--vw-medium); }
-.v-strip__note { font-size: var(--vs-small); font-weight: var(--vw-medium); color: var(--v-green); margin: 0; }
+.v-strip__note { font-size: var(--vs-small); font-weight: var(--vw-medium); color: var(--v-green); }
+/* `.v2 p` gives every paragraph a bottom margin, which pushed the strip's text 8px above
+   centre (Karim, 19 December 2026). */
+.v2 .v-strip p { margin: 0; }
 
 /* Announcement bar above the navigation, after Rogo (17 December 2026). Forest, one line,
    the whole bar is the link. Not shown on /pro/. */

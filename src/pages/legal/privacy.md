@@ -11,7 +11,7 @@ We are based in Australia and handle personal information under the Australian P
 
 ## Where your information goes when you use Frame
 
-Frame Free is a PDF field guide you attach to a chat in a model provider's product (for example ChatGPT, Claude or Gemini). GreenSquare AI is not in that session. In plain terms:
+Frame Free is a PDF field guide you attach to a chat in a model provider's product (for example Microsoft Copilot, ChatGPT or Claude). GreenSquare AI is not in that session. In plain terms:
 
 | What | Where it goes |
 |---|---|

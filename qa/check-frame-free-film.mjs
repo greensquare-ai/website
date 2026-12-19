@@ -126,6 +126,23 @@ const shifts = (page) => page.evaluate(() => (window.__filmShifts || []).reduce(
 const scrollToFilm = (page) => page.locator('[data-film-frame]').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 const scrollTop = (page) => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 const scrollAway = (page) => page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+/* Web fonts settle before shifts are watched. `document.fonts.ready` straight after
+   `domcontentloaded` can resolve before the font stylesheet has declared its faces, so a
+   face that lands later re-wraps the hero inside the watch: a font swap, not the film
+   (19 December 2026; CI showed the /free/ heading gaining a line, 53px at 390 and 64px
+   at 1440, with the nav button and announcement moving sideways as Inter landed). So after
+   `load` every declared face is loaded outright, not only those already requested, and
+   two frames pass, before the watch starts. No face is left to swap in later. */
+const fontsSettled = async (page) => {
+  await page.waitForLoadState('load');
+  await page.evaluate(async () => {
+    document.body.getBoundingClientRect();
+    await document.fonts.ready;
+    await Promise.all([...document.fonts].map((f) => (f.status === 'unloaded' ? f.load() : f.loaded).catch(() => {})));
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+};
 /* Two animation frames, so observers have delivered after a scroll. */
 const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 const videoPaused = (page) => page.locator('[data-film-video]').evaluate((v) => v.paused);
@@ -257,7 +274,7 @@ for (const viewport of viewports) {
     const before = await frameBox(page);
     const d = await declared(page);
     const expected = d.isMobile ? d.mobile : d.desktop;
-    await page.evaluate(() => document.fonts.ready);
+    await fontsSettled(page);
     await watchShifts(page);
     await scrollToFilm(page);
     await page.waitForFunction(() => { const i = document.querySelector('[data-film-frame] img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => errors.push('Poster did not load'));
@@ -495,7 +512,7 @@ for (const viewport of viewports) {
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
     await page.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
-    await page.evaluate(() => document.fonts.ready);
+    await fontsSettled(page);
     await watchShifts(page);
     /* The film's lower edge and the summary are both in view before insertion. */
     await page.locator('[data-film-text] > summary').evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
