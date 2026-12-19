@@ -6,7 +6,7 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Decided.** Type follows Rogo's system level by level. Rogo sets h1 and h2 in ABC Arizona Mix (a low-contrast display serif) and titles, reading text, navigation and buttons in ABC Diatype. Both are commercial Dinamo fonts, licensed to Rogo for its own domain and not transferable, so the site uses the closest open-licence matches: Literata for the serif (held at optical size 12, as Arizona Mix is low-contrast) and Inter for the grotesk (Rogo's own fallback for Diatype). Sizes, weights, line heights and tracking copy Rogo's scale and its 746px and 1024px steps: hero 72/56/48px at weight 380 to 400, h1 64/56/48, h2 56/48/40, card and list titles in the grotesk at weight 480, lead 20/18px, reading text 18px, navigation and labels 14px at 500, buttons 16px at 500. Nothing is set at 600 except emphasis inside running text. Literata is narrower than Arizona Mix, so serif tracking is Rogo's value plus 0.015em, with 0.04em extra word space. Reading text keeps 1.6 leading, as Rogo uses for long-form; Rogo's 1.3 is kept for the lead. The wordmark is an outlined SVG and does not change.
 
-**Why.** Karim, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are.
+**Why.** Karim, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are. Karim then chose the open-licence matches over buying Dinamo licences for Rogo's exact fonts, which would also make the site read as Rogo's.
 
 **What this changes in earlier entries.** The 10 November one-sans rule and the 15 December Source Serif 4 headings: IBM Plex Sans and Source Serif 4 are no longer loaded.
 
