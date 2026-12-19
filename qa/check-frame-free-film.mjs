@@ -129,14 +129,18 @@ const scrollAway = (page) => page.evaluate(() => scrollTo({ top: document.docume
 /* Web fonts settle before shifts are watched. `document.fonts.ready` straight after
    `domcontentloaded` can resolve before the font stylesheet has declared its faces, so a
    face that lands later re-wraps the hero inside the watch: a font swap, not the film
-   (19 December 2026; CI showed the /free/ heading gaining a line, 53px at 390). After
-   `load`, a forced layout makes every face the page uses start loading, so `fonts.ready`
-   then waits for all of them. */
+   (19 December 2026; CI showed the /free/ heading gaining a line, 53px at 390 and 64px
+   at 1440, with the nav button and announcement moving sideways as Inter landed). So after
+   `load` every declared face is loaded outright, not only those already requested, and
+   two frames pass, before the watch starts. No face is left to swap in later. */
 const fontsSettled = async (page) => {
   await page.waitForLoadState('load');
   await page.evaluate(async () => {
     document.body.getBoundingClientRect();
     await document.fonts.ready;
+    await Promise.all([...document.fonts].map((f) => (f.status === 'unloaded' ? f.load() : f.loaded).catch(() => {})));
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
 };
 /* Two animation frames, so observers have delivered after a scroll. */
