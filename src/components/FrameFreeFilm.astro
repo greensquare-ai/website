@@ -160,7 +160,7 @@ const vars = [
     padding: 0;
     border: 0;
     background: none;
-    font: 600 var(--vs-meta)/1.2 var(--vf-body);
+    font: 500 var(--vs-meta)/1.2 var(--vf-body);
     color: var(--v-ink);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -216,7 +216,7 @@ const vars = [
   .film__text-title { margin: var(--v-1) 0 0; color: var(--v-ink); }
   .film__text-situation { margin: var(--v-2) 0 var(--v-4); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .film__prompt { margin: 0; font-size: var(--vs-small); color: var(--v-ink); }
-  .film__lead { font-weight: 600; }
+  .film__lead { font-weight: var(--vw-medium); }
 
   .film__chapter + .film__chapter { margin-top: var(--v-6); }
   .film__caption { margin: var(--v-2) 0 var(--v-3); font-size: var(--vs-small); color: var(--v-ink-soft); }
@@ -226,20 +226,20 @@ const vars = [
 
   .film__handoff { margin-top: var(--v-3); border-top: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); }
   .film__handoff > div { grid-template-columns: minmax(9rem, 11rem) 1fr; row-gap: var(--v-1); }
-  .film__handoff dt { color: var(--v-ink); font-weight: 600; }
+  .film__handoff dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .film__index { font-variant-numeric: tabular-nums; color: var(--v-ink-soft); font-weight: 500; }
   .film__handoff dd { grid-column: 2; }
 
   /* Evidence classes are words, set in the evidence-class colours. No square or circle
      mark: the shared .d-tag carries one, so it is not reused here. */
-  .film__word { font-weight: 600; }
+  .film__word { font-weight: var(--vw-medium); }
   .film__word--given { color: var(--v-given); }
   .film__word--derived { color: var(--v-derived); }
   .film__word--inferred { color: var(--v-inferred); }
   .film__word--unknown { color: var(--v-unknown); }
 
   .film__stop { margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink); }
-  .film__close { margin: var(--v-2) 0 0; font-size: var(--vs-small); font-weight: 600; color: var(--v-ink); }
+  .film__close { margin: var(--v-2) 0 0; font-size: var(--vs-small); font-weight: var(--vw-medium); color: var(--v-ink); }
 
   @media (max-width: 800px) {
     .film__handoff > div { grid-template-columns: 1fr; }

@@ -13,6 +13,9 @@
  *
  * 15 December 2026. Frame Pro has an approved price and an open waitlist. Its contents
  * and ship date are not decided, so `pro` says so and describes neither.
+ *
+ * 17 December 2026. The price is no longer published: Frame Pro is coming soon, with an
+ * early access list (the same Kit waitlist).
  */
 export const offer = {
   free: {
@@ -27,7 +30,7 @@ export const offer = {
       setup: 'Under five minutes to set up.',
     },
     /** Shown beside every form, before submission. */
-    emailExchange: 'The PDF downloads straight away. Frame emails, including Frame Pro news, start only if you confirm your address. Unsubscribe at any time.',
+    emailExchange: 'Downloads straight away. Emails, including Frame Pro news, start only once you confirm. Unsubscribe any time.',
     /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
     ready: {
       heading: 'Your PDF is ready.',
@@ -53,8 +56,8 @@ export const offer = {
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
       { title: 'Get the PDF', text: 'Enter your email. The PDF downloads on the page straight away.' },
-      { title: 'Attach it to a new chat', text: 'Open ChatGPT, Claude, Gemini or Microsoft Copilot and attach the PDF. Use an account your company lets you use for this decision.' },
-      { title: 'Describe one decision', text: 'The AI asks you six questions, one at a time, then writes a short summary of what it found.' },
+      { title: 'Attach it to a new chat', text: 'Use ChatGPT, Claude, Gemini or Copilot, on an account your company allows.' },
+      { title: 'Describe one decision', text: 'The AI asks six questions, one at a time, then writes a one-page summary.' },
     ],
     /** The guide's four evidence labels (page 4). The meanings are the site's plain reading. */
     evidenceLabels: [
@@ -78,18 +81,21 @@ export const offer = {
   pro: {
     name: 'Frame Pro',
     status: 'In development',
-    /** Approved 15 December 2026. The only price scripts/check-copy.mjs lets a page show. */
-    price: 'A$149',
-    terms: 'one payment',
-    /** What Pro is for. Its contents are not decided, so this is as far as any page goes. */
-    oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is planned to carry on from there: compare the options, recommend one and write it up as a Decision Brief.',
-    format: 'A pack of files you use in your own AI account, like Frame Free',
-    undecided: 'Exactly what is in the pack, and when it goes on sale.',
+    /** 17 December 2026: the price comes off every page (Karim). Frame Pro reads as
+        coming soon, and scripts/check-copy.mjs now lets no page show a price. */
+    availability: 'Coming soon',
+    cta: 'Request early access',
+    /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
+        pack. Every agent but Clarify is planned and none is tested, so the lines say what
+        Frame Pro is being built to do. */
+    oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is being built to carry on from there: weigh the options, recommend one, write the board paper, then review the story, check the numbers and QA it before it goes out.',
+    format: 'One pack of agents you attach to your own AI account, like Frame Free',
+    undecided: 'The price, and when it goes on sale.',
     /** Kit form 10334546, 'Frame Pro waitlist', separate from the Frame Free list. */
     waitlist: {
       joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
       /** Shown beside the form, before submission. */
-      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm your address from the email we send. Unsubscribe at any time.',
+      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm. Unsubscribe any time.',
       /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
       ready: {
         heading: 'One step left: confirm your address.',
@@ -112,8 +118,10 @@ export const faq = [
   { id: 'questionnaire', on: ['free'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It asks the six questions in order, one at a time, and adapts each one to what you have already said.' },
   { id: 'drift', on: ['free'], q: 'What if the AI ignores the guide?', a: 'It can happen. The PDF instructs the AI; it cannot force it. The start guide has replies you can paste to bring the chat back.', link: { href: '/start/#troubleshooting', label: 'See the replies' } },
   { id: 'cost', on: ['free'], q: 'What does it cost?', a: 'Frame Free costs nothing and asks for no payment details. Frame Pro, the paid version, is not on sale yet and has a waitlist.', link: { href: '/pro/', label: 'Read about Frame Pro' } },
-  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
+  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built, and none of its agents has been tested yet. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
+  { id: 'pro-files', on: ['pro'], q: 'Will it make the Word, Excel and PowerPoint files?', a: 'Where your AI can create files, the agents are written to produce them. Where it cannot, you get the content ready to paste. Which one you get depends on your AI account and plan.' },
+  { id: 'pro-price', on: ['pro'], q: 'What will it cost?', a: 'The price is not decided. It will be published before Frame Pro goes on sale. Requesting early access commits you to nothing.' },
   { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame Free. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/free/', label: 'See how Frame Free works' } },
 ] as const;
 

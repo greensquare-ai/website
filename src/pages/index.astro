@@ -3,35 +3,53 @@
  * Home: the 10-second page. The product is shown working in the first screen (exhibit 1),
  * an "at a glance" panel carries the whole offer for a reader who stops there, and the
  * research record is one link away rather than in the sales path (15 December 2026).
+ *
+ * 16 December 2026: headings state the finding (action titles), exhibit titles state
+ * what the exhibit shows, markers take the leaf from the mark, and exhibit 2 shows the
+ * guide's own evidence map so the four marks explain themselves.
+ *
+ * 17 December 2026: simplified after Rogo. Short section headers, no topic line or meta row
+ * in the hero, no step numerals, no method line over the plans, and the leaf kept only
+ * where it marks an evidence class.
  */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
+import AgentSuite from '../components/AgentSuite.astro';
 import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
+import { workedExample } from '../data/worked-example';
 
 const { free, pro } = offer;
+/* The governing thought's three supports, one each for how, what and where it stops
+   (16 December 2026). */
 const glance = [
-  'Six questions, in a set order, one at a time',
-  'Every point marked as known, worked out, inferred or unknown',
-  'A one-page summary that names the one thing to check first',
-  'It stops before recommending. The decision stays yours.',
+  ['How it works', 'Six questions, in a set order, one at a time'],
+  ['What you get', 'A one-page summary that marks every point as known, worked out, inferred or unknown, and names the one thing to check first'],
+  ['Where it stops', 'Before any recommendation. The decision stays yours.'],
 ];
+/* Exhibit 2 shows the guide's own evidence map (page 5), so the four marks above it are
+   explained by the exhibit itself. The lines are the guide's, with a capital added. */
+const evidenceMap = workedExample.parts.find((p) => p.guide === 'Evidence map')!.lines;
+const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /* The fictional bakery's question before Frame, as the case brought it. */
 const beforeLines = [
   ['Options', 'Buy now, or pay more later'],
   ['Pressure', 'A deadline set by the seller'],
   ['Missing', 'Who the extra volume is for'],
 ];
-/* The three worked examples shown as cards; the other two are on /examples/. */
-const cardArt: Record<string, { title: string; path: string }> = {
-  'vendor-renewal': { title: 'The software was the surface', path: 'M0 160 C 80 120 140 170 220 110 S 340 60 400 90' },
-  'capital-purchase': { title: 'Capacity for a customer who signed nothing', path: 'M0 150 L 90 140 L 160 100 L 250 115 L 400 40' },
-  'project-continuation': { title: 'Money spent, dressed as momentum', path: 'M0 60 C 120 60 160 150 260 150 S 360 120 400 140' },
+/* The three worked examples shown as cards; the other two are on /examples/. Each card
+   draws a summary page: a title and four marked rows. The bar widths only vary
+   the drawing; they encode nothing. */
+const cardArt: Record<string, number[]> = {
+  'vendor-renewal': [150, 118, 176, 132, 98],
+  'capital-purchase': [168, 96, 150, 170, 120],
+  'project-continuation': [136, 160, 108, 144, 150],
 };
 const cards = situations.filter((s) => s.id in cardArt);
+const marks = ['#133f26', '#3f6b4f', '#56635a', '#9a3a1c'];
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -51,18 +69,16 @@ const org = {
   <section class="v-hero home-hero" id="get-free">
     <div class="v-container home-hero__grid">
       <div class="home-hero__copy">
-        <span class="v-pill">For managers who take decisions to a board</span>
         <h1>Have AI question your decision before the board does</h1>
-        <p class="v-metarow"><strong>Frame Free</strong><span>Six-page field guide</span><span>About 15 minutes, one decision</span></p>
         <p class="v-lead">Frame gives ChatGPT, Claude, Gemini or Microsoft Copilot six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
         <div class="home-hero__form">
           <CaptureForm location="home_hero" eager />
         </div>
       </div>
       <figure class="v-exhibit" id="worked-example">
-        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The same decision, before and after Frame</p>
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The bakery’s real question was a customer who had put nothing in writing</p>
         <div class="v-sheet" data-compare>
-          <div class="v-sheet__bar" aria-hidden="true"><i></i><i></i><i></i><span>Your AI chat, with Frame attached</span></div>
+          <div class="v-sheet__bar" aria-hidden="true">Your chat, with Frame attached</div>
           <div class="v-sheet__body">
             <div class="v-toggle" role="group" aria-label="Show the question">
               <button type="button" data-view="before" aria-pressed="false">Your question</button>
@@ -86,40 +102,48 @@ const org = {
             </div>
           </div>
         </div>
-        <figcaption class="v-exhibit__source">Source: Frame Free run on a fictional bakery by two AI agents, not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></figcaption>
+        <figcaption class="v-exhibit__source">Source: Frame Free run on a fictional bakery, with AI playing the owner. Not a customer result. <a href={withBase(`/examples/#${ex.id}`)} data-ff-event="example_selected" data-ff-location={`home_${ex.id}`}>Read the full exchange</a></figcaption>
       </figure>
     </div>
   </section>
 
   <div class="v-strip">
     <div class="v-container">
-      <p class="v-strip__works"><strong>Works in the AI you already use</strong><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft Copilot</span></p>
-      <span class="v-strip__chip">GreenSquare AI never sees your chat</span>
+      <p class="v-strip__works"><strong>Works in</strong><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft Copilot</span></p>
+      <p class="v-strip__note">GreenSquare AI never sees your chat</p>
     </div>
   </div>
 
   <section class="v-section home-glance-wrap" id="at-a-glance">
     <div class="v-container">
       <div class="v-glance">
-        <div>
-          <p class="v-glance__kicker">At a glance</p>
-          <h2 class="v-glance__line">Frame makes the AI you already use do what a good board does: question the decision before weighing the options</h2>
-        </div>
-        <ul>{glance.map((line) => <li>{line}</li>)}</ul>
+        <h2 class="v-glance__line">Question the decision before anyone weighs the options</h2>
+        <ul>{glance.map(([label, line]) => <li><strong>{label}</strong>{line}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="v-section" id="setup">
+  <AgentSuite />
+
+  <section class="v-section v-section--rule" id="setup">
     <div class="v-container">
       <div class="home-head">
-        <h2>Fifteen minutes, one decision</h2>
-        <p>Under five minutes to set up, and about ten for the decision. Frame Free does not rank options or tell you what to do.</p>
+        <h2>Set up in five minutes</h2>
+        <p>The questions then take about ten minutes for one decision.</p>
         <a class="v-link" href={withBase('/free/')}>See how it works</a>
       </div>
       <ol class="home-steps">
         {free.setup.map((step, i) => (
-          <li><span class="home-steps__n">{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+          <li>
+            <div class="home-steps__top">
+              <svg class="home-steps__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                {i === 0 && <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 15h6M9 18h4" /></>}
+                {i === 1 && <path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" />}
+                {i === 2 && <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>}
+              </svg>
+            </div>
+            <h3>{step.title}</h3><p>{step.text}</p>
+          </li>
         ))}
       </ol>
     </div>
@@ -128,27 +152,25 @@ const org = {
   <section class="v-section v-green" id="summary">
     <div class="v-container home-summary">
       <div>
-        <h2>What you take into the meeting</h2>
-        <p class="v-lead">One page that separates what you know from what you are hoping. Every point is marked, so you can see what is fact and what is guesswork.</p>
-        <ul class="home-legend" aria-label="The four marks">
-          <li>Given</li><li>Derived</li><li>Inferred</li><li class="is-signal">Unknown</li>
-        </ul>
+        <h2>What is known, and what is guessed</h2>
+        <p class="v-lead">Every point carries one of four marks, so you and the board can see what has been checked and what has not.</p>
+        <dl class="home-legend">
+          {free.evidenceLabels.map((l) => <div class={`is-${l.tag}`}><dt><span class="v-leaf" />{l.label}</dt><dd>{l.meaning}</dd></div>)}
+        </dl>
       </div>
       <figure class="v-exhibit">
-        <p class="v-exhibit__label"><strong>Exhibit 2</strong>The real question was the shift rules, not the software</p>
+        <p class="v-exhibit__label"><strong>Exhibit 2</strong>The rostering renewal turned on the shift rules</p>
         <div class="v-sheet">
           <div class="v-sheet__body">
             <p class="v-sheet__kicker">Frame Free summary: a rostering platform renewal</p>
             <p class="v-sheet__q">What should the shift rules be?</p>
-            <dl class="d-meta">
-              <div><dt>Brought as</dt><dd>Choose vendor A or vendor B by the end of the month</dd></div>
-              <div><dt>Missing option</dt><dd>Extend month to month, fix the roster rules, then choose</dd></div>
-              <div><dt>Rests on</dt><dd>‘The pain is the software.’ If it is the rules, no platform helps.</dd></div>
-              <div><dt class="is-signal">Unknown</dt><dd>Whether award compliance is already exposed</dd></div>
+            <p class="v-sheet__sub">Brought as: choose vendor A or vendor B by the end of the month.</p>
+            <dl class="d-meta home-marks">
+              {evidenceMap.map((line) => line.word && <div class={`is-${line.word.tone}`}><dt><span class="v-leaf" />{line.word.text}</dt><dd>{cap(line.text)}</dd></div>)}
             </dl>
           </div>
         </div>
-        <figcaption class="v-exhibit__source">Source: the worked example on page 5 of the Frame Free guide. A fictional business. <a href={withBase('/free/#sample')}>See the full summary</a></figcaption>
+        <figcaption class="v-exhibit__source">Source: the evidence map in the worked example on page 5 of the Frame Free guide. A fictional business. Note: the guide marks ‘about 15 hours a week’ as Derived, though it cannot be worked out from the facts given. <a href={withBase('/free/#sample')}>See the full summary</a></figcaption>
       </figure>
     </div>
   </section>
@@ -156,7 +178,7 @@ const org = {
   <section class="v-section v-section--wash" id="situations">
     <div class="v-container">
       <div class="home-head">
-        <h2>Built for decisions you have to defend</h2>
+        <h2>Three decisions, worked through</h2>
         <p>Each one opens a full worked example on a fictional business. No email needed.</p>
       </div>
       <ul class="v-cards">
@@ -164,15 +186,20 @@ const org = {
           <li class="v-card">
             <a href={withBase(`/examples/#${s.id}`)} data-ff-event="example_selected" data-ff-location={`home_${s.id}`}>
               <span class="v-card__art">
-                <svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
-                  <path d={cardArt[s.id].path} fill="none" stroke="#2b6a45" stroke-width="2" />
-                  <path d={`${cardArt[s.id].path} L400 250 L0 250Z`} fill="#0b2e1c" opacity="0.35" />
-                  <rect x="300" y="24" width="72" height="72" rx="10" fill="none" stroke="#d7ebc4" stroke-width="1.5" opacity="0.7" />
-                  <rect x="318" y="42" width="36" height="36" rx="6" fill="#d7ebc4" opacity="0.85" />
+                <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect x="56" y="30" width="288" height="240" rx="6" fill="#ffffff" />
+                  <rect x="80" y="80" width={cardArt[s.id][0]} height="11" rx="2" fill="#0b2e1c" />
+                  <rect x="80" y="97" width={cardArt[s.id][0] * 0.6} height="11" rx="2" fill="#0b2e1c" />
+                  {marks.map((colour, i) => (
+                    <>
+                      <rect x="80" y={124 + i * 28} width="240" height="1" fill="#d5dcd7" />
+                      <rect x="80" y={133 + i * 28} width="4" height="10" fill={colour} />
+                      <rect x="94" y={135 + i * 28} width={cardArt[s.id][i + 1]} height="6" rx="1" fill={i === 3 ? '#f3c9b8' : '#cfe0d5'} />
+                    </>
+                  ))}
                 </svg>
-                <span>{cardArt[s.id].title}</span>
               </span>
-              <span class="v-card__type">Worked example · {s.title}</span>
+              <span class="v-card__type">{s.title}</span>
               <span class="v-card__q">{s.issue}</span>
             </a>
           </li>
@@ -185,8 +212,7 @@ const org = {
   <section class="v-section" id="plans">
     <div class="v-container">
       <div class="home-head">
-        <h2>Start free. Frame Pro is on its way</h2>
-        <p>Frame Free questions the decision. Frame Pro is planned to take it through to a recommendation.</p>
+        <h2>Start free, with Pro coming soon</h2>
       </div>
       <div class="v-plans">
         <div class="v-plan">
@@ -201,15 +227,15 @@ const org = {
           <a class="v-btn v-btn--green" href="#get-free">Get Frame Free</a>
         </div>
         <div class="v-plan v-plan--pro">
-          <span class="v-plan__tag">{pro.status}, waitlist open</span>
+          <span class="v-plan__tag">{pro.availability}, early access open</span>
           <h3>Frame Pro</h3>
-          <p class="v-plan__price">{pro.price} <small>{pro.terms}</small></p>
+          <p class="v-plan__price">{pro.availability}</p>
           <ul>
             <li>Planned to compare the options and recommend one</li>
             <li>Planned to write it up as a Decision Brief</li>
             <li>Contents and sale date not decided yet</li>
           </ul>
-          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>Join the waitlist</a>
+          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>{pro.cta}</a>
         </div>
       </div>
     </div>
@@ -229,7 +255,7 @@ const org = {
     </div>
   </section>
 
-  <ClosingBand heading="Try it on the decision in front of you" text="Six pages, free, and it runs in the AI account you already have.">
+  <ClosingBand heading="Try it on the decision in front of you" text="It is free, and it runs in the AI account you already have.">
     <div class="v-actions">
       <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
       <a class="v-btn v-btn--ghost-on-green" href={withBase('/pro/')}>See Frame Pro</a>
@@ -254,10 +280,21 @@ const org = {
 <style>
   .home-hero { padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--v-line); }
   .home-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .home-hero__copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.04; }
+  .home-hero__copy h1 { max-width: 15ch; font-size: var(--vs-hero); font-weight: var(--vw-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .home-hero__copy .v-lead { max-width: 46ch; color: var(--v-ink); margin-top: var(--v-5); }
   .home-hero__form { max-width: 32rem; margin-top: var(--v-5); }
   @media (max-width: 860px) { .home-hero__grid { grid-template-columns: 1fr; gap: var(--v-8); } }
+  /* On a phone the exhibit comes up under the paragraph, so the product is in the first
+     screen; the meta row and the form follow it. The nav keeps its button in view. */
+  @media (max-width: 860px) {
+    .home-hero__grid { gap: 0; }
+    .home-hero__copy { display: contents; }
+    .home-hero__copy > h1 { order: 2; }
+    .home-hero__copy > .v-lead { order: 3; }
+    .home-hero #worked-example { order: 4; margin-top: var(--v-6); }
+    .home-hero__copy > .home-hero__form { order: 6; margin-top: var(--v-6); }
+    .home-hero #worked-example .v-sheet__sub { display: none; }
+  }
 
   .home-glance-wrap { padding-bottom: 0; }
 
@@ -265,17 +302,31 @@ const org = {
   .home-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
   .home-more { margin: var(--v-6) 0 0; }
 
-  .home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-4); }
-  .home-steps li { background: var(--v-off); border-radius: 14px; padding: var(--v-5); }
-  .home-steps__n { width: 34px; height: 34px; border-radius: 50%; background: var(--v-green); color: var(--v-cream); display: grid; place-items: center; font-weight: 600; font-size: var(--vs-meta); margin-bottom: var(--v-6); }
+  /* Three steps, each with a stroke icon and no numeral. No rule above them
+     (Karim, 16 and 17 December 2026). */
+  .home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6); }
+  .home-steps__top { display: flex; align-items: center; margin-bottom: var(--v-4); }
+  .home-steps__icon { width: 28px; height: 28px; color: var(--v-green); }
   .home-steps h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
   .home-steps p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
-  @media (max-width: 1000px) { .home-steps { grid-template-columns: 1fr; } .home-steps__n { margin-bottom: var(--v-3); } }
+  @media (max-width: 1000px) { .home-steps { grid-template-columns: 1fr; gap: var(--v-5); } .home-steps__top { margin-bottom: var(--v-3); } }
 
   .home-summary { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .home-legend { list-style: none; margin: var(--v-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
-  .home-legend li { font-size: var(--vs-meta); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--v-line-green); }
-  .home-legend li.is-signal { background: var(--v-error-on-green); color: var(--v-green-ink); border-color: var(--v-error-on-green); font-weight: 600; }
+  /* The four marks, each with its meaning, between hairlines. On forest the marks are
+     lime, and Unknown keeps the signal tint. */
+  .home-legend { margin: var(--v-6) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--v-5); }
+  .home-legend > div { padding: var(--v-3) 0; border-top: 1px solid var(--v-line-green); }
+  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-cream); }
+  .home-legend dt .v-leaf { color: var(--v-lime); }
+  .home-legend .is-unknown dt .v-leaf { color: var(--v-error-on-green); }
+  .home-legend dd { margin: 2px 0 0; font-size: var(--vs-meta); color: var(--v-cream-soft); }
+  .home-marks dt { display: flex; align-items: center; gap: 8px; }
+  .home-marks .is-given dt { color: var(--v-given); }
+  .home-marks .is-derived dt { color: var(--v-derived); }
+  .home-marks .is-inferred dt { color: var(--v-inferred); }
+  .home-marks .is-unknown dt { color: var(--v-signal); }
+  @media (max-width: 480px) { .home-legend { grid-template-columns: 1fr; } }
+
   @media (max-width: 860px) { .home-summary { grid-template-columns: 1fr; } }
 
   .home-who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 6vw, 6rem); align-items: baseline; }

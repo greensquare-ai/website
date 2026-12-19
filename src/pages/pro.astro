@@ -1,21 +1,29 @@
 ---
 /**
- * The Frame Pro waitlist. The price, the format and the purpose are settled; the contents
- * and the sale date are not, so this page says that and describes neither
- * (docs/decisions.md, 15 December 2026).
+ * Frame Pro, coming soon (17 December 2026). Karim made the agent suite the Frame Pro
+ * offer: one pack of agents that carries a decision from the question to a paper that is
+ * ready to send. The page shows the suite at work, lists it by group with the first wave
+ * marked, says how the pack is used, and keeps the earlier method's Decision Brief as the
+ * one exhibit of real output, labelled as not Frame Pro output.
  *
- * The Decision Brief shown here is a plain-words reading of the published demonstration,
- * made with the method file that predates Frame. The exhibit says so, so it is never read
- * as Frame Pro output.
+ * The roster comes from src/data/agents.ts. Every agent but Clarify is planned and none is
+ * tested; the workspace is illustrative. Price and sale date are not decided.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import AgentWorkspace from '../components/AgentWorkspace.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
 import { offer } from '../data/offer';
+import { agents, agentGroups } from '../data/agents';
 import { withBase } from '../lib/paths';
 
 const { pro } = offer;
+const firstWave = agents.filter((a) => a.wave === 1);
+/* Short group names: the section header carries the idea, so each column needs one word. */
+const groupNames: Record<string, string> = { decide: 'Decide', research: 'Research', build: 'Build', review: 'Review' };
+/* House style spells out one to nine. */
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 /* Plain-words reading of the brief quoted in src/data/brief-excerpt.ts. It restates the
    excerpt and adds nothing to it; the original wording is one click away. */
 const brief = [
@@ -24,21 +32,31 @@ const brief = [
   ['What it rests on', 'Six serious defects being fixed and retested by mid-January. Nobody knows yet whether they can be.'],
   ['What would change it', 'Finding that support for the old system cannot be extended, or costs too much.'],
 ];
+const steps = [
+  ['Attach the pack', 'One file, in a new chat in ChatGPT, Claude, Gemini or Microsoft Copilot. Claude users can add it as skills instead.'],
+  ['Say what you are working on', 'Describe the decision or the draft, or name an agent: "Partner Review this board paper". The pack picks the agent and says which one is running.'],
+  ['Get the work back, checked', 'Each agent follows its own method and runs its own checks before it hands back. You can move to the next agent without repeating yourself.'],
+];
+const standards = [
+  'The answer comes first, and the story holds when you read only the headings.',
+  'Every fact is marked given, derived, inferred or unknown.',
+  'Every figure ties to its source, and a gap is marked, never filled with a guess.',
+  'Every next step has an owner and a date.',
+];
 ---
 <BaseLayoutV2
-  title="Frame Pro waitlist | GreenSquare AI"
-  description="Frame Pro is the paid version of Frame, in development. A$149, one payment, when it goes on sale. Join the waitlist: no payment is taken and joining is not an order."
+  title="Frame Pro: agents for decision work, coming soon | GreenSquare AI"
+  description="Frame Pro is a pack of agents that carries a decision from the question to a paper ready to send: options, Decision Brief, board paper, Partner Review, numbers check and pre-send QA. In development and coming soon. Request early access: no payment is taken."
   current="pro"
 >
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
-        <span class="v-pill">Frame Pro · waitlist open</span>
-        <h1>Frame Pro: from the question to a recommendation</h1>
+        <p class="v-kicker">Frame Pro, coming soon</p>
+        <h1>From the question to a paper you can table</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <dl class="d-meta pro-facts">
-          <div><dt>Price</dt><dd><strong>{pro.price}</strong>, {pro.terms}</dd></div>
-          <div><dt>Status</dt><dd>{pro.status}. The waitlist is open.</dd></div>
+          <div><dt>Availability</dt><dd><strong>{pro.availability}</strong>. {pro.status}, with the first {words[firstWave.length] ?? firstWave.length} agents being built now.</dd></div>
           <div><dt>Format</dt><dd>{pro.format}</dd></div>
           <div><dt>Not decided</dt><dd>{pro.undecided}</dd></div>
         </dl>
@@ -47,8 +65,62 @@ const brief = [
           <CaptureForm list="pro" location="pro_hero" eager />
         </div>
       </div>
-      <figure class="v-exhibit" id="brief">
-        <p class="v-exhibit__label"><strong>Exhibit 1</strong>A Decision Brief recommends, and shows what it rests on</p>
+      <figure class="pro-hero__work">
+        <AgentWorkspace mode="cycle" />
+        <figcaption class="v-exhibit__source">Illustrative. A fictional company. Frame Pro is in development, and the agents, their names and what they do may change.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="v-section v-section--rule" id="suite">
+    <div class="v-container">
+      <div class="pro-head">
+        <h2>The agents</h2>
+        <p>Clarify is available today as Frame Free. The first wave follows, then the rest.</p>
+      </div>
+      <div class="pro-suite">
+        {agentGroups.map((g) => (
+          <section class="pro-group" aria-labelledby={`group-${g.id}`}>
+            <h3 id={`group-${g.id}`}>{groupNames[g.id]}</h3>
+            <ul>
+              {agents.filter((a) => a.group === g.id).map((a) => (
+                <li>
+                  <strong>{a.name}</strong>
+                  <span>{a.line}</span>
+                  <em class={a.wave === 2 ? 'is-later' : undefined}>{a.wave === 0 ? 'Available now as Frame Free' : a.wave === 1 ? 'First wave' : 'To follow'}</em>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--wash" id="how">
+    <div class="v-container pro-how">
+      <div>
+        <h2>How it works</h2>
+        <ol class="pro-steps">
+          {steps.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
+        </ol>
+        <p class="pro-note">Where your AI can create Word, Excel or PowerPoint files, the agents are written to produce them. Where it cannot, you get the content ready to paste. That depends on your account and plan.</p>
+      </div>
+      <div class="pro-standards">
+        <h3>Every agent is written to one standard</h3>
+        <ul>{standards.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section" id="brief">
+    <div class="v-container pro-brief-grid">
+      <div class="pro-head">
+        <h2>The Decision Brief</h2>
+        <p>One course of action, what it rests on and what would change it. The board paper is built from it. This one was written by an earlier version of the method, before Frame existed.</p>
+      </div>
+      <figure class="v-exhibit">
+        <p class="v-exhibit__label"><strong>Exhibit 1</strong>The brief leads with the call and names what would change it</p>
         <div class="v-sheet">
           <div class="v-sheet__head"><span>Decision Brief</span><span>Fictional example</span></div>
           <div class="v-sheet__body">
@@ -64,46 +136,61 @@ const brief = [
     </div>
   </section>
 
-  <section class="v-section" id="compare">
-    <div class="v-container">
-      <div class="pro-head">
-        <h2>One method, two plans</h2>
-        <p>Frame Free is available now and stops before anyone weighs the options. Frame Pro is planned to carry on from there.</p>
-      </div>
-      <ol class="v-path">
-        <li><small>Frame Free</small><strong>Clarify</strong><span>Find the real question</span></li>
-        <li><small>Frame Free</small><strong>Separate</strong><span>What is known from what is assumed</span></li>
-        <li class="is-pro"><small>Frame Pro, planned</small><strong>Compare</strong><span>Weigh the real options</span></li>
-        <li class="is-pro"><small>Frame Pro, planned</small><strong>Recommend</strong><span>A Decision Brief you can table</span></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="v-section v-section--wash" id="questions">
     <div class="v-container">
-      <h2>Questions about Frame Pro</h2>
+      <h2>Questions</h2>
       <Faq page="pro" />
     </div>
   </section>
 
-  <ClosingBand heading="Start with the question today" text="Frame Free is the first part of the same method. It is free and available now.">
+  <ClosingBand heading="Start with the question today" text="Clarify is the first agent, and it is free now as Frame Free.">
     <div class="v-actions">
       <a class="v-btn v-btn--on-green" href={withBase('/free/#get-free')}>Get Frame Free</a>
-      <a class="v-btn v-btn--ghost-on-green" href="#waitlist">Join the waitlist</a>
+      <a class="v-btn v-btn--ghost-on-green" href="#waitlist">{pro.cta}</a>
     </div>
   </ClosingBand>
 </BaseLayoutV2>
 
 <style>
-  .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-  .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .pro-hero h1 { max-width: 17ch; }
-  .pro-hero .v-lead { max-width: 50ch; color: var(--v-ink); }
+  .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--v-8); }
+  .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .pro-hero h1 { max-width: 16ch; }
+  .pro-hero .v-lead { max-width: 48ch; color: var(--v-ink); }
   .pro-facts { margin-top: var(--v-5); border-top: 1px solid var(--v-line); max-width: 36rem; }
-  .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: 600; }
+  .pro-facts dt, .pro-brief dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .pro-hero__form { max-width: 32rem; margin-top: var(--v-6); }
-  .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: 600; font-size: var(--vs-small); }
-  @media (max-width: 860px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+  .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: var(--vw-medium); font-size: var(--vs-small); }
+  .pro-hero__work { margin: 0; }
+  .pro-hero__work figcaption { margin-top: var(--v-3); }
+  @media (max-width: 960px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
+
   .pro-head { max-width: 64ch; margin-bottom: var(--v-6); }
   .pro-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
+
+  .pro-suite { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-6); }
+  .pro-group { border-top: 1px solid var(--v-ink); padding-top: var(--v-4); }
+  .pro-group h3 { margin: 0 0 var(--v-4); }
+  .pro-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-5); }
+  .pro-group li { display: grid; gap: 4px; }
+  .pro-group li strong { font-size: var(--vs-small); font-weight: var(--vw-medium); }
+  .pro-group li span { font-size: var(--vs-small); color: var(--v-ink-soft); line-height: 1.45; }
+  .pro-group li em { font-style: normal; font-size: var(--vs-meta); color: var(--v-green); }
+  .pro-group li em.is-later { color: var(--v-ink-soft); }
+  @media (max-width: 1080px) { .pro-suite { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .pro-suite { grid-template-columns: 1fr; } }
+
+  .pro-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .pro-steps { list-style: none; margin: var(--v-6) 0 0; padding: 0; display: grid; gap: var(--v-5); }
+  .pro-steps li { display: grid; gap: 2px; }
+  .pro-steps li strong { font-weight: var(--vw-medium); }
+  .pro-steps li > span { color: var(--v-ink-soft); }
+  .pro-note { margin-top: var(--v-6); color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 60ch; }
+  .pro-standards { background: #fff; border: 1px solid var(--v-line); border-radius: var(--v-radius); padding: var(--v-6); }
+  .pro-standards h3 { margin: 0 0 var(--v-4); }
+  .pro-standards ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-4); }
+  .pro-standards li + li { border-top: 1px solid var(--v-line); padding-top: var(--v-4); }
+  @media (max-width: 860px) { .pro-how { grid-template-columns: 1fr; } }
+
+  .pro-brief-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  @media (max-width: 860px) { .pro-brief-grid { grid-template-columns: 1fr; } }
 </style>

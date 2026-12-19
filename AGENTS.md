@@ -12,8 +12,8 @@ This repository contains the production GreenSquare AI website and intentionally
 ## Production rules
 
 - Use Australian English and the established restrained, evidence-led voice.
-- Do not invent benchmark figures, testimonials, prices, availability dates or performance claims. The one approved price is Frame Pro at A$149, one payment (`offer.pro` in `src/data/offer.ts`).
-- Keep colour and typography changes in `src/styles/tokens-v2.css`.
+- Do not invent benchmark figures, testimonials, prices, availability dates or performance claims. No price is published: Frame Pro is coming soon (17 December 2026; the A$149 price of 15 December is no longer shown).
+- Keep colour and typography changes in `src/styles/tokens-v2.css`. Type follows Rogo's levels (docs/decisions.md, 17 December 2026): Literata for h1 and h2, Inter for everything else, at the token sizes and weights. Do not self-host Rogo's ABC Arizona or ABC Diatype files: they are licensed to Rogo.
 - Reuse the active V2 components and styles rather than creating a parallel design system.
 - Validate with `npm run build` before merging. It compiles the site and runs the editorial guards.
 
@@ -22,7 +22,7 @@ This repository contains the production GreenSquare AI website and intentionally
 - Company: **GreenSquare AI**.
 - Product: **Frame**.
 - Current beta plan: **Frame Free**.
-- Future paid plan: **Frame Pro**, in development, with a published price and a waitlist at `/pro/`. Its contents and sale date are not decided: say so, and describe neither.
+- Future paid plan: **Frame Pro**, in development and coming soon, with an early access list (the Kit waitlist) at `/pro/`. Its sale date is not decided. The agent suite in `src/data/agents.ts` (roster and first wave confirmed by Karim, 17 December 2026; Council renamed Partner Review) is shown as planned and illustrative; only Clarify (Frame Free) is available, and no agent is tested.
 - Output: **Decision Brief**.
 - A bare **GreenSquare** is a retired product name and is guarded. `GreenSquare AI` is the only permitted form of the word; the guard is a negative lookahead on ` AI`, so do not simplify it.
 - **Frame** names the product and nothing else. It is not a method step: the first step is **Clarify**.

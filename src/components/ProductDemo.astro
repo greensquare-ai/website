@@ -110,7 +110,7 @@ const tabs = [
   .demo__tabs button { display: flex; align-items: center; gap: var(--v-3); min-height: 52px; padding: 0 var(--v-5); border: 0; border-right: 1px solid var(--v-line); background: transparent; color: var(--v-ink-soft); font: inherit; font-size: var(--vs-small); font-weight: 500; cursor: pointer; text-align: left; }
   .demo__tabs button:last-child { border-right: 0; }
   .demo__index { font-size: var(--vs-meta); font-variant-numeric: tabular-nums; }
-  .demo__tabs button[aria-selected='true'] { color: var(--v-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--v-green); }
+  .demo__tabs button[aria-selected='true'] { color: var(--v-ink); font-weight: var(--vw-medium); box-shadow: inset 0 -2px 0 var(--v-green); }
   [role='tabpanel'][hidden] { display: none; }
   .demo__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding: var(--v-6) var(--v-5); }
   .demo__grid .d-quote { margin: 0 0 var(--v-4); }
@@ -125,7 +125,7 @@ const tabs = [
   .demo__changes { list-style: none; margin: 0; padding: 0; }
   .demo__changes li { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--v-3); padding: 10px 0; border-top: 1px solid var(--v-line); }
   .demo__changes p { margin: 0; }
-  .demo__shift { font-size: var(--vs-meta); font-weight: 600; color: var(--v-signal); }
+  .demo__shift { font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-signal); }
   .demo__brief-lead { padding: var(--v-5); border: 1px solid var(--v-ink); border-bottom: 0; background: var(--v-panel); }
   .demo__brief-lead .v-meta { margin-bottom: var(--v-2); }
   .demo__brief-lead .d-quote { margin: 0; max-width: 60ch; }

@@ -1,41 +1,36 @@
 ---
 /**
- * Five agent-run demonstrations of the Frame Free guide, with their complete records.
+ * Five agent-run demonstrations of the Frame Free guide.
  *
  * Each decision is a card a reader can take in at a glance, with one disclosure that
- * holds the whole record. The agents' own words (the summary, the full exchange and the
- * fact sheet) are marked `data-guide-terms`, because they quote the guide's terms and are
- * frozen records.
+ * holds the full exchange. The exchange is the AI's own words and is marked
+ * `data-guide-terms`, because it quotes the guide's terms and is a frozen record.
  *
- * The transcripts and fact sheets are rendered from the frozen files in
- * src/data/examples/, exactly as recorded. The hashes shown are computed from those
- * files at build time, so a later edit to a record shows up as a changed hash.
+ * 16 December 2026: the page no longer shows the fact sheets, the record hashes, the run
+ * details or the reviewer's turn-by-turn notes. They stay in the public repository with
+ * the records (src/data/examples/ and examplesProvenance in src/data/examples.ts). The
+ * transcripts are still rendered exactly as recorded (docs/decisions.md, 16 December 2026).
  */
-import { createHash } from 'node:crypto';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
-import { examples, examplesLabel, examplesProvenance } from '../data/examples';
+import { examples } from '../data/examples';
 import { offer, situations } from '../data/offer';
-import release from '../data/frame-free-release.json';
 import { withBase } from '../lib/paths';
 
 const transcripts = import.meta.glob('../data/examples/*.transcript.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const factSheets = import.meta.glob('../data/examples/*.facts.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const md = await createMarkdownProcessor();
 /* Record headings are shown as bold labels: as real headings they would break the
    page's outline and repeat the same generated id five times. */
 const html = async (source: string) => (await md.render(source.replace(/^#{1,6}\s+(.+)$/gm, '**$1**'))).code;
-const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 
 const TURN = /^### Turn (\d+), (Assistant|User) \(([^)]*)\)\s*$/m;
 
 const records = await Promise.all(
   examples.map(async (example) => {
     const transcript = transcripts[`../data/examples/${example.id}.transcript.md`];
-    const facts = factSheets[`../data/examples/${example.id}.facts.md`];
-    if (!transcript || !facts) throw new Error(`examples: record missing for ${example.id}`);
+    if (!transcript) throw new Error(`examples: record missing for ${example.id}`);
     const situation = situations.find((s) => s.id === example.id);
     if (!situation) throw new Error(`examples: no situation in offer.ts for ${example.id}`);
 
@@ -47,22 +42,14 @@ const records = await Promise.all(
     turns.forEach((turn, i) => { if (turn.n !== i + 1) throw new Error(`examples: ${example.id} turn ${i + 1} is numbered ${turn.n}`); });
     const last = turns.at(-1)!;
     if (last.role !== 'Assistant') throw new Error(`examples: ${example.id} does not end on the method agent`);
-    const [handoff, remains] = last.body.split(/^(?=\*\*7\.)/m);
-    if (!remains) throw new Error(`examples: ${example.id} handoff has no part 7`);
     const opening = turns[0].body.replace(/^Use Frame Free in this PDF\. Ask me one question at a time\.\s*/, '');
 
     return {
       ...example,
       situation,
       turnCount: turns.length,
-      questions: turns.filter((t) => t.role === 'Assistant').length - 1,
       opening,
-      handoffHtml: await html(handoff),
-      remainsHtml: await html(remains),
       turnsHtml: await Promise.all(turns.map(async (t) => ({ ...t, html: await html(t.body) }))),
-      factsHtml: await html(facts.replace(/^# .*\n/, '')),
-      factsSha: sha(facts),
-      transcriptSha: sha(transcript),
     };
   }),
 );
@@ -101,41 +88,16 @@ const records = await Promise.all(
               <div><dt>Where the AI fell short</dt><dd>{r.fellShort}</dd></div>
             </dl>
 
-            <details class="example__full">
-              <summary>Read the full record</summary>
-              <div>
-                <dl class="d-meta example__summary">
-                  <div><dt>What changed</dt><dd>{r.changed}</dd></div>
-                  <div><dt>Where it ended</dt><dd><p class="example__meta">The guide agent’s own words, using the guide’s terms.</p><div class="example__md" data-guide-terms set:html={r.remainsHtml} /></dd></div>
-                  <div><dt>Found on review</dt><dd>{r.shortfall}</dd></div>
-                  <div><dt>Length</dt><dd>{r.questions} questions over {r.turnCount} turns.</dd></div>
-                </dl>
-
-                <details class="example__record" data-guide-terms>
-                  <summary>The AI’s full summary</summary>
-                  <div class="example__md" set:html={r.handoffHtml} />
-                </details>
-
-                <details class="example__record" data-guide-terms>
-                  <summary>The full exchange ({r.turnCount} turns)</summary>
-                  <ol class="example__turns">
-                    {r.turnsHtml.map((t) => (
-                      <li class={`example__turn example__turn--${t.role.toLowerCase()}`}>
-                        <p class="example__who">Turn {t.n}. {t.role === 'Assistant' ? 'Guide agent, following the guide' : 'Owner agent, answering from the fact sheet'}</p>
-                        <div class="example__md" set:html={t.html} />
-                      </li>
-                    ))}
-                  </ol>
-                </details>
-
-                <details class="example__record" data-guide-terms>
-                  <summary>The frozen fact sheet</summary>
-                  <p class="example__meta">Written before the run. The owner agent was told never to volunteer its last section.</p>
-                  <div class="example__md" set:html={r.factsHtml} />
-                </details>
-
-                <p class="example__meta example__hashes">Fact sheet SHA-256 <code class="examples-hash">{r.factsSha}</code>. Transcript SHA-256 <code class="examples-hash">{r.transcriptSha}</code>.</p>
-              </div>
+            <details class="example__full" data-guide-terms>
+              <summary>Read the full exchange ({r.turnCount} turns)</summary>
+              <ol class="example__turns">
+                {r.turnsHtml.map((t) => (
+                  <li class={`example__turn example__turn--${t.role.toLowerCase()}`}>
+                    <p class="example__who">Turn {t.n}. {t.role === 'Assistant' ? 'The AI with the guide' : 'The decision owner, played by an AI'}</p>
+                    <div class="example__md" set:html={t.html} />
+                  </li>
+                ))}
+              </ol>
             </details>
           </div>
         </article>
@@ -146,23 +108,11 @@ const records = await Promise.all(
   <section class="v-section v-section--wash" id="how">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>How these were made, and what they do not show</h2>
+        <h2>What these examples show, and what they do not</h2>
       </div>
       <div>
-        <p>One AI agent followed the guide. A second played the person facing the decision, answering only from a fact sheet written before the run. A third then checked each record against its fact sheet. No person took part.</p>
-        <p id="limits">They show how one AI behaved on five fictional decisions on one day. They do not show that Frame Free improves a decision or saves money, or that it behaves the same in another AI. <a href={withBase('/research/')}>See what has been tested</a></p>
+        <p id="limits">One AI followed the guide and a second played the owner, answering only from facts written before the run. They show how one AI behaved on five fictional decisions. They do not show that Frame Free improves a decision or saves money, or that it behaves the same in another AI. <a href={withBase('/research/')}>See what has been tested</a></p>
         <p>In three of the five, the AI gave no third option, although the guide asks for one. If that happens in your chat, ask it for one before you move on.</p>
-        <details class="examples-how">
-          <summary>Full run details</summary>
-          <dl class="d-meta">
-            <div><dt>Label</dt><dd>{examplesLabel}</dd></div>
-            <div><dt>Date</dt><dd>{examplesProvenance.date}</dd></div>
-            <div><dt>Guide</dt><dd>The Frame Free PDF, SHA-256 <code class="examples-hash">{release.sha256}</code>. {examplesProvenance.inputMode}</dd></div>
-            <div><dt>Environment</dt><dd>{examplesProvenance.environment}</dd></div>
-            <div><dt>Method</dt><dd>{examplesProvenance.method}</dd></div>
-            <div><dt>Not tested</dt><dd>{examplesProvenance.notTested}</dd></div>
-          </dl>
-        </details>
       </div>
     </div>
   </section>
@@ -175,32 +125,26 @@ const records = await Promise.all(
 <style>
   .examples-hero h1 { max-width: 18ch; }
   .examples-jump { list-style: none; margin: var(--v-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); }
-  .examples-jump a { font-weight: 600; }
+  .examples-jump a { font-weight: var(--vw-medium); }
   .examples-list { padding-top: var(--v-8); }
-  .examples-how { margin-top: var(--v-5); border-top: 1px solid var(--v-line); }
-  .examples-hash { font-size: var(--vs-meta); overflow-wrap: anywhere; }
   .example + .example { margin-top: var(--v-6); }
   .example__head strong { font-size: var(--vs-small); }
   .example__head span { white-space: nowrap; }
-  .example h2 { max-width: none; font-size: 1.5rem; }
+  .example h2 { max-width: none; font-size: 1.5rem; letter-spacing: -0.02em; }
   .example__summary { margin-top: var(--v-3); }
   .example__summary > div { grid-template-columns: minmax(9rem, 11rem) 1fr; }
-  .example__summary dt { color: var(--v-ink); font-weight: 600; }
+  .example__summary dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .example__summary dd { max-width: 72ch; }
-  .example__became dd { font-size: var(--vs-lead); font-weight: 600; line-height: 1.4; }
+  .example__became dd { font-size: var(--vs-lead); font-weight: var(--vw-medium); line-height: 1.4; }
   .example__became dt { padding-top: 5px; }
   .example__full { border-top: 1px solid var(--v-line); border-bottom: 0; padding-bottom: 0; }
   .example__md { font-size: var(--vs-small); max-width: 72ch; overflow-wrap: anywhere; }
   .example__md :where(p, ul, ol) { margin: 0 0 var(--v-3); }
   .example__md :where(ul, ol) { padding-left: 1.25rem; }
   .example__md li { margin-bottom: var(--v-1); }
-  .example__record { max-width: 80ch; }
-  .example__record:first-of-type { border-top: 1px solid var(--v-line); }
   .example__turns { list-style: none; margin: var(--v-4) 0 0; padding: 0; }
   .example__turn { padding: var(--v-3) 0 var(--v-3) var(--v-4); border-left: 2px solid var(--v-line); margin-bottom: var(--v-3); }
   .example__turn--assistant { border-left-color: var(--v-green); }
-  .example__who { margin: 0 0 var(--v-2); font-size: var(--vs-meta); font-weight: 600; color: var(--v-ink-soft); }
-  .example__meta { font-size: var(--vs-meta); color: var(--v-ink-soft); margin: 0 0 var(--v-2); }
-  .example__hashes { margin-top: var(--v-4); }
+  .example__who { margin: 0 0 var(--v-2); font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-ink-soft); }
   @media (max-width: 560px) { .example__summary > div { grid-template-columns: 1fr; } }
 </style>
