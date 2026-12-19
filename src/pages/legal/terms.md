@@ -9,7 +9,7 @@ These terms govern your use of www.greensquare.ai, run by GreenSquare AI, and of
 
 ## What the site is
 
-The site describes Frame, lets you request the Frame Free beta and lets you join the waitlist for Frame Pro. Nothing is currently for sale. Frame Pro is in development. Its price will be A$149, one payment; its scope, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
+The site describes Frame, lets you request the Frame Free beta and lets you join the waitlist for Frame Pro. Nothing is currently for sale. Frame Pro is in development. Its price, scope, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
 
 ## The Frame Pro waitlist
 

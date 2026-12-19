@@ -7,12 +7,17 @@
  * 16 December 2026: headings state the finding (action titles), exhibit titles state
  * what the exhibit shows, markers take the leaf from the mark, and exhibit 2 shows the
  * guide's own evidence map so the four marks explain themselves.
+ *
+ * 17 December 2026: simplified after Rogo. Short section headers, no topic line or meta row
+ * in the hero, no step numerals, no method line over the plans, and the leaf kept only
+ * where it marks an evidence class.
  */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
+import AgentSuite from '../components/AgentSuite.astro';
 import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
 import { workedExample } from '../data/worked-example';
@@ -36,7 +41,7 @@ const beforeLines = [
   ['Missing', 'Who the extra volume is for'],
 ];
 /* The three worked examples shown as cards; the other two are on /examples/. Each card
-   draws a summary page: the mark, a title and four marked rows. The bar widths only vary
+   draws a summary page: a title and four marked rows. The bar widths only vary
    the drawing; they encode nothing. */
 const cardArt: Record<string, number[]> = {
   'vendor-renewal': [150, 118, 176, 132, 98],
@@ -45,7 +50,6 @@ const cardArt: Record<string, number[]> = {
 };
 const cards = situations.filter((s) => s.id in cardArt);
 const marks = ['#133f26', '#3f6b4f', '#56635a', '#9a3a1c'];
-const leafPath = (x: number, y: number, r: number) => `M${x} ${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}H${x + 2 * r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y + 2 * r}H${x}Z`;
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -65,10 +69,8 @@ const org = {
   <section class="v-hero home-hero" id="get-free">
     <div class="v-container home-hero__grid">
       <div class="home-hero__copy">
-        <p class="v-kicker">For managers who take decisions to a board</p>
         <h1>Have AI question your decision before the board does</h1>
         <p class="v-lead">Frame gives ChatGPT, Claude, Gemini or Microsoft Copilot six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
-        <p class="v-metarow"><strong>Frame Free</strong><span>Six-page field guide</span><span>About 15 minutes, one decision</span></p>
         <div class="home-hero__form">
           <CaptureForm location="home_hero" eager />
         </div>
@@ -115,27 +117,25 @@ const org = {
   <section class="v-section home-glance-wrap" id="at-a-glance">
     <div class="v-container">
       <div class="v-glance">
-        <div>
-          <p class="v-glance__kicker">At a glance</p>
-          <h2 class="v-glance__line">Frame has your AI do what a good board does: question the decision before anyone weighs the options</h2>
-        </div>
+        <h2 class="v-glance__line">Question the decision before anyone weighs the options</h2>
         <ul>{glance.map(([label, line]) => <li><strong>{label}</strong>{line}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="v-section" id="setup">
+  <AgentSuite />
+
+  <section class="v-section v-section--rule" id="setup">
     <div class="v-container">
       <div class="home-head">
-        <h2>You can be answering the first question within five minutes</h2>
-        <p>Setting up takes under five minutes. The questions take about ten for one decision.</p>
+        <h2>Set up in five minutes</h2>
+        <p>The questions then take about ten minutes for one decision.</p>
         <a class="v-link" href={withBase('/free/')}>See how it works</a>
       </div>
       <ol class="home-steps">
         {free.setup.map((step, i) => (
           <li>
             <div class="home-steps__top">
-              <span class="v-num">{i + 1}</span>
               <svg class="home-steps__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 {i === 0 && <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 15h6M9 18h4" /></>}
                 {i === 1 && <path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" />}
@@ -152,7 +152,7 @@ const org = {
   <section class="v-section v-green" id="summary">
     <div class="v-container home-summary">
       <div>
-        <h2>One page shows the meeting what is known and what is guessed</h2>
+        <h2>What is known, and what is guessed</h2>
         <p class="v-lead">Every point carries one of four marks, so you and the board can see what has been checked and what has not.</p>
         <dl class="home-legend">
           {free.evidenceLabels.map((l) => <div class={`is-${l.tag}`}><dt><span class="v-leaf" />{l.label}</dt><dd>{l.meaning}</dd></div>)}
@@ -178,7 +178,7 @@ const org = {
   <section class="v-section v-section--wash" id="situations">
     <div class="v-container">
       <div class="home-head">
-        <h2>Three decisions a board would question, worked through in full</h2>
+        <h2>Three decisions, worked through</h2>
         <p>Each one opens a full worked example on a fictional business. No email needed.</p>
       </div>
       <ul class="v-cards">
@@ -188,19 +188,18 @@ const org = {
               <span class="v-card__art">
                 <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <rect x="56" y="30" width="288" height="240" rx="6" fill="#ffffff" />
-                  <path d={leafPath(80, 52, 7)} fill="#133f26" />
                   <rect x="80" y="80" width={cardArt[s.id][0]} height="11" rx="2" fill="#0b2e1c" />
                   <rect x="80" y="97" width={cardArt[s.id][0] * 0.6} height="11" rx="2" fill="#0b2e1c" />
                   {marks.map((colour, i) => (
                     <>
                       <rect x="80" y={124 + i * 28} width="240" height="1" fill="#d5dcd7" />
-                      <path d={leafPath(80, 133 + i * 28, 5)} fill={colour} />
-                      <rect x="98" y={135 + i * 28} width={cardArt[s.id][i + 1]} height="6" rx="1" fill={i === 3 ? '#f3c9b8' : '#cfe0d5'} />
+                      <rect x="80" y={133 + i * 28} width="4" height="10" fill={colour} />
+                      <rect x="94" y={135 + i * 28} width={cardArt[s.id][i + 1]} height="6" rx="1" fill={i === 3 ? '#f3c9b8' : '#cfe0d5'} />
                     </>
                   ))}
                 </svg>
               </span>
-              <span class="v-card__type">Worked example · {s.title}</span>
+              <span class="v-card__type">{s.title}</span>
               <span class="v-card__q">{s.issue}</span>
             </a>
           </li>
@@ -213,14 +212,8 @@ const org = {
   <section class="v-section" id="plans">
     <div class="v-container">
       <div class="home-head">
-        <h2>Frame Free is available now, and Frame Pro is in development at {pro.price}</h2>
+        <h2>Start free, with Pro coming soon</h2>
       </div>
-      <ol class="v-path home-path">
-        <li><small>Frame Free</small><strong>Clarify</strong><span>Find the real question</span></li>
-        <li><small>Frame Free</small><strong>Separate</strong><span>What is known from what is assumed</span></li>
-        <li class="is-pro"><small>Frame Pro, in development</small><strong>Compare</strong><span>Weigh the real options</span></li>
-        <li class="is-pro"><small>Frame Pro, in development</small><strong>Recommend</strong><span>A Decision Brief you can table</span></li>
-      </ol>
       <div class="v-plans">
         <div class="v-plan">
           <span class="v-plan__tag">{free.status}</span>
@@ -234,15 +227,15 @@ const org = {
           <a class="v-btn v-btn--green" href="#get-free">Get Frame Free</a>
         </div>
         <div class="v-plan v-plan--pro">
-          <span class="v-plan__tag">{pro.status}, waitlist open</span>
+          <span class="v-plan__tag">{pro.availability}, early access open</span>
           <h3>Frame Pro</h3>
-          <p class="v-plan__price">{pro.price} <small>{pro.terms}</small></p>
+          <p class="v-plan__price">{pro.availability}</p>
           <ul>
             <li>Planned to compare the options and recommend one</li>
             <li>Planned to write it up as a Decision Brief</li>
             <li>Contents and sale date not decided yet</li>
           </ul>
-          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>Join the waitlist</a>
+          <a class="v-btn v-btn--on-green" href={withBase('/pro/')}>{pro.cta}</a>
         </div>
       </div>
     </div>
@@ -250,7 +243,7 @@ const org = {
 
   <section class="v-section v-section--rule" id="questions">
     <div class="v-container">
-      <h2>Questions people ask before they try it</h2>
+      <h2>Questions</h2>
       <Faq page="home" />
     </div>
   </section>
@@ -287,7 +280,7 @@ const org = {
 <style>
   .home-hero { padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--v-line); }
   .home-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .home-hero__copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.04; }
+  .home-hero__copy h1 { max-width: 15ch; font-size: var(--vs-hero); font-weight: var(--vw-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .home-hero__copy .v-lead { max-width: 46ch; color: var(--v-ink); margin-top: var(--v-5); }
   .home-hero__form { max-width: 32rem; margin-top: var(--v-5); }
   @media (max-width: 860px) { .home-hero__grid { grid-template-columns: 1fr; gap: var(--v-8); } }
@@ -296,12 +289,10 @@ const org = {
   @media (max-width: 860px) {
     .home-hero__grid { gap: 0; }
     .home-hero__copy { display: contents; }
-    .home-hero__copy > .v-kicker { order: 1; }
     .home-hero__copy > h1 { order: 2; }
     .home-hero__copy > .v-lead { order: 3; }
     .home-hero #worked-example { order: 4; margin-top: var(--v-6); }
-    .home-hero__copy > .v-metarow { order: 5; margin-top: var(--v-6); }
-    .home-hero__copy > .home-hero__form { order: 6; }
+    .home-hero__copy > .home-hero__form { order: 6; margin-top: var(--v-6); }
     .home-hero #worked-example .v-sheet__sub { display: none; }
   }
 
@@ -311,10 +302,10 @@ const org = {
   .home-head p { color: var(--v-ink-soft); margin-top: var(--v-4); }
   .home-more { margin: var(--v-6) 0 0; }
 
-  /* Three steps, each with a leaf numeral and a stroke icon. No rule above them
-     (Karim, 16 December 2026). */
+  /* Three steps, each with a stroke icon and no numeral. No rule above them
+     (Karim, 16 and 17 December 2026). */
   .home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6); }
-  .home-steps__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--v-5); }
+  .home-steps__top { display: flex; align-items: center; margin-bottom: var(--v-4); }
   .home-steps__icon { width: 28px; height: 28px; color: var(--v-green); }
   .home-steps h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
   .home-steps p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
@@ -325,7 +316,7 @@ const org = {
      lime, and Unknown keeps the signal tint. */
   .home-legend { margin: var(--v-6) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--v-5); }
   .home-legend > div { padding: var(--v-3) 0; border-top: 1px solid var(--v-line-green); }
-  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: 600; color: var(--v-cream); }
+  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-cream); }
   .home-legend dt .v-leaf { color: var(--v-lime); }
   .home-legend .is-unknown dt .v-leaf { color: var(--v-error-on-green); }
   .home-legend dd { margin: 2px 0 0; font-size: var(--vs-meta); color: var(--v-cream-soft); }
@@ -336,8 +327,6 @@ const org = {
   .home-marks .is-unknown dt { color: var(--v-signal); }
   @media (max-width: 480px) { .home-legend { grid-template-columns: 1fr; } }
 
-  /* The method line sits over the two plan cards: two steps over each. */
-  .home-path { margin: 0 0 var(--v-5); }
   @media (max-width: 860px) { .home-summary { grid-template-columns: 1fr; } }
 
   .home-who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 6vw, 6rem); align-items: baseline; }

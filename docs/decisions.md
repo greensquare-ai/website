@@ -2,6 +2,48 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-17 · Rogo's type levels: a display serif for h1 and h2, one grotesk for the rest
+
+**Decided.** Type follows Rogo's system level by level. Rogo sets h1 and h2 in ABC Arizona Mix (a low-contrast display serif) and titles, reading text, navigation and buttons in ABC Diatype. Both are commercial Dinamo fonts, licensed to Rogo for its own domain and not transferable, so the site uses the closest open-licence matches: Literata for the serif (held at optical size 12, as Arizona Mix is low-contrast) and Inter for the grotesk (Rogo's own fallback for Diatype). Sizes, weights, line heights and tracking copy Rogo's scale and its 746px and 1024px steps: hero 72/56/48px at weight 380 to 400, h1 64/56/48, h2 56/48/40, card and list titles in the grotesk at weight 480, lead 20/18px, reading text 18px, navigation and labels 14px at 500, buttons 16px at 500. Nothing is set at 600 except emphasis inside running text. Literata is narrower than Arizona Mix, so serif tracking is Rogo's value plus 0.015em, with 0.04em extra word space. Reading text keeps 1.6 leading, as Rogo uses for long-form; Rogo's 1.3 is kept for the lead. The wordmark is an outlined SVG and does not change.
+
+**Why.** Karim, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are. Karim then chose the open-licence matches over buying Dinamo licences for Rogo's exact fonts, which would also make the site read as Rogo's.
+
+**What this changes in earlier entries.** The 10 November one-sans rule and the 15 December Source Serif 4 headings: IBM Plex Sans and Source Serif 4 are no longer loaded.
+
+**Reversed by.** A Dinamo web licence for ABC Arizona Mix and ABC Diatype: change the two families in tokens-v2.css and the font link in BaseLayoutV2.astro, and set the serif adjustment to zero.
+
+## 2026-12-17 · Simpler pages: short headers, the leaf only where it means something
+
+**Decided.** After Rogo, section headers are short ("Set up in five minutes", "Three decisions, worked through", "Questions") rather than full-sentence findings. The leaf marks an evidence class or a status and nothing else: it leaves the topic line, the meta row, the glance list, the strip note, the Frame Pro list, the example card art, the agent chips and the workspace sidebar. Numerals are plain figures in the heading face, not filled badges, and the home steps and agent groups lose theirs. No middle dot separates two labels. Home drops the topic line and meta row from the hero, the "At a glance" label and the four-step method line over the plans. /free/ drops its topic line, meta row and pull quote, and names the four AI services in its opening paragraph.
+
+**Why.** Karim, 17 December 2026: Rogo's section headers are simple and not overdone; the site had too many leaf icons, "01" numbering and dots between callout texts. Decoration that carries no meaning comes off.
+
+**What this changes in earlier entries.** The 16 December entry's leaf bullets and numerals, the topic line and the pull quote, and its action titles on home and /free/. Exhibit titles still state a finding. /pro/ is simplified separately.
+
+**Reversed by.** Evidence that the short headers cost comprehension in the ten-second test.
+
+## 2026-12-17 · /pro/ sells Frame Pro as one pack of agents
+
+**Decided.** /pro/ leads with the agent suite: a hero with the early access form beside the illustrative workspace cycling through every agent, the suite by group with Clarify, the first wave and what follows marked apart, how the pack is used (attach one file, say what you are working on, get the work back checked), the standard every agent is written to, and the earlier method's Decision Brief as the one exhibit of real output. The offer lines change to match: Frame Pro is one pack of agents, and what is not decided is the price and the sale date. Two questions are added: whether it makes Word, Excel and PowerPoint files, and what it will cost.
+
+**Why.** Karim, 17 December 2026: the agents are the Frame Pro offer, delivered as one pack with a router, first wave as listed in `src/data/agents.ts`. The pack's source is private product material and lives in `greensquare-ops`.
+
+**Constraint.** The page guard now also requires the workspace to read as illustrative and the page to say that none of the agents has been tested. File output depends on the user's AI, and the page says so. The Decision Brief exhibit keeps its label: written by the earlier method, not Frame Pro output.
+
+Later the same day Karim asked for simpler pages after Rogo: short section headers, far fewer leaf markers, no "01" numbering and no dot separators. /pro/ now uses plain headers (The agents, How it works, The Decision Brief, Questions), which reverses the 16 December action titles on this page, and its lists carry no leaf markers, group numbers or numbered step badges.
+
+**Reversed by.** A change to the roster, a published price, or test results that change what the page may claim.
+
+## 2026-12-17 · Frame Pro is coming soon, with no published price, and the agent suite is shown at work
+
+**Decided.** The A$149 price comes off every page, the legal terms included, and Frame Pro reads as coming soon. Its call to action is "Request early access", which joins the same Kit waitlist. The editorial guard now fails any visible price. Home gains a section after Rogo's sticky product panel: a generic AI workspace holds still while four groups of agents (decide, research, build, review) scroll past, and the workspace plays the agents of the group in view. A thin forest bar above the navigation announces Frame Pro on every page but /pro/. The footer ends with the lockup set large and faint.
+
+**Why.** Karim, 17 December 2026: take the price off, use "coming soon" or language closer to Rogo's, make the site feel like a product, and show the product at work in a homogenised AI workspace across the work consultants and corporate professionals do (decks, models, memos, board papers, research, QA, adversarial review), as part of Frame Pro.
+
+**Constraint.** Karim confirmed the roster in `src/data/agents.ts` and its first wave (Options, Decision Brief, Board paper, Partner Review, Numbers check, Pre-send QA) the same day, and renamed Council to Partner Review. The page marks what is available now, the first wave and what follows. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
+
+**Reversed by.** A decision to publish a price again, or a confirmed roster that changes what the section shows.
+
 ## 2026-12-16 · The leaf from the mark, the lockup master and findings as titles
 
 **Decided.** Bullets, numerals, evidence marks and status marks take the leaf: the filled bottom-left quadrant of the mark, `border-radius: 50% 0 50% 0` (`--v-leaf`). Corners come in two styles only: square for controls, panels and rules, and one radius (`--v-radius`, 16px) for the surfaces that hold an exhibit, a plan or a card. The topic pill above each h1 becomes a plain topic line with a leaf, and the meta row moves under the paragraph. The nav and footer use the outlined lockup masters from the brand kit (`gs-lockup-forest`, `gs-lockup-white`), so the footer's inverting filter and the Manrope load are removed. The favicon, `favicon.ico` and the touch icon move from ink to forest. Lime (`#dff49f`, `--v-lime`) is admitted on dark grounds only. The social preview is forest with the white lockup.

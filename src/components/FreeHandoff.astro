@@ -62,11 +62,11 @@ const { id = 'handoff' } = Astro.props;
   .ff-handoff__parts { list-style: none; margin: 0; padding: var(--v-2) var(--v-5) var(--v-3); }
   .ff-handoff__parts > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--v-3); padding: var(--v-4) 0; border-top: 1px solid var(--v-line); }
   .ff-handoff__parts > li:first-child { border-top: 0; }
-  .ff-handoff__n { font-size: var(--vs-small); font-weight: 600; color: var(--v-green); font-variant-numeric: tabular-nums; }
-  .ff-handoff__parts h3 { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: 600; letter-spacing: 0; }
+  .ff-handoff__n { font-size: var(--vs-small); font-weight: var(--vw-medium); color: var(--v-green); font-variant-numeric: tabular-nums; }
+  .ff-handoff__parts h3 { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-medium); letter-spacing: 0; }
   .ff-handoff__parts p { margin: var(--v-1) 0 0; color: var(--v-ink); max-width: 68ch; }
-  .ff-handoff__lead { font-weight: 600; }
-  .ff-handoff__word { font-weight: 600; }
+  .ff-handoff__lead { font-weight: var(--vw-medium); }
+  .ff-handoff__word { font-weight: var(--vw-medium); }
   .ff-handoff__word--given { color: var(--v-given); }
   .ff-handoff__word--derived { color: var(--v-derived); }
   .ff-handoff__word--inferred { color: var(--v-inferred); }
