@@ -3,12 +3,16 @@
  * agents to be part of Frame Pro and shown at work, confirmed the roster and the first
  * wave, and renamed Council to Partner Review. This one file is where they change.
  *
- * `wave` says when an agent is planned: 0 is available now (Clarify, as Frame Free), 1 is
+ * `wave` says when an agent is planned: 0 is available now (Frame Free), 1 is
  * the first wave, 2 follows it.
  *
  * Every line describes what an agent is planned to do, not what it has been shown to do.
- * Only Clarify exists today, as Frame Free. Nothing here is tested, and the scenes the
+ * Only Frame Free exists today. Nothing here is tested, and the scenes the
  * workspace plays are illustrative: a fictional company, no figures, no outcomes.
+ *
+ * 19 December 2026: the first agent was called Clarify, after the method's first step.
+ * Karim asked why; a buyer has never met that name, so the agent is shown as Frame Free,
+ * the plan they can get today. The id stays 'clarify'.
  */
 export type AgentStatus = 'available' | 'planned';
 export type ArtefactKind = 'summary' | 'doc' | 'sheet' | 'slides' | 'review';
@@ -43,8 +47,8 @@ export const agentCase = 'Northgate: switch warehouse systems this year?';
 
 export const agents: Agent[] = [
   {
-    id: 'clarify', name: 'Clarify', group: 'decide', status: 'available', wave: 0,
-    line: 'Finds the real question before anyone weighs the options. Available now as Frame Free.',
+    id: 'clarify', name: 'Frame Free', group: 'decide', status: 'available', wave: 0,
+    line: 'Finds the real question before anyone weighs the options. Available now.',
     scene: {
       prompt: 'We have to pick a new warehouse system by the end of the month.',
       steps: ['Asking what made it urgent now', 'Separating fact from assumption', 'Naming the one thing to check first'],

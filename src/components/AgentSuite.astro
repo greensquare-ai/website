@@ -6,11 +6,16 @@
  * groups step back to grey, so one thing is read at a time. The greys are colours, not
  * opacity, so every line still meets contrast (h3 is large text, 3:1; the rest 4.5:1).
  *
- * Only Clarify is available, as Frame Free. Everything else is planned and says so, and the
- * first wave is marked apart from what follows it (a dashed outline).
+ * Only Frame Free is available. Everything else is planned and says so, and the first
+ * wave is marked apart from what follows it (a dashed outline).
  *
  * Simplified the same day, after Rogo: no topic line, no group numbers, no leaf markers
  * and no key; one caption says what the outlines mean.
+ *
+ * 19 December 2026 (Karim: "the buttons should be able to do something"): every agent is a
+ * button. Pressing one plays that agent in the workspace and holds it there; the agent the
+ * workspace is playing shows pressed, so the list and the window always agree. Scrolling to
+ * another group, or pressing a group's title, goes back to playing the group in turn.
  */
 import { withBase } from '../lib/paths';
 import AgentWorkspace from './AgentWorkspace.astro';
@@ -25,7 +30,7 @@ import { agents, agentGroups } from '../data/agents';
     <div class="as__grid">
       <div class="as__panel">
         <AgentWorkspace mode="scroll" />
-        <p class="as__note">Illustrative, with a fictional company. Clarify is available now as Frame Free. The rest are Frame Pro, coming soon: the first wave, then those in a dashed outline. Names and scope may change.</p>
+        <p class="as__note">Illustrative, with a fictional company. Frame Free is available now. The rest are Frame Pro, coming soon: the first wave, then those in a dashed outline. Names and scope may change.</p>
       </div>
       <ol class="as__list">
         {agentGroups.map((g, i) => (
@@ -36,9 +41,11 @@ import { agents, agentGroups } from '../data/agents';
             <p>{g.line}</p>
             <ul class="as__agents">
               {agents.filter((a) => a.group === g.id).map((a) => (
-                <li class={a.wave === 0 ? 'is-available' : a.wave === 1 ? 'is-first' : 'is-later'}>
-                  {a.name}
-                  {a.status === 'available' ? <em>Available now</em> : null}
+                <li>
+                  <button type="button" class={`as__agent ${a.wave === 0 ? 'is-available' : a.wave === 1 ? 'is-first' : 'is-later'}`} data-agent={a.id} aria-pressed="false">
+                    {a.name}
+                    {a.status === 'available' ? <em>Available now</em> : null}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -48,7 +55,7 @@ import { agents, agentGroups } from '../data/agents';
     </div>
     <div class="as__actions">
       <a class="v-btn v-btn--green" href={withBase('/pro/')}>Request early access</a>
-      <a class="v-link" href={withBase('/free/')}>Start with Clarify, free today</a>
+      <a class="v-link" href={withBase('/free/')}>Start with Frame Free today</a>
     </div>
   </div>
 </section>
@@ -57,18 +64,37 @@ import { agents, agentGroups } from '../data/agents';
   document.querySelectorAll<HTMLElement>('.as').forEach((section) => {
     const workspace = section.querySelector<HTMLElement>('[data-aw]');
     const items = [...section.querySelectorAll<HTMLElement>('.as__item')];
-    const activate = (item: HTMLElement) => {
-      items.forEach((i) => {
-        const on = i === item;
-        i.classList.toggle('is-active', on);
-        i.querySelector('.as__trigger')?.setAttribute('aria-pressed', String(on));
-      });
-      workspace?.dispatchEvent(new CustomEvent('aw:group', { detail: { group: item.dataset.group } }));
+    const chips = [...section.querySelectorAll<HTMLButtonElement>('.as__agent')];
+    const wide = window.matchMedia('(min-width: 961px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mark = (item: HTMLElement) => items.forEach((i) => {
+      const on = i === item;
+      i.classList.toggle('is-active', on);
+      i.querySelector('.as__trigger')?.setAttribute('aria-pressed', String(on));
+    });
+    const activate = (item: HTMLElement, force = false) => {
+      mark(item);
+      workspace?.dispatchEvent(new CustomEvent('aw:group', { detail: { group: item.dataset.group, force } }));
     };
-    items.forEach((item) => item.querySelector('.as__trigger')?.addEventListener('click', () => activate(item)));
+    items.forEach((item) => item.querySelector('.as__trigger')?.addEventListener('click', () => activate(item, true)));
+
+    /* The pressed agent is whichever one the workspace is playing. */
+    const press = (id?: string) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.agent === id)));
+    workspace?.addEventListener('aw:show', ((event: CustomEvent<{ agent: string }>) => press(event.detail.agent)) as EventListener);
+    press(workspace?.querySelector<HTMLElement>('[data-agent].is-active')?.dataset.agent);
+
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const item = chip.closest<HTMLElement>('.as__item');
+      if (item) mark(item);
+      workspace?.dispatchEvent(new CustomEvent('aw:agent', { detail: { agent: chip.dataset.agent } }));
+      /* On a narrow screen the window sits above the list, so bring it into view. */
+      if (!wide.matches && workspace) {
+        const box = workspace.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) workspace.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+      }
+    }));
 
     /* On a wide screen the group crossing the middle of the viewport is the active one. */
-    const wide = window.matchMedia('(min-width: 961px)');
     const observer = new IntersectionObserver((entries) => {
       if (!wide.matches) return;
       const hit = entries.find((e) => e.isIntersecting);
@@ -88,21 +114,27 @@ import { agents, agentGroups } from '../data/agents';
 
   .as__list { list-style: none; margin: 0; padding: 0 0 12vh; }
   .as__item { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); }
-  .as__item :is(h3, p, .as__agents li, .as__agents em) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
+  .as__item :is(h3, p, .as__agent, .as__agents em) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
   .as__item:first-child { border-top: 0; }
   .as__item:not(.is-active) h3 { color: #7a837d; }
-  .as__item:not(.is-active) :is(p, .as__agents li, .as__agents em) { color: #6b726d; }
-  .as__item:not(.is-active) .as__agents li { border-color: #e3e8e4; background: transparent; }
+  .as__item:not(.is-active) :is(p, .as__agent, .as__agents em) { color: #6b726d; }
+  .as__item:not(.is-active) .as__agent { border-color: #e3e8e4; background: transparent; }
   .as__trigger { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--v-4); }
   .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
   /* Rogo sets its sticky feature list in the grotesk at title size; one step down (title-sm) to fit the narrower column. */
   .as__item h3 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); letter-spacing: var(--vt-title-sm); color: var(--v-green-ink); }
   .as__item > p { margin: var(--v-3) 0 0; color: var(--v-ink-soft); max-width: 34ch; }
   .as__agents { list-style: none; margin: var(--v-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-2); }
-  .as__agents li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border: 1px solid var(--v-line); border-radius: 999px; font-size: var(--vs-meta); font-weight: 500; }
+  .as__agents li { display: flex; }
+  .as__agent { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--v-line); border-radius: 999px; background: #fff; font: inherit; font-size: var(--vs-meta); font-weight: var(--vw-medium); letter-spacing: inherit; color: var(--v-ink); cursor: pointer; transition: background-color var(--v-mid) var(--v-ease), border-color var(--v-mid) var(--v-ease), color var(--v-mid) var(--v-ease); }
+  .as__agent:hover { border-color: var(--v-green); background: var(--v-green-50); }
+  .as__agent:focus-visible { outline: 2px solid var(--v-green); outline-offset: 2px; }
   .as__agents .is-available { border-color: var(--v-green); background: var(--v-green-50); }
   .as__agents em { font-style: normal; font-weight: var(--vw-medium); color: var(--v-green-bright); }
   .as__agents .is-later { border-style: dashed; }
+  /* Pressed: the forest of the @agent chip in the workspace, so the two read as one. */
+  .as__item .as__agent[aria-pressed='true'] { border-color: var(--v-green); background: var(--v-green); color: #fff; }
+  .as__item .as__agent[aria-pressed='true'] em { color: var(--v-lime); }
 
   .as__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--v-5); margin-top: var(--v-10); }
 
@@ -112,7 +144,7 @@ import { agents, agentGroups } from '../data/agents';
     .as__list { padding-bottom: 0; }
     .as__item { min-height: 0; padding-block: var(--v-5); }
     .as__item:not(.is-active) h3 { color: var(--v-green-ink); }
-    .as__item:not(.is-active) :is(p, .as__agents li) { color: var(--v-ink-soft); }
+    .as__item:not(.is-active) :is(p, .as__agent) { color: var(--v-ink-soft); }
     .as__item:not(.is-active) .as__agents em { color: var(--v-green-bright); }
     .as__head { text-align: left; margin-bottom: var(--v-6); }
     .as__head .v-lead { margin-inline: 0; }

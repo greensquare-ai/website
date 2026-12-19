@@ -10,6 +10,9 @@
  * mode="cycle" plays every agent in turn while the window is on screen. mode="scroll"
  * waits for an `aw:group` event (detail: { group }) from the page and plays that group's
  * agents in turn. Under reduced motion each scene shows its finished state.
+ *
+ * 19 December 2026: an `aw:agent` event (detail: { agent }) plays that one agent and holds
+ * it, and every scene shown sends `aw:show` (detail: { agent }) so the page can mark it.
  */
 import { agents, agentCase } from '../data/agents';
 
@@ -98,6 +101,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
     let index = 0;
     let timer = 0;
     let visible = false;
+    let held = false;
 
     const show = (id: string) => {
       scenes.forEach((s) => {
@@ -107,6 +111,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
         if (on && !reduce.matches) { void s.offsetWidth; s.classList.add('is-playing'); }
       });
       items.forEach((i) => i.classList.toggle('is-active', i.dataset.agent === id));
+      box.dispatchEvent(new CustomEvent('aw:show', { detail: { agent: id } }));
     };
     const stop = () => { window.clearTimeout(timer); timer = 0; };
     const tick = () => {
@@ -117,10 +122,22 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
       }
     };
 
-    box.addEventListener('aw:group', ((event: CustomEvent<{ group: string }>) => {
+    box.addEventListener('aw:group', ((event: CustomEvent<{ group: string; force?: boolean }>) => {
       const next = scenes.filter((s) => s.dataset.group === event.detail.group).map((s) => s.dataset.scene!);
-      if (!next.length || next.join() === playlist.join()) return;
+      if (!next.length) return;
+      /* A held agent stays until the page moves to another group, or the group is pressed. */
+      if (!event.detail.force && (held ? next.includes(playlist[0]) : next.join() === playlist.join())) return;
+      held = false;
       playlist = next;
+      index = 0;
+      tick();
+    }) as EventListener);
+
+    /* One agent, pressed on the page: play it and hold it. */
+    box.addEventListener('aw:agent', ((event: CustomEvent<{ agent: string }>) => {
+      if (!scenes.some((s) => s.dataset.scene === event.detail.agent)) return;
+      held = true;
+      playlist = [event.detail.agent];
       index = 0;
       tick();
     }) as EventListener);

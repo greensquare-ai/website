@@ -22,7 +22,7 @@ This repository contains the production GreenSquare AI website and intentionally
 - Company: **GreenSquare AI**.
 - Product: **Frame**.
 - Current beta plan: **Frame Free**.
-- Future paid plan: **Frame Pro**, in development and coming soon, with an early access list (the Kit waitlist) at `/pro/`. Its sale date is not decided. The agent suite in `src/data/agents.ts` (roster and first wave confirmed by Karim, 17 December 2026; Council renamed Partner Review) is shown as planned and illustrative; only Clarify (Frame Free) is available, and no agent is tested.
+- Future paid plan: **Frame Pro**, in development and coming soon, with an early access list (the Kit waitlist) at `/pro/`. Its sale date is not decided. The agent suite in `src/data/agents.ts` (roster and first wave confirmed by Karim, 17 December 2026; Council renamed Partner Review) is shown as planned and illustrative; only Frame Free (the first agent, id `clarify`, once called Clarify) is available, and no agent is tested. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, and not Gemini (Karim, 19 December 2026).
 - Output: **Decision Brief**.
 - A bare **GreenSquare** is a retired product name and is guarded. `GreenSquare AI` is the only permitted form of the word; the guard is a negative lookahead on ` AI`, so do not simplify it.
 - **Frame** names the product and nothing else. It is not a method step: the first step is **Clarify**.

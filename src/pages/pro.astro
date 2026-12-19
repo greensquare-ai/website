@@ -6,7 +6,7 @@
  * marked, says how the pack is used, and keeps the earlier method's Decision Brief as the
  * one exhibit of real output, labelled as not Frame Pro output.
  *
- * The roster comes from src/data/agents.ts. Every agent but Clarify is planned and none is
+ * The roster comes from src/data/agents.ts. Every agent but Frame Free is planned and none is
  * tested; the workspace is illustrative. Price and sale date are not decided.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
@@ -33,7 +33,7 @@ const brief = [
   ['What would change it', 'Finding that support for the old system cannot be extended, or costs too much.'],
 ];
 const steps = [
-  ['Attach the pack', 'One file, in a new chat in ChatGPT, Claude, Gemini or Microsoft Copilot. Claude users can add it as skills instead.'],
+  ['Attach the pack', 'One file, in a new chat in Microsoft Copilot, ChatGPT or Claude. Claude users can add it as skills instead.'],
   ['Say what you are working on', 'Describe the decision or the draft, or name an agent: "Partner Review this board paper". The pack picks the agent and says which one is running.'],
   ['Get the work back, checked', 'Each agent follows its own method and runs its own checks before it hands back. You can move to the next agent without repeating yourself.'],
 ];
@@ -76,7 +76,7 @@ const standards = [
     <div class="v-container">
       <div class="pro-head">
         <h2>The agents</h2>
-        <p>Clarify is available today as Frame Free. The first wave follows, then the rest.</p>
+        <p>Frame Free is available today. The first wave follows, then the rest.</p>
       </div>
       <div class="pro-suite">
         {agentGroups.map((g) => (
@@ -143,7 +143,7 @@ const standards = [
     </div>
   </section>
 
-  <ClosingBand heading="Start with the question today" text="Clarify is the first agent, and it is free now as Frame Free.">
+  <ClosingBand heading="Start with the question today" text="Frame Free is the first agent, and it is free now.">
     <div class="v-actions">
       <a class="v-btn v-btn--on-green" href={withBase('/free/#get-free')}>Get Frame Free</a>
       <a class="v-btn v-btn--ghost-on-green" href="#waitlist">{pro.cta}</a>

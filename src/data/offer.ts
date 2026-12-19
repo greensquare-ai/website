@@ -21,7 +21,7 @@ export const offer = {
   free: {
     name: 'Frame Free',
     status: 'Beta, available now',
-    oneLine: 'A free six-page PDF for ChatGPT, Claude, Gemini or Microsoft Copilot. Enter your email and download it straight away.',
+    oneLine: 'A free six-page PDF for Microsoft Copilot, ChatGPT or Claude. Enter your email and download it straight away.',
     offerLine: 'Free six-page PDF, in beta. Download it straight away.',
     delivery: {
       object: 'A six-page PDF guide.',
@@ -56,7 +56,7 @@ export const offer = {
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
       { title: 'Get the PDF', text: 'Enter your email. The PDF downloads on the page straight away.' },
-      { title: 'Attach it to a new chat', text: 'Use ChatGPT, Claude, Gemini or Copilot, on an account your company allows.' },
+      { title: 'Attach it to a new chat', text: 'Use Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
       { title: 'Describe one decision', text: 'The AI asks six questions, one at a time, then writes a one-page summary.' },
     ],
     /** The guide's four evidence labels (page 4). The meanings are the site's plain reading. */
@@ -68,11 +68,13 @@ export const offer = {
     ],
     compatibility: {
       tested: 'Frame Free itself has not been tested in a study. An earlier version of the method was, and the research pages report the result in full.',
-      boundary: 'ChatGPT, Claude, Gemini and Microsoft Copilot. The PDF is written for the first three and names them; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
+      /* 19 December 2026 (Karim): the site names Microsoft Copilot, ChatGPT and Claude only.
+         The current PDF still names Gemini, so this line says so until the PDF changes. */
+      boundary: 'Microsoft Copilot, ChatGPT and Claude. The current PDF was written for ChatGPT, Claude and Gemini and names them; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
     },
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Kit. Unsubscribing stops the emails; we delete your record on request.' },
-      { what: 'Your decision', where: 'Goes to the AI provider you choose (OpenAI, Anthropic, Google, Microsoft or another), under its terms, and to anyone your account lets see it, such as your company’s administrators. GreenSquare AI never sees it.' },
+      { what: 'Your decision', where: 'Goes to the AI provider you choose (Microsoft, OpenAI, Anthropic or another), under its terms, and to anyone your account lets see it, such as your company’s administrators. GreenSquare AI never sees it.' },
       { what: 'Retention and training', where: 'Set by your AI provider and your account. Check your data settings before a confidential decision.' },
       { what: 'What not to share', where: 'Anything you may not share with that provider, such as client names under NDA, personal information, or price-sensitive or privileged material, unless your account and the provider’s terms allow it.' },
     ],
@@ -86,7 +88,7 @@ export const offer = {
     availability: 'Coming soon',
     cta: 'Request early access',
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
-        pack. Every agent but Clarify is planned and none is tested, so the lines say what
+        pack. Every agent but Frame Free is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
     oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is being built to carry on from there: weigh the options, recommend one, write the board paper, then review the story, check the numbers and QA it before it goes out.',
     format: 'One pack of agents you attach to your own AI account, like Frame Free',

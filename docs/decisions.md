@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-19 · A shorter home page, three named AIs, and agents you can press
+
+**Decided.** The home page drops "Who is behind it" and the evidence-map section (exhibit 2, the rostering renewal). The four evidence marks still show in the agent workspace, and the evidence map stays on /free/. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, in that order, and no longer names Gemini; the "Works in" strip's text is centred in its band. The first agent, called Clarify after the method's first step, is shown as Frame Free. Each agent in the suite is a button that plays that agent in the workspace.
+
+**Why.** Karim, 19 December 2026: the strip text sat off-centre (a stray paragraph margin), drop Gemini and keep Copilot, ChatGPT and Claude, a better visual for the three is needed (options on the design canvas), why is something called Clarify, the agent buttons should do something, drop "Who is behind it" from the home page, and he is not sure the evidence-map section is needed there.
+
+**Constraint.** The current Frame Free PDF was written for ChatGPT, Claude and Gemini and names them, so the compatibility line on /free/ still says so until the PDF changes. The method's first step is still called Clarify on the method page; only the agent's display name changed. /about/ keeps its "Who is behind it" section.
+
+**Reversed by.** Karim asking for the founder or the evidence map back on the home page, or a PDF reissued for different AIs.
+
 ## 2026-12-17 · Rogo's type levels: a display serif for h1 and h2, one grotesk for the rest
 
 **Decided.** Type follows Rogo's system level by level. Rogo sets h1 and h2 in ABC Arizona Mix (a low-contrast display serif) and titles, reading text, navigation and buttons in ABC Diatype. Both are commercial Dinamo fonts, licensed to Rogo for its own domain and not transferable, so the site uses the closest open-licence matches: Literata for the serif (held at optical size 12, as Arizona Mix is low-contrast) and Inter for the grotesk (Rogo's own fallback for Diatype). Sizes, weights, line heights and tracking copy Rogo's scale and its 746px and 1024px steps: hero 72/56/48px at weight 380 to 400, h1 64/56/48, h2 56/48/40, card and list titles in the grotesk at weight 480, lead 20/18px, reading text 18px, navigation and labels 14px at 500, buttons 16px at 500. Nothing is set at 600 except emphasis inside running text. Literata is narrower than Arizona Mix, so serif tracking is Rogo's value plus 0.015em, with 0.04em extra word space. Reading text keeps 1.6 leading, as Rogo uses for long-form; Rogo's 1.3 is kept for the lead. The wordmark is an outlined SVG and does not change.

@@ -11,6 +11,11 @@
  * 17 December 2026: simplified after Rogo. Short section headers, no topic line or meta row
  * in the hero, no step numerals, no method line over the plans, and the leaf kept only
  * where it marks an evidence class.
+ *
+ * 19 December 2026 (Karim): the "Works in" strip names Microsoft Copilot, ChatGPT and
+ * Claude only, and sits centred in its band; "Who is behind it" and the evidence-map
+ * section (exhibit 2) are off the home page. The four marks still show in the agent
+ * workspace, and the evidence map stays on /free/.
  */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
@@ -20,7 +25,6 @@ import Faq from '../components/Faq.astro';
 import AgentSuite from '../components/AgentSuite.astro';
 import { homeExample as ex } from '../data/examples';
 import { offer, situations } from '../data/offer';
-import { workedExample } from '../data/worked-example';
 
 const { free, pro } = offer;
 /* The governing thought's three supports, one each for how, what and where it stops
@@ -30,10 +34,6 @@ const glance = [
   ['What you get', 'A one-page summary that marks every point as known, worked out, inferred or unknown, and names the one thing to check first'],
   ['Where it stops', 'Before any recommendation. The decision stays yours.'],
 ];
-/* Exhibit 2 shows the guide's own evidence map (page 5), so the four marks above it are
-   explained by the exhibit itself. The lines are the guide's, with a capital added. */
-const evidenceMap = workedExample.parts.find((p) => p.guide === 'Evidence map')!.lines;
-const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /* The fictional bakery's question before Frame, as the case brought it. */
 const beforeLines = [
   ['Options', 'Buy now, or pay more later'],
@@ -61,7 +61,7 @@ const org = {
 ---
 <BaseLayoutV2
   title="Frame: have AI question your decision before the board does | GreenSquare AI"
-  description="Frame gives ChatGPT, Claude, Gemini or Copilot six questions that find the real decision and what to check first. Frame Free is a free six-page PDF."
+  description="Frame gives Microsoft Copilot, ChatGPT or Claude six questions that find the real decision and what to check first. Frame Free is a free six-page PDF."
   current="home"
 >
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
@@ -70,7 +70,7 @@ const org = {
     <div class="v-container home-hero__grid">
       <div class="home-hero__copy">
         <h1>Have AI question your decision before the board does</h1>
-        <p class="v-lead">Frame gives ChatGPT, Claude, Gemini or Microsoft Copilot six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
+        <p class="v-lead">Frame gives Microsoft Copilot, ChatGPT or Claude six questions that find the real question, separate fact from assumption and name the one thing to check first.</p>
         <div class="home-hero__form">
           <CaptureForm location="home_hero" eager />
         </div>
@@ -109,7 +109,7 @@ const org = {
 
   <div class="v-strip">
     <div class="v-container">
-      <p class="v-strip__works"><strong>Works in</strong><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft Copilot</span></p>
+      <p class="v-strip__works"><strong>Works in</strong><span>Microsoft Copilot</span><span>ChatGPT</span><span>Claude</span></p>
       <p class="v-strip__note">GreenSquare AI never sees your chat</p>
     </div>
   </div>
@@ -146,32 +146,6 @@ const org = {
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="v-section v-green" id="summary">
-    <div class="v-container home-summary">
-      <div>
-        <h2>What is known, and what is guessed</h2>
-        <p class="v-lead">Every point carries one of four marks, so you and the board can see what has been checked and what has not.</p>
-        <dl class="home-legend">
-          {free.evidenceLabels.map((l) => <div class={`is-${l.tag}`}><dt><span class="v-leaf" />{l.label}</dt><dd>{l.meaning}</dd></div>)}
-        </dl>
-      </div>
-      <figure class="v-exhibit">
-        <p class="v-exhibit__label"><strong>Exhibit 2</strong>The rostering renewal turned on the shift rules</p>
-        <div class="v-sheet">
-          <div class="v-sheet__body">
-            <p class="v-sheet__kicker">Frame Free summary: a rostering platform renewal</p>
-            <p class="v-sheet__q">What should the shift rules be?</p>
-            <p class="v-sheet__sub">Brought as: choose vendor A or vendor B by the end of the month.</p>
-            <dl class="d-meta home-marks">
-              {evidenceMap.map((line) => line.word && <div class={`is-${line.word.tone}`}><dt><span class="v-leaf" />{line.word.text}</dt><dd>{cap(line.text)}</dd></div>)}
-            </dl>
-          </div>
-        </div>
-        <figcaption class="v-exhibit__source">Source: the evidence map in the worked example on page 5 of the Frame Free guide. A fictional business. Note: the guide marks ‘about 15 hours a week’ as Derived, though it cannot be worked out from the facts given. <a href={withBase('/free/#sample')}>See the full summary</a></figcaption>
-      </figure>
     </div>
   </section>
 
@@ -248,13 +222,6 @@ const org = {
     </div>
   </section>
 
-  <section class="v-section v-section--wash v-section--tight" id="who">
-    <div class="v-container home-who">
-      <h2>Who is behind it</h2>
-      <p>GreenSquare AI is a small business in Sydney. Frame is written by its founder, whose work has spanned strategy, transactions, transformation and financial analysis. <a href={withBase('/about/')}>About GreenSquare AI</a></p>
-    </div>
-  </section>
-
   <ClosingBand heading="Try it on the decision in front of you" text="It is free, and it runs in the AI account you already have.">
     <div class="v-actions">
       <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
@@ -310,26 +277,4 @@ const org = {
   .home-steps h3 { font-size: 1.125rem; margin-bottom: var(--v-2); }
   .home-steps p { margin: 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
   @media (max-width: 1000px) { .home-steps { grid-template-columns: 1fr; gap: var(--v-5); } .home-steps__top { margin-bottom: var(--v-3); } }
-
-  .home-summary { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  /* The four marks, each with its meaning, between hairlines. On forest the marks are
-     lime, and Unknown keeps the signal tint. */
-  .home-legend { margin: var(--v-6) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--v-5); }
-  .home-legend > div { padding: var(--v-3) 0; border-top: 1px solid var(--v-line-green); }
-  .home-legend dt { display: flex; align-items: center; gap: 8px; font-size: var(--vs-meta); font-weight: var(--vw-medium); color: var(--v-cream); }
-  .home-legend dt .v-leaf { color: var(--v-lime); }
-  .home-legend .is-unknown dt .v-leaf { color: var(--v-error-on-green); }
-  .home-legend dd { margin: 2px 0 0; font-size: var(--vs-meta); color: var(--v-cream-soft); }
-  .home-marks dt { display: flex; align-items: center; gap: 8px; }
-  .home-marks .is-given dt { color: var(--v-given); }
-  .home-marks .is-derived dt { color: var(--v-derived); }
-  .home-marks .is-inferred dt { color: var(--v-inferred); }
-  .home-marks .is-unknown dt { color: var(--v-signal); }
-  @media (max-width: 480px) { .home-legend { grid-template-columns: 1fr; } }
-
-  @media (max-width: 860px) { .home-summary { grid-template-columns: 1fr; } }
-
-  .home-who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1rem, 6vw, 6rem); align-items: baseline; }
-  .home-who p { margin: 0; }
-  @media (max-width: 800px) { .home-who { grid-template-columns: 1fr; gap: var(--v-4); } }
 </style>
