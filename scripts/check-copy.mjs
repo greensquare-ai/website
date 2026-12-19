@@ -171,12 +171,13 @@ try {
 
 /**
  * Frame Pro is sold as a waitlist before it exists, so its page has to keep saying so: in
- * development, no payment taken, contents and sale date not decided, and the earlier
- * study's unfavourable finding beside any mention of testing.
+ * development, no payment taken, price and sale date not decided, the agent workspace
+ * labelled illustrative, no agent tested, and the earlier study's unfavourable finding
+ * beside any mention of testing.
  */
 try {
   const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
-  const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/];
+  const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/, /Illustrative/, /none of its agents has been tested/];
   const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
   if (missing.length) {
     failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17)', hits: missing, count: missing.length });

@@ -83,8 +83,8 @@ export const agents: Agent[] = [
     line: 'Writes a board or committee paper that leads with the decision sought.',
     scene: {
       prompt: 'Draft the committee paper from the Decision Brief.',
-      steps: ['Leading with the decision sought', 'Setting out options and risks', 'Drafting the resolution'],
-      artefact: { kind: 'doc', title: 'Committee paper', rows: ['1.0 Decision sought', '2.0 Background', '3.0 Options', '4.0 Risks', '5.0 Resolution'] },
+      steps: ['Stating the decision sought in one sentence', 'Writing recommendations the minutes can record', 'Setting out options, cost and risk'],
+      artefact: { kind: 'doc', title: 'Committee paper', rows: ['1.0 Purpose', '2.0 Recommendations', '3.0 Background', '4.0 Issues and options', '5.0 Implications'] },
     },
   },
   {

@@ -22,6 +22,18 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Reversed by.** Evidence that the short headers cost comprehension in the ten-second test.
 
+## 2026-12-17 · /pro/ sells Frame Pro as one pack of agents
+
+**Decided.** /pro/ leads with the agent suite: a hero with the early access form beside the illustrative workspace cycling through every agent, the suite by group with Clarify, the first wave and what follows marked apart, how the pack is used (attach one file, say what you are working on, get the work back checked), the standard every agent is written to, and the earlier method's Decision Brief as the one exhibit of real output. The offer lines change to match: Frame Pro is one pack of agents, and what is not decided is the price and the sale date. Two questions are added: whether it makes Word, Excel and PowerPoint files, and what it will cost.
+
+**Why.** Karim, 17 December 2026: the agents are the Frame Pro offer, delivered as one pack with a router, first wave as listed in `src/data/agents.ts`. The pack's source is private product material and lives in `greensquare-ops`.
+
+**Constraint.** The page guard now also requires the workspace to read as illustrative and the page to say that none of the agents has been tested. File output depends on the user's AI, and the page says so. The Decision Brief exhibit keeps its label: written by the earlier method, not Frame Pro output.
+
+Later the same day Karim asked for simpler pages after Rogo: short section headers, far fewer leaf markers, no "01" numbering and no dot separators. /pro/ now uses plain headers (The agents, How it works, The Decision Brief, Questions), which reverses the 16 December action titles on this page, and its lists carry no leaf markers, group numbers or numbered step badges.
+
+**Reversed by.** A change to the roster, a published price, or test results that change what the page may claim.
+
 ## 2026-12-17 · Frame Pro is coming soon, with no published price, and the agent suite is shown at work
 
 **Decided.** The A$149 price comes off every page, the legal terms included, and Frame Pro reads as coming soon. Its call to action is "Request early access", which joins the same Kit waitlist. The editorial guard now fails any visible price. Home gains a section after Rogo's sticky product panel: a generic AI workspace holds still while four groups of agents (decide, research, build, review) scroll past, and the workspace plays the agents of the group in view. A thin forest bar above the navigation announces Frame Pro on every page but /pro/. The footer ends with the lockup set large and faint.
