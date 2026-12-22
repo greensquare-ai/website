@@ -1,27 +1,40 @@
 /* GreenSquare AI public-site tokens.
-   White pages, black text and a five-step green scale. Deep green carries emphasis
-   bands, panel heads and the footer; black carries table heads. One signal colour
-   marks the things a reader must not miss (an unknown, a condition, a correction).
-   Inter carries titles, reading, data and controls; Literata carries h1 and h2 (Rogo's levels, 17 December 2026).
-   The wordmark is the outlined lockup SVG. See docs/decisions.md, 10 November and
-   15 and 16 December 2026. */
+
+   22 December 2026: Carbon structure in GreenSquare AI's own style (decision register rows
+   47 to 58). Carbon supplies the grid, the spacing scale, the grey scale, square corners,
+   flat layers and the motion timing. GreenSquare AI supplies the serif headings, forest as
+   the one clickable colour, lime on dark only, and the leaf. Carbon's component library is
+   not used: the site's own components are restyled through this file. Light theme only.
+   This replaces the levels taken from Rogo on 17 December 2026. See docs/decisions.md. */
 :root {
-  /* surfaces: white for the page and panels, one pale green wash for bands and heads */
+  /* Carbon grey scale. Neutrals only come from here. */
+  --v-gray-10: #f4f4f4;
+  --v-gray-20: #e0e0e0;
+  --v-gray-30: #c6c6c6;
+  --v-gray-50: #8d8d8d;
+  --v-gray-60: #6f6f6f;
+  --v-gray-70: #525252;
+  --v-gray-80: #393939;
+  --v-gray-100: #161616;
+
+  /* surfaces: white page, one grey layer on it. Depth is a layer or a rule, never a shadow. */
   --v-paper: #ffffff;
   --v-panel: #ffffff;
-  --v-off: #eef4f0;
+  --v-layer: var(--v-gray-10);
+  --v-off: var(--v-gray-10);
 
-  /* the green scale, darkest first. 800 is the brand green. */
+  /* forest: buttons, links, focus, selected states, and the one closing band. Text that
+     cannot be clicked is never forest. */
   --v-green-900: #0b2e1c;
   --v-green-800: #133f26;
   --v-green-600: #2b6a45;
-  --v-green-200: #cfe0d5;
-  --v-green-50: #eef4f0;
-
-  /* identity */
   --v-green: var(--v-green-800);
   --v-green-bright: var(--v-green-600);
-  --v-green-ink: var(--v-green-900);
+
+  /* Names older components still use. They now resolve to the grey scale. */
+  --v-green-ink: var(--v-gray-100);
+  --v-green-200: var(--v-gray-20);
+  --v-green-50: var(--v-gray-10);
 
   /* the one signal colour: conditions, unknowns, corrections. 7.6:1 on white. */
   --v-signal: #9a3a1c;
@@ -29,91 +42,75 @@
   /* evidence classes, used as small marks beside a label rather than as fills */
   --v-given: var(--v-green);
   --v-derived: #3f6b4f;
-  --v-inferred: #56635a;
+  --v-inferred: var(--v-gray-70);
   --v-unknown: var(--v-signal);
 
-  /* type and rules. Body text is black; the soft tier is for captions and labels only. */
-  --v-ink: #111111;
-  --v-ink-soft: #3d433f;
-  --v-ink-faint: #5a615c;
+  /* type and rules */
+  --v-ink: var(--v-gray-100);
+  --v-ink-soft: var(--v-gray-70);
+  --v-ink-faint: #636363; /* 5.4:1 on the grey layer; Carbon's grey 60 falls to 4.6:1 there */
   --v-cream: #ffffff;
   --v-cream-soft: rgba(255, 255, 255, 0.86);
   --v-cream-faint: rgba(255, 255, 255, 0.68);
-  --v-black: #111111;
+  --v-black: var(--v-gray-100);
   --v-white: #ffffff;
-  --v-line: #d5dcd7;
-  --v-line-strong: var(--v-ink);
+  --v-line: var(--v-gray-20);
+  --v-line-strong: var(--v-gray-50);
   --v-line-green: rgba(255, 255, 255, 0.2);
   --v-error: var(--v-signal);
   --v-error-on-green: #f3c9b8;
-  /* Lime, from the brand kit. On dark grounds only (forest or deep green), where it is
-     at least 9:1; it never sets text or marks on white. 16 December 2026. */
+  /* Lime sits on forest only, where it is at least 9:1. */
   --v-lime: #dff49f;
 
-  /* Two corner styles. Controls, panels and rules are square; surfaces that hold an
-     exhibit, a plan or a card take one radius. 16 December 2026. */
-  --v-radius: 16px;
-  /* The leaf: the filled bottom-left quadrant of the mark (round top-left and
-     bottom-right, sharp top-right and bottom-left). Bullets, numerals and evidence
-     marks take this shape. 16 December 2026. */
+  /* Every corner is square. The leaf (the filled bottom-left quadrant of the mark) is the
+     only curve, and it marks an evidence class or a status and nothing else. */
+  --v-radius: 0;
   --v-leaf: 50% 0 50% 0;
 
-  /* table heads: white text on a black fill */
-  --v-table-head: var(--v-black);
-  --v-table-head-ink: var(--v-white);
+  /* table heads: one step darker than the grey layer */
+  --v-table-head: var(--v-gray-20);
+  --v-table-head-ink: var(--v-gray-100);
 
-  /* typography: Rogo's type system, level by level (17 December 2026).
-     Rogo sets h1 and h2 in a display serif (ABC Arizona Mix) and everything else,
-     titles, reading text and controls, in one grotesk (ABC Diatype). Both are Dinamo
-     commercial fonts licensed to Rogo, so the site uses the closest open-licence
-     matches: Literata (held at a low optical size, as Arizona Mix is low-contrast) and
-     Inter (Rogo's own fallback for Diatype). To move to the licensed fonts, change the
-     two families below and the font link in BaseLayoutV2.astro; sizes, weights and
-     tracking already follow Rogo's scale. The wordmark is an outlined SVG and does not
-     change. See docs/decisions.md. */
-  --vf-body: 'Inter', 'Inter Fallback', Arial, sans-serif;
+  /* typography: Literata for h1 and h2, IBM Plex Sans for everything else, IBM Plex Mono
+     for labels and figures. Sizes follow Carbon's type scale. The wordmark is an outlined
+     SVG and does not change. */
+  --vf-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, sans-serif;
+  --vf-mono: 'IBM Plex Mono', 'Courier New', ui-monospace, monospace;
   --vf-display: var(--vf-body);
   --vf-brand: var(--vf-body);
   --vf-serif: 'Literata', 'Literata Fallback', Georgia, 'Times New Roman', serif;
   --v-font-display: var(--vf-display);
-  --vf-serif-opsz: 'opsz' 12;
-  /* Literata is narrower than Arizona Mix, so Rogo's tracking would close its word
-     spaces. Serif tracking is Rogo's value plus this, with a little extra word space.
-     Set both to 0 and normal if the licensed fonts go in. */
-  --vt-serif-adjust: 0.015em;
-  --vw-serif-space: 0.04em;
+  --vf-serif-opsz: 'opsz' 24;
+  --vt-serif-adjust: 0em;
+  --vw-serif-space: 0;
 
-  /* weights: Rogo uses 360 to 400 for the serif, 480 for titles, 500 for controls
-     and labels, 400 for reading text. Nothing is set at 600 or 700 except emphasis. */
-  --vw-hero: 380;
+  --vw-hero: 400;
   --vw-display: 400;
-  --vw-title: 480;
+  --vw-title: 600;
   --vw-medium: 500;
 
-  /* sizes, line heights and tracking per level, desktop first (1024px and up);
-     the two breakpoints below match Rogo's (746px and 1024px). */
-  --vs-hero: 72px;    --vl-hero: 1;     --vt-hero: calc(-0.07em + var(--vt-serif-adjust));   /* display-3xl */
-  --vs-h1: 64px;      --vl-h1: 1;       --vt-h1: calc(-0.06em + var(--vt-serif-adjust));     /* display-2xl */
-  --vs-h2: 56px;      --vl-h2: 1.05;    --vt-h2: calc(-0.06em + var(--vt-serif-adjust));     /* display-xl */
-  --vs-quote: 32px;   --vl-quote: 1.3;  --vt-quote: calc(-0.04em + var(--vt-serif-adjust));  /* blog-quote */
-  --vs-title-md: 40px; --vl-title-md: 1; --vt-title-md: -0.03em;
-  --vs-title-sm: 32px; --vl-title-sm: 1.1; --vt-title-sm: -0.03em;
-  --vs-title-xs: 24px; --vl-title-xs: 1.1; --vt-title-xs: -0.02em;
-  --vs-h3: 20px;      --vl-h3: 1.2;     --vt-h3: -0.02em;     /* title-xxxs */
-  --vs-h4: 18px;
+  --vs-hero: 54px;    --vl-hero: 1.15;  --vt-hero: -0.02em;
+  --vs-h1: 54px;      --vl-h1: 1.15;    --vt-h1: -0.02em;
+  --vs-h2: 42px;      --vl-h2: 1.19;    --vt-h2: -0.015em;
+  --vs-quote: 28px;   --vl-quote: 1.29; --vt-quote: -0.01em;
+  --vs-title-md: 32px; --vl-title-md: 1.25; --vt-title-md: 0;
+  --vs-title-sm: 28px; --vl-title-sm: 1.29; --vt-title-sm: 0;
+  --vs-title-xs: 20px; --vl-title-xs: 1.4;  --vt-title-xs: 0;
+  --vs-h3: 20px;      --vl-h3: 1.4;     --vt-h3: 0;
+  --vs-h4: 16px;
   --vs-display: var(--vs-hero);
-  --vs-lead: 20px;    --vt-lead: -0.02em;                     /* body-regular-xl */
-  --vs-body: 18px;    --vt-body: -0.02em;                     /* body-regular-lg */
-  --vs-small: 16px;   --vt-small: -0.02em;                    /* body-medium-md */
-  --vs-label: 14px;
-  --vs-meta: 14px;    --vt-meta: -0.01em;                     /* body-medium-sm */
+  --vs-lead: 20px;    --vt-lead: 0;
+  --vs-body: 16px;    --vt-body: 0;
+  --vs-small: 14px;   --vt-small: 0.01em;
+  --vs-label: 12px;
+  --vs-meta: 12px;    --vt-meta: 0.02em;
 
-  /* layout */
-  --v-max: 1200px;
-  --v-gutter: clamp(20px, 4vw, 48px);
-  --v-section: clamp(4rem, 7vw, 7rem);
+  /* layout: Carbon's 2x grid. 16px and 32px gutters, 8px units. */
+  --v-max: 1312px;
+  --v-gutter: clamp(16px, 3vw, 32px);
+  --v-section: clamp(4rem, 7vw, 6rem);
 
-  /* spacing */
+  /* spacing: Carbon's scale (spacing-02, 03, 04, 05, 06, 07, 09, 10, 12) */
   --v-1: 4px;
   --v-2: 8px;
   --v-3: 12px;
@@ -124,33 +121,32 @@
   --v-10: 64px;
   --v-12: 96px;
 
-  /* motion */
-  --v-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --v-fast: 150ms;
-  --v-mid: 280ms;
-  --v-slow: 560ms;
+  /* motion: Carbon's productive curve and durations (fast-02, moderate-02, slow-01) */
+  --v-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --v-ease-in: cubic-bezier(0, 0, 0.38, 0.9);
+  --v-fast: 110ms;
+  --v-mid: 240ms;
+  --v-slow: 400ms;
 }
 
-/* Rogo's steps below 1024px and below 746px (17 December 2026). */
-@media (max-width: 1023px) {
+/* Carbon's large and small breakpoints. */
+@media (max-width: 1055px) {
   :root {
-    --vw-hero: 400;
-    --vs-hero: 56px;    --vl-hero: 1.05;  --vt-hero: calc(-0.06em + var(--vt-serif-adjust));
-    --vs-h1: 56px;      --vl-h1: 1.05;
-    --vs-h2: 48px;      --vl-h2: 1.1;
-    --vs-title-md: 32px; --vl-title-md: 1.1;
-    --vs-title-sm: 28px;
-    --vs-title-xs: 20px; --vl-title-xs: 1.2;
-    --vs-lead: 18px;
+    --vs-hero: 42px;    --vl-hero: 1.19;
+    --vs-h1: 42px;      --vl-h1: 1.19;
+    --vs-h2: 36px;      --vl-h2: 1.22;
+    --vs-title-md: 28px;
+    --vs-title-sm: 24px;
   }
 }
-@media (max-width: 745px) {
+@media (max-width: 671px) {
   :root {
-    --vs-hero: 48px;    --vl-hero: 1.1;
-    --vs-h1: 48px;      --vl-h1: 1.1;
-    --vs-h2: 40px;      --vl-h2: 1.1;     --vt-h2: calc(-0.05em + var(--vt-serif-adjust));
-    --vs-quote: 24px;   --vt-quote: calc(-0.03em + var(--vt-serif-adjust));
-    --vs-title-md: 28px;
-    --vs-title-sm: 24px; --vt-title-sm: -0.02em;
+    --vs-hero: 34px;    --vl-hero: 1.2;
+    --vs-h1: 34px;      --vl-h1: 1.2;
+    --vs-h2: 28px;      --vl-h2: 1.29;
+    --vs-quote: 24px;
+    --vs-title-md: 24px;
+    --vs-title-sm: 20px; --vl-title-sm: 1.4;
+    --vs-lead: 18px;
   }
 }

@@ -2,6 +2,18 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-22 · Frame by email only, a Carbon structure, and three worked cases on the home page
+
+**Decided.** The home page is rebuilt as the sample for the whole site: the sign-up beside a worked case, what Frame does in three lines, the six Frame Pro agents, three worked cases, and who is behind it. The free product is called Frame, not Frame Free. Frame now comes by email only: the form sends a link, `/confirm/` adds the address to the list and gives the PDF, and the PDF is emailed as well. Resend replaces Kit. The design takes IBM Carbon's structure (grid, spacing, type scale, greys, square corners, flat layers) and keeps Literata headings and forest green. The agent roster is six: Strategy, Excel, Board paper, Presentation, Program delivery and QA.
+
+**Why.** Owner decisions, 21 and 22 December 2026. Confirming by email means every sign-up is a real address, and one count covers sign-ups and downloads.
+
+**Constraint.** The three cases are fictional teaching cases, written by hand, and say so. They show Frame's questions and are not records of AI runs. The Resend account is shared with an unrelated site on the free plan (100 emails a day), so this site holds its emails until the next day once the account has sent 90. The current PDF still says Frame Free and names Gemini until it is reissued, and `public/frame-free.pdf` comes down when the new one replaces it.
+
+**What this changes in earlier entries.** The download on the page before confirmation (Kit), the 17 December type levels and Inter, the 17 December roster, and the forest announcement bar and footer. Pages other than home keep their earlier copy until they are rewritten.
+
+**Reversed by.** Feedback on the sample page, or evidence that confirming by email costs more sign-ups than it is worth.
+
 ## 2026-12-19 · A shorter home page, three named AIs, and agents you can press
 
 **Decided.** The home page drops "Who is behind it" and the evidence-map section (exhibit 2, the rostering renewal). The four evidence marks still show in the agent workspace, and the evidence map stays on /free/. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, in that order, and no longer names Gemini; the "Works in" strip's text is centred in its band. The first agent, called Clarify after the method's first step, is shown as Frame Free. Each agent in the suite is a button that plays that agent in the workspace.

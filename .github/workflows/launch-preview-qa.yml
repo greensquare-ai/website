@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'api/**'
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
@@ -19,6 +20,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'api/**'
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
@@ -62,6 +64,9 @@ jobs:
         run: |
           npx astro check
           node qa/check-static.mjs
+
+      - name: Sign-up, end to end against a stand-in for Resend
+        run: node qa/check-signup.mjs
 
       - name: Start preview
         run: |

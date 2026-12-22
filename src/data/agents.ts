@@ -1,28 +1,25 @@
 /**
- * The Frame agent suite, as the site shows it (17 December 2026). Karim asked for the
- * agents to be part of Frame Pro and shown at work, confirmed the roster and the first
- * wave, and renamed Council to Partner Review. This one file is where they change.
+ * Frame and the six Frame Pro agents, as the site shows them. This one file is where the
+ * roster changes.
  *
- * `wave` says when an agent is planned: 0 is available now (Frame Free), 1 is
- * the first wave, 2 follows it.
+ * 22 December 2026 (decision register rows 15, 16, 74 and 96): the twelve agents shown since
+ * 17 December come off. Frame sets up the decision; six agents, one per job, carry it from
+ * strategy to sign-off to delivery. Excel and QA work at every stage and sit under the stage
+ * they serve first.
  *
- * Every line describes what an agent is planned to do, not what it has been shown to do.
- * Only Frame Free exists today. Nothing here is tested, and the scenes the
- * workspace plays are illustrative: a fictional company, no figures, no outcomes.
- *
- * 19 December 2026: the first agent was called Clarify, after the method's first step.
- * Karim asked why; a buyer has never met that name, so the agent is shown as Frame Free,
- * the plan they can get today. The id stays 'clarify'.
+ * Only Frame is available. Every other line says what an agent is being built to do, not
+ * what it has been shown to do. The scenes are illustrative: the fictional bank of the board
+ * paper case, no figures and no outcomes.
  */
 export type AgentStatus = 'available' | 'planned';
 export type ArtefactKind = 'summary' | 'doc' | 'sheet' | 'slides' | 'review';
+export type GroupId = 'decision' | 'strategy' | 'sign-off' | 'delivery';
 
 export interface Agent {
   id: string;
   name: string;
   group: GroupId;
   status: AgentStatus;
-  wave: 0 | 1 | 2;
   line: string;
   /** One illustrative run in the workspace: what is asked, three steps, what comes back. */
   scene: {
@@ -33,125 +30,81 @@ export interface Agent {
   };
 }
 
-export type GroupId = 'decide' | 'research' | 'build' | 'review';
-
 export const agentGroups: { id: GroupId; title: string; line: string }[] = [
-  { id: 'decide', title: 'Decide on the real question', line: 'Find the question worth asking, weigh the real options and recommend one course, with what it rests on.' },
-  { id: 'research', title: 'Research what is known', line: 'Gather the evidence and mark every fact as given, derived, inferred or unknown.' },
-  { id: 'build', title: 'Build the papers the decision needs', line: 'Board papers, memos, decks and models, each leading with the decision.' },
-  { id: 'review', title: 'Review it before anyone else does', line: 'Have a partner test the story, a red team attack it, the figures tied out and the pages checked before it circulates.' },
+  { id: 'decision', title: 'The decision', line: 'Six questions find the real decision and the one thing to check first, before any work starts.' },
+  { id: 'strategy', title: 'Strategy', line: 'Research the options, then compare what each would cost, deliver and risk.' },
+  { id: 'sign-off', title: 'Sign-off', line: 'Write the paper and build the deck a committee or board can decide on. Skip this stage if you need no formal approval.' },
+  { id: 'delivery', title: 'Delivery', line: 'Turn the decision into a plan and its reporting, and check the work before it goes out.' },
 ];
 
 /** The fictional case every scene works on, so the suite reads as one piece of work. */
-export const agentCase = 'Northgate: switch warehouse systems this year?';
+export const agentCase = 'Home loan system: keep, fix or replace?';
 
 export const agents: Agent[] = [
   {
-    id: 'clarify', name: 'Frame Free', group: 'decide', status: 'available', wave: 0,
-    line: 'Finds the real question before anyone weighs the options. Available now.',
+    id: 'frame', name: 'Frame', group: 'decision', status: 'available',
+    line: 'Asks six questions that find the real decision before anyone weighs the options.',
     scene: {
-      prompt: 'We have to pick a new warehouse system by the end of the month.',
-      steps: ['Asking what made it urgent now', 'Separating fact from assumption', 'Naming the one thing to check first'],
-      artefact: { kind: 'summary', title: 'Summary: the question worth asking', rows: ['Given', 'Derived', 'Inferred', 'Unknown'] },
+      prompt: 'The board has deferred our new home loan system twice. We need a yes this time.',
+      steps: ['Asking what made it live now', 'Asking which option nobody has treated as real', 'Naming the one thing to check first'],
+      artefact: { kind: 'summary', title: 'Summary: the decision, set up', rows: ['Given', 'Derived', 'Inferred', 'Unknown'] },
     },
   },
   {
-    id: 'options', name: 'Options', group: 'decide', status: 'planned', wave: 1,
-    line: 'Weighs the real options against what matters to the decision.',
+    id: 'strategy', name: 'Strategy', group: 'strategy', status: 'planned',
+    line: 'Starts with the research, then does the analysis that answers the decision.',
     scene: {
-      prompt: 'Weigh the three switch dates against what the committee cares about.',
-      steps: ['Listing what matters, in order', 'Scoring each date against it', 'Showing where the scores are guesses'],
-      artefact: { kind: 'sheet', title: 'Options: three switch dates', rows: ['February', 'June', 'Stay and extend'] },
+      prompt: 'Work through the three options: keep it, fix it or replace it.',
+      steps: ['Researching what each option involves', 'Comparing cost, benefit and risk', 'Separating what is known from what is assumed'],
+      artefact: { kind: 'doc', title: 'Options analysis', rows: ['Keep it', 'Fix it', 'Replace it', 'What it rests on'] },
     },
   },
   {
-    id: 'brief', name: 'Decision Brief', group: 'decide', status: 'planned', wave: 1,
-    line: 'Recommends one course and states what it rests on and what would change it.',
+    id: 'excel', name: 'Excel', group: 'strategy', status: 'planned',
+    line: 'Builds the workbook behind the analysis.',
     scene: {
-      prompt: 'Recommend a course for the committee.',
-      steps: ['Leading with the recommendation', 'Stating what it rests on', 'Saying what would change it'],
-      artefact: { kind: 'doc', title: 'Decision Brief', rows: ['Recommendation', 'How sure it is', 'What it rests on', 'What would change it'] },
+      prompt: 'Build the workbook behind the comparison.',
+      steps: ['Separating inputs, workings and outputs', 'Linking every output to an input', 'Checking the totals'],
+      artefact: { kind: 'sheet', title: 'Options workbook.xlsx', rows: ['Keep it', 'Fix it', 'Replace it'] },
     },
   },
   {
-    id: 'research', name: 'Researcher', group: 'research', status: 'planned', wave: 2,
-    line: 'Gathers the evidence and labels each fact given, derived, inferred or unknown.',
+    id: 'board-paper', name: 'Board paper', group: 'sign-off', status: 'planned',
+    line: 'Writes the decision or board paper that goes up for sign-off.',
     scene: {
-      prompt: 'What do we actually know about extending support on the old system?',
-      steps: ['Reading the contract and the emails', 'Labelling each fact', 'Listing what nobody has asked'],
-      artefact: { kind: 'summary', title: 'Evidence: extended support', rows: ['Given', 'Inferred', 'Unknown', 'Unknown'] },
+      prompt: 'Write the paper for the board.',
+      steps: ['Stating the decision sought in one sentence', 'Setting out the options and the cost of waiting', 'Writing recommendations the minutes can record'],
+      artefact: { kind: 'doc', title: 'Board paper', rows: ['1.0 Decision sought', '2.0 Recommendation', '3.0 Options', '4.0 Cost and risk'] },
     },
   },
   {
-    id: 'board-paper', name: 'Board paper', group: 'build', status: 'planned', wave: 1,
-    line: 'Writes a board or committee paper that leads with the decision sought.',
-    scene: {
-      prompt: 'Draft the committee paper from the Decision Brief.',
-      steps: ['Stating the decision sought in one sentence', 'Writing recommendations the minutes can record', 'Setting out options, cost and risk'],
-      artefact: { kind: 'doc', title: 'Committee paper', rows: ['1.0 Purpose', '2.0 Recommendations', '3.0 Background', '4.0 Issues and options', '5.0 Implications'] },
-    },
-  },
-  {
-    id: 'memo', name: 'Memo', group: 'build', status: 'planned', wave: 2,
-    line: 'Drafts a numbered memo with the answer first.',
-    scene: {
-      prompt: 'Write a one-page memo to the CFO on the switch date.',
-      steps: ['Putting the answer first', 'Numbering the support', 'Cutting it to one page'],
-      artefact: { kind: 'doc', title: 'Memo to the CFO', rows: ['1.0 Answer', '1.1 Why now', '1.2 What it rests on', '2.0 Next step'] },
-    },
-  },
-  {
-    id: 'deck', name: 'Deck', group: 'build', status: 'planned', wave: 2,
-    line: 'Builds a slide storyline with one message per slide.',
+    id: 'presentation', name: 'Presentation', group: 'sign-off', status: 'planned',
+    line: 'Builds the deck for a team, steering committee or board.',
     scene: {
       prompt: 'Turn the paper into a short deck for the meeting.',
       steps: ['Writing one message per slide', 'Ordering the storyline', 'Drafting each exhibit'],
-      artefact: { kind: 'slides', title: 'Committee deck', rows: ['The decision', 'Three options', 'What it rests on', 'The ask'] },
+      artefact: { kind: 'slides', title: 'Board deck', rows: ['The decision', 'Three options', 'Cost of waiting', 'The ask'] },
     },
   },
   {
-    id: 'model', name: 'Model', group: 'build', status: 'planned', wave: 2,
-    line: 'Structures a spreadsheet model with inputs, workings, outputs and a breakeven.',
+    id: 'program-delivery', name: 'Program delivery', group: 'delivery', status: 'planned',
+    line: 'Builds the delivery plan, roadmap, registers, dashboard and status report.',
     scene: {
-      prompt: 'Build the model behind the switch date.',
-      steps: ['Separating inputs, workings and outputs', 'Linking every output to an input', 'Adding the breakeven'],
-      artefact: { kind: 'sheet', title: 'Switch model.xlsx', rows: ['Inputs', 'Workings', 'Outputs', 'Breakeven'] },
+      prompt: 'The board said yes. Set up the delivery.',
+      steps: ['Turning the decision into a delivery plan', 'Building the roadmap and the registers', 'Setting up the status report'],
+      artefact: { kind: 'doc', title: 'Delivery pack', rows: ['Delivery plan', 'Program roadmap', 'Initiative register', 'Benefits register', 'Executive dashboard'] },
     },
   },
   {
-    id: 'partner-review', name: 'Partner Review', group: 'review', status: 'planned', wave: 1,
-    line: 'Reads the draft as a partner would: the story holds, the logic is MECE, the message is simple, every claim traces, and the next steps are actions.',
+    id: 'qa', name: 'QA', group: 'delivery', status: 'planned',
+    line: 'Checks all the work, at every stage, before it goes out.',
     scene: {
-      prompt: 'Partner review the committee paper before it goes out.',
-      steps: ['Checking the story holds, answer first', 'Testing the logic is MECE and traceable', 'Tightening the language and next steps'],
-      artefact: { kind: 'review', title: 'Partner Review', rows: ['Story holds', 'MECE, answer first', 'One simple message', 'Traceable to source', 'Plain language', 'Next steps are actions'], flags: [3] },
-    },
-  },
-  {
-    id: 'red-team', name: 'Red team', group: 'review', status: 'planned', wave: 2,
-    line: 'Reads the draft as its toughest reader and lists what would sink it.',
-    scene: {
-      prompt: 'What would sink this paper in the room?',
-      steps: ['Reading it as the toughest director', 'Finding the weakest claim', 'Ranking what would sink it'],
-      artefact: { kind: 'review', title: 'Red team: what would sink it', rows: ['Unproven fix date', 'No cost for delay', 'Owner not named'], flags: [0, 1, 2] },
-    },
-  },
-  {
-    id: 'numbers', name: 'Numbers check', group: 'review', status: 'planned', wave: 1,
-    line: 'Re-derives every figure and ties it back to its source.',
-    scene: {
-      prompt: 'Tie every figure in the paper to its source.',
-      steps: ['Finding every figure', 'Re-deriving each one', 'Flagging any that do not tie'],
-      artefact: { kind: 'sheet', title: 'Numbers check', rows: ['Ties', 'Ties', 'Does not tie', 'Ties'] },
-    },
-  },
-  {
-    id: 'qa', name: 'Pre-send QA', group: 'review', status: 'planned', wave: 1,
-    line: 'Checks a document is consistent, sourced and ready to circulate.',
-    scene: {
-      prompt: 'Is the pack ready to circulate?',
-      steps: ['Checking every source line', 'Checking terms match across the pack', 'Listing what to fix first'],
-      artefact: { kind: 'review', title: 'Pre-send QA', rows: ['Sources', 'Consistent terms', 'Page numbers', 'Fix first'], flags: [3] },
+      prompt: 'Is the pack ready to go out?',
+      steps: ['Tying every figure to the workbook', 'Checking every claim has a source', 'Listing what to fix first'],
+      artefact: { kind: 'review', title: 'QA', rows: ['Figures tie', 'Claims have a source', 'Terms match', 'Fix first'], flags: [3] },
     },
   },
 ];
+
+/** The six agents of Frame Pro: everything here but Frame itself. */
+export const proAgents = agents.filter((a) => a.status === 'planned');

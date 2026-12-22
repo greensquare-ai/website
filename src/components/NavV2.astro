@@ -3,7 +3,7 @@ import { withBase } from '../lib/paths';
 export interface Props { current?: string; }
 const { current = '' } = Astro.props;
 const links = [
-  { href: withBase('/free/'), label: 'Frame Free', key: 'free' },
+  { href: withBase('/free/'), label: 'Frame', key: 'free' },
   { href: withBase('/pro/'), label: 'Frame Pro', key: 'pro' },
   { href: withBase('/examples/'), label: 'Examples', key: 'examples' },
   { href: withBase('/about/'), label: 'About', key: 'about' },
@@ -20,7 +20,7 @@ const links = [
           <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
         ))}
       </nav>
-      <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame Free</a>
+      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
       <button class="v-nav__toggle" type="button" id="v-nav-toggle" aria-label="Open menu" aria-controls="v-nav-drawer" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -35,12 +35,12 @@ const links = [
       {links.map((l) => (
         <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame Free</a>
+      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
     </div>
   </nav>
 </header>
 <style>
-  .v-nav__drawer { display: none; background: var(--v-paper); border-bottom: 1px solid var(--v-ink); }
+  .v-nav__drawer { display: none; background: var(--v-paper); border-bottom: 1px solid var(--v-line-strong); }
   .v-nav__drawer.is-open { display: block; }
   .v-nav__drawer .v-container { display: flex; flex-direction: column; gap: 0; padding-block: var(--v-3) var(--v-5); }
   .v-nav__drawer a:not(.v-btn) { color: var(--v-ink); text-decoration: none; font-weight: 500; font-size: 1.0625rem; min-height: 48px; display: flex; align-items: center; border-bottom: 1px solid var(--v-line); }

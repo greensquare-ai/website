@@ -27,6 +27,7 @@ export const EVENTS = {
   signupAttempt: 'GreenSquare Free Signup Attempt',
   signupSuccess: 'GreenSquare Free Signup Success',
   signupError: 'GreenSquare Free Signup Error',
+  signupConfirmed: 'frame_free_confirmed',
   pdfReady: 'frame_free_pdf_ready',
   pdfRequested: 'frame_free_pdf_requested',
   startViewed: 'frame_free_start_viewed',
@@ -35,6 +36,7 @@ export const EVENTS = {
   waitlistAttempt: 'frame_pro_waitlist_attempt',
   waitlistSuccess: 'frame_pro_waitlist_success',
   waitlistError: 'frame_pro_waitlist_error',
+  waitlistConfirmed: 'frame_pro_waitlist_confirmed',
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];

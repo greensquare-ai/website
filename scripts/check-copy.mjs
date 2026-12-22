@@ -49,6 +49,26 @@ function visibleText(html) {
   return text.replace(/\s+/g, ' ');
 }
 
+/** The page with every element carrying one of the named `data-` markers removed. */
+function stripMarked(html, markers = 'film|guide-terms') {
+  const open = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sdata-(?:${markers})(?=[\\s=>/])[^>]*>`, 'i');
+  let out = html;
+  for (let m = out.match(open); m; m = out.match(open)) {
+    const tag = m[1].toLowerCase();
+    const start = m.index;
+    const tokens = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, 'gi');
+    tokens.lastIndex = start + m[0].length;
+    let depth = 1;
+    let end = out.length;
+    for (let t = tokens.exec(out); t; t = tokens.exec(out)) {
+      depth += t[0][1] === '/' ? -1 : 1;
+      if (depth === 0) { end = t.index + t[0].length; break; }
+    }
+    out = out.slice(0, start) + out.slice(end);
+  }
+  return out;
+}
+
 /**
  * `test` returns an array of offending strings. An empty array passes.
  * `only` and `except` scope a rule to particular routes.
@@ -96,6 +116,9 @@ const RULES = [
   {
     name: 'a published price',
     decision: 'No price is published; Frame Pro is coming soon (2026-12-17, replacing the A$149 price of 2026-12-15)',
+    /* Read from the page with every `data-fictional` region removed: the three worked cases
+       carry fictional money (22 December 2026), and a region has to be marked to say so. */
+    strip: 'fictional',
     test: (text) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)].map((m) => m[0]),
     // The demonstration transcript is a fictional case containing fictional money.
     // It is quoted evidence, not a Frame price. The same holds for the five agent-run
@@ -134,7 +157,7 @@ for (const file of htmlFiles(DIST)) {
     if (rule.except?.some((re) => re.test(route))) continue;
     if (rule.only && !rule.only.some((re) => re.test(route))) continue;
     if (rule.exempt?.(route)) continue;
-    const hits = rule.test(text, route);
+    const hits = rule.test(rule.strip ? visibleText(stripMarked(html, rule.strip)) : text, route);
     if (hits.length) {
       failures.push({ route, rule: rule.name, decision: rule.decision, hits: [...new Set(hits)].slice(0, 6), count: hits.length });
     }
@@ -248,38 +271,22 @@ for (const file of htmlFiles(DIST)) {
 /**
  * Plain language (10 November 2026). Two rules that keep the rewrite from drifting back.
  *
- * Headings are statements, not sentences: no h1 or h2 ends in a full stop, on any page.
+ * Headings are statements, not sentences: no h1 or h2 ends in a full stop, on any page. The
+ * one exception is a worked case's headline, which is two sentences and is marked
+ * `data-verbatim`.
  *
  * The marketing pages use plain names, not the guide's terms or the research vocabulary.
  * Regions that must quote the guide or a frozen record are marked and skipped: the film
  * and its text version (`data-film`), and anything carrying `data-guide-terms` (the terms
  * table and paste-in replies on /start/, the agent-run records on /examples/).
  */
-function stripMarked(html) {
-  const open = /<([a-z][a-z0-9]*)\b[^>]*\sdata-(?:film|guide-terms)(?=[\s=>\/])[^>]*>/i;
-  let out = html;
-  for (let m = out.match(open); m; m = out.match(open)) {
-    const tag = m[1].toLowerCase();
-    const start = m.index;
-    const tokens = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, 'gi');
-    tokens.lastIndex = start + m[0].length;
-    let depth = 1;
-    let end = out.length;
-    for (let t = tokens.exec(out); t; t = tokens.exec(out)) {
-      depth += t[0][1] === '/' ? -1 : 1;
-      if (depth === 0) { end = t.index + t[0].length; break; }
-    }
-    out = out.slice(0, start) + out.slice(end);
-  }
-  return out;
-}
 const MARKETING = new Set(['home', 'free', 'pro', 'start', 'about', 'examples', '404.html']);
 const JARGON = /\b(?:handoff|load-bearing|decision underneath|interrogat\w*|preregister\w*|informed baseline|loaded (?:condition|method)|provenance|evidence gap)\b/gi;
 for (const file of htmlFiles(DIST)) {
   const route = relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\/$/, '') || 'home';
   const html = readFileSync(file, 'utf8');
   if (/http-equiv="?refresh"?/i.test(html) && html.length < 2000) continue;
-  const stops = [...html.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)]
+  const stops = [...html.matchAll(/<h([12])\b(?![^>]*\sdata-verbatim)[^>]*>([\s\S]*?)<\/h\1>/gi)]
     .map((m) => visibleText(m[2]).trim())
     .filter((h) => h.endsWith('.'));
   if (stops.length) {

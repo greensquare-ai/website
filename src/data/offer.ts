@@ -15,27 +15,27 @@
  * and ship date are not decided, so `pro` says so and describes neither.
  *
  * 17 December 2026. The price is no longer published: Frame Pro is coming soon, with an
- * early access list (the same Kit waitlist).
+ * early access list.
+ *
+ * 22 December 2026. Frame comes by email only, once the address is confirmed.
  */
 export const offer = {
   free: {
     name: 'Frame Free',
     status: 'Beta, available now',
-    oneLine: 'A free six-page PDF for Microsoft Copilot, ChatGPT or Claude. Enter your email and download it straight away.',
-    offerLine: 'Free six-page PDF, in beta. Download it straight away.',
+    cta: 'Get Frame',
+    oneLine: 'A free six-page PDF for Microsoft Copilot, ChatGPT or Claude. Confirm your email and we’ll send it to you.',
+    offerLine: 'Free six-page PDF, in beta, sent to your inbox.',
     delivery: {
       object: 'A six-page PDF guide.',
       how: 'Attach it to a new chat and describe one decision. The AI asks six questions, one at a time.',
-      after: 'The PDF downloads on the page as soon as you enter your email. There is no inbox wait.',
+      after: 'Enter your email and open the link we send. The PDF downloads there, and we email you a copy.',
       setup: 'Under five minutes to set up.',
     },
     /** Shown beside every form, before submission. */
-    emailExchange: 'Downloads straight away. Emails, including Frame Pro news, start only once you confirm. Unsubscribe any time.',
-    /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
-    ready: {
-      heading: 'Your PDF is ready.',
-      body: 'Download it, then attach it to a new chat. To get Frame emails, confirm your address from the email we send.',
-    },
+    emailExchange: 'We’ll email you a link to confirm, then the PDF and two worked cases. No newsletter. Unsubscribe any time.',
+    /** Shown once the link has been sent, after a line that names the address. */
+    sent: 'Open it to confirm and get Frame.',
     starter: 'Use Frame Free in this PDF. Ask me one question at a time.',
     starterTemplate: [
       'The decision I am considering is:',
@@ -55,7 +55,7 @@ export const offer = {
     boundary: 'Frame Free works on the question before anyone weighs the options. It does not compare options, recommend a course of action or produce a Decision Brief.',
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
-      { title: 'Get the PDF', text: 'Enter your email. The PDF downloads on the page straight away.' },
+      { title: 'Get the PDF', text: 'Enter your email, then open the link we send you.' },
       { title: 'Attach it to a new chat', text: 'Use Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
       { title: 'Describe one decision', text: 'The AI asks six questions, one at a time, then writes a one-page summary.' },
     ],
@@ -73,7 +73,7 @@ export const offer = {
       boundary: 'Microsoft Copilot, ChatGPT and Claude. The current PDF was written for ChatGPT, Claude and Gemini and names them; we have also used it in Copilot. Whether you can attach a PDF depends on your account and plan.',
     },
     dataFlow: [
-      { what: 'Your email address', where: 'Held by our email provider, Kit. Unsubscribing stops the emails; we delete your record on request.' },
+      { what: 'Your email address', where: 'Held by our email provider, Resend. Unsubscribing stops the emails; we delete your record on request.' },
       { what: 'Your decision', where: 'Goes to the AI provider you choose (Microsoft, OpenAI, Anthropic or another), under its terms, and to anyone your account lets see it, such as your company’s administrators. GreenSquare AI never sees it.' },
       { what: 'Retention and training', where: 'Set by your AI provider and your account. Check your data settings before a confidential decision.' },
       { what: 'What not to share', where: 'Anything you may not share with that provider, such as client names under NDA, personal information, or price-sensitive or privileged material, unless your account and the provider’s terms allow it.' },
@@ -93,16 +93,12 @@ export const offer = {
     oneLine: 'Frame Free stops at the question. Frame Pro, the paid version, is being built to carry on from there: weigh the options, recommend one, write the board paper, then review the story, check the numbers and QA it before it goes out.',
     format: 'One pack of agents you attach to your own AI account, like Frame Free',
     undecided: 'The price, and when it goes on sale.',
-    /** Kit form 10334546, 'Frame Pro waitlist', separate from the Frame Free list. */
     waitlist: {
       joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
       /** Shown beside the form, before submission. */
-      emailExchange: 'We will email you about Frame Pro, including when it goes on sale. Emails start only once you confirm. Unsubscribe any time.',
-      /** Shown once the email provider accepts the request. Acceptance is not confirmation. */
-      ready: {
-        heading: 'One step left: confirm your address.',
-        body: 'Confirm from the email we send, and you are on the Frame Pro waitlist. No payment is taken.',
-      },
+      emailExchange: 'We’ll email you a link to confirm, then write when Frame Pro is ready. Unsubscribe any time.',
+      /** Shown once the link has been sent, after a line that names the address. */
+      sent: 'Open it to join the early access list. No payment is taken.',
     },
   },
 } as const;

@@ -1,0 +1,47 @@
+---
+/**
+ * Where the unsubscribe link in every email lands. One press posts the token to
+ * api/unsubscribe.ts; opening the page alone changes nothing, for the reason given in
+ * confirm.astro.
+ */
+import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+---
+<BaseLayoutV2 title="Unsubscribe | GreenSquare AI" description="Stop emails from GreenSquare AI." noindex>
+  <section class="v-hero leave">
+    <div class="v-container">
+      <h1 id="leave-heading" tabindex="-1">Unsubscribe</h1>
+      <p class="v-lead" id="leave-lead">Stop every email from GreenSquare AI to your address.</p>
+      <button type="button" class="v-btn v-btn--green" id="leave-button">Unsubscribe</button>
+      <p class="form-status form-status--error" id="leave-error" role="alert" hidden>That didn’t go through. Try again, or write to <a href="mailto:hello@greensquare.ai?subject=Unsubscribe">hello@greensquare.ai</a> and we’ll take you off by hand.</p>
+      <noscript><p>This page needs JavaScript, which is turned off in this browser. Write to <a href="mailto:hello@greensquare.ai?subject=Unsubscribe">hello@greensquare.ai</a> and we’ll take you off by hand.</p></noscript>
+    </div>
+  </section>
+</BaseLayoutV2>
+
+<script>
+  const token = new URLSearchParams(location.search).get('token') ?? '';
+  const button = document.getElementById('leave-button') as HTMLButtonElement;
+  const error = document.getElementById('leave-error') as HTMLElement;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    error.hidden = true;
+    try {
+      const res = await fetch(`/api/unsubscribe?token=${encodeURIComponent(token)}`, { method: 'POST', signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error(String(res.status));
+      const heading = document.getElementById('leave-heading')!;
+      heading.textContent = 'You’re unsubscribed';
+      document.getElementById('leave-lead')!.textContent = 'We won’t email you again. Sign up any time if you change your mind.';
+      button.hidden = true;
+      heading.focus();
+    } catch {
+      error.hidden = false;
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .leave { min-height: 60vh; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .leave h1 { outline: none; }
+  .leave .v-lead { margin-bottom: var(--v-5); }
+</style>

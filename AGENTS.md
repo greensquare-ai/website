@@ -13,21 +13,22 @@ This repository contains the production GreenSquare AI website and intentionally
 
 - Use Australian English and the established restrained, evidence-led voice.
 - Do not invent benchmark figures, testimonials, prices, availability dates or performance claims. No price is published: Frame Pro is coming soon (17 December 2026; the A$149 price of 15 December is no longer shown).
-- Keep colour and typography changes in `src/styles/tokens-v2.css`. Type follows Rogo's levels (docs/decisions.md, 17 December 2026): Literata for h1 and h2, Inter for everything else, at the token sizes and weights. Do not self-host Rogo's ABC Arizona or ABC Diatype files: they are licensed to Rogo.
+- Keep colour and typography changes in `src/styles/tokens-v2.css`. The design is IBM Carbon's structure in GreenSquare AI's style (docs/decisions.md, 22 December 2026): Literata for h1 and h2, IBM Plex Sans for the rest, IBM Plex Mono for labels and figures; Carbon greys, square corners and flat layers; forest is the only clickable colour; the leaf marks evidence and status and nothing else.
 - Reuse the active V2 components and styles rather than creating a parallel design system.
-- Validate with `npm run build` before merging. It compiles the site and runs the editorial guards.
+- Validate with `npm run build` before merging. It compiles the site and runs the editorial guards. After a change to `api/`, the form or `/confirm/`, also run `node qa/check-signup.mjs`.
+- The Resend account is shared with an unrelated site and stays on its free plan. Send only from greensquare.ai, never touch another domain in the account, and keep the daily hold in `api/_lib/resend.ts`.
 
 ## Product naming
 
 - Company: **GreenSquare AI**.
 - Product: **Frame**.
-- Current beta plan: **Frame Free**.
-- Future paid plan: **Frame Pro**, in development and coming soon, with an early access list (the Kit waitlist) at `/pro/`. Its sale date is not decided. The agent suite in `src/data/agents.ts` (roster and first wave confirmed by Karim, 17 December 2026; Council renamed Partner Review) is shown as planned and illustrative; only Frame Free (the first agent, id `clarify`, once called Clarify) is available, and no agent is tested. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, and not Gemini (Karim, 19 December 2026).
+- The free product is called **Frame**. "Frame Free" is its old name: it stays on pages not yet rewritten and in the current PDF, and no new copy uses it (22 December 2026).
+- Paid product: **Frame Pro**, in development and coming soon, with an early access list at `/pro/`. Its sale date is not decided. The six agents in `src/data/agents.ts` are shown as planned and illustrative; only Frame is available, and no agent is tested. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, and not Gemini (Karim, 19 December 2026).
 - Output: **Decision Brief**.
 - A bare **GreenSquare** is a retired product name and is guarded. `GreenSquare AI` is the only permitted form of the word; the guard is a negative lookahead on ` AI`, so do not simplify it.
 - **Frame** names the product and nothing else. It is not a method step: the first step is **Clarify**.
 - Earlier customer-facing product names are retired. They may appear only inside frozen evidence or a compact historical naming disclosure on the research record.
-- Research describes the tested third arm as the **loaded condition**, which names what was supplied rather than which product supplied it. The benchmark predates Frame, so no arm may be labelled with a current product name. It must also state that the study is not a test of Frame Free or Frame Pro.
+- Research describes the tested third arm as the **loaded condition**, which names what was supplied rather than which product supplied it. The benchmark predates Frame, so no arm may be labelled with a current product name. It must also state that the study is not a test of Frame (Frame Free) or Frame Pro.
 
 ## Before editing `/benchmark`
 

@@ -6,8 +6,11 @@
  * marked, says how the pack is used, and keeps the earlier method's Decision Brief as the
  * one exhibit of real output, labelled as not Frame Pro output.
  *
- * The roster comes from src/data/agents.ts. Every agent but Frame Free is planned and none is
+ * The roster comes from src/data/agents.ts. Every agent but Frame is planned and none is
  * tested; the workspace is illustrative. Price and sale date are not decided.
+ *
+ * 22 December 2026: the six agents replace the twelve. The rest of this page is still the
+ * 17 December copy and is rewritten once the home sample is approved.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import AgentWorkspace from '../components/AgentWorkspace.astro';
@@ -15,13 +18,10 @@ import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
 import { offer } from '../data/offer';
-import { agents, agentGroups } from '../data/agents';
+import { agents, agentGroups, proAgents } from '../data/agents';
 import { withBase } from '../lib/paths';
 
 const { pro } = offer;
-const firstWave = agents.filter((a) => a.wave === 1);
-/* Short group names: the section header carries the idea, so each column needs one word. */
-const groupNames: Record<string, string> = { decide: 'Decide', research: 'Research', build: 'Build', review: 'Review' };
 /* House style spells out one to nine. */
 const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 /* Plain-words reading of the brief quoted in src/data/brief-excerpt.ts. It restates the
@@ -34,7 +34,7 @@ const brief = [
 ];
 const steps = [
   ['Attach the pack', 'One file, in a new chat in Microsoft Copilot, ChatGPT or Claude. Claude users can add it as skills instead.'],
-  ['Say what you are working on', 'Describe the decision or the draft, or name an agent: "Partner Review this board paper". The pack picks the agent and says which one is running.'],
+  ['Say what you are working on', 'Describe the decision or the draft, or name an agent: "QA this board paper". The pack picks the agent and says which one is running.'],
   ['Get the work back, checked', 'Each agent follows its own method and runs its own checks before it hands back. You can move to the next agent without repeating yourself.'],
 ];
 const standards = [
@@ -46,7 +46,7 @@ const standards = [
 ---
 <BaseLayoutV2
   title="Frame Pro: agents for decision work, coming soon | GreenSquare AI"
-  description="Frame Pro is a pack of agents that carries a decision from the question to a paper ready to send: options, Decision Brief, board paper, Partner Review, numbers check and pre-send QA. In development and coming soon. Request early access: no payment is taken."
+  description="Frame Pro is six agents that take a decision from strategy to sign-off to delivery: Strategy, Excel, Board paper, Presentation, Program delivery and QA. In development and coming soon. Request early access: no payment is taken."
   current="pro"
 >
   <section class="v-hero pro-hero" id="waitlist">
@@ -56,7 +56,7 @@ const standards = [
         <h1>From the question to a paper you can table</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <dl class="d-meta pro-facts">
-          <div><dt>Availability</dt><dd><strong>{pro.availability}</strong>. {pro.status}, with the first {words[firstWave.length] ?? firstWave.length} agents being built now.</dd></div>
+          <div><dt>Availability</dt><dd><strong>{pro.availability}</strong>. {pro.status}, with its {words[proAgents.length] ?? proAgents.length} agents being built now.</dd></div>
           <div><dt>Format</dt><dd>{pro.format}</dd></div>
           <div><dt>Not decided</dt><dd>{pro.undecided}</dd></div>
         </dl>
@@ -76,18 +76,18 @@ const standards = [
     <div class="v-container">
       <div class="pro-head">
         <h2>The agents</h2>
-        <p>Frame Free is available today. The first wave follows, then the rest.</p>
+        <p>Frame is available today. The six Frame Pro agents follow, from strategy to sign-off to delivery.</p>
       </div>
       <div class="pro-suite">
         {agentGroups.map((g) => (
           <section class="pro-group" aria-labelledby={`group-${g.id}`}>
-            <h3 id={`group-${g.id}`}>{groupNames[g.id]}</h3>
+            <h3 id={`group-${g.id}`}>{g.title}</h3>
             <ul>
               {agents.filter((a) => a.group === g.id).map((a) => (
                 <li>
                   <strong>{a.name}</strong>
                   <span>{a.line}</span>
-                  <em class={a.wave === 2 ? 'is-later' : undefined}>{a.wave === 0 ? 'Available now as Frame Free' : a.wave === 1 ? 'First wave' : 'To follow'}</em>
+                  <em>{a.status === 'available' ? 'Free, available now' : 'Coming soon'}</em>
                 </li>
               ))}
             </ul>
@@ -174,8 +174,7 @@ const standards = [
   .pro-group li { display: grid; gap: 4px; }
   .pro-group li strong { font-size: var(--vs-small); font-weight: var(--vw-medium); }
   .pro-group li span { font-size: var(--vs-small); color: var(--v-ink-soft); line-height: 1.45; }
-  .pro-group li em { font-style: normal; font-size: var(--vs-meta); color: var(--v-green); }
-  .pro-group li em.is-later { color: var(--v-ink-soft); }
+  .pro-group li em { font-style: normal; font-family: var(--vf-mono); font-size: var(--vs-meta); color: var(--v-ink-soft); }
   @media (max-width: 1080px) { .pro-suite { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .pro-suite { grid-template-columns: 1fr; } }
 

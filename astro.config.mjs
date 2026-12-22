@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://www.greensquare.ai',
-  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes('/frame-storyboard/') })],
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !/\/(frame-storyboard|confirm|unsubscribe)\//.test(page) })],
   redirects: {
     '/decision-frame': '/free',
     '/evidence': '/research',
