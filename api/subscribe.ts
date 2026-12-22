@@ -4,7 +4,7 @@
  */
 import { createHash } from 'node:crypto';
 import { confirmEmail } from './_lib/emails.js';
-import { body, json, sameOrigin, settings, siteUrl } from './_lib/http.js';
+import { body, json, mayEmail, sameOrigin, settings, siteUrl } from './_lib/http.js';
 import { QuotaReached, sendEmail } from './_lib/resend.js';
 import { createToken, type List } from './_lib/token.js';
 
@@ -21,6 +21,7 @@ export async function POST(request: Request): Promise<Response> {
   if (website) return json(202, { held: false });
   const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
   if (email.length > 254 || !EMAIL.test(email)) return json(400, { error: 'invalid' });
+  if (!mayEmail(email)) return json(403, { error: 'preview' });
   const list: List = rawList === 'pro' ? 'pro' : 'frame';
 
   /* One email an hour for each address and list. The token is the same within the hour, so

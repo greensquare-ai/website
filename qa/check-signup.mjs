@@ -79,6 +79,7 @@ globalThis.fetch = async (input, init = {}) => {
 Object.assign(process.env, {
   RESEND_SENDING_KEY: 'test-sending', RESEND_CONTACTS_KEY: 'test-contacts', SIGNUP_SECRET: 'test-secret',
   RESEND_SEGMENT_FRAME: 'seg-frame', RESEND_SEGMENT_PRO: 'seg-pro', FRAME_PDF_URL: 'https://pdf.test/frame.pdf',
+  VERCEL_ENV: 'production',
 });
 const api = Object.fromEntries(await Promise.all(['subscribe', 'confirm', 'frame', 'unsubscribe'].map(async (name) => [name, await import(`../api/${name}.ts`)])));
 const { createToken, readToken } = await import('../api/_lib/token.ts');
@@ -216,6 +217,18 @@ await check('if the PDF email fails, the page still offers the download', async 
   reset({ pdfOk: false });
   await post('/api/confirm', { token });
   assert(resend.emails.length === 1 && !resend.emails[0].attachments && /Download Frame: https/.test(resend.emails[0].text), 'no email with a link');
+});
+await check('a preview emails only its test addresses', async () => {
+  reset();
+  process.env.VERCEL_ENV = 'preview';
+  const none = await post('/api/subscribe', { email: 'tester@example.com' });
+  process.env.SIGNUP_TEST_EMAILS = 'other@example.com, Tester@example.com';
+  const listed = await post('/api/subscribe', { email: 'tester@example.com' });
+  const stranger = await post('/api/subscribe', { email: 'stranger@example.com' });
+  process.env.VERCEL_ENV = 'production';
+  delete process.env.SIGNUP_TEST_EMAILS;
+  assert([none.status, listed.status, stranger.status].join() === '403,202,403', `${none.status}, ${listed.status}, ${stranger.status}`);
+  assert(resend.emails.length === 1 && resend.emails[0].to === 'tester@example.com', 'wrong emails sent');
 });
 await check('with a setting missing, every function says so and sends nothing', async () => {
   reset();

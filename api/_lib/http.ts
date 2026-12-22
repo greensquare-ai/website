@@ -22,6 +22,15 @@ export function siteUrl(): string {
   return process.env.VERCEL_ENV !== 'production' && preview ? `https://${preview}` : 'https://www.greensquare.ai';
 }
 
+/**
+ * Previews are open to anyone with the link and share the live site's daily email limit, so a
+ * preview emails only the addresses in SIGNUP_TEST_EMAILS (comma-separated).
+ */
+export function mayEmail(email: string): boolean {
+  if (process.env.VERCEL_ENV === 'production') return true;
+  return (process.env.SIGNUP_TEST_EMAILS ?? '').split(',').some((allowed) => allowed.trim().toLowerCase() === email);
+}
+
 /** A form post has to come from a page on the same host. */
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');

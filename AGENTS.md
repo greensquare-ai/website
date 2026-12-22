@@ -16,7 +16,7 @@ This repository contains the production GreenSquare AI website and intentionally
 - Keep colour and typography changes in `src/styles/tokens-v2.css`. The design is IBM Carbon's structure in GreenSquare AI's style (docs/decisions.md, 22 December 2026): Literata for h1 and h2, IBM Plex Sans for the rest, IBM Plex Mono for labels and figures; Carbon greys, square corners and flat layers; forest is the only clickable colour; the leaf marks evidence and status and nothing else.
 - Reuse the active V2 components and styles rather than creating a parallel design system.
 - Validate with `npm run build` before merging. It compiles the site and runs the editorial guards. After a change to `api/`, the form or `/confirm/`, also run `node qa/check-signup.mjs`.
-- The Resend account is shared with an unrelated site and stays on its free plan. Send only from greensquare.ai, never touch another domain in the account, and keep the daily hold in `api/_lib/resend.ts`.
+- The Resend account is shared with an unrelated site and stays on its free plan. Send only from greensquare.ai, never touch another domain in the account, and keep the daily hold in `api/_lib/resend.ts`. Outside production the form emails only the addresses in `SIGNUP_TEST_EMAILS`.
 
 ## Product naming
 
