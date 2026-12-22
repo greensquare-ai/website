@@ -94,11 +94,17 @@ const RULES = [
   },
   {
     name: 'pompous phrase',
-    decision: 'Ask "why now?", never "what made it live" (2026-12-22)',
-    test: (text) => [
-      /* The film shows question 1 as it was, and its text equivalent quotes it. */
-      ...text.replace('What exactly are you deciding, and what made it live now?', '').matchAll(/\bmade (?:it|the decision) live\b/gi),
-    ].map((m) => m[0]),
+    decision: 'The six questions are in plain words (2026-12-22)',
+    test: (text) => {
+      /* The film shows the questions as they were, and its text equivalent quotes them. */
+      const film = [
+        'What exactly are you deciding, and what made it live now?',
+        'If the immediate choice disappeared, what larger question would remain?',
+        'Which genuine third path have you not treated as real, including doing nothing?',
+      ];
+      const own = film.reduce((t, line) => t.replace(line, ''), text);
+      return [...own.matchAll(/\bmade (?:it|the decision) live\b|\bgenuine third path\b|\blarger question would\b/gi)].map((m) => m[0]);
+    },
   },
   {
     name: 'unannounced product names',

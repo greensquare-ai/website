@@ -135,13 +135,20 @@ export interface FilmQuestion {
   note?: string;
 }
 
-/** The film was cut before question 1 was put more plainly, and its text has to match it. */
-const filmQuestionOne = 'What exactly are you deciding, and what made it live now?';
+/** The film was cut before the questions were reworded, and its text has to match its picture. */
+const filmWording = [
+  'What exactly are you deciding, and what made it live now?',
+  'If the immediate choice disappeared, what larger question would remain?',
+  'Which genuine third path have you not treated as real, including doing nothing?',
+  'Which single belief would change the decision if it proved wrong?',
+  'Which deadlines, budgets or stakeholder positions are verified, and which are assumed?',
+  'What is given, derived, inferred or unknown? Keep approximations visible.',
+];
 
-const questions: FilmQuestion[] = freeQuestions.map(([name, text], i) => ({
+const questions: FilmQuestion[] = freeQuestions.map(([name], i) => ({
   n: i + 1,
   name,
-  text: i === 0 ? filmQuestionOne : text,
+  text: filmWording[i],
   ...(i === 2 ? { note: 'Do not evaluate it yet.' } : {}),
 }));
 

@@ -100,7 +100,7 @@ export const beforeAfter = {
  * version also reads; only the name the site shows changes.
  */
 export const plainQuestionNames = [
-  'What you are deciding, and why now',
+  'The decision',
   'The real question',
   'The option you have not considered',
   'The assumption everything rests on',

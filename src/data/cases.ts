@@ -7,7 +7,7 @@
  * result, and Frame did not write the management responses.
  *
  * `frameAsks` and `quote` are Frame's own questions and advice, and change with the guide.
- * Question 1 was put more plainly here on 22 December 2026, ahead of the reissued PDF.
+ * The questions were put more plainly here on 22 December 2026, ahead of the reissued PDF.
  *
  * Figures here are fictional money, not a Frame price. Pages wrap them in `data-fictional`
  * so scripts/check-copy.mjs can tell the two apart.
@@ -124,7 +124,7 @@ export const cases: WorkedCase[] = [
     summary: 'Management at a mid-size bank asked the board for $24 million to replace the home loan system. The paper set out the benefits, and half the board still asked why the bank should pay this year. The answer was the cost of waiting, and a supplier raised it before management did.',
     questions: {
       original: 'Should we approve the replacement?',
-      frameAsks: 'Which genuine third path have you not treated as real, including doing nothing?',
+      frameAsks: 'What other option have you not seriously considered, including doing nothing?',
       better: 'Should we keep, fix or replace the system, and what would another year of waiting cost us?',
       checkFirst: 'Which costs the bank would avoid by starting this year',
     },
