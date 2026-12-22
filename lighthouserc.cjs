@@ -3,6 +3,8 @@ module.exports = {
     collect: {
       url: [
         'http://127.0.0.1:4321/',
+        'http://127.0.0.1:4321/product/',
+        'http://127.0.0.1:4321/case-studies/',
         'http://127.0.0.1:4321/free/',
         'http://127.0.0.1:4321/pro/',
         'http://127.0.0.1:4321/start/',

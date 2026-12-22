@@ -10,6 +10,9 @@ export default defineConfig({
     '/decision-frame': '/free',
     '/evidence': '/research',
     '/pricing': '/pro',
-    '/product': '/free',
+    '/examples': '/case-studies',
+    '/examples/strategy': '/case-studies/strategy',
+    '/examples/board-paper': '/case-studies/board-paper',
+    '/examples/program-delivery': '/case-studies/program-delivery',
   },
 });

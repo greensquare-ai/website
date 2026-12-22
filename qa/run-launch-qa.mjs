@@ -6,13 +6,17 @@ import path from 'node:path';
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 /* QA 2026-10-09: the new routes, the legal pages and the 404 added. The 404 is reached
    through a path that does not exist, so it is served with its real status. */
-const routes = ['/', '/free/', '/pro/', '/research/', '/benchmark/', '/about/', '/examples/', '/examples/strategy/', '/examples/board-paper/', '/examples/program-delivery/', '/start/', '/confirm/', '/unsubscribe/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
+const allRoutes = ['/', '/product/', '/free/', '/pro/', '/research/', '/benchmark/', '/about/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/', '/start/', '/confirm/', '/unsubscribe/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
+/* QA_ROUTES and QA_VIEWPORTS take comma-separated names, to re-check one page after a fix or
+   to split the run. CI sets neither and checks everything. */
+const only = (name) => (process.env[name] || '').split(',').filter(Boolean);
+const routes = allRoutes.filter((r) => !only('QA_ROUTES').length || only('QA_ROUTES').includes(r));
 const expectedStatus = (route) => (route === '/qa-missing-page/' ? 404 : 200);
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'tablet', width: 820, height: 1180 },
   { name: 'mobile', width: 390, height: 844 },
-];
+].filter((v) => !only('QA_VIEWPORTS').length || only('QA_VIEWPORTS').includes(v.name));
 const output = 'qa/launch';
 const browser = await chromium.launch();
 const results = [];
@@ -58,7 +62,7 @@ for (const viewport of viewports) {
        the closing band, which these pages carry. CENTRED_HERO stays as the
        mechanism so a future page can opt in deliberately. */
     const CENTRED_HERO = new Set([]);
-    const FOREST_CLOSE = new Set(['/', '/free/', '/pro/', '/examples/', '/examples/strategy/', '/examples/board-paper/', '/examples/program-delivery/']);
+    const FOREST_CLOSE = new Set(['/', '/product/', '/free/', '/pro/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/']);
     const composition = await page.evaluate((isMarketing) => {
       const parse = (value) => {
         const match = value.match(/rgba?\(([^)]+)\)/);
@@ -128,18 +132,26 @@ for (const viewport of viewports) {
 
 
     if (route === '/') {
-      /* The hero is the offer with the page's one form. Since 15 December 2026 the board
-         example is exhibit 1, beside the form in the hero itself (or, in the earlier
-         layout, the section straight after it), and the film sits on /free/. */
+      /* The first screen is one claim, one line and the page's one form: no worked case
+         beside it (22 December 2026). The cases show once, further down. */
       if (await page.locator('main').getByRole('button', { name: 'Get Frame', exact: true }).count() !== 1) errors.push('Home needs exactly one Frame form');
       if (await page.locator('[data-film]').count()) errors.push('The film belongs on /free/');
-      const order = await page.evaluate(() => {
-        const sections = [...document.querySelectorAll('main > section, main > div > section')];
-        const hero = sections.findIndex((s) => s.querySelector('h1'));
-        const example = sections.findIndex((s) => s.id === 'worked-example' || !!s.querySelector('#worked-example'));
-        return { hero, example };
-      });
-      if (order.example !== order.hero && order.example !== order.hero + 1) errors.push(`The example is not the section after the opening offer (hero ${order.hero}, example ${order.example})`);
+      if (await page.locator('main > section').first().locator('[data-fictional], figure').count()) errors.push('The opening carries more than the claim and the form');
+      if (await page.locator('main > section[data-fictional]').count() !== 1) errors.push('The cases should show once on Home');
+      if (/registered Australian business|Who is behind/i.test(state.body)) errors.push('Home talks about the business behind the product');
+    }
+    if (route === '/case-studies/') {
+      /* One case at a time, chosen from the row, and the choice survives in the address. */
+      const shown = () => page.locator('.case-panel:visible').evaluateAll((els) => els.map((el) => el.id).join());
+      if (await shown() !== 'strategy') errors.push(`Expected the strategy case first, found ${await shown()}`);
+      await page.getByRole('tab', { name: 'Board paper' }).click();
+      if (await shown() !== 'board-paper' || !page.url().endsWith('#board-paper')) errors.push('Choosing a case did not switch the panel and the address');
+      await page.getByRole('tab', { name: 'Board paper' }).press('ArrowRight');
+      if (await shown() !== 'program-delivery') errors.push('Arrow keys do not move along the row of cases');
+      await page.goto(base + route + '#board-paper');
+      await page.reload();
+      if (await shown() !== 'board-paper') errors.push('A link to a case does not open it');
+      if (!/illustrative/i.test(state.body) || !/fictional/i.test(state.body)) errors.push('The page does not say the cases are illustrative and fictional');
     }
     if (route === '/free/') {
       if (await page.getByLabel('Email address').count() !== 1) errors.push('/free/ needs exactly one email field');
@@ -150,7 +162,7 @@ for (const viewport of viewports) {
     if (route === '/pro/') {
       if (await page.getByRole('button', { name: /Request early access/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
       /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
-      if (!/Coming soon/.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
+      if (!/coming soon/i.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }
     if (route === '/research/') {
       /* The Decision Brief demonstration moved here from /product/ on 10 November 2026. */

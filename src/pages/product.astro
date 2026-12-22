@@ -1,0 +1,82 @@
+---
+/**
+ * Product: what GreenSquare AI believes, what each product does, one decision followed
+ * through both, and the principles every product keeps to. The menu points here instead of
+ * at each product (22 December 2026, docs/decisions.md).
+ *
+ * The agent demonstration and the lines on how Frame works moved here from the home page.
+ */
+import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import AgentSuite from '../components/AgentSuite.astro';
+import ArrowOut from '../components/ArrowOut.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import ProductTiles from '../components/ProductTiles.astro';
+import { offer } from '../data/offer';
+import { withBase } from '../lib/paths';
+
+const principles = [
+  { title: 'The question comes first', text: 'AI answers the question you typed. We check it’s the right one before any work starts.' },
+  { title: 'Known and guessed stay apart', text: 'Every point is marked by how well it is known.', tags: true },
+  { title: 'You decide', text: 'The products question, analyse and draft. The decision, and the responsibility for it, stay with you.' },
+  { title: 'It runs where you already work', text: 'In your own Microsoft Copilot, ChatGPT or Claude account. GreenSquare AI never sees the chat.' },
+];
+---
+<BaseLayoutV2
+  title="Product | GreenSquare AI"
+  description="Frame sets up the decision and Frame Pro, coming soon, builds the work that follows. Both run in the AI account you already use."
+  current="product"
+>
+  <section class="product-hero">
+    <div class="v-container">
+      <h1>Better decisions start before the answer</h1>
+      <p class="v-lead">AI can produce more options and analysis than ever. That doesn’t settle which question is worth answering. Our products start there.</p>
+    </div>
+  </section>
+
+  <section class="product-tiles" aria-label="Products">
+    <div class="v-container"><ProductTiles detail level="h2" /></div>
+  </section>
+
+  <AgentSuite />
+
+  <section class="v-section v-section--wash" id="principles">
+    <div class="v-container">
+      <h2>What every product keeps to</h2>
+      <ul class="principles">
+        {principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            {p.tags && <span class="principles__tags">{offer.free.evidenceLabels.map((e) => <span class={`d-tag d-tag--${e.tag}`}>{e.label}</span>)}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingBand heading="Start with the decision in front of you" text="Frame is free, and it runs in the AI account you already have.">
+    <div class="v-actions">
+      <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+    </div>
+  </ClosingBand>
+</BaseLayoutV2>
+
+<style>
+  .product-hero { padding-block: clamp(3rem, 6vw, 6rem) var(--v-8); }
+  .product-hero h1 { font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); max-width: 18ch; }
+  .product-tiles { padding-bottom: var(--v-section); }
+  .principles { list-style: none; margin: var(--v-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--v-ink); }
+  .principles li { padding: var(--v-5) var(--v-5) 0; border-left: 1px solid var(--v-line-strong); }
+  .principles li:first-child { padding-left: 0; border-left: 0; }
+  .principles h3 { font-size: var(--vs-h4); }
+  .principles p { margin: var(--v-2) 0 0; color: var(--v-ink-soft); }
+  .principles__tags { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-4); margin-top: var(--v-3); }
+  @media (max-width: 1056px) {
+    .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--v-6); }
+    .principles li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 560px) {
+    .principles { grid-template-columns: 1fr; row-gap: 0; border-top: 0; }
+    .principles li { padding: var(--v-4) 0; border-left: 0; border-top: 1px solid var(--v-line-strong); }
+  }
+</style>

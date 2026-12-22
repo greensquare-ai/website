@@ -1,46 +1,20 @@
 ---
 /**
- * Home: the 10-second page, and the sample page for the 22 December 2026 design. A reader who
- * stops at the first screen has the promise, the sign-up and one decision before and after
- * Frame's question.
+ * Home: the 10-second page. It says what Frame does and takes the email, introduces the
+ * products, shows the three cases once, and closes on one action.
  *
- * Six sections, in the order of the closed scope (decision register rows 65, 71 to 78 and 86
- * to 88): the promise with the sign-up and the board paper case; Frame in three lines; Frame
- * and the six Pro agents; the three cases; the trust block; the closing call. Set-up steps
- * moved to /free/ and /start/, and the plans came off.
- *
- * Forest is the clickable colour and the closing band. Labels and figures are in the mono
- * face. The leaf marks the four evidence classes and nothing else.
+ * 22 December 2026: six sections became four. The worked case beside the form, the
+ * lines on how Frame works and the agent demonstration left the first screens: a reader gets
+ * one claim, one line and one thing to do. The demonstration is on /product/. The band on who
+ * is behind it, how the cases are built and privacy came off; privacy is in the footer.
  */
 import { withBase } from '../lib/paths';
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
-import CaseQuestions from '../components/CaseQuestions.astro';
+import ArrowOut from '../components/ArrowOut.astro';
 import ClosingBand from '../components/ClosingBand.astro';
-import AgentSuite from '../components/AgentSuite.astro';
-import { caseById, caseIntro, cases } from '../data/cases';
-import { offer } from '../data/offer';
-
-const { free } = offer;
-const lead = caseById('board-paper');
-
-const trust = [
-  {
-    title: 'The business behind it',
-    text: 'GreenSquare AI is a registered Australian business based in Sydney. It writes and maintains Frame, and reads every message sent to hello@greensquare.ai.',
-    link: { href: '/about/', label: 'About GreenSquare AI' },
-  },
-  {
-    title: 'How the cases are built',
-    text: 'Each case is a common management situation, written like a business-school teaching case. The questions are quoted from Frame word for word. The cases show how Frame works and don’t claim proven results.',
-    link: { href: `/examples/${lead.id}/`, label: 'Read the board paper case' },
-  },
-  {
-    title: 'Your privacy',
-    text: 'Frame runs in your own AI account, under your provider’s terms, and GreenSquare AI never sees the chat. We hold your email address and nothing about your decision.',
-    link: { href: '/legal/privacy/', label: 'Privacy policy' },
-  },
-];
+import ProductTiles from '../components/ProductTiles.astro';
+import { cases } from '../data/cases';
 
 const org = {
   '@context': 'https://schema.org',
@@ -59,63 +33,36 @@ const org = {
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
 
   <section class="home-hero" id="get-frame">
-    <div class="v-container home-hero__grid">
-      <div class="home-hero__copy">
-        <h1>Have AI test your decision before the steering committee does</h1>
+    <div class="v-container">
+      <h1>Have AI test your decision before the steering committee does</h1>
+      <div class="home-hero__act">
         <p class="v-lead">Frame gives the AI you already use six questions to ask before it answers. Use it to set up a decision before you write the paper for a steering committee or board.</p>
-        <div class="home-hero__form">
-          <CaptureForm location="home_hero" eager />
-          <p class="home-hero__works"><span>Works in</span> Microsoft Copilot, ChatGPT and Claude</p>
-        </div>
-      </div>
-      <figure class="v-exhibit" id="worked-example" data-fictional>
-        <figcaption class="v-exhibit__label"><strong>Exhibit 1</strong>{lead.headline}</figcaption>
-        <CaseQuestions item={lead} />
-        <p class="v-exhibit__source">Source: worked case. The bank, its people and its figures are fictional. <a href={withBase(`/examples/${lead.id}/`)} data-ff-event="example_selected" data-ff-location={`home_hero_${lead.id}`}>Read the case</a></p>
-      </figure>
-    </div>
-  </section>
-
-  <section class="v-section v-section--rule" id="frame">
-    <div class="v-container home-cols">
-      <h2>Frame finds the real decision first</h2>
-      <div>
-        <dl class="home-list">
-          <div>
-            <dt>How it works</dt>
-            <dd>You attach the PDF to a chat and describe one decision. The AI asks six questions, one at a time, and challenges vague or unverified answers.</dd>
-          </div>
-          <div>
-            <dt>What you get</dt>
-            <dd>
-              A short summary that names the one thing to check first, with every point marked by how well it is known.
-              <span class="home-tags">{free.evidenceLabels.map((e) => <span class={`d-tag d-tag--${e.tag}`}>{e.label}</span>)}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Where it stops</dt>
-            <dd>Before comparing options or recommending one. The decision stays yours.</dd>
-          </div>
-        </dl>
-        <a class="v-link" href={withBase('/free/')}>See how Frame works</a>
+        <CaptureForm location="home_hero" eager />
       </div>
     </div>
   </section>
 
-  <AgentSuite />
+  <section class="v-section v-section--rule" id="products">
+    <div class="v-container">
+      <div class="home-head">
+        <h2>Frame sets up the decision, Frame Pro builds the work</h2>
+        <a class="v-link" href={withBase('/product/')}>See how they work together</a>
+      </div>
+      <ProductTiles />
+    </div>
+  </section>
 
   <section class="v-section v-section--wash" id="cases" data-fictional>
     <div class="v-container">
       <div class="home-head">
         <h2>Three cases where a better question could change the work</h2>
-        <p class="v-lead">{caseIntro.problem}</p>
+        <a class="v-link" href={withBase('/case-studies/')}>See the case studies</a>
       </div>
       <ul class="home-cases">
         {cases.map((c) => (
           <li>
-            <a class="home-case" href={withBase(`/examples/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`}>
-              <span class="home-case__type"><strong>{c.type}</strong><span>{c.sector}</span></span>
-              <h3>{c.headline}</h3>
+            <a class="home-case" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`}>
+              <h3 class="home-case__type"><strong>{c.type}</strong><span>{c.sector}, illustrative</span></h3>
               <span class="home-case__q"><span>Original question</span>{c.questions.original}</span>
               <span class="home-case__q home-case__q--better"><span>Better question</span>{c.questions.better}</span>
               <span class="home-case__go">Read the case</span>
@@ -123,81 +70,42 @@ const org = {
           </li>
         ))}
       </ul>
-      <p class="v-notice v-notice--on-layer"><strong>Illustrative.</strong> {caseIntro.disclosure.replace('All three cases are illustrative. ', '')}</p>
     </div>
   </section>
 
-  <section class="v-section" id="trust">
-    <div class="v-container">
-      <h2>Who is behind it, and what happens to your data</h2>
-      <div class="home-trust">
-        {trust.map((item) => (
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <a class="v-link" href={withBase(item.link.href)}>{item.link.label}</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <ClosingBand heading="Try it on the decision in front of you" text="Frame is free, and it runs in the AI account you already have. Frame Pro is coming soon to build the work that follows.">
+  <ClosingBand heading="Try it on the decision in front of you" text="Frame is free, and it runs in the AI account you already have.">
     <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href="#get-frame">Get Frame</a>
-      <a class="v-btn v-btn--ghost-on-green" href={withBase('/pro/')}>Request early access to Frame Pro</a>
+      <a class="v-btn v-btn--on-green" href="#get-frame">Get Frame<ArrowOut /></a>
     </div>
   </ClosingBand>
 </BaseLayoutV2>
 
 <style>
-  .home-hero { padding-block: clamp(2rem, 4vw, 4rem); }
-  .home-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-8) var(--v-10); align-items: start; }
-  .home-hero h1 { font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
-  .home-hero .v-lead { max-width: 48ch; }
-  .home-hero__form { max-width: 36rem; margin-top: var(--v-6); }
-  .home-hero__works { margin: var(--v-4) 0 0; padding-top: var(--v-3); border-top: 1px solid var(--v-line); font-size: var(--vs-small); max-width: none; }
-  .home-hero__works span { color: var(--v-ink-soft); }
-  .home-hero .v-exhibit { min-width: 0; }
+  .home-hero { padding-block: clamp(3rem, 7vw, 7rem) clamp(3rem, 6vw, 6rem); }
+  .home-hero h1 { font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); max-width: 20ch; }
+  .home-hero__act { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-6) var(--v-10); align-items: start; margin-top: var(--v-8); }
+  .home-hero__act .v-lead { margin: 0; max-width: 48ch; }
 
-  .home-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 10fr); gap: var(--v-6) var(--v-10); align-items: start; }
-  .home-list { margin: 0 0 var(--v-5); border-bottom: 1px solid var(--v-line); }
-  .home-list > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--v-1) var(--v-6); padding: var(--v-4) 0; border-top: 1px solid var(--v-line); }
-  .home-list dt { font-weight: var(--vw-title); }
-  .home-list dd { margin: 0; max-width: 60ch; }
-  .home-tags { display: flex; flex-wrap: wrap; gap: var(--v-2) var(--v-5); margin-top: var(--v-3); }
+  .home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--v-4) var(--v-8); margin-bottom: var(--v-8); }
+  .home-head h2 { max-width: 24ch; }
 
-  .home-head { max-width: 46rem; margin-bottom: var(--v-8); }
-  .home-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--v-line); border: 1px solid var(--v-line); }
-  .home-cases > li { display: grid; }
-  /* Rows line up across the three tiles, whatever the length of each headline. */
-  .home-cases { grid-template-rows: auto auto auto auto auto; row-gap: 0; }
-  .home-cases > li { grid-row: span 5; grid-template-rows: subgrid; }
-  .home-case { grid-row: span 5; display: grid; grid-template-rows: subgrid; align-content: start; padding: var(--v-5); background: var(--v-paper); color: var(--v-ink); text-decoration: none; transition: background-color var(--v-fast) var(--v-ease); }
-  .home-case:hover { background: var(--v-layer); box-shadow: inset 0 0 0 1px var(--v-line); }
-  .home-case__type { display: flex; justify-content: space-between; gap: var(--v-3); padding-bottom: var(--v-5); font-size: var(--vs-small); }
+  /* Rows line up across the three tiles, whatever the length of each question. */
+  .home-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: 1px; background: var(--v-line); border: 1px solid var(--v-line); }
+  .home-cases > li, .home-case { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .home-case { align-content: start; padding: var(--v-5); background: var(--v-paper); color: var(--v-ink); text-decoration: none; transition: background-color var(--v-fast) var(--v-ease); }
+  .home-case:hover { background: var(--v-layer); }
+  .home-case:focus-visible { outline-offset: -2px; }
+  .home-case__type { display: flex; justify-content: space-between; gap: var(--v-3); padding-bottom: var(--v-5); font-size: var(--vs-small); line-height: 1.43; font-weight: 400; }
   .home-case__type span { color: var(--v-ink-soft); }
-  .home-case h3 { padding-bottom: var(--v-6); font-weight: 400; font-size: var(--vs-title-xs); line-height: var(--vl-title-xs); }
   .home-case__q { display: block; padding: var(--v-3) 0 var(--v-4); border-top: 1px solid var(--v-line); }
   .home-case__q > span { display: block; margin-bottom: var(--v-1); font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
-  .home-case__q--better { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 18px; line-height: 1.44; }
+  .home-case__q--better { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
   .home-case__go { align-self: end; padding-top: var(--v-3); color: var(--v-green); font-size: var(--vs-small); font-weight: var(--vw-medium); text-decoration: underline; text-underline-offset: 4px; }
-  #cases .v-notice { margin-top: var(--v-6); }
-
-  .home-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6); margin-top: var(--v-8); }
-  .home-trust > div { padding-top: var(--v-4); border-top: 1px solid var(--v-ink); }
-  .home-trust h3 { font-size: var(--vs-h4); }
-  .home-trust p { margin: var(--v-2) 0 var(--v-4); color: var(--v-ink-soft); }
 
   @media (max-width: 960px) {
-    .home-hero__grid, .home-cols { grid-template-columns: minmax(0, 1fr); }
-    .home-cases, .home-trust { grid-template-columns: minmax(0, 1fr); }
+    .home-hero__act, .home-cases { grid-template-columns: minmax(0, 1fr); }
     .home-cases { grid-template-rows: none; row-gap: 1px; }
     .home-cases > li, .home-case { grid-row: auto; grid-template-rows: none; }
-    .home-case h3 { padding-bottom: var(--v-5); }
   }
-  @media (max-width: 560px) {
-    .home-list > div { grid-template-columns: 1fr; }
-    .home-case { padding: var(--v-4); }
-  }
+  @media (max-width: 560px) { .home-case { padding: var(--v-4); } }
 </style>

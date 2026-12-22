@@ -1,7 +1,18 @@
 ---
+/**
+ * Every page the menu leaves out has its one link here. Privacy and terms are listed under
+ * Legal and nowhere in the body of a page, except beside the email form, where the address
+ * is collected.
+ */
 import { withBase } from '../lib/paths';
 import { operator } from '../data/operator';
 const year = new Date().getFullYear();
+const columns: { title: string; links: [string, string][] }[] = [
+  { title: 'Product', links: [['Overview', '/product/'], ['Frame', '/free/'], ['Frame Pro', '/pro/']] },
+  { title: 'Resources', links: [['Case studies', '/case-studies/'], ['Start guide', '/start/'], ['Research', '/research/']] },
+  { title: 'Company', links: [['About', '/about/'], [operator.email, `mailto:${operator.email}`]] },
+  { title: 'Legal', links: [['Privacy policy', '/legal/privacy/'], ['Terms of use', '/legal/terms/'], ['Cookie notice', '/legal/cookies/']] },
+];
 ---
 <footer class="v-footer">
   <div class="v-container">
@@ -10,29 +21,14 @@ const year = new Date().getFullYear();
         <a class="v-footer__brand" href={withBase('/')} aria-label="GreenSquare AI home">
           <img src={withBase('/assets/gs-lockup-forest.svg')} alt="GreenSquare AI" width="190" height="20" />
         </a>
-        <p class="v-footer__line">Frame sets up the decision. Frame Pro, coming soon, builds the work.</p>
-        <p class="v-footer__operator">{operator.footerLine}</p>
       </div>
       <div class="v-footer__cols">
-        <div class="v-footer__col">
-          <h4>Product</h4>
-          <a href={withBase('/free/')}>Frame</a>
-          <a href={withBase('/pro/')}>Frame Pro</a>
-          <a href={withBase('/examples/')}>Examples</a>
-          <a href={withBase('/start/')}>Start guide</a>
-        </div>
-        <div class="v-footer__col">
-          <h4>Company</h4>
-          <a href={withBase('/about/')}>About</a>
-          <a href={withBase('/research/')}>Research</a>
-          <a href="mailto:hello@greensquare.ai">hello@greensquare.ai</a>
-        </div>
-        <div class="v-footer__col">
-          <h4>Legal</h4>
-          <a href={withBase('/legal/privacy/')}>Privacy policy</a>
-          <a href={withBase('/legal/terms/')}>Terms of use</a>
-          <a href={withBase('/legal/cookies/')}>Cookie notice</a>
-        </div>
+        {columns.map((col) => (
+          <div class="v-footer__col">
+            <h4>{col.title}</h4>
+            {col.links.map(([label, href]) => <a href={href.startsWith('mailto:') ? href : withBase(href)}>{label}</a>)}
+          </div>
+        ))}
       </div>
     </div>
     <div class="v-footer__legal">
@@ -40,7 +36,3 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
-<style>
-  .v-footer__line { margin: var(--v-4) 0 var(--v-2); font-size: var(--vs-small); max-width: 36ch; }
-  .v-footer__operator { color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 40ch; margin: 0; }
-</style>

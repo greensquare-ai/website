@@ -1,0 +1,82 @@
+---
+/**
+ * Case studies: choose one of three, and see one at a time (22 December 2026,
+ * docs/decisions.md). Each panel fits about one screen: what
+ * happened, then the question before and after Frame. The full case is one click further.
+ *
+ * The cases are fictional. The page says so in its opening line, because "case studies" on
+ * its own reads as real customers.
+ */
+import BaseLayoutV2 from '../../layouts/BaseLayoutV2.astro';
+import CaseRow from '../../components/CaseRow.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
+import ArrowOut from '../../components/ArrowOut.astro';
+import { cases } from '../../data/cases';
+import { withBase } from '../../lib/paths';
+
+const first = cases[0].id;
+---
+<BaseLayoutV2
+  title="Case studies | GreenSquare AI"
+  description="Three illustrative case studies: a strategy, a board paper and a program delivery decision. See the question each one started with and the better question Frame leads to."
+  current="case-studies"
+>
+  <section class="v-section cases" data-fictional>
+    <div class="v-container">
+      <header class="cases__head">
+        <h1>Case studies</h1>
+        <p class="v-lead">Three illustrative cases, one for each stage of the work. The organisations, people and figures are fictional.</p>
+      </header>
+      <CaseRow current={first} panels />
+      {cases.map((c) => (
+        <article class:list={['case-panel', { 'is-current': c.id === first }]} id={c.id}>
+          <div class="case-panel__intro">
+            <h2 data-verbatim>{c.headline}</h2>
+            <div>
+              <p>{c.summary}</p>
+              <a class="v-link" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`case_full_${c.id}`}>Read the full case<span class="sr-only">: {c.type.toLowerCase()}</span></a>
+            </div>
+          </div>
+          <dl class="case-panel__grid">
+            <div><dt>Original question</dt><dd>{c.questions.original}</dd></div>
+            <div><dt>Frame would ask</dt><dd>{c.questions.frameAsks}</dd></div>
+            <div class="is-better"><dt>Better question</dt><dd>{c.questions.better}</dd></div>
+            <div><dt>Check first</dt><dd>{c.questions.checkFirst}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ClosingBand heading="Try it on the decision in front of you" text="Frame is free, and it runs in the AI account you already have.">
+    <div class="v-actions">
+      <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+    </div>
+  </ClosingBand>
+</BaseLayoutV2>
+
+<style>
+  .cases__head { margin-bottom: var(--v-8); }
+  .case-panel { margin-top: var(--v-6); padding-top: var(--v-6); border-top: 1px solid var(--v-line); }
+  /* One case at a time. With scripts off, all three stay on the page. */
+  :global(.js) .case-panel:not(.is-current) { display: none; }
+  .case-panel__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-5) var(--v-10); align-items: start; }
+  .case-panel h2 { font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); max-width: 26ch; }
+  .case-panel__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--v-8) 0 0; border: 1px solid var(--v-line); }
+  .case-panel__grid > div { padding: var(--v-5); border-left: 1px solid var(--v-line); }
+  .case-panel__grid > div:first-child { border-left: 0; }
+  .case-panel__grid dt { margin-bottom: var(--v-3); font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
+  .case-panel__grid dd { margin: 0; text-wrap: pretty; }
+  .case-panel__grid .is-better { background: var(--v-layer); }
+  .case-panel__grid .is-better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
+  @media (max-width: 1056px) {
+    .case-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-panel__grid > div:nth-child(odd) { border-left: 0; }
+    .case-panel__grid > div:nth-child(n + 3) { border-top: 1px solid var(--v-line); }
+  }
+  @media (max-width: 671px) {
+    .case-panel__intro, .case-panel__grid { grid-template-columns: minmax(0, 1fr); }
+    .case-panel__grid > div { border-left: 0; padding: var(--v-4); }
+    .case-panel__grid > div + div { border-top: 1px solid var(--v-line); }
+  }
+</style>

@@ -15,9 +15,6 @@ export const operator = {
   get legalLine() {
     return `${this.businessName} is a registered Australian business based in ${this.location}.`;
   },
-  get footerLine() {
-    return `${this.businessName}, ${this.location}.`;
-  },
 } as const;
 
 /**

@@ -116,6 +116,10 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
   .v-btn--on-green:hover { background: #fff; color: var(--v-green); }
   .v-btn--ghost-on-green:hover { background: var(--v-cream); color: var(--v-green); }
 }
+.v-arrow { flex: none; transition: transform var(--v-fast) var(--v-ease); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v-btn:hover .v-arrow { transform: translate(1px, -1px); }
+}
 .v-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 /* inline prose link */
@@ -262,7 +266,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v-nav__links { display: flex; align-items: stretch; align-self: stretch; }
 .v-nav__links a { display: flex; align-items: center; padding-inline: var(--v-4); color: var(--v-ink-soft); text-decoration: none; font-size: var(--vs-small); letter-spacing: var(--vt-small); transition: color var(--v-fast) var(--v-ease), background-color var(--v-fast) var(--v-ease); }
 .v-nav__links a:hover { color: var(--v-ink); background: var(--v-layer); }
-.v-nav__links a[aria-current='page'] { color: var(--v-ink); box-shadow: inset 0 -3px 0 var(--v-green); }
+.v-nav__links a[aria-current] { color: var(--v-ink); box-shadow: inset 0 -3px 0 var(--v-green); }
 .v-nav__right { display: flex; align-items: stretch; gap: var(--v-4); }
 .v-nav__right > .v-btn { min-height: 56px; margin-right: calc(-1 * var(--v-gutter)); padding: 0 var(--v-5); font-size: var(--vs-small); }
 @media (min-width: 1376px) { .v-nav__right > .v-btn { margin-right: 0; } }
@@ -272,7 +276,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 /* ---------- footer: the grey layer, so forest stays with the closing band ---------- */
 .v-footer { background: var(--v-layer); color: var(--v-ink); padding-block: var(--v-8) var(--v-5); border-top: 1px solid var(--v-line); }
 .v-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--v-10) var(--v-6); }
-.v-footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6); }
+.v-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-6); }
 .v-footer__col { display: flex; flex-direction: column; gap: var(--v-3); }
 .v-footer__col h4 { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-title); color: var(--v-ink); margin-bottom: var(--v-1); }
 .v-footer__col a { color: var(--v-ink-soft); text-decoration: none; font-size: var(--vs-small); transition: color var(--v-fast) var(--v-ease); }

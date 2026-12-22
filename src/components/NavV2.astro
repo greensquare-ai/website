@@ -1,13 +1,20 @@
 ---
+/**
+ * The menu names what a visitor is looking for, not each product: Product, Case studies,
+ * About. Products are listed on /product/, so a new one adds a tile there and not a menu
+ * item. Privacy, terms, research and the start guide sit in the footer.
+ */
 import { withBase } from '../lib/paths';
+import ArrowOut from './ArrowOut.astro';
 export interface Props { current?: string; }
 const { current = '' } = Astro.props;
-const links = [
-  { href: withBase('/free/'), label: 'Frame', key: 'free' },
-  { href: withBase('/pro/'), label: 'Frame Pro', key: 'pro' },
-  { href: withBase('/examples/'), label: 'Examples', key: 'examples' },
+const links: { href: string; label: string; key: string; within?: string[] }[] = [
+  { href: withBase('/product/'), label: 'Product', key: 'product', within: ['free', 'pro'] },
+  { href: withBase('/case-studies/'), label: 'Case studies', key: 'case-studies' },
   { href: withBase('/about/'), label: 'About', key: 'about' },
 ];
+/* The page itself, or the item a detail page belongs to. */
+const state = (l: (typeof links)[number]) => (current === l.key ? 'page' : l.within?.includes(current) ? 'true' : undefined);
 ---
 <header class="v-nav">
   <div class="v-container v-nav__row">
@@ -17,10 +24,10 @@ const links = [
     <div class="v-nav__right">
       <nav class="v-nav__links" aria-label="Primary">
         {links.map((l) => (
-          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+          <a href={l.href} aria-current={state(l)}>{l.label}</a>
         ))}
       </nav>
-      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
+      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
       <button class="v-nav__toggle" type="button" id="v-nav-toggle" aria-label="Open menu" aria-controls="v-nav-drawer" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -33,9 +40,9 @@ const links = [
   <nav class="v-nav__drawer" id="v-nav-drawer" aria-label="Primary mobile">
     <div class="v-container">
       {links.map((l) => (
-        <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+        <a href={l.href} aria-current={state(l)}>{l.label}</a>
       ))}
-      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
+      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
     </div>
   </nav>
 </header>
@@ -44,7 +51,7 @@ const links = [
   .v-nav__drawer.is-open { display: block; }
   .v-nav__drawer .v-container { display: flex; flex-direction: column; gap: 0; padding-block: var(--v-3) var(--v-5); }
   .v-nav__drawer a:not(.v-btn) { color: var(--v-ink); text-decoration: none; font-weight: 500; font-size: 1.0625rem; min-height: 48px; display: flex; align-items: center; border-bottom: 1px solid var(--v-line); }
-  .v-nav__drawer a[aria-current='page'] { font-weight: var(--vw-medium); }
+  .v-nav__drawer a[aria-current] { font-weight: var(--vw-medium); }
   .v-nav__drawer .v-btn { width: 100%; margin-top: var(--v-5); }
   @media (min-width: 901px) { .v-nav__drawer { display: none !important; } }
 </style>

@@ -1,6 +1,6 @@
 ---
 /**
- * Frame and the six Frame Pro agents on the home page. The workspace holds still on the left
+ * Frame and the six Frame Pro agents at work, on /product/. The workspace holds still on the left
  * while the four stages scroll past on the right, and the stage in the middle of the screen
  * is the one the workspace plays. Inactive stages step back to grey, so one thing is read at
  * a time. The greys are colours, not opacity, so every line still meets contrast.
@@ -12,7 +12,6 @@
  *
  * Only Frame is available. The other six are Frame Pro and say so.
  */
-import { withBase } from '../lib/paths';
 import AgentWorkspace from './AgentWorkspace.astro';
 import { agents, agentGroups } from '../data/agents';
 ---
@@ -48,10 +47,6 @@ import { agents, agentGroups } from '../data/agents';
           </li>
         ))}
       </ol>
-    </div>
-    <div class="v-actions">
-      <a class="v-btn v-btn--green" href="#get-frame">Get Frame</a>
-      <a class="v-btn" href={withBase('/pro/')}>Request early access to Frame Pro</a>
     </div>
   </div>
 </section>

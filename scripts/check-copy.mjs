@@ -121,10 +121,9 @@ const RULES = [
     strip: 'fictional',
     test: (text) => [...text.matchAll(/(?:A?\$|AUD\s?)\d+(?:[,.]\d+)*/g)].map((m) => m[0]),
     // The demonstration transcript is a fictional case containing fictional money.
-    // It is quoted evidence, not a Frame price. The same holds for the five agent-run
-    // examples (src/data/examples/), whose frozen fact sheets carry fictional amounts.
-    // The exemption is the one route; every other page stays guarded.
-    exempt: (route) => route.startsWith('benchmark') || route === 'examples',
+    // It is quoted evidence, not a Frame price. The exemption is the one route; every other
+    // page stays guarded.
+    exempt: (route) => route.startsWith('benchmark'),
   },
   {
     name: 'an arrow glyph',
@@ -194,19 +193,29 @@ try {
 
 /**
  * Frame Pro is sold as a waitlist before it exists, so its page has to keep saying so: in
- * development, no payment taken, price and sale date not decided, the agent workspace
- * labelled illustrative, no agent tested, and the earlier study's unfavourable finding
- * beside any mention of testing.
+ * development, no payment taken, price and sale date not decided, no agent tested, and the
+ * earlier study's unfavourable finding beside any mention of testing. The agent workspace is
+ * on /product/ and has to read as illustrative there.
  */
 try {
   const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
-  const required = [/in development/i, /No payment is taken/, /Not decided/, /It is not Frame Pro output/, /did not make the AI a better judge/, /Illustrative/, /none of its agents has been tested/];
+  const required = [/in development/i, /No payment is taken/, /Neither the price nor the sale date is decided/, /did not make the AI a better judge/, /none of its agents has been tested/];
   const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
   if (missing.length) {
     failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17)', hits: missing, count: missing.length });
   }
 } catch {
   failures.push({ route: 'pro', rule: 'the Frame Pro page did not build', decision: '', hits: [], count: 1 });
+}
+
+try {
+  const product = visibleText(readFileSync(join(DIST, 'product', 'index.html'), 'utf8'));
+  const missing = [/Illustrative/, /are being built/, /Coming soon/].filter((re) => !re.test(product)).map((re) => `missing: ${re.source}`);
+  if (missing.length) {
+    failures.push({ route: 'product', rule: 'the Product page no longer says the agents are illustrative and not yet available', decision: 'One Product page (2026-12-22)', hits: missing, count: missing.length });
+  }
+} catch {
+  failures.push({ route: 'product', rule: 'the Product page did not build', decision: '', hits: [], count: 1 });
 }
 
 try {
@@ -278,9 +287,9 @@ for (const file of htmlFiles(DIST)) {
  * The marketing pages use plain names, not the guide's terms or the research vocabulary.
  * Regions that must quote the guide or a frozen record are marked and skipped: the film
  * and its text version (`data-film`), and anything carrying `data-guide-terms` (the terms
- * table and paste-in replies on /start/, the agent-run records on /examples/).
+ * table and paste-in replies on /start/).
  */
-const MARKETING = new Set(['home', 'free', 'pro', 'start', 'about', 'examples', '404.html']);
+const MARKETING = new Set(['home', 'product', 'free', 'pro', 'start', 'about', 'case-studies', '404.html']);
 const JARGON = /\b(?:handoff|load-bearing|decision underneath|interrogat\w*|preregister\w*|informed baseline|loaded (?:condition|method)|provenance|evidence gap)\b/gi;
 for (const file of htmlFiles(DIST)) {
   const route = relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\/$/, '') || 'home';
@@ -301,7 +310,7 @@ for (const file of htmlFiles(DIST)) {
 }
 
 if (failures.length === 0) {
-  console.log(`check-copy: ${RULES.length + 8} rules, no violations.`);
+  console.log(`check-copy: ${RULES.length + 9} rules, no violations.`);
   process.exit(0);
 }
 

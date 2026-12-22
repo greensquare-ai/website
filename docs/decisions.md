@@ -2,6 +2,20 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-22 · One Product page, Case studies, and nothing on the page that a reader cannot use
+
+**Decided.** The menu is Product, Case studies, About and Get Frame. `/product/` says what the company believes and what each product does, and takes a new product as one more entry in `src/data/products.ts`; `/free/` and `/pro/` are the detail pages under it. Examples become Case studies at `/case-studies/`: a row of three labels shows one case at a time, and each case has its own page. The home page goes from six sections to four: the claim and the form with nothing beside them, the products, the three cases once, and one closing action. The agents at work show on `/product/` only. Privacy, terms and cookies are in the footer, with one short privacy link where an email address is asked for.
+
+**Why.** Owner feedback on the sample home page, 22 December 2026. A menu that lists each product has to change with every product. The first screen asked a reader to take in a worked case before they knew what the product was, and the cases appeared in several sections of one page. The band on who is behind the site answered a question buyers had not asked.
+
+**What came off.** The home band on the business, the build of the cases and privacy; the contents row, file details and Frame Pro section on `/free/`; the facts list and the Decision Brief excerpt on `/pro/`; the five agent-run examples, whose records stay in `src/data/examples/`. `/examples/` and its three case addresses redirect.
+
+**Constraint.** The cases read as illustrative and fictional before a reader opens one, because "case studies" can suggest customers. `/product/` has to say that the agents are illustrative and still being built. About is unchanged and still describes the five earlier examples until it is rewritten.
+
+**What this changes in earlier entries.** The home page described in the next entry, and `/product` as a redirect to `/free/`.
+
+**Reversed by.** Evidence that readers cannot find a product from the Product page, or that they take the cases for customer results.
+
 ## 2026-12-22 · Frame by email only, a Carbon structure, and three worked cases on the home page
 
 **Decided.** The home page is rebuilt as the sample for the whole site: the sign-up beside a worked case, what Frame does in three lines, the six Frame Pro agents, three worked cases, and who is behind it. The free product is called Frame, not Frame Free. Frame now comes by email only: the form sends a link, `/confirm/` adds the address to the list and gives the PDF, and the PDF is emailed as well. Resend replaces Kit. The design takes IBM Carbon's structure (grid, spacing, type scale, greys, square corners, flat layers) and keeps Literata headings and forest green. The agent roster is six: Strategy, Excel, Board paper, Presentation, Program delivery and QA.

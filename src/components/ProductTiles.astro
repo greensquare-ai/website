@@ -1,0 +1,30 @@
+---
+/** One tile per product, from src/data/products.ts. The grid takes two today and more later. */
+import { withBase } from '../lib/paths';
+import { products } from '../data/products';
+export interface Props { detail?: boolean; level?: 'h2' | 'h3'; }
+const { detail = false, level: Heading = 'h3' } = Astro.props;
+---
+<ul class="tiles">
+  {products.map((p) => (
+    <li>
+      <a class="tile" href={withBase(p.href)}>
+        <span class="tile__status">{p.status}</span>
+        <Heading class="tile__name">{p.name}</Heading>
+        <span class="tile__line">{detail ? p.detail : p.line}</span>
+        <span class="tile__go">{p.link}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1px; background: var(--v-line); border: 1px solid var(--v-line); }
+  .tiles > li { display: grid; }
+  .tile { display: flex; flex-direction: column; min-height: 17rem; padding: var(--v-6); background: var(--v-paper); color: var(--v-ink); text-decoration: none; transition: background-color var(--v-fast) var(--v-ease); }
+  .tile:hover { background: var(--v-layer); }
+  .tile:focus-visible { outline-offset: -2px; }
+  .tile__status { font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
+  .v2 .tile__name { margin: var(--v-5) 0 var(--v-3); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-weight: var(--vw-display); font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); color: var(--v-green-ink); }
+  .tile__line { max-width: 44ch; color: var(--v-ink-soft); }
+  .tile__go { margin-top: auto; padding-top: var(--v-6); color: var(--v-green); font-size: var(--vs-small); font-weight: var(--vw-medium); text-decoration: underline; text-underline-offset: 4px; }
+</style>
