@@ -60,7 +60,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
             )}
             {a.scene.artefact.kind === 'slides' && (
               <ul class="aw__slides">
-                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /><span class={`aw__chart aw__chart--${i % 3}`} /></li>)}
+                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
               </ul>
             )}
             {a.scene.artefact.kind === 'review' && (
@@ -98,7 +98,7 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
 
   .aw__body { padding: var(--v-5) 20px; }
   .aw__leaf { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--v-leaf); background: var(--v-green); }
-  .aw__stage { display: grid; min-height: 352px; }
+  .aw__stage { display: grid; }
   .aw__scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 240ms var(--v-ease), visibility 0s linear 240ms; }
   .aw__scene.is-active { opacity: 1; visibility: visible; transition: opacity 240ms var(--v-ease); }
 
@@ -119,8 +119,8 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .aw__rows li { display: grid; grid-template-columns: auto 80px 1fr; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--aw-line); font-size: 0.875rem; }
   .aw__rows b { font-weight: var(--vw-medium); }
-  .aw__rows .is-derived .aw__leaf { background: var(--v-derived); }
-  .aw__rows .is-inferred .aw__leaf { background: var(--v-inferred); }
+  .aw__rows .is-derived .aw__leaf { background: color-mix(in srgb, var(--v-derived) 45%, transparent); box-shadow: inset 0 0 0 1px var(--v-derived); }
+  .aw__rows .is-inferred .aw__leaf { background: transparent; box-shadow: inset 0 0 0 1px var(--v-inferred); }
   .aw__rows .is-unknown .aw__leaf, .aw__rows .is-flag .aw__leaf { background: var(--v-signal); }
   .aw__rows .is-unknown b, .aw__rows .is-flag b { color: var(--v-signal); }
   .aw__rows--doc li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
@@ -133,11 +133,8 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__cell--label { font-weight: var(--vw-medium); }
 
   .aw__slides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .aw__slides li { aspect-ratio: 16 / 9; border: 1px solid var(--aw-line); padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; overflow: hidden; }
-  .aw__slides b { font-family: var(--vf-serif); font-weight: var(--vw-display); font-variation-settings: var(--vf-serif-opsz); color: var(--v-green-ink); }
-  .aw__chart { flex: 1; margin-top: 2px; background: linear-gradient(to top, var(--v-gray-30) 0 40%, transparent 40%) 0 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-80) 0 70%, transparent 70%) 30% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-30) 0 55%, transparent 55%) 60% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-30) 0 85%, transparent 85%) 90% 100% / 18% 100% no-repeat; }
-  .aw__chart--1 { background: linear-gradient(var(--aw-fill), var(--aw-fill)); border-left: 3px solid var(--v-gray-80); }
-  .aw__chart--2 { background: radial-gradient(circle 15px at 24% 50%, var(--v-gray-80) 0 14px, transparent 15px), linear-gradient(90deg, transparent 55%, var(--v-gray-20) 55% 95%, transparent 95%) 0 30% / 100% 4px no-repeat, linear-gradient(90deg, transparent 55%, var(--v-gray-20) 55% 85%, transparent 85%) 0 60% / 100% 4px no-repeat; }
+  .aw__slides li { height: 78px; border: 1px solid var(--aw-line); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.875rem; }
+  .aw__slides b { font-weight: var(--vw-medium); }
 
   /* The run: the prompt arrives, each step resolves in turn, then the file draws in. Text is
      revealed by a clip, never faded, so it is at full contrast whenever it can be seen. */

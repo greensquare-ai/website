@@ -71,7 +71,7 @@ export const agents: Agent[] = [
     scene: {
       prompt: 'Write the paper for the board.',
       steps: ['Stating the decision sought in one sentence', 'Setting out the options and the cost of waiting', 'Writing recommendations the minutes can record'],
-      artefact: { kind: 'doc', title: 'Board paper', rows: ['1.0 Decision sought', '2.0 Recommendation', '3.0 Options', '4.0 Cost and risk'] },
+      artefact: { kind: 'doc', title: 'Board paper', rows: ['Decision sought', 'Recommendation', 'Options', 'Cost and risk'] },
     },
   },
   {
