@@ -168,7 +168,7 @@ for (const viewport of viewports) {
     if (route === '/free/') {
       if (await page.getByLabel('Email address').count() !== 1) errors.push('/free/ needs exactly one email field');
       if (await page.locator('main').getByRole('button', { name: 'Get Frame', exact: true }).count() !== 1) errors.push('Free submit action missing');
-      if (await page.locator('[data-film]').count() !== 1) errors.push('Frame Free film missing');
+      if (await page.locator('[data-film]').count() !== 1) errors.push('Frame film missing');
       if (!/Frame Pro/i.test(state.body) || !/in development/i.test(state.body)) errors.push('Pro boundary missing');
     }
     if (route === '/pro/') {
@@ -187,7 +187,7 @@ for (const viewport of viewports) {
         await page.getByRole('tab', { name: /Decision Brief/i }).press('Home');
         if (await page.locator('[data-demo-tab="brought"]').getAttribute('aria-selected') !== 'true') errors.push('Product demo keyboard navigation failed');
       }
-      if (!/does not validate Frame Free/i.test(state.body)) errors.push('Research plan boundary missing');
+      if (!/does not validate Frame,/i.test(state.body)) errors.push('Research plan boundary missing');
     }
 
     if (viewport.name === 'mobile') {

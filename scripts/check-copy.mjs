@@ -76,8 +76,12 @@ function stripMarked(html, markers = 'film|guide-terms') {
 const RULES = [
   {
     name: 'retired product names',
-    decision: 'Frame is the product, Frame Free and Frame Pro the plans (2026-09-05)',
+    decision: 'The products are Frame and Frame Pro; Frame Free is the old name for Frame (2026-12-22)',
     test: (text) => [
+      /* The film's picture still shows the old name, and its text equivalent quotes it. It
+         goes with the film when the PDF is reissued. The lookahead lets a product row put
+         the name Frame beside its status, "Free, available now". */
+      ...text.replace('Use Frame Free in this PDF. Ask me one question at a time.', '').matchAll(/\bFrame Free\b(?!, available now)/g),
       ...text.matchAll(/\bCompass\b/g),
       ...text.matchAll(/\bLens(?:\s4\.0)?\b/g),
       ...text.matchAll(/The Decision(?! Brief)/g),
@@ -90,7 +94,7 @@ const RULES = [
   },
   {
     name: 'unannounced product names',
-    decision: 'Only Frame Free and Frame Pro are announced',
+    decision: 'Only Frame and Frame Pro are announced',
     test: (text) =>
       [...text.matchAll(/\b(Scout|Atlas|Spark|Forge|Realm)\b/g)].map((m) => m[0]),
   },
@@ -98,7 +102,7 @@ const RULES = [
     name: 'a model brand outside a compatibility or provenance statement',
     decision: 'Model names appear where they state what was tested, demonstrated or is compatible (2026-09-10)',
     /* The launch rule kept every model brand off the product surfaces. It was narrowed
-       so that Frame Free can name what it was tested on and where a session's data goes.
+       so that Frame can name what it was tested on and where a session's data goes.
        What stays banned is a brand used as an endorsement: "works best with", "built
        for", "optimised for", "recommended by". */
     test: (text) => [...text.matchAll(/\b(?:works best (?:with|on)|built for|optimised for|recommended by|endorsed by|partnered with)\s+(?:Claude|ChatGPT|Gemini|OpenAI|Anthropic|Google)\b/gi)].map((m) => m[0]),
@@ -164,7 +168,7 @@ for (const file of htmlFiles(DIST)) {
 }
 
 /**
- * Frame Free has one canonical boundary. A previous FAQ said it produced a
+ * Frame has one canonical boundary. A previous FAQ said it produced a
  * recommendation while the offer record said it stopped before evaluation.
  */
 try {
@@ -172,7 +176,7 @@ try {
   if (!/does not compare options, recommend a course of action or produce a Decision Brief/.test(free)) {
     failures.push({
       route: 'free',
-      rule: 'the Frame Free output boundary is missing',
+      rule: 'the Frame output boundary is missing',
       decision: 'One canonical offer statement (2026-09-22)',
       hits: ['required boundary sentence absent'],
       count: 1,
@@ -181,14 +185,14 @@ try {
   if (/produces a recommendation/i.test(free)) {
     failures.push({
       route: 'free',
-      rule: 'Frame Free is said to produce a recommendation',
-      decision: 'Frame Free stops before evaluation (2026-09-22)',
+      rule: 'Frame is said to produce a recommendation',
+      decision: 'Frame stops before evaluation (2026-09-22)',
       hits: ['produces a recommendation'],
       count: 1,
     });
   }
 } catch {
-  failures.push({ route: 'free', rule: 'the Frame Free page did not build', decision: '', hits: [], count: 1 });
+  failures.push({ route: 'free', rule: 'the Frame page did not build', decision: '', hits: [], count: 1 });
 }
 
 /**
@@ -224,7 +228,7 @@ try {
     failures.push({
       route: 'legal/terms',
       rule: 'the legal deliverable differs from the offer record',
-      decision: 'Frame Free is delivered as a six-page PDF field guide (2026-09-22)',
+      decision: 'Frame is delivered as a six-page PDF field guide (2026-09-22)',
       hits: ['legal description must match the canonical offer'],
       count: 1,
     });
@@ -249,7 +253,7 @@ try {
       count: 1,
     });
   }
-  if (!/not a test of Frame Free or Frame Pro/.test(text)) {
+  if (!/not a test of Frame or Frame Pro/.test(text)) {
     failures.push({
       route: 'benchmark',
       rule: 'the historical naming boundary is missing',

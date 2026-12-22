@@ -1,6 +1,6 @@
 ---
 /**
- * Start guidance for Frame Free. Bookmarkable and open to anyone: it is reached from the
+ * Start guidance for Frame. Bookmarkable and open to anyone: it is reached from the
  * accepted state of the email form and from the footer, and it is not a second gate.
  * It never links the PDF directly; a reader without the file is sent to /free/#get-free.
  *
@@ -31,7 +31,7 @@ const trouble = [
   },
   {
     problem: 'The AI answers straight away',
-    fix: 'Reply: “Stop. Use Frame Free in the attached PDF. Ask me the first question only, and do not answer the decision yet.”',
+    fix: 'Reply: “Stop. Use Frame in the attached PDF. Ask me the first question only, and do not answer the decision yet.”',
   },
   {
     problem: 'It asks all six questions at once',
@@ -43,7 +43,7 @@ const trouble = [
   },
   {
     problem: 'It recommends what to do',
-    fix: 'Reply: “Frame Free stops before evaluation. Remove the recommendation and finish the seven-part framing handoff.”',
+    fix: 'Reply: “Frame stops before evaluation. Remove the recommendation and finish the seven-part framing handoff.”',
   },
   {
     problem: 'The session was interrupted',
@@ -56,14 +56,14 @@ const trouble = [
 ];
 ---
 <BaseLayoutV2
-  title="Start using Frame Free | GreenSquare AI"
-  description="How to start Frame Free: open the PDF, attach it to a chat in Microsoft Copilot, ChatGPT or Claude, paste the starter and describe one decision."
+  title="Start using Frame | GreenSquare AI"
+  description="How to start Frame: open the PDF, attach it to a chat in Microsoft Copilot, ChatGPT or Claude, paste the starter and describe one decision."
   current="free"
   ffPage="start"
 >
   <section class="v-hero start-hero">
     <div class="v-container">
-      <h1>Start using Frame Free</h1>
+      <h1>Start using Frame</h1>
       <p class="v-lead">Three steps. The PDF is written to take about ten minutes for one decision. Keep this page open beside the chat.</p>
     </div>
   </section>
@@ -75,7 +75,7 @@ const trouble = [
           <span class="d-list__index">01</span>
           <div>
             <h2>Open the PDF</h2>
-            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/free/#get-free')}>get it on the Frame Free page</a>.</p>
+            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/free/#get-free')}>get it on the Frame page</a>.</p>
           </div>
         </li>
         <li id="step-attach">
@@ -186,7 +186,7 @@ const trouble = [
       <p>{free.session}</p>
       <div class="v-actions">
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
-        <a class="v-btn" href={withBase('/free/#get-free')}>Get Frame Free</a>
+        <a class="v-btn" href={withBase('/free/#get-free')}>Get Frame</a>
       </div>
     </div>
   </section>

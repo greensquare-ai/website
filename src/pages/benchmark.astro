@@ -54,7 +54,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
           <div><dt>What changed</dt><dd>With the method file loaded, the AI followed the process. It met the three process checks that separate the conditions in {g.n_per_arm} of {g.n_per_arm} runs.</dd></div>
           <div><dt>What did not</dt><dd>Its judgement was no better than the same AI given every fact without the method. On all three judgement checks, the ‘{arms[1].label}’ condition did as well or better.</dd></div>
           <div><dt>How far to trust it</dt><dd>With caution. One scorer ran the study, scored it and held the answer key. {issues.length} problems are recorded, {openCount} still open.</dd></div>
-          <div><dt>What it means for Frame Free</dt><dd>It does not test Frame Free. The file tested predates Frame.</dd></div>
+          <div><dt>What it means for Frame</dt><dd>It does not test Frame. The file tested predates Frame.</dd></div>
         </dl>
       </div>
     </div>
@@ -79,7 +79,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
         confidence={`Caution. One scorer who also ran the grid and held the key; ${issues.length} recorded deviations, ${openCount} of them open; ${g.n_per_arm} runs per condition on an unbalanced grid.`}
         open={`Transcripts and the sealed key are withheld. No independent re-score. Per-case counts for seven of ${spell(results.length)} checks. The refresh commitment on both models has lapsed.`}
         reviewed={d.currentAsAt}
-        relevance="The file tested is decision-brief-v2.0.md, fixed by its published hash. It predates Frame. This is not a test of Frame Free or Frame Pro."
+        relevance="The file tested is decision-brief-v2.0.md, fixed by its published hash. It predates Frame. This is not a test of Frame or Frame Pro."
       />
     </div>
   </section>
@@ -170,7 +170,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
           <div><dt>Cases</dt><dd>{g.cases.map((c) => `${c.name} (${c.n_per_arm} per condition)`).join('; ')}. Case A ran on one model only.</dd></div>
           <div><dt>Grid</dt><dd>{g.runs_total} scored runs, {g.n_per_arm} per condition, {g.n_per_cell} per cell. Target was about {g.target_runs}. {spell(g.excluded.pilot_runs).charAt(0).toUpperCase() + spell(g.excluded.pilot_runs).slice(1)} pilot runs are excluded and reconciled on disk.</dd></div>
           <div><dt>Dates</dt><dd>Scored {d.scoredOn}. Adjudicated {d.adjudicatedOn}. The run window is not verified and is not claimed.</dd></div>
-          <div><dt>Naming</dt><dd>The frozen study artefact used earlier internal product names. The public record calls the arm the loaded condition. This study is not a test of Frame Free or Frame Pro.</dd></div>
+          <div><dt>Naming</dt><dd>The frozen study artefact used earlier internal product names. The public record calls the arm the loaded condition. This study is not a test of Frame or Frame Pro.</dd></div>
         </dl>
       </div>
     </div>
@@ -257,9 +257,9 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
       </div>
       <div class="record-reading">
         <p>This is a historical study record. In plain terms: under the tested conditions the earlier method file changed process behaviours, such as asking before answering and tagging evidence, and it did not establish better judgement than an informed baseline. The counts, deviations and limitations above are the record of account and are not revised to suit later product language.</p>
-        <p>The study predates Frame. Nothing on this page is evidence about Frame Free or Frame Pro, and the records of its runs on fictional decisions are kept separately.</p>
+        <p>The study predates Frame. Nothing on this page is evidence about Frame or Frame Pro, and the records of its runs on fictional decisions are kept separately.</p>
         <div class="v-actions">
-          <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame Free PDF</a>
+          <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame</a>
           <a class="v-btn" href={withBase('/research/')}>Back to the research overview</a>
         </div>
       </div>

@@ -23,13 +23,13 @@ This repository contains the production GreenSquare AI website and intentionally
 
 - Company: **GreenSquare AI**.
 - Product: **Frame**.
-- The free product is called **Frame**. "Frame Free" is its old name: it stays on pages not yet rewritten and in the current PDF, and no new copy uses it (22 December 2026).
+- The free product is called **Frame**. "Frame Free" is its old name, guarded by the copy check: it survives only in the current PDF, the film on `/free/`, and internal names such as analytics events and files (22 December 2026).
 - Paid product: **Frame Pro**, in development and coming soon, with an early access list at `/pro/`. Its sale date is not decided. The six agents in `src/data/agents.ts` are shown as planned and illustrative; only Frame is available, and no agent is tested. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, and not Gemini (owner, 19 December 2026).
 - Output: **Decision Brief**.
 - A bare **GreenSquare** is a retired product name and is guarded. `GreenSquare AI` is the only permitted form of the word; the guard is a negative lookahead on ` AI`, so do not simplify it.
 - **Frame** names the product and nothing else. It is not a method step: the first step is **Clarify**.
 - Earlier customer-facing product names are retired. They may appear only inside frozen evidence or a compact historical naming disclosure on the research record.
-- Research describes the tested third arm as the **loaded condition**, which names what was supplied rather than which product supplied it. The benchmark predates Frame, so no arm may be labelled with a current product name. It must also state that the study is not a test of Frame (Frame Free) or Frame Pro.
+- Research describes the tested third arm as the **loaded condition**, which names what was supplied rather than which product supplied it. The benchmark predates Frame, so no arm may be labelled with a current product name. It must also state that the study is not a test of Frame or Frame Pro.
 
 ## Before editing `/benchmark`
 

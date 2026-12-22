@@ -24,7 +24,7 @@ const corrections = [
 ---
 <BaseLayoutV2
   title="Research | GreenSquare AI"
-  description="What has and has not been tested: Frame Free examples on fictional decisions, and an earlier study of a method file that predates Frame."
+  description="What has and has not been tested: Frame on fictional decisions, and an earlier study of a method file that predates Frame."
   current="research"
 >
   <section class="v-hero research-hero">
@@ -33,7 +33,7 @@ const corrections = [
       <div class="d-panel research-short">
         <div class="d-panel__head"><strong>In short</strong><span>Study figures as at {d.currentAsAt}</span></div>
         <dl class="d-meta">
-          <div><dt>Frame Free</dt><dd>Not tested in a study. Five recorded runs show how it behaves on fictional decisions. None is a customer result.</dd></div>
+          <div><dt>Frame</dt><dd>Not tested in a study. Five recorded runs show how it behaves on fictional decisions. None is a customer result.</dd></div>
           <div><dt>Frame Pro</dt><dd>Not tested. It is still in development.</dd></div>
           <div><dt>What the study found</dt><dd>The study compared {g.runs_total} runs, with and without an earlier version of the method. The method changed how the AI worked: it asked before answering, compared real options and marked its evidence. It did not make the AI a better judge. The same AI, given all the facts without the method, did as well or better.</dd></div>
           <div><dt>How far to trust it</dt><dd>With caution. One scorer ran it, scored it and held the answer key, and {nOpen} of its {nDev} recorded problems are still open. It did not test someone who starts with only part of the facts.</dd></div>
@@ -57,14 +57,14 @@ const corrections = [
   <section class="v-section" id="current">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>Frame Free on fictional decisions</h2>
-        <p>These use the Frame Free guide that is offered today. They show what the questions and the seven-part summary look like on a specific decision.</p>
+        <h2>Frame on fictional decisions</h2>
+        <p>These use the Frame guide that is offered today. They show what the questions and the seven-part summary look like on a specific decision.</p>
       </div>
       <div>
         <dl class="d-meta research-boundary">
           <div><dt>The guide’s example</dt><dd>The worked example printed on page 5 of the guide: a vendor choice that turns out to be a question about shift rules. <a href={withBase('/free/#sample')}>See the summary</a></dd></div>
           <div><dt>Five recorded runs</dt><dd>A vendor renewal, a hiring decision, a capital purchase, a struggling program and a pricing change, each run by AI agents on fictional inputs. <a href="https://github.com/greensquare-ai/website/tree/main/src/data/examples">Read the records on GitHub</a></dd></div>
-          <div><dt>Boundary</dt><dd>Agent-run and worked examples illustrate behaviour. They are not customer outcomes, performance benchmarks or independent validation, and Frame Free has not been benchmarked.</dd></div>
+          <div><dt>Boundary</dt><dd>Agent-run and worked examples illustrate behaviour. They are not customer outcomes, performance benchmarks or independent validation, and Frame has not been benchmarked.</dd></div>
         </dl>
       </div>
     </div>
@@ -79,7 +79,7 @@ const corrections = [
       <dl class="d-meta research-boundary">
         <div><dt>Observed</dt><dd>Process behaviours. Under the tested conditions the loaded method changed how the model worked: it asked before answering, compared real options including doing nothing, and tagged its evidence on every run. The first of those is definitional, because a single-turn baseline cannot ask.</dd></div>
         <div><dt>Not established</dt><dd>Better judgement. On the three judgement checks the informed baseline matched or exceeded the loaded condition.</dd></div>
-        <div><dt>Which artefact</dt><dd>A method file that predates Frame. The study is not a test of Frame Free or Frame Pro, and its result does not transfer to them.</dd></div>
+        <div><dt>Which artefact</dt><dd>A method file that predates Frame. The study is not a test of Frame or Frame Pro, and its result does not transfer to them.</dd></div>
       </dl>
     </div>
   </section>
@@ -92,7 +92,7 @@ const corrections = [
         confidence={`Caution. One scorer, no independent re-score, ${g.n_per_arm} runs per condition, and two of the ${cmp.total} results are definitional rather than measured. All ${nDev} protocol deviations are published.`}
         open={`Independent re-scoring, publication of the ${g.runs_total} transcripts and the sealed reference answers, per-case counts for seven checks, and a refresh on current model versions.`}
         reviewed={d.currentAsAt}
-        relevance="The study tested a method file that predates Frame. It does not validate Frame Free, and it says nothing about Frame Pro."
+        relevance="The study tested a method file that predates Frame. It does not validate Frame, and it says nothing about Frame Pro."
       />
     </div>
   </section>
@@ -131,7 +131,7 @@ const corrections = [
     <div class="v-container">
       <div class="research-demo__head">
         <h2>A demonstration of the full method</h2>
-        <p>What the full six-step method produced in one published run: a fictional 42-branch systems cutover, run once on {briefExcerpt.provenance.model} with the earlier method file that predates Frame, unedited. It ends in a Decision Brief, the output Frame Pro is planned to produce. Frame Free does not produce one, and this run is not part of the benchmark. Move through the question as it was brought, one turn of questioning, and the brief.</p>
+        <p>What the full six-step method produced in one published run: a fictional 42-branch systems cutover, run once on {briefExcerpt.provenance.model} with the earlier method file that predates Frame, unedited. It ends in a Decision Brief, the output Frame Pro is planned to produce. Frame does not produce one, and this run is not part of the benchmark. Move through the question as it was brought, one turn of questioning, and the brief.</p>
       </div>
       <ProductDemo />
     </div>
@@ -145,7 +145,7 @@ const corrections = [
       <dl class="d-meta research-boundary">
         <div><dt>Supported</dt><dd>A change in process, on two models and three fictional cases, {g.n_per_arm} runs per condition.</dd></div>
         <div><dt>Not established</dt><dd>Better judgement than a well-briefed model. Performance on other decision types, organisations, user populations or model versions. What an operator arriving with partial knowledge and a blind spot would get, because that condition was not run.</dd></div>
-        <div><dt>Not tested</dt><dd>Frame Free or Frame Pro. The study used an earlier method file, identified by its published hash. Nothing commits a later release to being that file.</dd></div>
+        <div><dt>Not tested</dt><dd>Frame or Frame Pro. The study used an earlier method file, identified by its published hash. Nothing commits a later release to being that file.</dd></div>
       </dl>
     </div>
   </section>
@@ -188,10 +188,10 @@ const corrections = [
 
   <section class="v-section v-section--rule research-return" id="return">
     <div class="v-container">
-      <h2>Try Frame Free on your own decision</h2>
-      <p>Frame Free is the guide offered today. Judge it on a real decision, with the boundaries above in mind.</p>
+      <h2>Try Frame on your own decision</h2>
+      <p>Frame is the guide offered today. Judge it on a real decision, with the boundaries above in mind.</p>
       <div class="v-actions">
-        <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame Free PDF</a>
+        <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame</a>
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
       </div>
     </div>

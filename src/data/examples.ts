@@ -38,14 +38,14 @@ export type Example = {
 };
 
 export const examplesLabel =
-  'Illustrative agent-run example using the Frame Free guide. Fictional inputs; not a customer result or performance benchmark.';
+  'Illustrative agent-run example using the Frame guide. Fictional inputs; not a customer result or performance benchmark.';
 
 export const examplesProvenance = {
   date: '9 October 2026',
-  inputMode: 'Text extracted from the Frame Free PDF and read from a file by the method agent. Not a PDF uploaded to a ChatGPT, Claude or Gemini account.',
+  inputMode: 'Text extracted from the Frame PDF and read from a file by the method agent. Not a PDF uploaded to a ChatGPT, Claude or Gemini account.',
   environment: 'Claude Code subagents launched from a session running Claude Opus 5.5. The model identifier of each subagent was not independently confirmed.',
   method: 'Each turn was taken by a fresh agent that read only its own source (the guide, or the frozen fact sheet) and the transcript so far. A separate reviewer agent checked every record afterwards.',
-  notTested: 'These runs do not test how Frame Free behaves in a consumer chat account, on other models, or with a real decision. No human took part.',
+  notTested: 'These runs do not test how Frame behaves in a consumer chat account, on other models, or with a real decision. No human took part.',
 } as const;
 
 export const examples: Example[] = [
