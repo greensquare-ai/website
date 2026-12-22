@@ -6,8 +6,8 @@
  * illustrative: the organisations, people and figures are fictional, none is a customer
  * result, and Frame did not write the management responses.
  *
- * `frameAsks` and `quote` are quoted word for word from the Frame guide. If the guide
- * changes, these change with it.
+ * `frameAsks` and `quote` are Frame's own questions and advice, and change with the guide.
+ * Question 1 was put more plainly here on 22 December 2026, ahead of the reissued PDF.
  *
  * Figures here are fictional money, not a Frame price. Pages wrap them in `data-fictional`
  * so scripts/check-copy.mjs can tell the two apart.
@@ -184,7 +184,7 @@ export const cases: WorkedCase[] = [
     summary: 'An aged care group was buying six homes from another operator, with handover on 1 July. At two of them, the medication records had to be re-entered by hand and wouldn’t be finished in time. The steering committee’s pack said so on page 52, marked amber, without asking for a decision.',
     questions: {
       original: 'How is each workstream tracking?',
-      frameAsks: 'What exactly are you deciding, and what made it live now?',
+      frameAsks: 'What exactly are you deciding, and why now?',
       better: 'What must we decide today so that all six homes can run safely on 1 July?',
       checkFirst: 'Whether the records have to move by 1 July, or staff only need to reach them from that date',
     },
@@ -206,7 +206,7 @@ export const cases: WorkedCase[] = [
       {
         heading: 'Page 52 identified the risk but asked for no decision',
         blocks: [
-          { kind: 'quote', question: 1, text: 'State the decision in one sentence. Name what made it live today rather than last month.' },
+          { kind: 'quote', question: 1, text: 'State the decision in one sentence, then say why it has to be made now.' },
           t('The pack couldn’t do that. It reported progress for 86 pages and never asked the committee to decide anything.'),
           t('The program director rebuilt page one around what had to happen by 1 July. The plan, the team and the facts didn’t change.'),
           {

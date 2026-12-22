@@ -43,7 +43,7 @@ export const agents: Agent[] = [
     line: 'Asks six questions that find the real decision before anyone weighs the options.',
     scene: {
       prompt: 'The board has deferred our new home loan system twice. We need a yes this time.',
-      steps: ['Asking what made it live now', 'Asking which option nobody has treated as real', 'Naming the one thing to check first'],
+      steps: ['Asking why now', 'Asking which option nobody has considered', 'Naming the one thing to check first'],
       artefact: { kind: 'summary', title: 'Summary: the decision, set up', rows: ['Given', 'Derived', 'Inferred', 'Unknown'] },
     },
   },

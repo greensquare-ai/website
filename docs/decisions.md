@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-22 · Question 1 asks "why now?"
+
+**Decided.** Question 1 reads "What exactly are you deciding, and why now?" wherever the site shows it, and the two agent steps and the case quote that used the same phrase change with it. The copy check fails a page that says "made it live".
+
+**Why.** The owner found "what made it live" pompous and asked for plain words, on 22 December 2026.
+
+**Constraint.** The PDF and the film still show the earlier question until the PDF is reissued, so the pages no longer say that they quote the guide word for word. The film's text equivalent quotes the film.
+
+**Reversed by.** Nothing planned. The reissued PDF carries the same wording.
+
 ## 2026-12-22 · The old name comes off every page
 
 **Decided.** Every page says Frame. "Frame Free", the beta label and the waitlist come off, and the copy check now fails a page that uses the old name. The starter prompt is "Use Frame in this PDF." The About page changes only where it was wrong: the name, and the five examples that are no longer on the site. The terms and the cookie notice now describe the sign-up as it works: Resend sends the emails, and the PDF comes only once an address is confirmed.
