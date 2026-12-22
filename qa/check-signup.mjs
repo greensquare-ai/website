@@ -353,6 +353,7 @@ await check('the unsubscribe page takes one press', async () => {
   await page.locator('#leave-button').click();
   await page.getByRole('heading', { name: 'You’re unsubscribed' }).waitFor();
   assert(resend.contacts.get('leave@example.com').unsubscribed, 'still subscribed');
+  assert(await page.locator('#leave-button').isHidden(), 'the button is still showing');
   await close();
 });
 await check('without scripts, both forms give way to an email address', async () => {

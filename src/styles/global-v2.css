@@ -121,6 +121,8 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
   .v-btn:hover .v-arrow { transform: translate(1px, -1px); }
 }
 .v-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+/* .v-btn sets a display, which would beat [hidden]. */
+.v-btn[hidden] { display: none; }
 
 /* inline prose link */
 .v-link { color: var(--v-link-ink, var(--v-green)); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; font-weight: var(--vw-medium); font-size: var(--vs-small); }
