@@ -2,13 +2,13 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
-## 2026-12-22 · Question 1 asks "why now?"
+## 2026-12-22 · The six questions in plain words
 
-**Decided.** Question 1 reads "What exactly are you deciding, and why now?" wherever the site shows it, and the two agent steps and the case quote that used the same phrase change with it. The copy check fails a page that says "made it live".
+**Decided.** Question 1 asks "why now?" and questions 2, 3 and 6 are reworded, wherever the site shows them. The agent steps and the case quote that used the same phrases change with them. Questions 4 and 5 stay as they were. The copy check fails a page that brings the old phrases back.
 
-**Why.** The owner found "what made it live" pompous and asked for plain words, on 22 December 2026.
+**Why.** The owner found "what made it live" pompous and asked for plain words, then agreed the new wording of the other three, on 22 December 2026.
 
-**Constraint.** The PDF and the film still show the earlier question until the PDF is reissued, so the pages no longer say that they quote the guide word for word. The film's text equivalent quotes the film.
+**Constraint.** The PDF and the film still show the earlier questions until the PDF is reissued, so the pages no longer say that they quote the guide word for word. The film's text equivalent quotes the film.
 
 **Reversed by.** Nothing planned. The reissued PDF carries the same wording.
 

@@ -115,12 +115,13 @@ export const faq = [
 
 export type FaqPage = 'free' | 'pro';
 
-/** The six questions Frame puts to the decision, in order, as the guide holds them. */
+/** The six questions Frame puts to the decision, in order, in the owner's wording of 22 December
+    2026. The names beside them are the current PDF's; the reissued PDF drops them. */
 export const freeQuestions = [
   ['The decision and trigger', 'What exactly are you deciding, and why now?'],
-  ['The decision underneath', 'If the immediate choice disappeared, what larger question would remain?'],
-  ['The missing option', 'Which genuine third path have you not treated as real, including doing nothing?'],
+  ['The decision underneath', 'If this choice went away, what problem would you still have?'],
+  ['The missing option', 'What other option have you not seriously considered, including doing nothing?'],
   ['The load-bearing assumption', 'Which single belief would change the decision if it proved wrong?'],
   ['Untested constraints', 'Which deadlines, budgets or stakeholder positions are verified, and which are assumed?'],
-  ['The evidence map', 'What is given, derived, inferred or unknown? Keep approximations visible.'],
+  ['The evidence map', 'What do you know, what have you worked out, what do you think is likely, and what don’t you know?'],
 ] as const;
