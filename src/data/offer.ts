@@ -76,7 +76,7 @@ export const offer = {
   pro: {
     name: 'Frame Pro',
     status: 'In development',
-    /** 17 December 2026: the price comes off every page (Karim). Frame Pro reads as
+    /** 17 December 2026: the price comes off every page (owner). Frame Pro reads as
         coming soon, and scripts/check-copy.mjs now lets no page show a price. */
     availability: 'Coming soon',
     cta: 'Request early access',

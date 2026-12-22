@@ -1,7 +1,7 @@
 /**
  * The three worked cases: one board paper, one strategy, one program delivery.
  *
- * The words are Karim's final text of 22 December 2026 and are the source of truth for every
+ * The words are the owner's final text of 22 December 2026 and are the source of truth for every
  * page that shows a case. Change the wording there first, then here. All three are
  * illustrative: the organisations, people and figures are fictional, none is a customer
  * result, and Frame did not write the management responses.

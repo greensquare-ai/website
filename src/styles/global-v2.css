@@ -481,6 +481,6 @@ html:not(.js) .capture-island { display: none; }
 .v-strip__works strong { color: var(--v-ink); font-weight: var(--vw-medium); }
 .v-strip__note { font-size: var(--vs-small); font-weight: var(--vw-medium); color: var(--v-ink); }
 /* `.v2 p` gives every paragraph a bottom margin, which pushed the strip's text 8px above
-   centre (Karim, 19 December 2026). */
+   centre (owner, 19 December 2026). */
 .v2 .v-strip p { margin: 0; }
 
