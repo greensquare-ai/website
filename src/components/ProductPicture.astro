@@ -1,0 +1,51 @@
+---
+/**
+ * The drawing on a product's tile: one question from Frame, or the three files Frame Pro is
+ * being built to make. Drawn in type and rules, with no figures in the files.
+ */
+import type { Product } from '../data/products';
+import { caseById } from '../data/cases';
+export interface Props { kind: Product['picture']; }
+const { kind } = Astro.props;
+const { original, frameAsks } = caseById('board-paper').questions;
+---
+{kind === 'question' ? (
+  <div class="pic pic--question">
+    <p class="pic__typed"><span class="sr-only">You type: </span>{original}</p>
+    <p class="pic__asked"><span class="sr-only">Frame asks: </span>{frameAsks}</p>
+  </div>
+) : (
+  <div class="pic pic--documents" role="img" aria-label="A board paper, a workbook and a slide deck">
+    <div class="pic__file pic__paper">{[60, 100, 92, 96, 40, 100, 84, 94, 50, 90].map((w, i) => <span class:list={['pic__bar', { 'is-ink': i % 4 === 0 }]} style={`width:${w}%`} />)}</div>
+    <div class="pic__file pic__sheet">{Array.from({ length: 36 }, () => <span />)}</div>
+    <div class="pic__file pic__slide">
+      <span class="pic__bar is-ink" style="width:70%" />
+      <div class="pic__chart"><span style="height:40%" /><span style="height:62%" /><span style="height:100%" /></div>
+      <span class="pic__bar" />
+    </div>
+  </div>
+)}
+<style>
+  .pic { display: flex; height: 300px; background: var(--v-layer); overflow: hidden; }
+  .pic--question { flex-direction: column; justify-content: center; gap: var(--v-3); width: 100%; padding: var(--v-5); }
+  .pic--question p { margin: 0; }
+  .pic__typed { align-self: flex-end; max-width: 80%; padding: var(--v-3) var(--v-4); background: var(--v-gray-20); font-size: var(--vs-small); }
+  .pic__asked { padding: 18px 20px; background: var(--v-paper); border: 1px solid var(--v-line); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
+  .pic--question p { width: fit-content; }
+  .pic--question { padding-inline: max(var(--v-5), calc(50% - 220px)); }
+
+  .pic--documents { align-items: flex-end; justify-content: center; gap: var(--v-4); padding: 44px var(--v-5) 0; }
+  .pic__file { display: flex; flex-direction: column; background: var(--v-paper); border: 1px solid var(--v-gray-30); border-bottom: 0; }
+  .pic__bar { display: block; flex: none; width: 100%; height: 6px; background: var(--v-gray-30); }
+  .pic__bar.is-ink { background: var(--v-gray-100); }
+  .pic__paper { flex: 0 1 170px; gap: var(--v-3); height: 256px; padding: 22px 18px; }
+  .pic__sheet { flex: 0 1 200px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; height: 206px; background: var(--v-gray-30); }
+  .pic__sheet span { background: var(--v-paper); }
+  .pic__sheet span:nth-child(-n + 4) { background: var(--v-gray-20); }
+  .pic__slide { flex: 0 1 190px; gap: 14px; height: 160px; padding: 18px; }
+  .pic__chart { display: flex; align-items: flex-end; gap: var(--v-2); height: 84px; }
+  .pic__chart span { flex: 1; background: var(--v-gray-30); }
+  .pic__chart span:nth-child(2) { background: var(--v-gray-50); }
+  .pic__chart span:nth-child(3) { background: var(--v-gray-100); }
+  @media (max-width: 480px) { .pic { height: 240px; } .pic__paper { height: 200px; } .pic__sheet { height: 168px; } .pic__slide { height: 132px; } .pic__chart { height: 56px; } }
+</style>

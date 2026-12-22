@@ -17,7 +17,7 @@ Joining the waitlist asks us to email you about Frame Pro, including when it goe
 
 ## The Frame Free beta
 
-**What you receive.** A six-page PDF field guide, offered for download on the page as soon as our email provider accepts your request. It is a beta: we may revise it as the method improves. The PDF carries no printed date or version, so the release offered on this site is identified by its SHA-256 fingerprint on the Frame Free page. We may tell you by email when a revised file is available.
+**What you receive.** A six-page PDF field guide, sent to you by email and offered for download once you confirm your address. It is a beta: we may revise it as the method improves. The PDF carries no printed date or version, so the release offered on this site is identified by its SHA-256 fingerprint on the Frame Free page. We may tell you by email when a revised file is available.
 
 **Emails.** Entering your email also asks to add you to the Frame email list for occasional product emails, including Frame Pro launch updates. Those emails start only once you confirm your address from the email we send; confirming is not needed to download the PDF. Every one carries an unsubscribe link. The [privacy policy](/legal/privacy/) explains how unsubscribing differs from asking us to delete your record.
 

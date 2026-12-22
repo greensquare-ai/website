@@ -1,0 +1,125 @@
+---
+/**
+ * Step two of the sign-up: where the link in the confirmation email lands.
+ *
+ * The page asks for one press of a button and only then posts the token to api/confirm.ts.
+ * Company mail filters open links before the reader does, so confirming on page load would
+ * confirm addresses nobody has confirmed.
+ *
+ * `list` in the address only picks the wording. The token decides what is confirmed.
+ */
+import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import CaptureForm from '../components/CaptureForm.astro';
+import { withBase } from '../lib/paths';
+import { offer } from '../data/offer';
+---
+<BaseLayoutV2
+  title="Confirm your email | GreenSquare AI"
+  description="Confirm your email address to get Frame."
+  noindex
+>
+  <section class="v-hero confirm">
+    <div class="v-container confirm__inner">
+      <h1 id="confirm-heading" tabindex="-1">Confirm your email to get Frame</h1>
+      <div data-state="ready">
+        <p class="v-lead" id="confirm-lead">One press, then your download starts here and we email you a copy.</p>
+        <button type="button" class="v-btn v-btn--green" id="confirm-button">Confirm and get Frame</button>
+        <p class="form-status form-status--error" id="confirm-error" role="alert" hidden></p>
+      </div>
+
+      <div data-state="frame" hidden>
+        <p class="v-lead" id="confirm-emailed">We’ve emailed you a copy too.</p>
+        <div class="v-actions">
+          <a class="v-btn v-btn--green" id="confirm-download" download="Frame.pdf">Download the PDF</a>
+          <a class="v-link" href={withBase('/start/')}>Read the start guide</a>
+        </div>
+        <div class="capture-ready confirm__starter">
+          <h2 class="capture-ready__heading">Start your first decision</h2>
+          <p class="capture-ready__starter">Attach the PDF to a new chat in Microsoft Copilot, ChatGPT or Claude, then paste this: <code>{offer.free.starter}</code></p>
+        </div>
+      </div>
+
+      <div data-state="pro" hidden>
+        <p class="v-lead">We’ll email you when Frame Pro is ready. Until then, Frame is free and covers the first step.</p>
+        <a class="v-link" href={withBase('/#get-frame')}>Get Frame</a>
+      </div>
+
+      <div data-state="expired" hidden>
+        <p class="v-lead">Links last two days, and some email apps cut them short. Enter your email and we’ll send a new one.</p>
+        <div class="confirm__form" data-list="frame"><CaptureForm location="confirm_expired" eager /></div>
+        <div class="confirm__form" data-list="pro" hidden><CaptureForm list="pro" location="confirm_expired" eager /></div>
+      </div>
+      <noscript><p>This page needs JavaScript, which is turned off in this browser. Write to <a href="mailto:hello@greensquare.ai">hello@greensquare.ai</a> and we’ll confirm you by hand.</p></noscript>
+    </div>
+  </section>
+</BaseLayoutV2>
+
+<script>
+  import { EVENTS, trackFrameFree } from '../lib/frameFreeEvents';
+
+  const params = new URLSearchParams(location.search);
+  const token = params.get('token');
+  const isPro = params.get('list') === 'pro';
+  const button = document.getElementById('confirm-button') as HTMLButtonElement;
+  const error = document.getElementById('confirm-error') as HTMLElement;
+
+  const heading = document.getElementById('confirm-heading') as HTMLElement;
+  const headings = { frame: 'You’re in. Here’s Frame', pro: 'You’re on the early access list', expired: 'This link no longer works' };
+
+  const show = (state: keyof typeof headings) => {
+    document.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => { el.hidden = el.dataset.state !== state; });
+    heading.textContent = headings[state];
+    heading.focus();
+  };
+
+  if (isPro) {
+    heading.textContent = 'Confirm your email for Frame Pro early access';
+    document.getElementById('confirm-lead')!.textContent = 'One press and you’re on the list. No payment is taken.';
+    button.textContent = 'Confirm my email';
+    document.querySelectorAll<HTMLElement>('.confirm__form').forEach((el) => { el.hidden = el.dataset.list !== 'pro'; });
+  }
+  if (!token) show('expired');
+
+  button.addEventListener('click', async () => {
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Confirming…';
+    error.hidden = true;
+    try {
+      const res = await fetch('/api/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.status === 400) return show('expired');
+      if (!res.ok) throw new Error(String(res.status));
+      const { list, download, emailed } = await res.json();
+      if (list === 'pro') {
+        trackFrameFree(EVENTS.waitlistConfirmed, 'confirm');
+        return show('pro');
+      }
+      trackFrameFree(EVENTS.signupConfirmed, 'confirm');
+      trackFrameFree(EVENTS.pdfReady, 'confirm');
+      const link = document.getElementById('confirm-download') as HTMLAnchorElement;
+      link.href = download;
+      link.addEventListener('click', () => trackFrameFree(EVENTS.pdfRequested, 'confirm_download'));
+      if (!emailed) document.getElementById('confirm-emailed')!.textContent = 'We couldn’t email you a copy, so keep the one you download here.';
+      show('frame');
+    } catch {
+      error.innerHTML = 'That didn’t go through. Try again, or write to <a href="mailto:hello@greensquare.ai">hello@greensquare.ai</a>.';
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+</script>
+
+<style>
+  .confirm { min-height: 60vh; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .confirm__inner > div { max-width: 44rem; margin-top: var(--v-5); }
+  .confirm__inner .v-lead { margin-bottom: var(--v-5); }
+  .confirm h1 { outline: none; }
+  .confirm__starter { margin-top: var(--v-7); }
+  .confirm__form { max-width: 34rem; margin-top: var(--v-5); }
+</style>

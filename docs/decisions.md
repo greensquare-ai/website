@@ -2,21 +2,47 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-22 · One Product page, Case studies, and nothing on the page that a reader cannot use
+
+**Decided.** The menu is Product, Case studies, About and Get Frame. `/product/` says what the company believes and what each product does, and takes a new product as one more entry in `src/data/products.ts`; `/free/` and `/pro/` are the detail pages under it. Examples become Case studies at `/case-studies/`: a row of three labels shows one case at a time, and each case has its own page. The home page goes from six sections to four: the claim and the form with nothing beside them, the products, the three cases once, and one closing action. The agents at work show on `/product/` only, one stage at a time, and nothing plays until a reader asks for it. Home, Product and Case studies open centred. The bar announcing Frame Pro is gone from the top of every page, because Home and Product both say it is coming. Privacy, terms and cookies are in the footer, with one short privacy link where an email address is asked for.
+
+**Why.** Owner feedback on the sample home page, 22 December 2026. A menu that lists each product has to change with every product. The first screen asked a reader to take in a worked case before they knew what the product was, and the cases appeared in several sections of one page. The band on who is behind the site answered a question buyers had not asked.
+
+**What came off.** The home band on the business, the build of the cases and privacy; the contents row, file details and Frame Pro section on `/free/`; the facts list and the Decision Brief excerpt on `/pro/`; the five agent-run examples, whose records stay in `src/data/examples/`. `/examples/` and its three case addresses redirect.
+
+**Constraint.** The cases read as illustrative and fictional before a reader opens one, because "case studies" can suggest customers. `/product/` has to say that the agents are illustrative and still being built. About is unchanged and still describes the five earlier examples until it is rewritten.
+
+**What this changes in earlier entries.** The home page described in the next entry, and `/product` as a redirect to `/free/`.
+
+**Reversed by.** Evidence that readers cannot find a product from the Product page, or that they take the cases for customer results.
+
+## 2026-12-22 · Frame by email only, a Carbon structure, and three worked cases on the home page
+
+**Decided.** The home page is rebuilt as the sample for the whole site: the sign-up beside a worked case, what Frame does in three lines, the six Frame Pro agents, three worked cases, and who is behind it. The free product is called Frame, not Frame Free. Frame now comes by email only: the form sends a link, `/confirm/` adds the address to the list and gives the PDF, and the PDF is emailed as well. Resend replaces Kit. The design takes IBM Carbon's structure (grid, spacing, type scale, greys, square corners, flat layers) and keeps Literata headings and forest green. The agent roster is six: Strategy, Excel, Board paper, Presentation, Program delivery and QA.
+
+**Why.** Owner decisions, 21 and 22 December 2026. Confirming by email means every sign-up is a real address, and one count covers sign-ups and downloads.
+
+**Constraint.** The three cases are fictional teaching cases, written by hand, and say so. They show Frame's questions and are not records of AI runs. The Resend account is shared with an unrelated site on the free plan (100 emails a day), so this site holds its emails until the next day once the account has sent 90. The current PDF still says Frame Free and names Gemini until it is reissued, and `public/frame-free.pdf` comes down when the new one replaces it.
+
+**What this changes in earlier entries.** The download on the page before confirmation (Kit), the 17 December type levels and Inter, the 17 December roster, and the forest announcement bar and footer. Pages other than home keep their earlier copy until they are rewritten.
+
+**Reversed by.** Feedback on the sample page, or evidence that confirming by email costs more sign-ups than it is worth.
+
 ## 2026-12-19 · A shorter home page, three named AIs, and agents you can press
 
 **Decided.** The home page drops "Who is behind it" and the evidence-map section (exhibit 2, the rostering renewal). The four evidence marks still show in the agent workspace, and the evidence map stays on /free/. The site names Microsoft Copilot, ChatGPT and Claude as the AIs Frame works in, in that order, and no longer names Gemini; the "Works in" strip's text is centred in its band. The first agent, called Clarify after the method's first step, is shown as Frame Free. Each agent in the suite is a button that plays that agent in the workspace.
 
-**Why.** Karim, 19 December 2026: the strip text sat off-centre (a stray paragraph margin), drop Gemini and keep Copilot, ChatGPT and Claude, a better visual for the three is needed (options on the design canvas), why is something called Clarify, the agent buttons should do something, drop "Who is behind it" from the home page, and he is not sure the evidence-map section is needed there.
+**Why.** Owner, 19 December 2026: the strip text sat off-centre (a stray paragraph margin), drop Gemini and keep Copilot, ChatGPT and Claude, a better visual for the three is needed (options on the design canvas), why is something called Clarify, the agent buttons should do something, drop "Who is behind it" from the home page, and he is not sure the evidence-map section is needed there.
 
 **Constraint.** The current Frame Free PDF was written for ChatGPT, Claude and Gemini and names them, so the compatibility line on /free/ still says so until the PDF changes. The method's first step is still called Clarify on the method page; only the agent's display name changed. /about/ keeps its "Who is behind it" section.
 
-**Reversed by.** Karim asking for the founder or the evidence map back on the home page, or a PDF reissued for different AIs.
+**Reversed by.** The owner asking for the founder or the evidence map back on the home page, or a PDF reissued for different AIs.
 
 ## 2026-12-17 · Rogo's type levels: a display serif for h1 and h2, one grotesk for the rest
 
 **Decided.** Type follows Rogo's system level by level. Rogo sets h1 and h2 in ABC Arizona Mix (a low-contrast display serif) and titles, reading text, navigation and buttons in ABC Diatype. Both are commercial Dinamo fonts, licensed to Rogo for its own domain and not transferable, so the site uses the closest open-licence matches: Literata for the serif (held at optical size 12, as Arizona Mix is low-contrast) and Inter for the grotesk (Rogo's own fallback for Diatype). Sizes, weights, line heights and tracking copy Rogo's scale and its 746px and 1024px steps: hero 72/56/48px at weight 380 to 400, h1 64/56/48, h2 56/48/40, card and list titles in the grotesk at weight 480, lead 20/18px, reading text 18px, navigation and labels 14px at 500, buttons 16px at 500. Nothing is set at 600 except emphasis inside running text. Literata is narrower than Arizona Mix, so serif tracking is Rogo's value plus 0.015em, with 0.04em extra word space. Reading text keeps 1.6 leading, as Rogo uses for long-form; Rogo's 1.3 is kept for the lead. The wordmark is an outlined SVG and does not change.
 
-**Why.** Karim, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are. Karim then chose the open-licence matches over buying Dinamo licences for Rogo's exact fonts, which would also make the site read as Rogo's.
+**Why.** Owner, 17 December 2026: copy the font types Rogo uses for the different levels of type, leaving the logo and wordmark as they are. The owner then chose the open-licence matches over buying Dinamo licences for Rogo's exact fonts, which would also make the site read as Rogo's.
 
 **What this changes in earlier entries.** The 10 November one-sans rule and the 15 December Source Serif 4 headings: IBM Plex Sans and Source Serif 4 are no longer loaded.
 
@@ -26,7 +52,7 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Decided.** After Rogo, section headers are short ("Set up in five minutes", "Three decisions, worked through", "Questions") rather than full-sentence findings. The leaf marks an evidence class or a status and nothing else: it leaves the topic line, the meta row, the glance list, the strip note, the Frame Pro list, the example card art, the agent chips and the workspace sidebar. Numerals are plain figures in the heading face, not filled badges, and the home steps and agent groups lose theirs. No middle dot separates two labels. Home drops the topic line and meta row from the hero, the "At a glance" label and the four-step method line over the plans. /free/ drops its topic line, meta row and pull quote, and names the four AI services in its opening paragraph.
 
-**Why.** Karim, 17 December 2026: Rogo's section headers are simple and not overdone; the site had too many leaf icons, "01" numbering and dots between callout texts. Decoration that carries no meaning comes off.
+**Why.** Owner, 17 December 2026: Rogo's section headers are simple and not overdone; the site had too many leaf icons, "01" numbering and dots between callout texts. Decoration that carries no meaning comes off.
 
 **What this changes in earlier entries.** The 16 December entry's leaf bullets and numerals, the topic line and the pull quote, and its action titles on home and /free/. Exhibit titles still state a finding. /pro/ is simplified separately.
 
@@ -36,11 +62,11 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Decided.** /pro/ leads with the agent suite: a hero with the early access form beside the illustrative workspace cycling through every agent, the suite by group with Clarify, the first wave and what follows marked apart, how the pack is used (attach one file, say what you are working on, get the work back checked), the standard every agent is written to, and the earlier method's Decision Brief as the one exhibit of real output. The offer lines change to match: Frame Pro is one pack of agents, and what is not decided is the price and the sale date. Two questions are added: whether it makes Word, Excel and PowerPoint files, and what it will cost.
 
-**Why.** Karim, 17 December 2026: the agents are the Frame Pro offer, delivered as one pack with a router, first wave as listed in `src/data/agents.ts`. The pack's source is private product material and lives in `greensquare-ops`.
+**Why.** Owner, 17 December 2026: the agents are the Frame Pro offer, delivered as one pack with a router, first wave as listed in `src/data/agents.ts`. The pack's source is private product material and lives in `greensquare-ops`.
 
 **Constraint.** The page guard now also requires the workspace to read as illustrative and the page to say that none of the agents has been tested. File output depends on the user's AI, and the page says so. The Decision Brief exhibit keeps its label: written by the earlier method, not Frame Pro output.
 
-Later the same day Karim asked for simpler pages after Rogo: short section headers, far fewer leaf markers, no "01" numbering and no dot separators. /pro/ now uses plain headers (The agents, How it works, The Decision Brief, Questions), which reverses the 16 December action titles on this page, and its lists carry no leaf markers, group numbers or numbered step badges.
+Later the same day the owner asked for simpler pages after Rogo: short section headers, far fewer leaf markers, no "01" numbering and no dot separators. /pro/ now uses plain headers (The agents, How it works, The Decision Brief, Questions), which reverses the 16 December action titles on this page, and its lists carry no leaf markers, group numbers or numbered step badges.
 
 **Reversed by.** A change to the roster, a published price, or test results that change what the page may claim.
 
@@ -48,9 +74,9 @@ Later the same day Karim asked for simpler pages after Rogo: short section heade
 
 **Decided.** The A$149 price comes off every page, the legal terms included, and Frame Pro reads as coming soon. Its call to action is "Request early access", which joins the same Kit waitlist. The editorial guard now fails any visible price. Home gains a section after Rogo's sticky product panel: a generic AI workspace holds still while four groups of agents (decide, research, build, review) scroll past, and the workspace plays the agents of the group in view. A thin forest bar above the navigation announces Frame Pro on every page but /pro/. The footer ends with the lockup set large and faint.
 
-**Why.** Karim, 17 December 2026: take the price off, use "coming soon" or language closer to Rogo's, make the site feel like a product, and show the product at work in a homogenised AI workspace across the work consultants and corporate professionals do (decks, models, memos, board papers, research, QA, adversarial review), as part of Frame Pro.
+**Why.** Owner, 17 December 2026: take the price off, use "coming soon" or language closer to Rogo's, make the site feel like a product, and show the product at work in a homogenised AI workspace across the work consultants and corporate professionals do (decks, models, memos, board papers, research, QA, adversarial review), as part of Frame Pro.
 
-**Constraint.** Karim confirmed the roster in `src/data/agents.ts` and its first wave (Options, Decision Brief, Board paper, Partner Review, Numbers check, Pre-send QA) the same day, and renamed Council to Partner Review. The page marks what is available now, the first wave and what follows. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
+**Constraint.** The owner confirmed the roster in `src/data/agents.ts` and its first wave (Options, Decision Brief, Board paper, Partner Review, Numbers check, Pre-send QA) the same day, and renamed Council to Partner Review. The page marks what is available now, the first wave and what follows. Every agent but Clarify is marked planned, and every line says what an agent is planned to do, not what it has been shown to do. The workspace is labelled illustrative and uses a fictional company with no figures and no outcomes. None of the agents is tested, and no page may say otherwise. The Frame Pro waitlist confirmation email in Kit still quotes A$149 and needs changing in Kit.
 
 **Reversed by.** A decision to publish a price again, or a confirmed roster that changes what the section shows.
 

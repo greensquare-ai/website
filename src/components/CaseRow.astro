@@ -1,0 +1,16 @@
+---
+/** The three cases as a row to choose from: panels on /case-studies/, pages everywhere else. */
+import ChoiceRow from './ChoiceRow.astro';
+import { withBase } from '../lib/paths';
+import { cases, type CaseId } from '../data/cases';
+export interface Props { current: CaseId; panels?: boolean; }
+const { current, panels = false } = Astro.props;
+const choices = cases.map((c) => ({
+  id: c.id,
+  label: c.type,
+  href: withBase(`/case-studies/${c.id}/`),
+  event: 'example_selected',
+  location: `case_row_${c.id}`,
+}));
+---
+<ChoiceRow label="Choose a case study" choices={choices} current={current} panels={panels} remember={panels} />

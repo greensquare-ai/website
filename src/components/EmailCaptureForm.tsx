@@ -1,31 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { offer } from '../data/offer';
-import release from '../data/frame-free-release.json';
 import { EVENTS, trackFrameFree } from '../lib/frameFreeEvents';
 import { withBase } from '../lib/paths';
 
-// Public site embed key for the GreenSquare AI Kit account. This is the same key that
-// ConvertKit browser embeds include in page source.
-const KIT_PUBLIC_API_KEY = 'm707fr5_cPA1bExcvMKoEQ';
 /** A product choice, not a measured figure. Adjust after real traffic. */
-const TIMEOUT_MS = 15000;
+const TIMEOUT_MS = 20000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * The two lists the site can add an address to. Each is its own Kit form, so the people
- * waiting for Frame Pro can be told apart from the people who took the free guide.
- */
+/** The two lists the site can add an address to. api/subscribe.ts holds the other half. */
 const LISTS = {
-  free: {
-    kitForm: '9283111',
-    button: 'Get Frame Free PDF',
+  frame: {
+    button: offer.free.cta,
     note: offer.free.emailExchange,
+    sent: offer.free.sent,
     events: { attempt: EVENTS.signupAttempt, success: EVENTS.signupSuccess, error: EVENTS.signupError },
   },
   pro: {
-    kitForm: '10334546',
     button: offer.pro.cta,
     note: offer.pro.waitlist.emailExchange,
+    sent: offer.pro.waitlist.sent,
     events: { attempt: EVENTS.waitlistAttempt, success: EVENTS.waitlistSuccess, error: EVENTS.waitlistError },
   },
 } as const;
@@ -37,28 +30,28 @@ export interface Props {
   dark?: boolean;
 }
 
+type Failure = 'timeout' | 'network' | 'busy' | 'provider';
 type Status =
   | { kind: 'idle' }
   | { kind: 'submitting' }
-  | { kind: 'accepted' }
+  /** `held` is true when the day's emails are used up and the link goes out tomorrow. */
+  | { kind: 'sent'; held: boolean }
   | { kind: 'invalid' }
-  | { kind: 'failed'; reason: 'timeout' | 'network' | 'rejected' };
+  | { kind: 'failed'; reason: Failure };
 
-const failureText = {
+const failureText: Record<Failure, string> = {
   timeout: 'The request took too long and was stopped. Your address is still here: try again.',
-  network: 'The request could not reach our email provider. Check your connection and try again.',
-  rejected: 'Our email provider did not accept the request. Check the address and try again.',
-} as const;
+  network: 'The request did not go through. Check your connection and try again.',
+  busy: 'We’ve sent all the emails we can today. Try again tomorrow.',
+  provider: 'We couldn’t send the email. Try again in a minute.',
+};
 
 /**
- * The site's one form. One field. For Frame Free, acceptance offers the PDF on the same
- * page with no inbox wait; for the Frame Pro waitlist it says what is left to do.
- *
- * Kit accepting the request means only that: it does not mean the address is
- * confirmed, that an email arrived or that the file was saved. Nothing here says so.
+ * The site's one form. One field. It asks for a link to be emailed, and the reader is on the
+ * list only once they open that link and confirm on /confirm/.
  */
-export default function EmailCaptureForm({ list = 'free', location, dark = false }: Props) {
-  const { kitForm, button, note, events } = LISTS[list];
+export default function EmailCaptureForm({ list = 'frame', location, dark = false }: Props) {
+  const { button, note, sent, events } = LISTS[list];
   const uid = useId().replace(/:/g, '');
   const inputId = `email-${uid}`;
   const noteId = `email-note-${uid}`;
@@ -66,11 +59,12 @@ export default function EmailCaptureForm({ list = 'free', location, dark = false
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const inputRef = useRef<HTMLInputElement>(null);
-  const readyRef = useRef<HTMLHeadingElement>(null);
+  const trapRef = useRef<HTMLInputElement>(null);
+  const sentRef = useRef<HTMLHeadingElement>(null);
   const inFlight = useRef(false);
 
   useEffect(() => {
-    if (status.kind === 'accepted') readyRef.current?.focus();
+    if (status.kind === 'sent') sentRef.current?.focus();
     if (status.kind === 'invalid' || status.kind === 'failed') inputRef.current?.focus();
   }, [status.kind]);
 
@@ -86,74 +80,54 @@ export default function EmailCaptureForm({ list = 'free', location, dark = false
     setStatus({ kind: 'submitting' });
     trackFrameFree(events.attempt, location);
 
+    const fail = (reason: Failure) => {
+      trackFrameFree(events.error, location);
+      setStatus({ kind: 'failed', reason });
+    };
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(`https://api.convertkit.com/v3/forms/${kitForm}/subscribe`, {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // v3 names this field `email`. Sending `email_address` (the v4 name) returns 406.
-        body: JSON.stringify({ api_key: KIT_PUBLIC_API_KEY, email: address }),
+        body: JSON.stringify({ email: address, list, website: trapRef.current?.value ?? '' }),
         signal: controller.signal,
       });
-      if (!res.ok) {
+      if (res.status === 400) {
         trackFrameFree(events.error, location);
-        setStatus({ kind: 'failed', reason: 'rejected' });
-        return;
+        setStatus({ kind: 'invalid' });
+      } else if (res.status === 429) {
+        fail('busy');
+      } else if (!res.ok) {
+        fail('provider');
+      } else {
+        const { held } = await res.json();
+        trackFrameFree(events.success, location);
+        setStatus({ kind: 'sent', held: held === true });
       }
-      trackFrameFree(events.success, location);
-      if (list === 'free') trackFrameFree(EVENTS.pdfReady, location);
-      setStatus({ kind: 'accepted' });
-    } catch (err) {
-      trackFrameFree(events.error, location);
-      setStatus({ kind: 'failed', reason: controller.signal.aborted ? 'timeout' : 'network' });
+    } catch {
+      fail(controller.signal.aborted ? 'timeout' : 'network');
     } finally {
       clearTimeout(timer);
       inFlight.current = false;
     }
   }
 
-  if (status.kind === 'accepted' && list === 'pro') {
-    const ready = offer.pro.waitlist.ready;
+  if (status.kind === 'sent') {
     return (
       <div className="capture-ready" role="status">
-        <h3 className="capture-ready__heading" tabIndex={-1} ref={readyRef}>{ready.heading}</h3>
-        <p className="capture-ready__body">{ready.body}</p>
-        <a className="v-link" href={withBase('/free/')}>Use Frame Free while you wait</a>
-      </div>
-    );
-  }
-
-  if (status.kind === 'accepted') {
-    const pdf = withBase(release.path);
-    return (
-      <div className="capture-ready" role="status">
-        <h3 className="capture-ready__heading" tabIndex={-1} ref={readyRef}>{offer.free.ready.heading}</h3>
-        <p className="capture-ready__body">{offer.free.ready.body}</p>
-        <div className="capture-ready__actions">
-          <a
-            className={dark ? 'v-btn v-btn--on-green' : 'v-btn v-btn--green'}
-            href={pdf}
-            download="frame-free.pdf"
-            onClick={() => trackFrameFree(EVENTS.pdfRequested, `${location}_download`)}
-          >
-            Download the PDF
-          </a>
-          <a
-            className={dark ? 'v-btn v-btn--ghost-on-green' : 'v-btn'}
-            href={pdf}
-            target="_blank"
-            rel="noopener"
-            onClick={() => trackFrameFree(EVENTS.pdfRequested, `${location}_open`)}
-          >
-            Open the PDF
-          </a>
-          <a className="v-link" href={withBase('/start/')}>Start using Frame Free</a>
-        </div>
-        <p className="capture-ready__starter">
-          Then paste this into the chat: <code>{offer.free.starter}</code>
+        <h3 className="capture-ready__heading" tabIndex={-1} ref={sentRef}>
+          {status.held ? 'Your link is on its way tomorrow' : 'Check your inbox'}
+        </h3>
+        <p className="capture-ready__body">
+          {status.held
+            ? <>We’ve sent all the emails we can today, so the link to <strong>{email.trim()}</strong> goes out within 24 hours. {sent}</>
+            : <>We’ve emailed a link to <strong>{email.trim()}</strong>. {sent}</>}
         </p>
-        <p className="capture-ready__meta">Six pages, PDF, {Math.round(release.bytes / 1024)} KB.</p>
+        <p className="capture-ready__meta">
+          {status.held ? 'It comes' : 'Nothing after a few minutes? Look in your junk folder. The email comes'} from hello@greensquare.ai.{' '}
+          <button type="button" className="capture-ready__again" onClick={() => setStatus({ kind: 'idle' })}>Use another address</button>
+        </p>
       </div>
     );
   }
@@ -165,7 +139,7 @@ export default function EmailCaptureForm({ list = 'free', location, dark = false
       : status.kind === 'failed'
         ? failureText[status.reason]
         : submitting
-          ? 'Sending your request…'
+          ? 'Sending your link…'
           : '';
   const isError = status.kind === 'invalid' || status.kind === 'failed';
 
@@ -190,9 +164,16 @@ export default function EmailCaptureForm({ list = 'free', location, dark = false
         />
         <button className={dark ? 'btn btn-on-dark' : 'btn btn-primary'} type="submit" aria-disabled={submitting} disabled={submitting}>
           <span>{button}</span>
+          {list === 'frame' && !submitting ? (
+            <svg className="v-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
+              <path d="M4 12 12 4M5.5 4H12v6.5" />
+            </svg>
+          ) : null}
           {submitting ? <span className="form-spinner" aria-hidden="true" /> : null}
         </button>
       </div>
+      {/* A trap for bots: people never see it, and api/subscribe.ts drops any request that fills it. */}
+      <input ref={trapRef} className="capture-form__trap" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p id={statusId} className={`form-status${isError ? ' form-status--error' : ''}`} role="status" aria-live="polite">
         {message}
         {status.kind === 'failed' ? (

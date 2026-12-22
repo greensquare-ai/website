@@ -1,0 +1,26 @@
+---
+/** A case exhibit: a numbered title, a ruled table and a source line. */
+import type { CaseExhibit } from '../data/cases';
+export interface Props { exhibit: CaseExhibit; source: string; }
+const { exhibit, source } = Astro.props;
+const { title, head, rows, figures = [], note } = exhibit;
+---
+<figure class="v-exhibit case-exhibit" data-fictional>
+  <figcaption class="v-exhibit__label"><strong>Exhibit</strong>{title}</figcaption>
+  <div class="d-table-wrap" tabindex="0" role="region" aria-label={title}>
+    <table class="d-table">
+      <thead><tr>{head.map((h) => h ? <th scope="col">{h}</th> : <td />)}</tr></thead>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr>{row.map((cell, c) => c === 0 ? <th scope="row">{cell}</th> : <td class={figures.includes(r) ? 'fig' : undefined}>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="v-exhibit__source">Source: {source}{note && ` ${note}`}</p>
+</figure>
+<style>
+  .case-exhibit { margin-block: var(--v-6); }
+  .case-exhibit thead td { background: var(--v-table-head); border-bottom: 0; }
+  .case-exhibit :is(td, tbody th) { min-width: 9rem; }
+</style>

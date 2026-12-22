@@ -75,7 +75,7 @@ const trouble = [
           <span class="d-list__index">01</span>
           <div>
             <h2>Open the PDF</h2>
-            <p>Use the copy you downloaded. If you do not have it yet, <a href={withBase('/free/#get-free')}>get it on the Frame Free page</a>. It downloads as soon as you enter your email.</p>
+            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/free/#get-free')}>get it on the Frame Free page</a>.</p>
           </div>
         </li>
         <li id="step-attach">
@@ -185,7 +185,7 @@ const trouble = [
       <h2>You still make the decision</h2>
       <p>{free.session}</p>
       <div class="v-actions">
-        <a class="v-btn" href={withBase('/examples/')}>See the examples</a>
+        <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
         <a class="v-btn" href={withBase('/free/#get-free')}>Get Frame Free</a>
       </div>
     </div>
@@ -203,8 +203,6 @@ const trouble = [
   .start-note { font-size: var(--vs-small); color: var(--v-ink-soft); }
   .start-copy { margin-top: var(--v-3); max-width: 64ch; }
   .start-copy__text { margin: 0 0 var(--v-3); padding: var(--v-4); background: var(--v-panel); border: 1px solid var(--v-ink); font-family: var(--vf-body); font-size: var(--vs-small); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
-  /* The script unhides the copy buttons; .v-btn sets a display that would beat [hidden]. */
-  .start-copy button[hidden] { display: none; }
   .start-copy__status { margin: var(--v-2) 0 0; font-size: var(--vs-small); color: var(--v-ink); min-height: 1.5em; }
   .start-labels > div { grid-template-columns: minmax(7rem, 9rem) 1fr; }
   .start-word { font-weight: var(--vw-medium); }

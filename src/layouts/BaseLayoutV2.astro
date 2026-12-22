@@ -36,7 +36,7 @@ const ogImage = new URL(withBase('/assets/og-image-v2.png'), Astro.site).toStrin
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="GreenSquare AI: have AI question your decision before the board does" />
+    <meta property="og:image:alt" content="GreenSquare AI: have AI test your decision before the steering committee does" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -46,38 +46,32 @@ const ogImage = new URL(withBase('/assets/og-image-v2.png'), Astro.site).toStrin
     <link rel="apple-touch-icon" href={withBase('/assets/apple-touch-icon.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Rogo's levels, in open-licence matches: Literata sets h1 and h2 (for Rogo's ABC Arizona Mix); Inter sets titles, reading text and controls (for ABC Diatype). The wordmark is an outlined SVG and loads no font. -->
+    <!-- Literata sets h1 and h2, IBM Plex Sans everything else, IBM Plex Mono labels and figures. The wordmark is an outlined SVG and loads no font. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Literata:opsz,wght@7..72,360..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="v2 brand-site" data-ff-page={ffPage}>
     <a class="skip-link" href="#main">Skip to content</a>
-    {current !== 'pro' && (
-      <a class="v-announce" href={withBase('/pro/')}>
-        <span><strong>Frame Pro is coming soon:</strong> a suite of agents for the research, papers and review around a decision.</span>
-        <span class="v-announce__cta">Request early access</span>
-      </a>
-    )}
     <NavV2 current={current} />
     <main id="main">
       <slot />
     </main>
     <FooterV2 />
+    <!-- Confirm and unsubscribe links carry a private token. Analytics never sees it. -->
+    <script is:inline>
+      window.webAnalyticsBeforeSend = (event) => {
+        const url = new URL(event.url);
+        url.searchParams.delete('token');
+        return { ...event, url: url.toString() };
+      };
+    </script>
     <Analytics />
     <script>
       import '../scripts/frame-free-journey';
     </script>
     <script>
-      const nav = document.querySelector('.v-nav');
-      if (nav) {
-        let ticking = false;
-        const sync = () => { nav.classList.toggle('is-solid', window.scrollY > 12); ticking = false; };
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
-        sync();
-      }
-
       const toggle = document.getElementById('v-nav-toggle');
       const drawer = document.getElementById('v-nav-drawer');
       const closeDrawer = (returnFocus = false) => {

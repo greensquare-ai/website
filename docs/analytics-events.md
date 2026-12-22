@@ -20,21 +20,23 @@ The served PDF is identified per deployment by its SHA-256 in `src/data/frame-fr
 | Event | Fires when | Means | Does not mean |
 |---|---|---|---|
 | `GreenSquare Free Signup Attempt` | A valid address is submitted | A capture was attempted | Anything was accepted |
-| `GreenSquare Free Signup Success` | Kit returns a success response | Kit accepted the request | The address is confirmed, or an email arrived |
-| `GreenSquare Free Signup Error` | Kit rejects, the network fails or 15 seconds pass | The capture failed | The visitor gave up |
-| `frame_free_pdf_ready` | The accepted state shows the download | Delivery was offered | The file was downloaded |
+| `GreenSquare Free Signup Success` | `/api/subscribe` accepts the request | Resend accepted the confirmation email, to send now or after the daily reset | The email arrived, or the address is confirmed |
+| `GreenSquare Free Signup Error` | The function or Resend refuses, the network fails or 20 seconds pass | The request failed | The visitor gave up |
+| `frame_free_confirmed` | `/api/confirm` accepts the link | A sign-up: the address is confirmed and on the Frame list | The PDF was opened |
+| `frame_free_pdf_ready` | `/confirm/` shows the download | Delivery was offered | The file was downloaded |
 | `frame_free_pdf_requested` | A Download or Open PDF link is activated | The file was requested | The file was saved or read |
 | `frame_free_start_viewed` | The /start/ page loads | Guidance was viewed | A chat was started |
 | `frame_free_starter_copied` | The clipboard write succeeds | The starter was copied | It was pasted or used |
 | `frame_free_example_selected` | A decision situation link is followed | Interest in that situation | Relevance was confirmed |
 | `frame_pro_waitlist_attempt` | A valid address is submitted on the waitlist form | A waitlist request was attempted | Anything was accepted |
-| `frame_pro_waitlist_success` | Kit returns a success response | Kit accepted the request | The address is confirmed, or the person will buy |
-| `frame_pro_waitlist_error` | Kit rejects, the network fails or 15 seconds pass | The request failed | The visitor gave up |
+| `frame_pro_waitlist_success` | `/api/subscribe` accepts the request | Resend accepted the confirmation email | The address is confirmed, or the person will buy |
+| `frame_pro_waitlist_error` | The function or Resend refuses, the network fails or 20 seconds pass | The request failed | The visitor gave up |
+| `frame_pro_waitlist_confirmed` | `/api/confirm` accepts the link | The address is confirmed and on the early access list | The person will buy |
 
 The three signup event names keep the retired product name on purpose: they are the keys of a running time series.
 
 ## Counting people
 
-Kit is the record of distinct captured contacts and, separately, of confirmed contacts. The Frame Free list and the Frame Pro waitlist are two Kit forms, so Kit also shows who joined which. A repeat submission by the same address is one contact in Kit and two `Signup Success` events here.
+Resend is the record of confirmed contacts, in two segments: Frame, and Frame Pro early access. An address that was never confirmed is not stored as a contact. Someone who confirms twice is one contact in Resend and two `frame_free_confirmed` events here, so count sign-ups in Resend.
 
-Vercel's anonymous visitor identifier resets daily, so event counts cannot be joined to Kit contacts or deduplicated across days. `frame_free_pdf_requested` counts link activations, not people. A unique downloader count is not established by these events. Downloads through the no-script fallback link, or by anyone opening `/frame-free.pdf` directly, are not email captures and are not attributed.
+Vercel's anonymous visitor identifier resets daily, so event counts cannot be joined to contacts or deduplicated across days. `frame_free_pdf_requested` counts presses of the download button, not people, and misses copies opened from the email. Links to `/confirm/` and `/unsubscribe/` carry a private token, which `BaseLayoutV2.astro` removes before any page view is sent.

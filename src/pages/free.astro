@@ -1,8 +1,7 @@
 ---
 /**
  * How Frame Free works: the one page that explains the product in full. Home sells it in
- * a glance and sends readers here. Frame Pro has its own page (docs/decisions.md,
- * 15 December 2026); the `pro` anchor stays because it was published.
+ * a glance and Product sends readers here.
  *
  * 16 December 2026: the h1 states the payoff and the topic line names the page, a
  * contents row follows the hero, numerals take the leaf, and the guide's own line on the
@@ -10,6 +9,10 @@
  *
  * 17 December 2026: simplified after Rogo. No topic line, meta row or pull quote, short
  * section headers, and plain figures for the questions and steps.
+ *
+ * 22 December 2026: a detail page under Product. The contents row, the file details and the
+ * Frame Pro section came off; Product introduces both products. The wording is still the
+ * earlier copy and is rewritten with the new PDF.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import CaptureForm from '../components/CaptureForm.astro';
@@ -17,19 +20,12 @@ import ClosingBand from '../components/ClosingBand.astro';
 import FrameFreeFilm from '../components/FrameFreeFilm.astro';
 import FreeHandoff from '../components/FreeHandoff.astro';
 import Faq from '../components/Faq.astro';
-import SectionNav from '../components/SectionNav.astro';
 import { withBase } from '../lib/paths';
 import { frameFreeFilm } from '../data/frame-free-film';
 import { freeQuestions, offer } from '../data/offer';
 import { plainQuestionNames } from '../data/worked-example';
-import release from '../data/frame-free-release.json';
 
-const { free, pro } = offer;
-const included = [
-  ['What you need', 'An AI account that lets you attach a file to a chat, and one decision you are facing. There is no app to install.'],
-  ['Works with', free.compatibility.boundary],
-  ['Your rights', free.rights],
-];
+const { free } = offer;
 ---
 <BaseLayoutV2
   title="How Frame Free works | GreenSquare AI"
@@ -69,15 +65,6 @@ const included = [
     </div>
   </section>
 
-  <SectionNav items={[
-    { id: 'questions', label: 'The six questions' },
-    { id: 'sample', label: 'The summary' },
-    { id: 'setup', label: 'How to start' },
-    { id: 'data', label: 'Your data' },
-    { id: 'faq', label: 'Questions' },
-    { id: 'pro', label: 'Frame Pro' },
-  ]} />
-
   <section class="v-section v-section--wash" id="questions">
     <div class="v-container">
       <div class="free-head">
@@ -97,7 +84,6 @@ const included = [
       <div class="free-head">
         <h2>One page at the end</h2>
         <p>This is the example printed in the guide. A manager was told to pick one of two rostering platforms.</p>
-        <a class="v-link" href={withBase('/examples/')}>See five more examples</a>
       </div>
       <p class="v-exhibit__label"><strong>Exhibit 2</strong>The rostering renewal turned on the shift rules</p>
       <FreeHandoff id="free-handoff" />
@@ -137,18 +123,9 @@ const included = [
           ))}
         </dl>
         <p class="free-foot">The <a href={withBase('/legal/privacy/')}>privacy policy</a> covers your email address. Your AI provider’s terms cover everything you type into the chat.</p>
-        <details class="free-file" id="included">
-          <summary>What you need, and what you may do with it</summary>
-          <dl class="d-meta free-meta">
-            {included.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-          </dl>
-          <p>This release is {release.pages} pages, {Math.round(release.bytes / 1024)} KB. The PDF carries no printed version, so this is its SHA-256 fingerprint: <code class="free-hash">{release.sha256}</code></p>
-          <p>The <a href={withBase('/legal/terms/')}>terms of use</a> cover the licence.</p>
-        </details>
       </div>
     </div>
   </section>
-
 
   <section class="v-section" id="faq">
     <div class="v-container">
@@ -157,23 +134,8 @@ const included = [
     </div>
   </section>
 
-  <section class="v-section v-section--rule v-section--tight" id="pro">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>After Frame Free: Frame Pro</h2>
-      </div>
-      <div>
-        <p>{pro.oneLine}</p>
-        <p>It is in development and coming soon, and early access requests are open.</p>
-        <a class="v-link" href={withBase('/pro/')}>Read about Frame Pro</a>
-      </div>
-    </div>
-  </section>
-
-  <ClosingBand id="get-free-final" heading="Get the Frame Free PDF" text="Enter your email and it downloads straight away. No payment details.">
-    <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
-    </div>
+  <ClosingBand id="get-free-final" heading="Get the Frame Free PDF" text="Enter your email and we’ll send it to you. No payment details.">
+    <a class="v-btn v-btn--on-green" href="#get-free">Get Frame Free</a>
   </ClosingBand>
 </BaseLayoutV2>
 
@@ -216,8 +178,5 @@ const included = [
   .free-meta > div { grid-template-columns: minmax(8rem, 10rem) 1fr; }
   .free-meta dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .free-foot { margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .free-file { margin-top: var(--v-4); border-top: 1px solid var(--v-line); }
-  .free-file p { font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .free-hash { font-size: var(--vs-meta); overflow-wrap: anywhere; word-break: break-all; }
   @media (max-width: 480px) { .free-meta > div { grid-template-columns: 1fr; } }
 </style>

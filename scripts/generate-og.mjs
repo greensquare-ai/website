@@ -20,11 +20,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect width="1200" height="630" fill="#133f26"/>
   <svg x="96" y="84" width="342" height="36" viewBox="0 0 890 94">${lockupInner}</svg>
   <rect x="96" y="168" width="1008" height="1" fill="#ffffff" fill-opacity="0.2"/>
-  <text x="92" y="292" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="68" letter-spacing="-2">Have AI question your decision</text>
-  <text x="92" y="374" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="68" letter-spacing="-2">before the board does</text>
+  <text x="93" y="258" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="62" letter-spacing="-1.5">Have AI test your decision</text>
+  <text x="93" y="332" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="62" letter-spacing="-1.5">before the steering</text>
+  <text x="93" y="406" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="62" letter-spacing="-1.5">committee does</text>
   <rect x="96" y="470" width="1008" height="1" fill="#ffffff" fill-opacity="0.2"/>
   <g transform="translate(96 531) scale(0.42) translate(0 -49.5)"><path d="${leaf}" fill="#dff49f"/></g>
-  <text x="128" y="550" fill="#ffffff" fill-opacity="0.86" font-family="Arial,Helvetica,sans-serif" font-size="26">Frame Free: a six-page PDF for the AI you already use.</text>
+  <text x="128" y="550" fill="#ffffff" fill-opacity="0.86" font-family="Arial,Helvetica,sans-serif" font-size="26">Frame: a free six-page PDF for the AI you already use.</text>
   <text x="1104" y="550" text-anchor="end" fill="#dff49f" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">greensquare.ai</text>
 </svg>`;
 await mkdir(new URL('../public/assets/', import.meta.url), { recursive: true });

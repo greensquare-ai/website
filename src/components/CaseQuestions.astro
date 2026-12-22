@@ -1,0 +1,40 @@
+---
+/**
+ * The four lines at the top of every worked case: the question as it was first put, what
+ * Frame would ask, the better question and what to check first. Used as exhibit 1 on the
+ * home page and at the head of each case, so a reader meets the same block twice.
+ *
+ * All four show at once. The change from the first question to the better one is the point,
+ * and a toggle would hide half of it.
+ */
+import type { WorkedCase } from '../data/cases';
+export interface Props { item: WorkedCase; }
+const { item } = Astro.props;
+const { original, frameAsks, better, checkFirst } = item.questions;
+---
+<div class="cq" data-fictional>
+  <div class="cq__head"><span>{item.type}</span><span>{item.sector}</span><span class="cq__tag">Illustrative</span></div>
+  <dl class="cq__rows">
+    <div class="cq__row"><dt>Original question</dt><dd>{original}</dd></div>
+    <div class="cq__row cq__row--frame"><dt>Frame would ask</dt><dd>{frameAsks}</dd></div>
+    <div class="cq__row cq__row--better"><dt>Better question</dt><dd>{better}</dd></div>
+    <div class="cq__row"><dt>Check first</dt><dd>{checkFirst}</dd></div>
+  </dl>
+</div>
+<style>
+  .cq { border: 1px solid var(--v-line); background: var(--v-paper); }
+  .cq__head { display: flex; gap: var(--v-4); align-items: center; min-height: 40px; padding: 0 var(--v-5); background: var(--v-gray-20); font-size: var(--vs-small); }
+  .cq__head span:first-child { font-weight: var(--vw-title); }
+  .cq__tag { margin-left: auto; font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
+  .cq__rows { margin: 0; }
+  .cq__row { padding: var(--v-4) var(--v-5); border-top: 1px solid var(--v-line); }
+  .cq__row:first-child { border-top: 0; }
+  .cq__row dt { margin-bottom: var(--v-1); font-family: var(--vf-mono); font-size: var(--vs-meta); line-height: 1.33; letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
+  .cq__row dd { margin: 0; text-wrap: pretty; }
+  .cq__row--frame { background: var(--v-layer); }
+  .cq__row--better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 24px; line-height: 1.33; letter-spacing: -0.01em; }
+  @media (max-width: 671px) {
+    .cq__head, .cq__row { padding-inline: var(--v-4); }
+    .cq__row--better dd { font-size: 20px; line-height: 1.4; }
+  }
+</style>

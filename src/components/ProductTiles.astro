@@ -1,0 +1,34 @@
+---
+/** One tile per product on Home, each leading to its row on /product/. */
+import ProductPicture from './ProductPicture.astro';
+import { withBase } from '../lib/paths';
+import { products } from '../data/products';
+---
+<ul class="tiles">
+  {products.map((p) => (
+    <li class="tile">
+      <ProductPicture kind={p.picture} />
+      <div class="tile__body">
+        <div class="tile__head"><h3>{p.name}</h3><span>{p.status}</span></div>
+        <p>{p.line}</p>
+        <a class="v-link" href={withBase(`/product/#${p.id}`)}>See {p.name}</a>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--v-5); }
+  .tile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--v-line); transition: border-color var(--v-fast) var(--v-ease); }
+  .tile:hover { border-color: var(--v-line-strong); }
+  .tile__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 28px; }
+  .tile__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--v-1) var(--v-4); width: 100%; }
+  .tile__head h3 { font-size: 24px; font-weight: var(--vw-medium); line-height: 1.33; }
+  .tile__head span { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .tile p { margin: var(--v-3) 0 var(--v-5); max-width: 46ch; color: var(--v-ink-soft); }
+  .tile .v-link { margin-top: auto; }
+  /* The whole tile follows the link, and the link keeps its own name. */
+  .tile .v-link::after { content: ''; position: absolute; inset: 0; }
+  .tile .v-link:focus-visible { outline: none; }
+  .tile:has(.v-link:focus-visible) { outline: 2px solid var(--v-green); outline-offset: 2px; }
+  @media (max-width: 560px) { .tile__body { padding: var(--v-5) var(--v-4); } }
+</style>

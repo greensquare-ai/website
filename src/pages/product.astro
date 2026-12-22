@@ -1,0 +1,108 @@
+---
+/**
+ * Product: what GreenSquare AI believes, what each product does, one decision followed
+ * through all of them, and the principles every product keeps to. The menu points here
+ * instead of at each product (22 December 2026, docs/decisions.md). A new product adds a row.
+ */
+import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import AgentSuite from '../components/AgentSuite.astro';
+import ArrowOut from '../components/ArrowOut.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import { offer } from '../data/offer';
+import { products } from '../data/products';
+import { withBase } from '../lib/paths';
+
+const principles = [
+  { title: 'The question comes first', text: 'Frame asks before it answers, and challenges vague or unverified answers.' },
+  { title: 'Known and guessed stay apart', text: 'Every point is marked by how well it is known.', tags: true },
+  { title: 'The decision stays yours', text: 'Our products set up the decision and build the work. You make the call.' },
+  { title: 'It runs in your own AI account', text: 'Microsoft Copilot, ChatGPT or Claude, under your provider’s terms. GreenSquare AI never sees the chat.' },
+];
+---
+<BaseLayoutV2
+  title="Product | GreenSquare AI"
+  description="Frame sets up the decision and Frame Pro, coming soon, builds the work that follows. Both run in the AI account you already use."
+  current="product"
+>
+  <section class="product-hero">
+    <div class="v-container">
+      <h1>Settle the decision, then build the work</h1>
+      <p class="v-lead">AI answers the question it is given. Our products find the right question first, then do the work that follows.</p>
+    </div>
+  </section>
+
+  <section class="product-rows" aria-label="Products">
+    <div class="v-container">
+      {products.map((p) => (
+        <article class="product-row" id={p.id}>
+          <div>
+            <h2>{p.name}</h2>
+            <p class="product-row__status">{p.status}</p>
+          </div>
+          <div>
+            <p class="product-row__lead">{p.lead.split(/(sign-off)/).map((t) => (t === 'sign-off' ? <span class="product-row__nowrap">{t}</span> : t))}</p>
+            <div class="v-actions">
+              <a class:list={['v-btn', { 'v-btn--green': p.action.primary }]} href={withBase(p.action.href)}>{p.action.label}{p.action.primary && <ArrowOut />}</a>
+              {p.link && <a class="v-link" href={withBase(p.link.href)}>{p.link.label}</a>}
+            </div>
+          </div>
+          <ul>{p.facts.map((f) => <li>{f}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <AgentSuite />
+
+  <section class="v-section" id="principles">
+    <div class="v-container principles">
+      <h2>What every product holds to</h2>
+      <ul>
+        {principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            {p.tags && <span class="principles__tags">{offer.free.evidenceLabels.map((e) => <span class={`d-tag d-tag--${e.tag}`}>{e.label}</span>)}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingBand heading="Start with the decision in front of you">
+    <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+  </ClosingBand>
+</BaseLayoutV2>
+
+<style>
+  .product-hero { padding-block: clamp(4rem, 8vw, 7.5rem); text-align: center; }
+  .product-hero h1 { max-width: 16ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
+  .product-hero .v-lead { text-wrap: balance; max-width: 50ch; margin: var(--v-5) auto 0; }
+
+  .product-rows { padding-bottom: var(--v-section); }
+  .product-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-5) var(--v-10); padding: 40px 0; border-top: 1px solid var(--v-ink); }
+  .product-row h2 { font-size: 36px; line-height: 1.2; }
+  .product-row__status { margin: var(--v-2) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .product-row__lead { margin: 0; font-size: 18px; line-height: 1.5; }
+  .product-row__nowrap { white-space: nowrap; }
+  .product-row .v-actions { margin-top: var(--v-5); gap: var(--v-3) var(--v-5); }
+  .product-row ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); font-size: 15px; align-self: start; }
+  .product-row li { padding: var(--v-3) 0; border-top: 1px solid var(--v-line); }
+
+  .principles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-8) var(--v-10); align-items: start; }
+  .principles h2 { max-width: 14ch; }
+  .principles ul { list-style: none; margin: 0; padding: 0; }
+  .principles li { padding: 22px 0; border-top: 1px solid var(--v-line); }
+  .principles h3 { font-weight: var(--vw-medium); }
+  .principles p { margin: 6px 0 0; max-width: 56ch; color: var(--v-ink-soft); }
+  .principles__tags { display: flex; flex-wrap: wrap; gap: var(--v-2) 18px; margin-top: 14px; }
+  .principles__tags .d-tag { font-size: var(--vs-small); }
+  @media (max-width: 960px) {
+    .product-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .product-row > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 671px) {
+    .product-row, .principles { grid-template-columns: minmax(0, 1fr); }
+    .product-row h2 { font-size: 28px; }
+  }
+</style>
