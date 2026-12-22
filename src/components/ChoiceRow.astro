@@ -1,0 +1,94 @@
+---
+/**
+ * A row of names a reader chooses from: the cases on /case-studies/, the stages on /product/.
+ * With `panels`, it shows the panel whose id matches the choice and hides the others, by
+ * pointer or by arrow keys, and sends `choice` (detail: { id }) so the page can follow. Every
+ * choice is a plain link first: with scripts off, all the panels show and the row jumps to
+ * them. Without `panels` it is a row of links to pages.
+ */
+export interface Choice { id: string; label: string; href?: string; event?: string; location?: string }
+export interface Props {
+  label: string;
+  choices: Choice[];
+  current: string;
+  panels?: boolean;
+  /** Keep the choice in the address, so it can be linked to and survives a reload. */
+  remember?: boolean;
+}
+const { label, choices, current, panels = false, remember = false } = Astro.props;
+---
+<nav class="choices" aria-label={label} data-choices={panels ? '' : undefined} data-remember={remember ? '' : undefined}>
+  {choices.map((c) => (
+    <a
+      href={panels ? `#${c.id}` : c.href}
+      id={panels ? `tab-${c.id}` : undefined}
+      class:list={[{ 'is-current': c.id === current }]}
+      aria-current={!panels && c.id === current ? 'page' : undefined}
+      data-choice={c.id}
+      data-ff-event={c.event}
+      data-ff-location={c.location}
+    >{c.label}</a>
+  ))}
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-choices]').forEach((row) => {
+    const tabs = [...row.querySelectorAll<HTMLAnchorElement>('[data-choice]')];
+    const ids = tabs.map((tab) => tab.dataset.choice!);
+    const panelOf = (tab: HTMLElement) => document.getElementById(tab.dataset.choice!);
+
+    row.setAttribute('role', 'tablist');
+    tabs.forEach((tab) => {
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', tab.dataset.choice!);
+      panelOf(tab)?.setAttribute('role', 'tabpanel');
+      panelOf(tab)?.setAttribute('aria-labelledby', tab.id);
+    });
+
+    const show = (id: string, { focus = false, chosen = true } = {}) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.choice === id;
+        tab.classList.toggle('is-current', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+        panelOf(tab)?.classList.toggle('is-current', on);
+      });
+      if (chosen && 'remember' in row.dataset) window.history.replaceState(null, '', `#${id}`);
+      row.dispatchEvent(new CustomEvent('choice', { bubbles: true, detail: { id, chosen } }));
+    };
+
+    const fromAddress = () => {
+      const id = window.location.hash.slice(1);
+      return ids.includes(id) ? id : undefined;
+    };
+    show(fromAddress() ?? tabs.find((tab) => tab.classList.contains('is-current'))!.dataset.choice!, { chosen: false });
+    window.addEventListener('hashchange', () => {
+      const id = fromAddress();
+      if (id) show(id, { chosen: false });
+    });
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        show(ids[i]);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        show(ids[to], { focus: true });
+      });
+    });
+  });
+</script>
+
+<style>
+  .choices { display: flex; flex-wrap: wrap; gap: var(--v-1); }
+  .choices a { display: flex; align-items: center; min-height: 44px; padding: 0 clamp(10px, 1.5vw, 20px); font-weight: var(--vw-medium); white-space: nowrap; color: var(--v-ink); text-decoration: none; transition: background-color var(--v-fast) var(--v-ease); }
+  .choices a:hover { background: var(--v-gray-20); }
+  .choices a.is-current { background: var(--v-gray-20); }
+  .choices a:focus-visible { outline-offset: -2px; }
+  @media (max-width: 420px) { .choices a { font-size: 15px; } }
+</style>

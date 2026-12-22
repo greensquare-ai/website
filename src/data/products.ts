@@ -1,19 +1,23 @@
 /**
  * The products, as Home and /product/ list them. A new product is one more entry here: it
- * gets its own tile and its own page, and the menu does not change.
+ * gets its own tile on Home, its own row on /product/ and its own page, and the menu does
+ * not change.
  */
 export interface Product {
+  /** Also the row's address on /product/. */
   id: string;
   name: string;
   /** What can be had today, in the words the page shows. */
   status: string;
-  available: boolean;
   /** One line for Home. */
   line: string;
-  /** What it does and what comes back, for /product/. */
-  detail: string;
-  href: string;
-  link: string;
+  /** One line for its row on /product/, then what a reader gets. */
+  lead: string;
+  facts: string[];
+  /** Which drawing ProductPicture.astro shows on Home. */
+  picture: 'question' | 'documents';
+  action: { label: string; href: string; primary?: boolean };
+  link?: { label: string; href: string };
 }
 
 export const products: Product[] = [
@@ -21,20 +25,21 @@ export const products: Product[] = [
     id: 'frame',
     name: 'Frame',
     status: 'Free, available now',
-    available: true,
-    line: 'Sets up the decision. The AI asks six questions before it answers.',
-    detail: 'You attach a PDF to a chat and describe one decision. The AI asks six questions, one at a time, then writes a short summary that names the one thing to check first.',
-    href: '/free/',
-    link: 'See how Frame works',
+    line: 'Six questions find the real decision and the one thing to check first, before any work starts.',
+    lead: 'Finds the real decision, and the one thing to check first.',
+    facts: ['Six questions, one at a time', 'A one-page summary', 'A six-page PDF you attach to a chat'],
+    picture: 'question',
+    action: { label: 'Get Frame', href: '/#get-frame', primary: true },
+    link: { label: 'How Frame works', href: '/free/' },
   },
   {
     id: 'frame-pro',
     name: 'Frame Pro',
     status: 'Coming soon',
-    available: false,
-    line: 'Builds the work. Six agents take the decision from strategy to sign-off to delivery.',
-    detail: 'Six agents are being built to carry on from there: the analysis, the workbook, the board paper, the deck, the delivery plan and the final check.',
-    href: '/pro/',
-    link: 'See Frame Pro',
+    line: 'Six agents take the decision from strategy to sign-off to delivery.',
+    lead: 'Carries the decision from strategy to sign-off to delivery.',
+    facts: ['Strategy and Excel', 'Board paper and Presentation', 'Program delivery and QA'],
+    picture: 'documents',
+    action: { label: 'Request early access', href: '/pro/' },
   },
 ];

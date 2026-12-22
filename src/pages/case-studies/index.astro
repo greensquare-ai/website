@@ -1,11 +1,11 @@
 ---
 /**
  * Case studies: choose one of three, and see one at a time (22 December 2026,
- * docs/decisions.md). Each panel fits about one screen: what
- * happened, then the question before and after Frame. The full case is one click further.
+ * docs/decisions.md). Each panel fits about one screen: what happened, then the question
+ * before and after Frame. The full case is one click further.
  *
- * The cases are fictional. The page says so in its opening line, because "case studies" on
- * its own reads as real customers.
+ * The cases are fictional. Every panel says so before its headline and the page says so in full at
+ * the foot, because "case studies" on its own reads as real customers.
  */
 import BaseLayoutV2 from '../../layouts/BaseLayoutV2.astro';
 import CaseRow from '../../components/CaseRow.astro';
@@ -25,19 +25,18 @@ const first = cases[0].id;
     <div class="v-container">
       <header class="cases__head">
         <h1>Case studies</h1>
-        <p class="v-lead">Three illustrative cases, one for each stage of the work. The organisations, people and figures are fictional.</p>
+        <p class="v-lead">Three situations where Frame’s questions could change the direction of the work.</p>
+        <CaseRow current={first} panels />
       </header>
-      <CaseRow current={first} panels />
       {cases.map((c) => (
         <article class:list={['case-panel', { 'is-current': c.id === first }]} id={c.id}>
-          <div class="case-panel__intro">
+          <div class="case-panel__story">
+            <p class="case-panel__sector">{c.sector}, illustrative</p>
             <h2 data-verbatim>{c.headline}</h2>
-            <div>
-              <p>{c.summary}</p>
-              <a class="v-link" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`case_full_${c.id}`}>Read the full case<span class="sr-only">: {c.type.toLowerCase()}</span></a>
-            </div>
+            <p class="case-panel__summary">{c.summary}</p>
+            <a class="v-btn" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`case_full_${c.id}`}>Read the full case<span class="sr-only">: {c.type.toLowerCase()}</span></a>
           </div>
-          <dl class="case-panel__grid">
+          <dl>
             <div><dt>Original question</dt><dd>{c.questions.original}</dd></div>
             <div><dt>Frame would ask</dt><dd>{c.questions.frameAsks}</dd></div>
             <div class="is-better"><dt>Better question</dt><dd>{c.questions.better}</dd></div>
@@ -45,38 +44,43 @@ const first = cases[0].id;
           </dl>
         </article>
       ))}
+      <p class="cases__note">The cases are illustrative. The organisations, people and figures are fictional, and none is a customer result. The questions are quoted from Frame word for word.</p>
     </div>
   </section>
 
-  <ClosingBand heading="Try it on the decision in front of you" text="Frame is free, and it runs in the AI account you already have.">
-    <div class="v-actions">
-      <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
-    </div>
+  <ClosingBand heading="Try it on the decision in front of you">
+    <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
 
 <style>
-  .cases__head { margin-bottom: var(--v-8); }
-  .case-panel { margin-top: var(--v-6); padding-top: var(--v-6); border-top: 1px solid var(--v-line); }
+  .cases { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .cases__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cases__head .v-lead { text-wrap: balance; max-width: 52ch; margin: var(--v-4) 0 var(--v-6); }
+  .cases__head :global(.choices) { justify-content: center; }
+  .cases__head :global(.choices a:hover) { background: var(--v-layer); }
+  .cases__head :global(.choices a.is-current) { background: var(--v-gray-20); }
+
+  .case-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px var(--v-10); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--v-line); }
+  /* A link to a case lands with the row of cases still in view. */
+  .case-panel { scroll-margin-top: 400px; }
   /* One case at a time. With scripts off, all three stay on the page. */
   :global(.js) .case-panel:not(.is-current) { display: none; }
-  .case-panel__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-5) var(--v-10); align-items: start; }
-  .case-panel h2 { font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); max-width: 26ch; }
-  .case-panel__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--v-8) 0 0; border: 1px solid var(--v-line); }
-  .case-panel__grid > div { padding: var(--v-5); border-left: 1px solid var(--v-line); }
-  .case-panel__grid > div:first-child { border-left: 0; }
-  .case-panel__grid dt { margin-bottom: var(--v-3); font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
-  .case-panel__grid dd { margin: 0; text-wrap: pretty; }
-  .case-panel__grid .is-better { background: var(--v-layer); }
-  .case-panel__grid .is-better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
-  @media (max-width: 1056px) {
-    .case-panel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .case-panel__grid > div:nth-child(odd) { border-left: 0; }
-    .case-panel__grid > div:nth-child(n + 3) { border-top: 1px solid var(--v-line); }
+  .case-panel__sector { margin: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .case-panel h2 { margin-top: 20px; font-size: 36px; line-height: 1.2; }
+  .case-panel__summary { margin: 20px 0 var(--v-5); max-width: 56ch; color: var(--v-ink-soft); }
+  .case-panel dl { margin: 0; background: var(--v-layer); border: 1px solid var(--v-line); }
+  .case-panel dl > div { padding: 18px var(--v-5); }
+  .case-panel dl > div + div { border-top: 1px solid var(--v-line); }
+  .case-panel dt { margin-bottom: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .case-panel dd { margin: 0; text-wrap: pretty; }
+  .case-panel .is-better { background: var(--v-paper); }
+  .case-panel .is-better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 26px; line-height: 1.35; }
+  .cases__note { margin: var(--v-8) 0 0; padding-top: var(--v-4); border-top: 1px solid var(--v-line); max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  @media (max-width: 860px) {
+    .case-panel { grid-template-columns: minmax(0, 1fr); }
+    .case-panel h2 { font-size: 26px; }
+    .case-panel .is-better dd { font-size: 21px; }
   }
-  @media (max-width: 671px) {
-    .case-panel__intro, .case-panel__grid { grid-template-columns: minmax(0, 1fr); }
-    .case-panel__grid > div { border-left: 0; padding: var(--v-4); }
-    .case-panel__grid > div + div { border-top: 1px solid var(--v-line); }
-  }
+  @media (max-width: 560px) { .case-panel dl > div { padding: var(--v-4); } }
 </style>

@@ -1,134 +1,83 @@
 ---
 /**
- * Frame and the six Frame Pro agents at work, on /product/. The workspace holds still on the left
- * while the four stages scroll past on the right, and the stage in the middle of the screen
- * is the one the workspace plays. Inactive stages step back to grey, so one thing is read at
- * a time. The greys are colours, not opacity, so every line still meets contrast.
- *
- * Every agent is a button. Pressing one plays that agent in the workspace and holds it
- * there; the agent the workspace is playing shows pressed, so the list and the window always
- * agree. Scrolling to another stage, or pressing a stage's title, goes back to playing the
- * stage in turn.
+ * One decision followed through Frame and the six Frame Pro agents, on /product/. A reader
+ * picks a stage, then an agent in that stage, and the workspace beside them shows the agent
+ * at work. Nothing plays until it is asked for.
  *
  * Only Frame is available. The other six are Frame Pro and say so.
  */
 import AgentWorkspace from './AgentWorkspace.astro';
+import ChoiceRow from './ChoiceRow.astro';
 import { agents, agentGroups } from '../data/agents';
+
+const stages = agentGroups.map((g) => ({ ...g, panel: `stage-${g.id}`, agents: agents.filter((a) => a.group === g.id) }));
+const first = stages[0];
 ---
-<section class="v-section v-section--rule as" id="agents" aria-labelledby="agents-title">
+<section class="v-section v-section--wash as" id="agents" aria-labelledby="agents-title">
   <div class="v-container">
     <div class="as__head">
-      <h2 id="agents-title">Frame sets up the decision, Frame Pro builds the work</h2>
-      <p class="v-lead">Frame Pro is six agents that take the decision from strategy to sign-off to delivery, in the AI account you already use. It is coming soon.</p>
+      <h2 id="agents-title">Follow one decision from the question to delivery</h2>
+      <ChoiceRow label="Choose a stage" choices={stages.map((s) => ({ id: s.panel, label: s.title }))} current={first.panel} panels />
     </div>
     <div class="as__grid">
-      <div class="as__panel">
-        <AgentWorkspace mode="scroll" />
-        <p class="as__note">Illustrative, with a fictional bank. Frame is available now. The six Frame Pro agents are being built, and what they do may change.</p>
-      </div>
-      <ol class="as__list">
-        {agentGroups.map((g, i) => (
-          <li class={`as__item${i === 0 ? ' is-active' : ''}`} data-group={g.id}>
-            <button type="button" class="as__trigger" aria-pressed={i === 0 ? 'true' : 'false'}>
-              <h3>{g.title}</h3>
-              <span class="as__plan">{g.id === 'decision' ? 'Free, available now' : 'Frame Pro, coming soon'}</span>
-            </button>
-            <p>{g.line}</p>
+      <div>
+        {stages.map((s) => (
+          <div class:list={['as__stage', { 'is-current': s === first }]} id={s.panel}>
+            <p class="as__line">{s.line}</p>
             <ul class="as__agents">
-              {agents.filter((a) => a.group === g.id).map((a) => (
+              {s.agents.map((a, i) => (
                 <li>
-                  <button type="button" class="as__agent" data-agent={a.id} aria-pressed="false">
-                    <strong>{a.name}</strong>
-                    <span>{a.line}</span>
+                  <button type="button" class="as__agent" data-agent={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                    <span class="as__name"><strong>{a.name}</strong><span>{a.status === 'available' ? 'Available' : 'Coming soon'}</span></span>
+                    <span class="as__job">{a.line}</span>
                   </button>
                 </li>
               ))}
             </ul>
-          </li>
+          </div>
         ))}
-      </ol>
+      </div>
+      <AgentWorkspace agent={first.agents[0].id} />
     </div>
+    <p class="as__note">A fictional bank. Frame is available now. The six Frame Pro agents are being built, and what they do may change.</p>
   </div>
 </section>
 
 <script>
   document.querySelectorAll<HTMLElement>('.as').forEach((section) => {
     const workspace = section.querySelector<HTMLElement>('[data-aw]');
-    const items = [...section.querySelectorAll<HTMLElement>('.as__item')];
-    const chips = [...section.querySelectorAll<HTMLButtonElement>('.as__agent')];
-    const wide = window.matchMedia('(min-width: 961px)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mark = (item: HTMLElement) => items.forEach((i) => {
-      const on = i === item;
-      i.classList.toggle('is-active', on);
-      i.querySelector('.as__trigger')?.setAttribute('aria-pressed', String(on));
-    });
-    const activate = (item: HTMLElement, force = false) => {
-      mark(item);
-      workspace?.dispatchEvent(new CustomEvent('aw:group', { detail: { group: item.dataset.group, force } }));
+    const pick = (button: HTMLButtonElement) => {
+      button.closest('.as__stage')?.querySelectorAll('.as__agent').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      workspace?.dispatchEvent(new CustomEvent('aw:agent', { detail: { agent: button.dataset.agent } }));
     };
-    items.forEach((item) => item.querySelector('.as__trigger')?.addEventListener('click', () => activate(item, true)));
-
-    /* The pressed agent is whichever one the workspace is playing. */
-    const press = (id?: string) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.agent === id)));
-    workspace?.addEventListener('aw:show', ((event: CustomEvent<{ agent: string }>) => press(event.detail.agent)) as EventListener);
-    press(workspace?.querySelector<HTMLElement>('[data-agent].is-active')?.dataset.agent);
-
-    chips.forEach((chip) => chip.addEventListener('click', () => {
-      const item = chip.closest<HTMLElement>('.as__item');
-      if (item) mark(item);
-      workspace?.dispatchEvent(new CustomEvent('aw:agent', { detail: { agent: chip.dataset.agent } }));
-      /* On a narrow screen the window sits above the list, so bring it into view. */
-      if (!wide.matches && workspace) {
-        const box = workspace.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > window.innerHeight) workspace.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
-      }
-    }));
-
-    /* On a wide screen the group crossing the middle of the viewport is the active one. */
-    const observer = new IntersectionObserver((entries) => {
-      if (!wide.matches) return;
-      const hit = entries.find((e) => e.isIntersecting);
-      if (hit) activate(hit.target as HTMLElement);
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    items.forEach((item) => observer.observe(item));
+    section.querySelectorAll<HTMLButtonElement>('.as__agent').forEach((button) => button.addEventListener('click', () => pick(button)));
+    /* A new stage opens on its first agent. */
+    section.addEventListener('choice', ((event: CustomEvent<{ id: string; chosen: boolean }>) => {
+      const button = document.getElementById(event.detail.id)?.querySelector<HTMLButtonElement>('.as__agent');
+      if (event.detail.chosen && button) pick(button);
+    }) as EventListener);
   });
 </script>
 
 <style>
-  .as__head { max-width: 46rem; margin-bottom: var(--v-8); }
-  .as__grid { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 7fr); gap: var(--v-6) var(--v-10); align-items: start; }
-  .as__panel { position: sticky; top: max(88px, calc(50vh - 290px)); }
-  .as__note { margin: var(--v-3) 0 0; font-size: var(--vs-meta); line-height: 1.5; letter-spacing: var(--vt-meta); color: var(--v-ink-faint); }
+  .as__head { display: flex; flex-direction: column; align-items: center; gap: var(--v-5); text-align: center; }
+  .as__head h2 { max-width: 24ch; }
+  .as__head :global(.choices) { justify-content: center; }
+  .as__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-8) var(--v-10); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  /* One stage at a time. With scripts off, all four stay on the page. */
+  :global(.js) .as__stage:not(.is-current) { display: none; }
+  .as__stage + .as__stage { margin-top: var(--v-6); }
+  :global(.js) .as__stage + .as__stage { margin-top: 0; }
+  .as__line { margin: 0 0 var(--v-5); max-width: 44ch; font-size: var(--vs-title-xs); line-height: 1.45; }
 
-  .as__list { list-style: none; margin: 0; padding: 0; }
-  .as__item { min-height: 46vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--v-6); border-top: 1px solid var(--v-line); }
-  .as__item:last-child { min-height: 0; }
-  .as__item:first-child { border-top: 0; }
-  .as__item :is(h3, p, .as__plan, .as__agent, .as__agent span) { transition: color var(--v-slow) var(--v-ease), border-color var(--v-slow) var(--v-ease); }
-  .as__item:not(.is-active) :is(h3, p, .as__plan, .as__agent, .as__agent span) { color: var(--v-gray-60); }
-  .as__trigger { all: unset; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--v-1) var(--v-4); }
-  .as__trigger:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .as__trigger:focus-visible { outline: 2px solid var(--v-green); outline-offset: 4px; }
-  .as__item h3 { font-weight: 400; font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); color: var(--v-ink); }
-  .as__plan { font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
-  .as__item > p { margin: var(--v-2) 0 0; color: var(--v-ink-soft); max-width: 52ch; }
-
-  /* An agent is a selectable tile: the grey layer, with the forest edge when it is playing. */
-  .as__agents { list-style: none; margin: var(--v-5) 0 0; padding: 0; display: grid; gap: 1px; background: var(--v-line); }
-  .as__agent { appearance: none; display: grid; gap: 2px; width: 100%; min-height: 64px; padding: var(--v-3) var(--v-4); border: 0; border-left: 3px solid transparent; border-radius: 0; background: var(--v-layer); font: inherit; font-size: var(--vs-small); line-height: 1.43; text-align: left; color: var(--v-green); cursor: pointer; transition: background-color var(--v-fast) var(--v-ease), border-color var(--v-fast) var(--v-ease); }
-  .as__agent span { color: var(--v-ink-soft); }
+  .as__agents { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); }
+  .as__agent { appearance: none; display: block; width: 100%; padding: 18px 20px; border: 0; border-top: 1px solid var(--v-line); border-left: 3px solid transparent; border-radius: 0; background: transparent; font: inherit; color: var(--v-ink); text-align: left; cursor: pointer; transition: background-color var(--v-fast) var(--v-ease); }
   .as__agent:hover { background: var(--v-gray-20); }
-  .as__agent:focus-visible { outline: 2px solid var(--v-green); outline-offset: -2px; }
-  .as__item .as__agent[aria-pressed='true'] { border-left-color: var(--v-green); background: var(--v-paper); box-shadow: inset 0 0 0 1px var(--v-line); color: var(--v-green); }
-
-  @media (max-width: 960px) {
-    .as__grid { grid-template-columns: 1fr; }
-    .as__panel { position: static; }
-    .as__list { padding-bottom: 0; }
-    .as__item { min-height: 0; padding-block: var(--v-5); }
-    .as__item:not(.is-active) h3 { color: var(--v-ink); }
-    .as__item:not(.is-active) :is(p, .as__plan, .as__agent span) { color: var(--v-ink-soft); }
-    .as__item:not(.is-active) .as__agent { color: var(--v-green); }
-  }
+  .as__agent[aria-pressed='true'] { background: var(--v-paper); border-left-color: var(--v-green); }
+  .as__agent:focus-visible { outline-offset: -2px; }
+  .as__name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--v-3); }
+  .as__name span { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .as__job { display: block; margin-top: var(--v-1); font-size: 15px; color: var(--v-ink-soft); }
+  .as__note { margin: var(--v-5) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  @media (max-width: 860px) { .as__grid { grid-template-columns: minmax(0, 1fr); gap: var(--v-6); } }
 </style>

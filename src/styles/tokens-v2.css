@@ -89,7 +89,7 @@
   --vw-title: 600;
   --vw-medium: 500;
 
-  --vs-hero: 54px;    --vl-hero: 1.15;  --vt-hero: -0.02em;
+  --vs-hero: clamp(48px, 4.6vw, 64px); --vl-hero: 1.13;  --vt-hero: -0.02em;
   --vs-h1: 54px;      --vl-h1: 1.15;    --vt-h1: -0.02em;
   --vs-h2: 42px;      --vl-h2: 1.19;    --vt-h2: -0.015em;
   --vs-quote: 28px;   --vl-quote: 1.29; --vt-quote: -0.01em;

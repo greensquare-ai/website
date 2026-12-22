@@ -277,6 +277,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v-footer { background: var(--v-layer); color: var(--v-ink); padding-block: var(--v-8) var(--v-5); border-top: 1px solid var(--v-line); }
 .v-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--v-10) var(--v-6); }
 .v-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-6); }
+@media (max-width: 1000px) { .v-footer__top { grid-template-columns: minmax(0, 1fr); gap: var(--v-6); } }
 .v-footer__col { display: flex; flex-direction: column; gap: var(--v-3); }
 .v-footer__col h4 { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-title); color: var(--v-ink); margin-bottom: var(--v-1); }
 .v-footer__col a { color: var(--v-ink-soft); text-decoration: none; font-size: var(--vs-small); transition: color var(--v-fast) var(--v-ease); }
@@ -483,11 +484,3 @@ html:not(.js) .capture-island { display: none; }
    centre (Karim, 19 December 2026). */
 .v2 .v-strip p { margin: 0; }
 
-/* Announcement bar above the navigation: one line on the grey layer, and the whole bar is
-   the link. Not shown on /pro/. */
-.v-announce { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px var(--v-4); padding: 8px var(--v-gutter); background: var(--v-layer); border-bottom: 1px solid var(--v-line); color: var(--v-ink-soft); font-size: var(--vs-small); line-height: 1.43; text-align: center; text-decoration: none; }
-.v-announce strong { color: var(--v-ink); font-weight: var(--vw-title); }
-.v-announce__cta { color: var(--v-green); font-weight: var(--vw-medium); text-decoration: underline; text-underline-offset: 3px; }
-.v-announce:hover .v-announce__cta { text-decoration-thickness: 2px; }
-.v-announce:focus-visible { outline: 2px solid var(--v-green); outline-offset: -4px; }
-@media (max-width: 671px) { .v-announce__more { display: none; } }

@@ -1,84 +1,16 @@
 ---
-/**
- * The row of case names that a reader chooses from. On /case-studies/ it switches the case
- * shown below it (`panels`); on a case's own page it moves to another case. Both are plain
- * links first: with scripts off, the row jumps down the page or opens the case's page.
- */
+/** The three cases as a row to choose from: panels on /case-studies/, pages everywhere else. */
+import ChoiceRow from './ChoiceRow.astro';
 import { withBase } from '../lib/paths';
 import { cases, type CaseId } from '../data/cases';
 export interface Props { current: CaseId; panels?: boolean; }
 const { current, panels = false } = Astro.props;
+const choices = cases.map((c) => ({
+  id: c.id,
+  label: c.type,
+  href: withBase(`/case-studies/${c.id}/`),
+  event: 'example_selected',
+  location: `case_row_${c.id}`,
+}));
 ---
-<nav class="case-row" aria-label="Choose a case study" data-case-row={panels ? '' : undefined}>
-  {cases.map((c) => (
-    <a
-      href={panels ? `#${c.id}` : withBase(`/case-studies/${c.id}/`)}
-      id={panels ? `tab-${c.id}` : undefined}
-      class:list={[{ 'is-current': c.id === current }]}
-      aria-current={!panels && c.id === current ? 'page' : undefined}
-      data-case={c.id}
-      data-ff-event="example_selected"
-      data-ff-location={`case_row_${c.id}`}
-    >{c.type}</a>
-  ))}
-</nav>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-case-row]').forEach((row) => {
-    const tabs = [...row.querySelectorAll<HTMLAnchorElement>('[data-case]')];
-    const panel = (id: string) => document.getElementById(id);
-    const known = (id: string) => tabs.some((t) => t.dataset.case === id);
-
-    row.setAttribute('role', 'tablist');
-    tabs.forEach((tab) => {
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-controls', tab.dataset.case!);
-      panel(tab.dataset.case!)?.setAttribute('role', 'tabpanel');
-      panel(tab.dataset.case!)?.setAttribute('aria-labelledby', tab.id);
-    });
-
-    const show = (id: string, { focus = false, record = true } = {}) => {
-      tabs.forEach((tab) => {
-        const on = tab.dataset.case === id;
-        tab.classList.toggle('is-current', on);
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        if (on && focus) tab.focus();
-        panel(tab.dataset.case!)?.classList.toggle('is-current', on);
-      });
-      /* The address keeps the choice, so a case can be linked to and survives a reload. */
-      if (record) window.history.replaceState(null, '', `#${id}`);
-    };
-
-    const fromAddress = () => {
-      const id = window.location.hash.slice(1);
-      return known(id) ? id : tabs.find((t) => t.classList.contains('is-current'))!.dataset.case!;
-    };
-    show(fromAddress(), { record: false });
-    window.addEventListener('hashchange', () => show(fromAddress(), { record: false }));
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-        event.preventDefault();
-        show(tab.dataset.case!);
-      });
-      tab.addEventListener('keydown', (event) => {
-        const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
-        if (to === undefined) return;
-        event.preventDefault();
-        show(tabs[to].dataset.case!, { focus: true });
-      });
-    });
-  });
-</script>
-
-<style>
-  .case-row { display: flex; gap: var(--v-1); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .case-row::-webkit-scrollbar { display: none; }
-  .case-row a { display: flex; align-items: center; min-height: 40px; padding: 0 var(--v-4); font-size: var(--vs-small); font-weight: var(--vw-medium); white-space: nowrap; color: var(--v-ink); text-decoration: none; transition: background-color var(--v-fast) var(--v-ease); }
-  .case-row a:hover { background: var(--v-layer); }
-  .case-row a.is-current { background: var(--v-gray-20); }
-  .case-row a:focus-visible { outline-offset: -2px; }
-  @media (max-width: 420px) { .case-row a { padding: 0 var(--v-3); } }
-</style>
+<ChoiceRow label="Choose a case study" choices={choices} current={current} panels={panels} remember={panels} />

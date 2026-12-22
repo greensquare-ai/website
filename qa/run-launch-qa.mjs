@@ -57,11 +57,12 @@ for (const viewport of viewports) {
     /* Two independent properties, not one archetype flag. /about/ opens as a document
        and closes on the conversion block, so it is editorial at the top and marketing
        at the bottom; collapsing these into one set fails it for being correct. */
-    /* Every page opens with one left-aligned h1. Since 10 November 2026 the grounds are
+    /* Home, Product and Case studies open centred (22 December 2026); every other page opens
+       with one left-aligned h1. Since 10 November 2026 the grounds are
        white with a pale green wash for alternate bands, and forest is allowed only on
-       the closing band, which these pages carry. CENTRED_HERO stays as the
-       mechanism so a future page can opt in deliberately. */
-    const CENTRED_HERO = new Set([]);
+       the closing band, which these pages carry. A page opts in to a
+       centred opening through CENTRED_HERO. */
+    const CENTRED_HERO = new Set(['/', '/product/', '/case-studies/']);
     const FOREST_CLOSE = new Set(['/', '/product/', '/free/', '/pro/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/']);
     const composition = await page.evaluate((isMarketing) => {
       const parse = (value) => {
@@ -139,6 +140,17 @@ for (const viewport of viewports) {
       if (await page.locator('main > section').first().locator('[data-fictional], figure').count()) errors.push('The opening carries more than the claim and the form');
       if (await page.locator('main > section[data-fictional]').count() !== 1) errors.push('The cases should show once on Home');
       if (/registered Australian business|Who is behind/i.test(state.body)) errors.push('Home talks about the business behind the product');
+    }
+    if (route === '/product/') {
+      /* One stage at a time, and the workspace follows the stage and the agent chosen. */
+      const scene = () => page.locator('[data-scene].is-active').evaluateAll((els) => els.map((el) => el.dataset.scene).join());
+      if (await page.locator('.as__stage:visible').count() !== 1 || await scene() !== 'frame') errors.push('The demonstration should open on the decision, with Frame');
+      await page.getByRole('tab', { name: 'Sign-off' }).click();
+      if (await page.locator('.as__stage:visible').count() !== 1 || await scene() !== 'board-paper') errors.push('Choosing a stage did not switch the agents and the workspace');
+      await page.getByRole('button', { name: /^Presentation/ }).click();
+      if (await scene() !== 'presentation') errors.push('Choosing an agent did not switch the workspace');
+      if (await page.locator('main article').count() < 2) errors.push('A product is missing from the Product page');
+      await page.waitForTimeout(2200);
     }
     if (route === '/case-studies/') {
       /* One case at a time, chosen from the row, and the choice survives in the address. */

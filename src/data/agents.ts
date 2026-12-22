@@ -37,9 +37,6 @@ export const agentGroups: { id: GroupId; title: string; line: string }[] = [
   { id: 'delivery', title: 'Delivery', line: 'Turn the decision into a plan and its reporting, and check the work before it goes out.' },
 ];
 
-/** The fictional case every scene works on, so the suite reads as one piece of work. */
-export const agentCase = 'Home loan system: keep, fix or replace?';
-
 export const agents: Agent[] = [
   {
     id: 'frame', name: 'Frame', group: 'decision', status: 'available',

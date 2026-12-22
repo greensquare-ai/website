@@ -1,159 +1,92 @@
 ---
 /**
- * A generic AI workspace with Frame and the Frame Pro agents at work in it. It is drawn as
- * any chat app looks: a title bar, a sidebar of agents, a prompt, the steps the agent takes
- * and the file it hands back. No vendor's chrome is copied. The surfaces are flat and square,
- * and the run plays on Carbon's motion curve (22 December 2026).
+ * A generic AI workspace with Frame and the Frame Pro agents at work in it: a title bar, the
+ * request, the steps the agent takes and the file it hands back. No vendor's chrome is
+ * copied, and the surfaces are flat and square.
  *
- * Every scene is illustrative: a fictional company, no figures and no outcomes. The roster
- * and the scenes come from src/data/agents.ts.
+ * Every scene is illustrative: a fictional bank, no figures and no outcomes. The roster and
+ * the scenes come from src/data/agents.ts.
  *
- * mode="cycle" plays every agent in turn while the window is on screen. mode="scroll"
- * waits for an `aw:group` event (detail: { group }) from the page and plays that group's
- * agents in turn. Under reduced motion each scene shows its finished state.
- *
- * 19 December 2026: an `aw:agent` event (detail: { agent }) plays that one agent and holds
- * it, and every scene shown sends `aw:show` (detail: { agent }) so the page can mark it.
+ * It opens on one finished scene. An `aw:agent` event (detail: { agent }) shows another
+ * agent and plays its run once. Under reduced motion each scene shows its finished state.
  */
-import { agents, agentCase } from '../data/agents';
+import { agents } from '../data/agents';
 
-export interface Props { mode?: 'cycle' | 'scroll'; label?: string }
-const { mode = 'cycle', label = 'Illustrative: Frame agents at work in an AI workspace' } = Astro.props;
+export interface Props { agent: string }
+const { agent } = Astro.props;
+const label = (name: string) => `Illustrative: ${name} at work in an AI workspace`;
 
 /* Bar widths vary the drawing only; they encode nothing. */
 const w = (i: number, j = 0) => 46 + ((i * 37 + j * 23) % 48);
 const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', Inferred: 'inferred', Unknown: 'unknown' };
 ---
-<div class="aw" data-aw data-mode={mode} role="img" aria-label={label}>
+<div class="aw" data-aw role="img" aria-label={label(agents.find((a) => a.id === agent)!.name)}>
   <div class="aw__bar" aria-hidden="true">
     <span class="aw__url">Your AI account</span>
     <span class="aw__tag">Illustrative</span>
   </div>
   <div class="aw__body" aria-hidden="true">
-    <div class="aw__side">
-      <span class="aw__new">+ New chat</span>
-      <span class="aw__sidehead">Agents</span>
-      <ul>
-        {agents.map((a) => <li data-agent={a.id} data-group={a.group}>{a.name}</li>)}
-      </ul>
-    </div>
-    <div class="aw__main">
-      <p class="aw__case">{agentCase}</p>
-      <div class="aw__stage">
-        {agents.map((a, n) => (
-          <section class="aw__scene" data-scene={a.id} data-group={a.group}>
-            <p class="aw__prompt"><span class="aw__chip">@{a.name}</span> {a.scene.prompt}</p>
-            <ol class="aw__steps">
-              {a.scene.steps.map((s, i) => <li style={`--i:${i}`}><span class="aw__tick" />{s}</li>)}
-            </ol>
-            <div class={`aw__art aw__art--${a.scene.artefact.kind}`}>
-              <p class="aw__arthead"><span class={`aw__icon aw__icon--${a.scene.artefact.kind}`} />{a.scene.artefact.title}</p>
-              {a.scene.artefact.kind === 'summary' && (
-                <ul class="aw__rows">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={`is-${evidence[r] ?? 'given'}`}><span class="aw__leaf" /><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
-                </ul>
-              )}
-              {a.scene.artefact.kind === 'doc' && (
-                <ul class="aw__rows aw__rows--doc">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
-                </ul>
-              )}
-              {a.scene.artefact.kind === 'sheet' && (
-                <div class="aw__grid">
-                  <span class="aw__cell aw__cell--head" /><span class="aw__cell aw__cell--head">A</span><span class="aw__cell aw__cell--head">B</span><span class="aw__cell aw__cell--head">C</span>
-                  {a.scene.artefact.rows.map((r, i) => (
-                    <>
-                      <span class="aw__cell aw__cell--label" style={`--i:${i}`}>{/^(Ties|Does not tie)$/.test(r) ? `Figure ${i + 1}` : r}</span>
-                      <span class="aw__cell" style={`--i:${i}`}><span class="aw__line" style={`width:${w(n, i)}%`} /></span>
-                      <span class="aw__cell" style={`--i:${i}`}><span class="aw__line" style={`width:${w(n, i + 2)}%`} /></span>
-                      <span class={`aw__cell${r === 'Does not tie' ? ' is-flag' : ''}`} style={`--i:${i}`}>{/^(Ties|Does not tie)$/.test(r) ? r : <span class="aw__line" style={`width:${w(n, i + 4)}%`} />}</span>
-                    </>
-                  ))}
-                </div>
-              )}
-              {a.scene.artefact.kind === 'slides' && (
-                <ul class="aw__slides">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /><span class={`aw__chart aw__chart--${i % 3}`} /></li>)}
-                </ul>
-              )}
-              {a.scene.artefact.kind === 'review' && (
-                <ul class="aw__rows aw__rows--review">
-                  {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.scene.artefact.flags?.includes(i) ? 'is-flag' : undefined}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
-                </ul>
-              )}
-            </div>
-          </section>
-        ))}
-      </div>
-      <p class="aw__input"><span>Ask, or type @ to call an agent</span><span class="aw__send" /></p>
+    <div class="aw__stage">
+      {agents.map((a, n) => (
+        <section class:list={['aw__scene', { 'is-active': a.id === agent }]} data-scene={a.id} data-label={label(a.name)}>
+          <p class="aw__prompt"><strong>@{a.name}</strong> {a.scene.prompt}</p>
+          <ol class="aw__steps">
+            {a.scene.steps.map((s, i) => <li style={`--i:${i}`}><span class="aw__tick" />{s}</li>)}
+          </ol>
+          <div class={`aw__art aw__art--${a.scene.artefact.kind}`}>
+            <p class="aw__arthead"><span class={`aw__icon aw__icon--${a.scene.artefact.kind}`} />{a.scene.artefact.title}</p>
+            {a.scene.artefact.kind === 'summary' && (
+              <ul class="aw__rows">
+                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={`is-${evidence[r] ?? 'given'}`}><span class="aw__leaf" /><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
+              </ul>
+            )}
+            {a.scene.artefact.kind === 'doc' && (
+              <ul class="aw__rows aw__rows--doc">
+                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
+              </ul>
+            )}
+            {a.scene.artefact.kind === 'sheet' && (
+              <div class="aw__grid">
+                <span class="aw__cell aw__cell--head" /><span class="aw__cell aw__cell--head">A</span><span class="aw__cell aw__cell--head">B</span><span class="aw__cell aw__cell--head">C</span>
+                {a.scene.artefact.rows.map((r, i) => (
+                  <>
+                    <span class="aw__cell aw__cell--label" style={`--i:${i}`}>{r}</span>
+                    <span class="aw__cell" style={`--i:${i}`}><span class="aw__line" style={`width:${w(n, i)}%`} /></span>
+                    <span class="aw__cell" style={`--i:${i}`}><span class="aw__line" style={`width:${w(n, i + 2)}%`} /></span>
+                    <span class="aw__cell" style={`--i:${i}`}><span class="aw__line" style={`width:${w(n, i + 4)}%`} /></span>
+                  </>
+                ))}
+              </div>
+            )}
+            {a.scene.artefact.kind === 'slides' && (
+              <ul class="aw__slides">
+                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /><span class={`aw__chart aw__chart--${i % 3}`} /></li>)}
+              </ul>
+            )}
+            {a.scene.artefact.kind === 'review' && (
+              <ul class="aw__rows aw__rows--review">
+                {a.scene.artefact.rows.map((r, i) => <li style={`--i:${i}`} class={a.scene.artefact.flags?.includes(i) ? 'is-flag' : undefined}><b>{r}</b><span class="aw__line" style={`width:${w(n, i)}%`} /></li>)}
+              </ul>
+            )}
+          </div>
+        </section>
+      ))}
     </div>
   </div>
 </div>
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const HOLD = 7000;
 
   document.querySelectorAll<HTMLElement>('[data-aw]').forEach((box) => {
     const scenes = [...box.querySelectorAll<HTMLElement>('[data-scene]')];
-    const items = [...box.querySelectorAll<HTMLElement>('[data-agent]')];
-    let playlist = scenes.map((s) => s.dataset.scene!);
-    let index = 0;
-    let timer = 0;
-    let visible = false;
-    let held = false;
-
-    const show = (id: string) => {
-      scenes.forEach((s) => {
-        const on = s.dataset.scene === id;
-        s.classList.toggle('is-active', on);
-        s.classList.remove('is-playing');
-        if (on && !reduce.matches) { void s.offsetWidth; s.classList.add('is-playing'); }
-      });
-      items.forEach((i) => i.classList.toggle('is-active', i.dataset.agent === id));
-      box.dispatchEvent(new CustomEvent('aw:show', { detail: { agent: id } }));
-    };
-    const stop = () => { window.clearTimeout(timer); timer = 0; };
-    const tick = () => {
-      show(playlist[index % playlist.length]);
-      stop();
-      if (visible && !reduce.matches && playlist.length > 1) {
-        timer = window.setTimeout(() => { index += 1; tick(); }, HOLD);
-      }
-    };
-
-    box.addEventListener('aw:group', ((event: CustomEvent<{ group: string; force?: boolean }>) => {
-      const next = scenes.filter((s) => s.dataset.group === event.detail.group).map((s) => s.dataset.scene!);
-      if (!next.length) return;
-      /* A held agent stays until the page moves to another group, or the group is pressed. */
-      if (!event.detail.force && (held ? next.includes(playlist[0]) : next.join() === playlist.join())) return;
-      held = false;
-      playlist = next;
-      index = 0;
-      tick();
-    }) as EventListener);
-
-    /* One agent, pressed on the page: play it and hold it. */
     box.addEventListener('aw:agent', ((event: CustomEvent<{ agent: string }>) => {
-      if (!scenes.some((s) => s.dataset.scene === event.detail.agent)) return;
-      held = true;
-      playlist = [event.detail.agent];
-      index = 0;
-      tick();
+      const next = scenes.find((s) => s.dataset.scene === event.detail.agent);
+      if (!next) return;
+      scenes.forEach((s) => { s.classList.toggle('is-active', s === next); s.classList.remove('is-playing'); });
+      box.setAttribute('aria-label', next.dataset.label!);
+      if (!reduce.matches) { void next.offsetWidth; next.classList.add('is-playing'); }
     }) as EventListener);
-
-    /* Scroll mode needs the page's sticky layout; on a narrow screen it plays every agent. */
-    if (box.dataset.mode === 'scroll' && window.matchMedia('(min-width: 961px)').matches) {
-      playlist = scenes.filter((s) => s.dataset.group === scenes[0].dataset.group).map((s) => s.dataset.scene!);
-    }
-    show(playlist[0]);
-
-    new IntersectionObserver(([entry]) => {
-      const was = visible;
-      visible = entry.isIntersecting;
-      if (visible && !was) tick();
-      if (!visible) stop();
-    }, { threshold: 0.35 }).observe(box);
   });
 </script>
 
@@ -163,30 +96,20 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__url { font-size: 0.875rem; font-weight: var(--vw-title); }
   .aw__tag { font-family: var(--vf-mono); font-size: 0.75rem; letter-spacing: var(--vt-meta); color: var(--aw-soft); }
 
-  .aw__body { display: grid; grid-template-columns: 158px minmax(0, 1fr); min-height: 0; }
-  .aw__side { border-right: 1px solid var(--aw-line); padding: 16px 0; background: var(--aw-fill); font-size: 0.75rem; }
-  .aw__new { display: block; padding: 0 16px 12px; margin-bottom: 12px; border-bottom: 1px solid var(--aw-line); }
-  .aw__sidehead { display: block; padding: 0 16px 6px; color: var(--aw-soft); }
-  .aw__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-  .aw__side li { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 13px; border-left: 3px solid transparent; color: var(--aw-soft); transition: background-color var(--v-mid) var(--v-ease), color var(--v-mid) var(--v-ease); }
-  .aw__side li.is-active { background: var(--v-gray-20); border-left-color: var(--v-green); color: var(--aw-ink); font-weight: var(--vw-title); }
-
+  .aw__body { padding: var(--v-5) 20px; }
   .aw__leaf { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--v-leaf); background: var(--v-green); }
-  .aw__main { display: flex; flex-direction: column; padding: 16px; min-width: 0; }
-  .aw__case { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.75rem; font-weight: var(--vw-medium); color: var(--aw-soft); }
-  .aw__stage { display: grid; flex: 1; }
+  .aw__stage { display: grid; min-height: 352px; }
   .aw__scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 240ms var(--v-ease), visibility 0s linear 240ms; }
   .aw__scene.is-active { opacity: 1; visibility: visible; transition: opacity 240ms var(--v-ease); }
 
-  .aw__prompt { justify-self: end; margin: 0 0 12px auto; max-width: 88%; width: fit-content; padding: 10px 12px; background: var(--aw-fill); font-size: 0.875rem; line-height: 1.43; }
-  .aw__chip { display: inline-block; padding: 1px 6px; margin-right: 2px; background: var(--v-green); color: #fff; font-size: 0.75rem; }
-  .aw__steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; font-size: 0.8125rem; color: var(--aw-soft); }
-  .aw__steps li { display: flex; align-items: center; gap: 8px; }
-  .aw__tick { position: relative; flex: none; width: 14px; height: 14px; background: var(--v-gray-80); }
-  .aw__tick::after { content: ''; position: absolute; left: 4.5px; top: 2.5px; width: 3.5px; height: 6.5px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+  .aw__prompt { justify-self: end; margin: 0 0 20px auto; max-width: 88%; width: fit-content; padding: 12px 16px; background: var(--aw-fill); font-size: 0.9375rem; line-height: 1.47; }
+  .aw__steps { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.47; }
+  .aw__steps li { display: flex; align-items: flex-start; gap: 10px; }
+  .aw__tick { position: relative; flex: none; width: 16px; height: 16px; margin-top: 3px; background: var(--v-gray-80); }
+  .aw__tick::after { content: ''; position: absolute; left: 5.5px; top: 3px; width: 3.5px; height: 7px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
 
-  .aw__art { border: 1px solid var(--aw-line); padding: 12px 16px 16px; background: #fff; }
-  .aw__arthead { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.875rem; font-weight: var(--vw-title); }
+  .aw__art { border: 1px solid var(--aw-line); padding: 18px 20px; background: #fff; }
+  .aw__arthead { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1rem; font-weight: var(--vw-title); }
   .aw__icon { flex: none; width: 18px; height: 22px; background: var(--aw-fill); border: 1px solid var(--v-gray-30); position: relative; }
   .aw__icon::after { content: ''; position: absolute; left: 3px; right: 3px; top: 5px; height: 2px; background: var(--v-gray-80); box-shadow: 0 4px 0 var(--v-gray-30), 0 8px 0 var(--v-gray-30); }
   .aw__icon--sheet::after { top: 4px; bottom: 4px; height: auto; background: linear-gradient(90deg, transparent 45%, var(--v-gray-30) 45% 55%, transparent 55%), linear-gradient(transparent 45%, var(--v-gray-30) 45% 55%, transparent 55%); box-shadow: none; }
@@ -194,51 +117,40 @@ const evidence: Record<string, string> = { Given: 'given', Derived: 'derived', I
   .aw__line { display: block; height: 6px; background: var(--aw-bar); }
 
   .aw__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .aw__rows li { display: grid; grid-template-columns: auto 80px 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--aw-line); font-size: 0.75rem; }
+  .aw__rows li { display: grid; grid-template-columns: auto 80px 1fr; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--aw-line); font-size: 0.875rem; }
   .aw__rows b { font-weight: var(--vw-medium); }
   .aw__rows .is-derived .aw__leaf { background: var(--v-derived); }
   .aw__rows .is-inferred .aw__leaf { background: var(--v-inferred); }
   .aw__rows .is-unknown .aw__leaf, .aw__rows .is-flag .aw__leaf { background: var(--v-signal); }
   .aw__rows .is-unknown b, .aw__rows .is-flag b { color: var(--v-signal); }
-  .aw__rows--doc li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 10px; padding: 8px 0; }
-  .aw__rows--doc b { font-family: var(--vf-serif); font-weight: var(--vw-display); font-variation-settings: var(--vf-serif-opsz); font-size: 0.875rem; color: var(--aw-ink); }
+  .aw__rows--doc li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
   .aw__rows--review li { grid-template-columns: 156px 1fr; }
 
-  .aw__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border-top: 1px solid var(--aw-line); border-left: 1px solid var(--aw-line); font-size: 0.72rem; }
-  .aw__cell { display: flex; align-items: center; min-height: 26px; padding: 4px 7px; border-right: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line); }
+  .aw__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border-top: 1px solid var(--aw-line); border-left: 1px solid var(--aw-line); font-size: 0.8125rem; }
+  .aw__cell { display: flex; align-items: center; min-height: 38px; padding: 6px 10px; border-right: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line); }
   .aw__cell .aw__line { width: 70%; }
-  .aw__cell--head { justify-content: center; min-height: 20px; background: var(--aw-fill); color: var(--aw-soft); font-size: 0.6875rem; }
+  .aw__cell--head { justify-content: center; min-height: 26px; background: var(--aw-fill); color: var(--aw-soft); font-size: 0.75rem; }
   .aw__cell--label { font-weight: var(--vw-medium); }
-  .aw__cell.is-flag { color: var(--v-signal); font-weight: var(--vw-medium); background: var(--aw-fill); }
 
   .aw__slides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .aw__slides li { aspect-ratio: 16 / 9; border: 1px solid var(--aw-line); padding: 7px 8px; display: flex; flex-direction: column; gap: 5px; font-size: 0.6875rem; overflow: hidden; }
+  .aw__slides li { aspect-ratio: 16 / 9; border: 1px solid var(--aw-line); padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; overflow: hidden; }
   .aw__slides b { font-family: var(--vf-serif); font-weight: var(--vw-display); font-variation-settings: var(--vf-serif-opsz); color: var(--v-green-ink); }
   .aw__chart { flex: 1; margin-top: 2px; background: linear-gradient(to top, var(--v-gray-30) 0 40%, transparent 40%) 0 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-80) 0 70%, transparent 70%) 30% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-30) 0 55%, transparent 55%) 60% 100% / 18% 100% no-repeat, linear-gradient(to top, var(--v-gray-30) 0 85%, transparent 85%) 90% 100% / 18% 100% no-repeat; }
   .aw__chart--1 { background: linear-gradient(var(--aw-fill), var(--aw-fill)); border-left: 3px solid var(--v-gray-80); }
   .aw__chart--2 { background: radial-gradient(circle 15px at 24% 50%, var(--v-gray-80) 0 14px, transparent 15px), linear-gradient(90deg, transparent 55%, var(--v-gray-20) 55% 95%, transparent 95%) 0 30% / 100% 4px no-repeat, linear-gradient(90deg, transparent 55%, var(--v-gray-20) 55% 85%, transparent 85%) 0 60% / 100% 4px no-repeat; }
 
-  .aw__input { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 0; padding: 0 0 0 16px; min-height: 40px; background: var(--aw-fill); border-bottom: 1px solid var(--v-gray-50); font-size: 0.8125rem; color: var(--aw-soft); }
-  .aw__send { width: 40px; height: 40px; background: var(--v-green); position: relative; }
-  .aw__send::after { content: ''; position: absolute; left: 16px; top: 17px; width: 8px; height: 8px; border: solid #fff; border-width: 1.6px 1.6px 0 0; transform: rotate(-45deg); }
-
   /* The run: the prompt arrives, each step resolves in turn, then the file draws in. Text is
      revealed by a clip, never faded, so it is at full contrast whenever it can be seen. */
   @media (prefers-reduced-motion: no-preference) {
     .is-playing .aw__prompt { animation: aw-in 400ms var(--v-ease) both; }
-    .is-playing .aw__steps li { animation: aw-in 240ms var(--v-ease) both; animation-delay: calc(500ms + var(--i) * 650ms); }
-    .is-playing .aw__tick { animation: aw-tick 650ms linear both; animation-delay: calc(500ms + var(--i) * 650ms); }
-    .is-playing .aw__art { animation: aw-in 400ms var(--v-ease) both; animation-delay: 2.5s; }
-    .is-playing .aw__rows li, .is-playing .aw__slides li, .is-playing .aw__cell:not(.aw__cell--head) { animation: aw-in 240ms var(--v-ease) both; animation-delay: calc(2.8s + var(--i) * 160ms); }
-    .is-playing .aw__line { animation: aw-draw 400ms var(--v-ease) both; animation-delay: calc(2.9s + var(--i, 0) * 160ms); transform-origin: left center; }
+    .is-playing .aw__steps li { animation: aw-in 240ms var(--v-ease) both; animation-delay: calc(200ms + var(--i) * 260ms); }
+    .is-playing .aw__tick { animation: aw-tick 300ms linear both; animation-delay: calc(200ms + var(--i) * 260ms); }
+    .is-playing .aw__art { animation: aw-in 400ms var(--v-ease) both; animation-delay: 1s; }
+    .is-playing .aw__rows li, .is-playing .aw__slides li, .is-playing .aw__cell:not(.aw__cell--head) { animation: aw-in 240ms var(--v-ease) both; animation-delay: calc(1.15s + var(--i) * 90ms); }
+    .is-playing .aw__line { animation: aw-draw 400ms var(--v-ease) both; animation-delay: calc(1.2s + var(--i, 0) * 90ms); transform-origin: left center; }
   }
   @keyframes aw-in { from { clip-path: inset(0 0 100% 0); transform: translateY(6px); } to { clip-path: inset(0 0 -4px 0); transform: none; } }
   @keyframes aw-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   /* Until the step resolves its mark is a hollow ring; then it fills and takes the tick. */
   @keyframes aw-tick { 0%, 70% { background: transparent; box-shadow: inset 0 0 0 1.6px var(--v-gray-30); } 100% { background: var(--v-gray-80); box-shadow: none; } }
-
-  @media (max-width: 640px) {
-    .aw__body { grid-template-columns: 1fr; }
-    .aw__side { display: none; }
-  }
 </style>
