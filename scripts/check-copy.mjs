@@ -93,6 +93,14 @@ const RULES = [
     ].map((m) => m[0]),
   },
   {
+    name: 'pompous phrase',
+    decision: 'Ask "why now?", never "what made it live" (2026-12-22)',
+    test: (text) => [
+      /* The film shows question 1 as it was, and its text equivalent quotes it. */
+      ...text.replace('What exactly are you deciding, and what made it live now?', '').matchAll(/\bmade (?:it|the decision) live\b/gi),
+    ].map((m) => m[0]),
+  },
+  {
     name: 'unannounced product names',
     decision: 'Only Frame and Frame Pro are announced',
     test: (text) =>

@@ -117,7 +117,7 @@ export type FaqPage = 'free' | 'pro';
 
 /** The six questions Frame puts to the decision, in order, as the guide holds them. */
 export const freeQuestions = [
-  ['The decision and trigger', 'What exactly are you deciding, and what made it live now?'],
+  ['The decision and trigger', 'What exactly are you deciding, and why now?'],
   ['The decision underneath', 'If the immediate choice disappeared, what larger question would remain?'],
   ['The missing option', 'Which genuine third path have you not treated as real, including doing nothing?'],
   ['The load-bearing assumption', 'Which single belief would change the decision if it proved wrong?'],

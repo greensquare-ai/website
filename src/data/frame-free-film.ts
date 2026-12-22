@@ -135,10 +135,13 @@ export interface FilmQuestion {
   note?: string;
 }
 
+/** The film was cut before question 1 was put more plainly, and its text has to match it. */
+const filmQuestionOne = 'What exactly are you deciding, and what made it live now?';
+
 const questions: FilmQuestion[] = freeQuestions.map(([name, text], i) => ({
   n: i + 1,
   name,
-  text,
+  text: i === 0 ? filmQuestionOne : text,
   ...(i === 2 ? { note: 'Do not evaluate it yet.' } : {}),
 }));
 
