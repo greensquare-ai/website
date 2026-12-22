@@ -40,7 +40,7 @@ const nDev = deviations().length;
         confidence={`Caution. The protocol’s scoring safeguards (de-identification, two scorers, an LLM cross-check) were not followed, and each lapse is recorded as one of the ${nDev} deviations.`}
         open="Independent re-scoring, the senior-reviewer study and the third preregistered model."
         reviewed={d.currentAsAt}
-        relevance="The method file under test predates Frame. The design says nothing about Frame Free or Frame Pro."
+        relevance="The method file under test predates Frame. The design says nothing about Frame or Frame Pro."
       />
     </div>
   </section>
@@ -49,7 +49,7 @@ const nDev = deviations().length;
     <h2>The claim under test</h2>
     <p>The loaded method is designed to make an AI model follow a disciplined process for one consequential business decision. It should ask for missing facts, test the framing, compare credible options, mark the basis of material claims and state what would change the recommendation.</p>
     <p>The benchmark asks two questions. Does that process hold across models and repeated runs? Does asking before advising help the model connect the facts that reveal the underlying decision? It does not test whether experienced operators prefer the resulting brief.</p>
-    <p class="method-note">The frozen study artefact used earlier internal product names. This page calls that arm the loaded condition. The study is not a test of the current Frame Free plan or the future Frame Pro plan.</p>
+    <p class="method-note">The frozen study artefact used earlier internal product names. This page calls that arm the loaded condition. The study is not a test of Frame or Frame Pro.</p>
   </div></section>
 
   <section class="v-section v-section--rule" id="design"><div class="v-container v-container--narrow v-prose">
@@ -90,9 +90,9 @@ const nDev = deviations().length;
       </div>
       <div class="record-reading">
         <p>This page explains how the earlier study was designed. In plain terms: the design can tell a change in process from a change in judgement, and the study found the first without the second.</p>
-        <p>The study predates Frame. Nothing on this page is evidence about Frame Free or Frame Pro, and the records of its runs on fictional decisions are kept separately.</p>
+        <p>The study predates Frame. Nothing on this page is evidence about Frame or Frame Pro, and the records of its runs on fictional decisions are kept separately.</p>
         <div class="v-actions">
-          <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame Free PDF</a>
+          <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame</a>
           <a class="v-btn" href={withBase('/research/')}>Back to the research overview</a>
         </div>
       </div>

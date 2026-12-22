@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-22 · The old name comes off every page
+
+**Decided.** Every page says Frame. "Frame Free", the beta label and the waitlist come off, and the copy check now fails a page that uses the old name. The starter prompt is "Use Frame in this PDF." The About page changes only where it was wrong: the name, and the five examples that are no longer on the site. The terms and the cookie notice now describe the sign-up as it works: Resend sends the emails, and the PDF comes only once an address is confirmed.
+
+**Why.** The owner asked for the old wording to be fixed once the new structure was live, on 22 December 2026.
+
+**Constraint.** The PDF and the film on `/free/` still show the old name until the PDF is reissued. The film's text equivalent quotes the film, so it keeps the old prompt until then. File names, addresses and analytics event names do not change.
+
+**Reversed by.** A second free product, which would need its own name.
+
 ## 2026-12-22 · One Product page, Case studies, and nothing on the page that a reader cannot use
 
 **Decided.** The menu is Product, Case studies, About and Get Frame. `/product/` says what the company believes and what each product does, and takes a new product as one more entry in `src/data/products.ts`; `/free/` and `/pro/` are the detail pages under it. Examples become Case studies at `/case-studies/`: a row of three labels shows one case at a time, and each case has its own page. The home page goes from six sections to four: the claim and the form with nothing beside them, the products, the three cases once, and one closing action. The agents at work show on `/product/` only, one stage at a time, and nothing plays until a reader asks for it. Home, Product and Case studies open centred. The bar announcing Frame Pro is gone from the top of every page, because Home and Product both say it is coming. Privacy, terms and cookies are in the footer, with one short privacy link where an email address is asked for.

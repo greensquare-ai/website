@@ -1,27 +1,27 @@
 ---
 layout: ../../layouts/LegalLayout.astro
 title: Terms of use
-description: The terms governing use of the GreenSquare AI website and the Frame Free beta.
-updated: 15 December 2026
+description: The terms governing use of the GreenSquare AI website and Frame.
+updated: 22 December 2026
 ---
 
-These terms govern your use of www.greensquare.ai, run by GreenSquare AI, and of the Frame Free beta. By using the site or requesting the beta, you agree to them. The [privacy policy](/legal/privacy/) and the [cookie notice](/legal/cookies/) form part of these terms.
+These terms govern your use of www.greensquare.ai, run by GreenSquare AI, and of Frame, the free guide it offers. By using the site or requesting Frame, you agree to them. The [privacy policy](/legal/privacy/) and the [cookie notice](/legal/cookies/) form part of these terms.
 
 ## What the site is
 
-The site describes Frame, lets you request the Frame Free beta and lets you join the waitlist for Frame Pro. Nothing is currently for sale. Frame Pro is in development. Its price, scope, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
+The site describes Frame, lets you request it and lets you ask for early access to Frame Pro. Nothing is currently for sale. Frame Pro is in development. Its price, scope, support and terms of sale will be published together before anything is offered for purchase, and these terms will be updated at that point to cover purchase, payment, cancellation and refunds.
 
-## The Frame Pro waitlist
+## Early access to Frame Pro
 
-Joining the waitlist asks us to email you about Frame Pro, including when it goes on sale. It is not an order or a deposit. No payment is taken, and you are not committed to buy. The emails start only once you confirm your address from the email we send, and every one carries an unsubscribe link.
+Asking for early access asks us to email you about Frame Pro, including when it goes on sale. It is not an order or a deposit. No payment is taken, and you are not committed to buy. The emails start only once you confirm your address from the email we send, and every one carries an unsubscribe link.
 
-## The Frame Free beta
+## Frame
 
-**What you receive.** A six-page PDF field guide, sent to you by email and offered for download once you confirm your address. It is a beta: we may revise it as the method improves. The PDF carries no printed date or version, so the release offered on this site is identified by its SHA-256 fingerprint on the Frame Free page. We may tell you by email when a revised file is available.
+**What you receive.** A six-page PDF field guide, sent to you by email and offered for download once you confirm your address. We may revise it as the method improves. We may tell you by email when a revised file is available.
 
-**Emails.** Entering your email also asks to add you to the Frame email list for occasional product emails, including Frame Pro launch updates. Those emails start only once you confirm your address from the email we send; confirming is not needed to download the PDF. Every one carries an unsubscribe link. The [privacy policy](/legal/privacy/) explains how unsubscribing differs from asking us to delete your record.
+**Emails.** When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it, then two worked cases. If you do not confirm, we do not add you to a list or send the PDF. Every email after the first carries an unsubscribe link. The [privacy policy](/legal/privacy/) explains how unsubscribing differs from asking us to delete your record.
 
-**Who may use it.** The beta is licensed for your own use on your own decisions, including decisions you make in the course of your employment or your own professional practice. It is not licensed for resale, for bundling into another product or service, or for use by a team under one address. If you want team or client use, write to us and we will say what is possible.
+**Who may use it.** Frame is licensed for your own use on your own decisions, including decisions you make in the course of your employment or your own professional practice. It is not licensed for resale, for bundling into another product or service, or for use by a team under one address. If you want team or client use, write to us and we will say what is possible.
 
 **What you may do with the output.** The frames and other output you produce with the guide are yours. You may use them, share them with colleagues and clients, and act on them without attribution to us.
 
@@ -29,9 +29,9 @@ Joining the waitlist asks us to email you about Frame Pro, including when it goe
 
 **Confidentiality.** Frame runs inside the model provider you choose. Nothing you put into that session reaches GreenSquare AI, and we hold no confidentiality obligation in respect of it, because we never see it. Your obligations to your own clients and employer, and the model provider's terms, govern what you may place in the session.
 
-**Support.** The beta comes with no service level. Questions to hello@greensquare.ai are answered by the person who maintains the method, as time allows.
+**Support.** Frame comes with no service level. Questions to hello@greensquare.ai are answered by the person who maintains the method, as time allows.
 
-**Updates and withdrawal.** We may change, suspend or withdraw the beta at any time. If we do, the file you already hold remains licensed to you on these terms.
+**Updates and withdrawal.** We may change, suspend or withdraw Frame at any time. If we do, the file you already hold remains licensed to you on these terms.
 
 ## Acceptable use
 
@@ -47,11 +47,11 @@ We aim to keep the site available, but we do not guarantee it will always be rea
 
 ## Third-party services
 
-The site relies on third-party providers, including Kit for the beta list and the waitlist, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
+The site relies on third-party providers, including Resend for the email lists and the emails described above, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
 
 ## Our responsibility to you
 
-We provide the site and the beta in good faith and with reasonable care. To the extent the law allows, we give no warranties beyond those that cannot be excluded, and we are not liable for indirect or consequential loss, or for loss arising from decisions you make using our material. Nothing in these terms limits any rights you have under the Australian Consumer Law or other laws that cannot be excluded.
+We provide the site and Frame in good faith and with reasonable care. To the extent the law allows, we give no warranties beyond those that cannot be excluded, and we are not liable for indirect or consequential loss, or for loss arising from decisions you make using our material. Nothing in these terms limits any rights you have under the Australian Consumer Law or other laws that cannot be excluded.
 
 ## Changes to these terms
 

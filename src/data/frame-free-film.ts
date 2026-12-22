@@ -146,10 +146,10 @@ export const frameFreeFilm = {
   id: 'worked-example',
   heading: 'A vendor choice, framed before it is evaluated.',
   intro:
-    'This is the worked example from the Frame Free guide: an operations manager told to choose between two rostering platforms before the current contract expires. The film runs the guide’s six questions in order. Frame Free stops before evaluation: neither platform is scored, compared or chosen.',
+    'This is the worked example from the Frame guide: an operations manager told to choose between two rostering platforms before the current contract expires. The film runs the guide’s six questions in order. Frame stops before evaluation: neither platform is scored, compared or chosen.',
 
   /** The provenance line in the exhibit's head, as every other exhibit on the site carries. */
-  exhibit: { name: 'Worked example', source: 'from the Frame Free guide, page 5' },
+  exhibit: { name: 'Worked example', source: 'from the Frame guide, page 5' },
 
   /**
    * Visually hidden figcaption, true whether the reader gets the film or its still frame.
@@ -157,7 +157,7 @@ export const frameFreeFilm = {
    * the final cut before replacing the placeholders.
    */
   description:
-    'The worked example from the Frame Free guide, as a muted film; a still frame is shown when motion is reduced or scripts are off. An operations manager is told to choose between two rostering platforms, and the trigger is a renewal notice. The guide’s six questions run in order: the real question turns out to be what the shift rules should be, a third option appears, the load-bearing assumption is named, the deadline and the budget cap are shown to be untested, and each material claim is tagged by its evidence class. The film ends on the reframed decision and the single evidence gap to test next, and no option is scored or chosen. The complete text follows.',
+    'The worked example from the Frame guide, as a muted film; a still frame is shown when motion is reduced or scripts are off. An operations manager is told to choose between two rostering platforms, and the trigger is a renewal notice. The guide’s six questions run in order: the real question turns out to be what the shift rules should be, a third option appears, the load-bearing assumption is named, the deadline and the budget cap are shown to be untested, and each material claim is tagged by its evidence class. The film ends on the reframed decision and the single evidence gap to test next, and no option is scored or chosen. The complete text follows.',
 
   controls: {
     pause: 'Pause the film',
@@ -172,7 +172,7 @@ export const frameFreeFilm = {
    */
   textEquivalent: {
     summary: 'Read the worked example as text',
-    label: 'The worked example from the Frame Free guide',
+    label: 'The worked example from the Frame guide',
     title: 'The software was the surface',
     situation:
       'An operations manager at a 60-person home-services business is told to choose between two rostering platforms before the current contract expires.',
