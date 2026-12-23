@@ -7,7 +7,7 @@
  * Analytics Plus add-on). Each event therefore carries exactly two: `cta`, which holds
  * the event schema version and where on the site the action happened, and `touch`,
  * which holds the first touch and the latest campaign. The served PDF is identified by
- * its hash in src/data/frame-free-release.json, which is fixed per deployment, so it is
+ * its hash in src/data/frame-release.json, which is fixed per deployment, so it is
  * not repeated on every event.
  *
  * Tracking must never block the journey. A failed or blocked call is swallowed.

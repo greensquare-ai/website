@@ -6,13 +6,12 @@ export const json = (status: number, body: Record<string, unknown>) =>
 
 /** The settings, or null while any of them is missing. No value is ever logged. */
 export function settings() {
-  const { RESEND_SENDING_KEY, RESEND_CONTACTS_KEY, SIGNUP_SECRET, RESEND_SEGMENT_FRAME, RESEND_SEGMENT_PRO, FRAME_PDF_URL } = process.env;
-  if (!RESEND_SENDING_KEY || !RESEND_CONTACTS_KEY || !SIGNUP_SECRET || !RESEND_SEGMENT_FRAME || !RESEND_SEGMENT_PRO || !FRAME_PDF_URL) return null;
+  const { RESEND_SENDING_KEY, RESEND_CONTACTS_KEY, SIGNUP_SECRET, RESEND_SEGMENT_FRAME, RESEND_SEGMENT_PRO } = process.env;
+  if (!RESEND_SENDING_KEY || !RESEND_CONTACTS_KEY || !SIGNUP_SECRET || !RESEND_SEGMENT_FRAME || !RESEND_SEGMENT_PRO) return null;
   return {
     keys: { sending: RESEND_SENDING_KEY, contacts: RESEND_CONTACTS_KEY },
     secret: SIGNUP_SECRET,
     segments: { frame: RESEND_SEGMENT_FRAME, pro: RESEND_SEGMENT_PRO } satisfies Record<List, string>,
-    pdfUrl: FRAME_PDF_URL,
   };
 }
 

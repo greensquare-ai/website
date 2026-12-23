@@ -6,7 +6,7 @@ import path from 'node:path';
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 /* QA 2026-10-09: the new routes, the legal pages and the 404 added. The 404 is reached
    through a path that does not exist, so it is served with its real status. */
-const allRoutes = ['/', '/product/', '/free/', '/pro/', '/research/', '/benchmark/', '/about/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/', '/start/', '/confirm/', '/unsubscribe/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
+const allRoutes = ['/', '/product/', '/pro/', '/research/', '/benchmark/', '/about/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/', '/start/', '/confirm/', '/unsubscribe/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/qa-missing-page/'];
 /* QA_ROUTES and QA_VIEWPORTS take comma-separated names, to re-check one page after a fix or
    to split the run. CI sets neither and checks everything. */
 const only = (name) => (process.env[name] || '').split(',').filter(Boolean);
@@ -63,7 +63,7 @@ for (const viewport of viewports) {
        the closing band, which these pages carry. A page opts in to a
        centred opening through CENTRED_HERO. */
     const CENTRED_HERO = new Set(['/', '/product/', '/case-studies/']);
-    const FOREST_CLOSE = new Set(['/', '/product/', '/free/', '/pro/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/']);
+    const FOREST_CLOSE = new Set(['/', '/product/', '/pro/', '/case-studies/', '/case-studies/strategy/', '/case-studies/board-paper/', '/case-studies/program-delivery/']);
     const composition = await page.evaluate((isMarketing) => {
       const parse = (value) => {
         const match = value.match(/rgba?\(([^)]+)\)/);
@@ -136,21 +136,24 @@ for (const viewport of viewports) {
       /* The first screen is one claim, one line and the page's one form: no worked case
          beside it (22 December 2026). The cases show once, further down. */
       if (await page.locator('main').getByRole('button', { name: 'Get Frame', exact: true }).count() !== 1) errors.push('Home needs exactly one Frame form');
-      if (await page.locator('[data-film]').count()) errors.push('The film belongs on /free/');
       if (await page.locator('main > section').first().locator('[data-fictional], figure').count()) errors.push('The opening carries more than the claim and the form');
       if (await page.locator('main > section[data-fictional]').count() !== 1) errors.push('The cases should show once on Home');
       if (/registered Australian business|Who is behind/i.test(state.body)) errors.push('Home talks about the business behind the product');
     }
     if (route === '/product/') {
-      /* One stage at a time, and the workspace follows the stage and the agent chosen. */
-      const scene = () => page.locator('[data-scene].is-active').evaluateAll((els) => els.map((el) => el.dataset.scene).join());
-      if (await page.locator('.as__stage:visible').count() !== 1 || await scene() !== 'frame') errors.push('The demonstration should open on the decision, with Frame');
-      await page.getByRole('tab', { name: 'Sign-off' }).click();
-      if (await page.locator('.as__stage:visible').count() !== 1 || await scene() !== 'board-paper') errors.push('Choosing a stage did not switch the agents and the workspace');
-      await page.getByRole('button', { name: /^Presentation/ }).click();
-      if (await scene() !== 'presentation') errors.push('Choosing an agent did not switch the workspace');
-      if (await page.locator('main article').count() < 2) errors.push('A product is missing from the Product page');
-      await page.waitForTimeout(2200);
+      /* Everything about Frame is open on the page (23 December 2026): the six questions, the
+         summary they fill and one form, which Get Frame at the top leads to. */
+      if (await page.locator('.sum__questions > li:visible').count() !== 6) errors.push('The six questions are not all open on the page');
+      if (await page.locator('details, [role="tab"], video').count()) errors.push('Something about Frame is behind a press or a video');
+      if (await page.getByLabel('Email address').count() !== 1) errors.push('/product/ needs exactly one email field');
+      if (!/Coming soon/.test(state.body) || !/still being built/.test(state.body)) errors.push('Pro boundary missing');
+      await page.locator('main').getByRole('link', { name: 'Get Frame' }).click();
+      /* The page scrolls smoothly from top to bottom, so wait for it to arrive. */
+      const arrived = await page.waitForFunction(() => {
+        const el = document.querySelector('#get-frame input[type="email"]');
+        return el === document.activeElement && el.getBoundingClientRect().bottom <= innerHeight;
+      }, null, { timeout: 4000 }).then(() => true, () => false);
+      if (!arrived) errors.push('Get Frame does not lead to the email field');
     }
     if (route === '/case-studies/') {
       /* One case at a time, chosen from the row, and the choice survives in the address. */
@@ -165,19 +168,12 @@ for (const viewport of viewports) {
       if (await shown() !== 'board-paper') errors.push('A link to a case does not open it');
       if (!/illustrative/i.test(state.body) || !/fictional/i.test(state.body)) errors.push('The page does not say the cases are illustrative and fictional');
     }
-    if (route === '/free/') {
-      if (await page.getByLabel('Email address').count() !== 1) errors.push('/free/ needs exactly one email field');
-      if (await page.locator('main').getByRole('button', { name: 'Get Frame', exact: true }).count() !== 1) errors.push('Free submit action missing');
-      if (await page.locator('[data-film]').count() !== 1) errors.push('Frame film missing');
-      if (!/Frame Pro/i.test(state.body) || !/in development/i.test(state.body)) errors.push('Pro boundary missing');
-    }
     if (route === '/pro/') {
       if (await page.getByRole('button', { name: /Request early access/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
       /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
       if (!/coming soon/i.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }
     if (route === '/research/') {
-      /* The Decision Brief demonstration moved here from /product/ on 10 November 2026. */
       const tabs = page.getByRole('tab');
       if (await tabs.count() !== 3) errors.push('Product demo tabs missing');
       else {
@@ -297,23 +293,16 @@ for (const viewport of viewports) {
 
 const reduced = await browser.newContext({ viewport: viewports[0], reducedMotion: 'reduce' });
 const reducedPage = await reduced.newPage();
-await reducedPage.goto(base + '/free/', { waitUntil: 'domcontentloaded' });
+await reducedPage.goto(base + '/product/', { waitUntil: 'domcontentloaded' });
 await reducedPage.waitForTimeout(400);
-/* /free/ carries one film (src/components/FrameFreeFilm.astro). The server renders
-   only its poster and text equivalent; a script adds a muted, looping <video>, with a
-   pause control, when motion is allowed and the figure nears the viewport, and removes it
-   if reduced motion becomes active. So under reduced motion there is still no video and
-   no autoplaying element in <main>, and nothing there may be animating after load; the
-   disclosure and status transitions are the only motion left.
-   This check loads the top of the page, before the film is near; qa/check-frame-free-film.mjs
-   repeats it with the film scrolled into view and covers the motion-allowed behaviour. */
+/* Under reduced motion nothing plays or moves once the page has loaded. */
 const reducedState = await reducedPage.evaluate(() => ({
   media: document.querySelectorAll('main video, main [autoplay]').length,
   runningAnimations: document.querySelector('main').getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
 }));
 const reducedPassed = reducedState.media === 0 && reducedState.runningAnimations === 0;
 if (!reducedPassed) failed = true;
-results.push({ route: '/free/', viewport: 'desktop-reduced-motion', reducedState, passed: reducedPassed });
+results.push({ route: '/product/', viewport: 'desktop-reduced-motion', reducedState, passed: reducedPassed });
 await reduced.close();
 
 await browser.close();

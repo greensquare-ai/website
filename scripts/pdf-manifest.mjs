@@ -1,5 +1,5 @@
 /**
- * The Frame Free release is identified by the bytes of the file actually served, not
+ * The Frame release is identified by the bytes of the file people are sent, not
  * by a version label. No date or version is printed inside the PDF, so the SHA-256 is
  * the release identity the site and its analytics may quote.
  *
@@ -11,13 +11,13 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PDF = 'public/frame-free.pdf';
-const MANIFEST = 'src/data/frame-free-release.json';
+const PDF = 'api/_files/frame.pdf';
+const MANIFEST = 'src/data/frame-release.json';
 
 const bytes = readFileSync(PDF);
 const raw = bytes.toString('latin1');
 const actual = {
-  path: '/frame-free.pdf',
+  path: PDF,
   bytes: bytes.length,
   pages: (raw.match(/\/Type\s*\/Page(?![s\w])/g) ?? []).length,
   sha256: createHash('sha256').update(bytes).digest('hex'),

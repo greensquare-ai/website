@@ -12,7 +12,7 @@ import { deviations, grid } from '../lib/benchmark';
 const g = grid();
 const nDev = deviations().length;
 const check = [
-  { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/free/'), link: 'How Frame works' },
+  { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/product/'), link: 'How Frame works' },
   { what: 'The case studies', text: 'Three fictional cases: a strategy decision, a board paper and a program in delivery.', href: withBase('/case-studies/'), link: 'Case studies' },
   { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with all ${nDev} recorded problems. It did not make the AI a better judge than the same AI given all the facts. It does not test Frame.`, href: withBase('/research/'), link: 'What has been tested' },
 ];
@@ -85,7 +85,7 @@ const check = [
     <div class="v-container">
       <h2>Try it on a real decision</h2>
       <div class="v-actions">
-        <a class="v-btn v-btn--green" href={withBase('/free/#get-free')}>Get Frame</a>
+        <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
       </div>
     </div>

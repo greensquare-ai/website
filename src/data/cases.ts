@@ -6,8 +6,7 @@
  * illustrative: the organisations, people and figures are fictional, none is a customer
  * result, and Frame did not write the management responses.
  *
- * `frameAsks` and `quote` are Frame's own questions and advice, and change with the guide.
- * The questions were put more plainly here on 22 December 2026, ahead of the reissued PDF.
+ * `frameAsks` and `quote` are word for word from the Frame PDF (pages 3 and 4) and change with it.
  *
  * Figures here are fictional money, not a Frame price. Pages wrap them in `data-fictional`
  * so scripts/check-copy.mjs can tell the two apart.
@@ -85,7 +84,7 @@ export const cases: WorkedCase[] = [
       {
         heading: 'The date had been checked with one division',
         blocks: [
-          { kind: 'quote', question: 5, text: 'Ask who set it, when it was last tested and how you would know if it moved. ‘The deadline is fixed’ often means nobody has asked.' },
+          { kind: 'quote', question: 5, text: 'Ask who set it and when it was last checked. ‘The deadline is fixed’ often means nobody has asked.' },
           t('The budget was verified, and so was the supplier’s timetable. Finance had set 1 July because it was the first day of the financial year. The date was verified for corporate and assumed for service delivery.'),
           t('When no answer came, corporate put it down to reluctance. A service delivery manager had raised July in a planning meeting, but the comment went into the minutes and nobody followed it up.'),
           t('The chief operating officer asked the project director to find out what was in the way. The director spent a morning with the service delivery managers and came back with one page.'),
@@ -141,7 +140,7 @@ export const cases: WorkedCase[] = [
         blocks: [
           t('Half the directors saw an ageing system, upkeep that rose every year and a growing risk of a cyber attack. The other half saw $24 million and two years of disruption to replace something that still worked.'),
           t('Both halves had their facts right. Adding more benefits wouldn’t help, because the second half didn’t dispute them. It doubted that they had to be paid for now.'),
-          { kind: 'quote', question: 3, text: 'The third path must be credible enough to take seriously later. ‘Do nothing for six months’ and ‘A, but half the size’ both count.' },
+          { kind: 'quote', question: 3, text: 'It has to be an option you could really choose. ‘Do nothing for six months’ and ‘A, but half the size’ both count.' },
           t('Applied before the paper was written, that test would have turned up two. The bank could keep the old system, which is what the board had chosen each time it deferred. Or it could spend less and fix the worst of it. The paper covered neither.'),
         ],
       },

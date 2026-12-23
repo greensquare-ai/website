@@ -1,108 +1,234 @@
 ---
 /**
- * Product: what GreenSquare AI believes, what each product does, one decision followed
- * through all of them, and the principles every product keeps to. The menu points here
- * instead of at each product (22 December 2026, docs/decisions.md). A new product adds a row.
+ * Product: what Frame is, all on one page (23 December 2026, docs/decisions.md). The six
+ * questions sit beside the summary they fill, then how to start, Frame Pro, the questions
+ * people ask and the form. /free/ forwards here. /pro/ stays as the early access page.
+ *
+ * A reader never has to press anything to learn what Frame is.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
-import AgentSuite from '../components/AgentSuite.astro';
 import ArrowOut from '../components/ArrowOut.astro';
-import ClosingBand from '../components/ClosingBand.astro';
+import CaptureForm from '../components/CaptureForm.astro';
+import Faq from '../components/Faq.astro';
+import { proAgents } from '../data/agents';
 import { offer } from '../data/offer';
-import { products } from '../data/products';
+import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
 
-const principles = [
-  { title: 'The question comes first', text: 'Frame asks before it answers, and challenges vague or unverified answers.' },
-  { title: 'Known and guessed stay apart', text: 'Every point is marked by how well it is known.', tags: true },
-  { title: 'The decision stays yours', text: 'Our products set up the decision and build the work. You make the call.' },
-  { title: 'It runs in your own AI account', text: 'Microsoft Copilot, ChatGPT or Claude, under your provider’s terms. GreenSquare AI never sees the chat.' },
-];
+const { setup, starter } = offer.free;
 ---
 <BaseLayoutV2
-  title="Product | GreenSquare AI"
-  description="Frame sets up the decision and Frame Pro, coming soon, builds the work that follows. Both run in the AI account you already use."
+  title="Frame makes your AI ask before it answers | GreenSquare AI"
+  description="Frame is a free six-page PDF for Microsoft Copilot, ChatGPT or Claude. The AI asks six questions about your decision, then writes a one-page summary."
   current="product"
 >
-  <section class="product-hero">
+  <section class="product-hero" id="frame">
     <div class="v-container">
-      <h1>Settle the decision, then build the work</h1>
-      <p class="v-lead">AI answers the question it is given. Our products find the right question first, then do the work that follows.</p>
+      <h1>Frame makes your AI ask before it answers</h1>
+      <p class="v-lead">It’s a free six-page PDF. Attach it to a chat in Microsoft Copilot, ChatGPT or Claude, and the AI asks you six questions about your decision before it says anything else.</p>
+      <a class="v-btn v-btn--green" href="#get-frame">Get Frame<ArrowOut /></a>
     </div>
   </section>
 
-  <section class="product-rows" aria-label="Products">
+  <section class="v-section v-section--wash" id="questions" data-fictional>
     <div class="v-container">
-      {products.map((p) => (
-        <article class="product-row" id={p.id}>
-          <div>
-            <h2>{p.name}</h2>
-            <p class="product-row__status">{p.status}</p>
+      <div class="product-head">
+        <h2><span>Six questions in,</span> <span>one page out</span></h2>
+        <p class="v-lead">Each question fills one part of a summary you keep. Here is one for a fictional bank.</p>
+      </div>
+      <div class="sum">
+        <div class="sum__row">
+          <div class="sum__ask sum__ask--note">
+            <h3>It opens with the short version</h3>
+            <p>One paragraph to paste into a paper or email: the situation, what makes it hard and the better question.</p>
           </div>
-          <div>
-            <p class="product-row__lead">{p.lead.split(/(sign-off)/).map((t) => (t === 'sign-off' ? <span class="product-row__nowrap">{t}</span> : t))}</p>
-            <div class="v-actions">
-              <a class:list={['v-btn', { 'v-btn--green': p.action.primary }]} href={withBase(p.action.href)}>{p.action.label}{p.action.primary && <ArrowOut />}</a>
-              {p.link && <a class="v-link" href={withBase(p.link.href)}>{p.link.label}</a>}
+          <div class="sum__get sum__get--first">
+            <p class="sum__title"><strong>Your one-page summary</strong><span>A fictional bank</span></p>
+            <p class="sum__part">The short version</p>
+            <p class="sum__short">{shortVersion}</p>
+          </div>
+        </div>
+        <ol class="sum__questions">
+          {summaryParts.map((row, i) => (
+            <li class="sum__row">
+              <div class="sum__ask"><span class="sum__n" aria-hidden="true">{i + 1}</span><h3>{row.question}</h3></div>
+              <div class="sum__get">
+                <p class="sum__part">{row.part}</p>
+                {row.text && <p>{row.text}</p>}
+                {row.limits && (
+                  <dl>{row.limits.map((l) => <div><dt>{l.status}</dt><dd>{l.text}</dd></div>)}</dl>
+                )}
+                {row.evidence && (
+                  <dl>{row.evidence.map((e) => <div><dt><span class={`d-tag d-tag--${e.tone}`}>{e.label}</span></dt><dd>{e.text}</dd></div>)}</dl>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="sum__row sum__row--last">
+          <div class="sum__ask sum__ask--note">
+            <h3>Then Frame stops</h3>
+            <p>It doesn’t rank the options or recommend one. The decision stays yours.</p>
+          </div>
+          <div class="sum__get">
+            <p class="sum__part">The one thing to check first</p>
+            <p><strong>{checkFirst}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section" id="start">
+    <div class="v-container">
+      <h2 class="product-title">Set up in under five minutes</h2>
+      <ol class="steps">
+        <li>
+          <div class="steps__pic" role="img" aria-label="The cover of the Frame PDF">
+            <div class="steps__pdf">
+              <img src={withBase('/assets/gs-lockup-forest.svg')} alt="" width="92" height="10" />
+              <span class="steps__name">Frame</span>
+              {[92, 78, 86, 70, 94, 62].map((w) => <span class="steps__bar" style={`width:${w}%`} />)}
             </div>
           </div>
-          <ul>{p.facts.map((f) => <li>{f}</li>)}</ul>
-        </article>
-      ))}
+          <div class="steps__text"><span aria-hidden="true">1</span><div><h3>{setup[0].title}</h3><p>{setup[0].text}</p></div></div>
+        </li>
+        <li>
+          <div class="steps__pic" role="img" aria-label="A chat with the Frame PDF attached">
+            <div class="steps__chat">
+              <span class="steps__bar-top">Your AI account</span>
+              <span class="steps__file"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1h8l4 4v10H1zM9 1v4h4"></path></svg>Frame.pdf</span>
+              <span class="steps__me">{starter}</span>
+            </div>
+          </div>
+          <div class="steps__text"><span aria-hidden="true">2</span><div><h3>{setup[1].title}</h3><p>{setup[1].text}</p></div></div>
+        </li>
+        <li>
+          <div class="steps__pic" role="img" aria-label="The AI asks the first question">
+            <div class="steps__chat">
+              <span class="steps__bar-top">Your AI account</span>
+              <span class="steps__me">Should we approve the replacement?</span>
+              <span class="steps__asked">{summaryParts[0].question}</span>
+            </div>
+          </div>
+          <div class="steps__text"><span aria-hidden="true">3</span><div><h3>{setup[2].title}</h3><p>{setup[2].text}</p></div></div>
+        </li>
+      </ol>
+      <div class="steps__foot">
+        <p>Your chat stays between you and your AI provider. GreenSquare AI never sees it.</p>
+        <a class="v-link" href={withBase('/start/')}>Open the start guide</a>
+      </div>
     </div>
   </section>
 
-  <AgentSuite />
-
-  <section class="v-section" id="principles">
-    <div class="v-container principles">
-      <h2>What every product holds to</h2>
-      <ul>
-        {principles.map((p) => (
-          <li>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            {p.tags && <span class="principles__tags">{offer.free.evidenceLabels.map((e) => <span class={`d-tag d-tag--${e.tag}`}>{e.label}</span>)}</span>}
-          </li>
-        ))}
-      </ul>
+  <section class="v-section v-section--wash" id="frame-pro">
+    <div class="v-container product-two">
+      <div class="pro">
+        <p class="pro__status">{offer.pro.availability}</p>
+        <h2>Frame Pro builds the work that follows</h2>
+        <p class="v-lead">Six agents carry the decision from strategy to <span>sign-off</span> to delivery.</p>
+        <a class="v-btn" href={withBase('/pro/')}>{offer.pro.cta}</a>
+      </div>
+      <div>
+        <table class="pro__agents">
+          <thead><tr><th scope="col">Agent</th><th scope="col">What it makes</th></tr></thead>
+          <tbody>{proAgents.map((a) => <tr><th scope="row">{a.name}</th><td>{a.makes}</td></tr>)}</tbody>
+        </table>
+        <p class="pro__note">The six agents are still being built, and what they do may change.</p>
+      </div>
     </div>
   </section>
 
-  <ClosingBand heading="Start with the decision in front of you">
-    <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
-  </ClosingBand>
+  <section class="v-section" id="faq">
+    <div class="v-container">
+      <h2 class="product-title">Common questions</h2>
+      <Faq page="product" />
+    </div>
+  </section>
+
+  <section class="v-section v-green" id="get-frame">
+    <div class="v-container product-two">
+      <h2>Start with the decision in front of you</h2>
+      <CaptureForm location="product_close" dark />
+    </div>
+  </section>
 </BaseLayoutV2>
 
+<script>
+  /* Get Frame, here and in the menu, goes to the form with the cursor in the field. */
+  document.querySelectorAll('a[href="#get-frame"]').forEach((link) => link.addEventListener('click', () => {
+    requestAnimationFrame(() => document.querySelector<HTMLInputElement>('#get-frame input[type="email"]')?.focus({ preventScroll: true }));
+  }));
+</script>
+
 <style>
-  .product-hero { padding-block: clamp(4rem, 8vw, 7.5rem); text-align: center; }
-  .product-hero h1 { max-width: 16ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
-  .product-hero .v-lead { text-wrap: balance; max-width: 50ch; margin: var(--v-5) auto 0; }
+  .product-hero { padding-block: clamp(56px, 7vw, 104px); text-align: center; }
+  .product-hero h1 { max-width: 17ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
+  .product-hero .v-lead { max-width: 60ch; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
+  .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
+  .product-head h2 span { white-space: nowrap; }
+  .product-head .v-lead { max-width: 72ch; margin: var(--v-4) auto 0; text-wrap: balance; }
+  .product-title { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
+  .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
+  .product-two h2 { max-width: 21ch; }
 
-  .product-rows { padding-bottom: var(--v-section); }
-  .product-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-5) var(--v-10); padding: 40px 0; border-top: 1px solid var(--v-ink); }
-  .product-row h2 { font-size: 36px; line-height: 1.2; }
-  .product-row__status { margin: var(--v-2) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .product-row__lead { margin: 0; font-size: 18px; line-height: 1.5; }
-  .product-row__nowrap { white-space: nowrap; }
-  .product-row .v-actions { margin-top: var(--v-5); gap: var(--v-3) var(--v-5); }
-  .product-row ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); font-size: 15px; align-self: start; }
-  .product-row li { padding: var(--v-3) 0; border-top: 1px solid var(--v-line); }
+  /* The questions on the grey ground, the page they fill in white beside them. */
+  .sum { --sum-line: var(--v-gray-30); }
+  .sum p { margin: 0; max-width: none; text-wrap: pretty; }
+  .sum__questions { list-style: none; margin: 0; padding: 0; }
+  .sum__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sum__ask { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-content: start; padding: 22px clamp(20px, 3vw, 48px) 22px 0; border-top: 1px solid var(--sum-line); }
+  .sum__ask--note { display: block; }
+  .sum__ask h3 { max-width: 46ch; font-size: 17px; line-height: 1.45; font-weight: var(--vw-medium); text-wrap: pretty; }
+  .sum__ask p { margin-top: var(--v-1); max-width: 46ch; color: var(--v-ink-soft); }
+  .sum__n { font-size: 17px; line-height: 1.45; color: var(--v-ink-soft); }
+  .sum__get { padding: 22px clamp(20px, 2.4vw, 36px); background: var(--v-paper); border: solid var(--sum-line); border-width: 0 1px; box-shadow: inset 0 1px 0 var(--v-line); }
+  .sum__get--first { padding-block: 18px 26px; border-top-width: 1px; box-shadow: none; }
+  .sum__title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--v-1) var(--v-4); font-size: var(--vs-small); }
+  .sum__title span, .sum .sum__part { color: var(--v-ink-soft); }
+  .sum .sum__title { margin-bottom: var(--v-4); }
+  .sum .sum__part { margin-bottom: var(--v-1); font-size: var(--vs-small); }
+  .sum__short { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: clamp(18px, 1.45vw, 20px); line-height: 1.5; }
+  .sum__get dl { margin: 0; }
+  .sum__get dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--v-1) var(--v-3); padding: var(--v-1) 0; }
+  .sum__get dt { font-size: 15px; line-height: 24px; font-weight: var(--vw-medium); }
+  .sum__get dt .d-tag { font-size: 15px; font-weight: 400; }
+  .sum__get dd { margin: 0; line-height: 24px; text-wrap: pretty; }
+  .sum__get strong { font-weight: var(--vw-medium); }
+  .sum__row--last .sum__ask { border-bottom: 1px solid var(--sum-line); }
+  .sum__row--last .sum__get { border-bottom-width: 1px; box-shadow: inset 0 2px 0 var(--v-green); }
 
-  .principles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--v-8) var(--v-10); align-items: start; }
-  .principles h2 { max-width: 14ch; }
-  .principles ul { list-style: none; margin: 0; padding: 0; }
-  .principles li { padding: 22px 0; border-top: 1px solid var(--v-line); }
-  .principles h3 { font-weight: var(--vw-medium); }
-  .principles p { margin: 6px 0 0; max-width: 56ch; color: var(--v-ink-soft); }
-  .principles__tags { display: flex; flex-wrap: wrap; gap: var(--v-2) 18px; margin-top: 14px; }
-  .principles__tags .d-tag { font-size: var(--vs-small); }
-  @media (max-width: 960px) {
-    .product-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .product-row > :first-child { grid-column: 1 / -1; }
-  }
-  @media (max-width: 671px) {
-    .product-row, .principles { grid-template-columns: minmax(0, 1fr); }
-    .product-row h2 { font-size: 28px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--v-5); list-style: none; margin: 0; padding: 0; }
+  .steps__pic { display: flex; justify-content: center; height: 236px; padding: 28px clamp(12px, 2vw, 28px) 0; overflow: hidden; background: var(--v-layer); }
+  .steps__pdf { display: flex; flex-direction: column; gap: 11px; width: 176px; height: 228px; padding: 20px 18px; background: var(--v-paper); border: 1px solid var(--v-gray-30); }
+  .steps__name { margin: 6px 0 2px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 26px; line-height: 1.1; }
+  .steps__bar { height: 6px; background: linear-gradient(90deg, var(--v-green) 6px, transparent 6px 15px, var(--v-gray-30) 15px); }
+  .steps__chat { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; height: 220px; padding: 0 14px; background: var(--v-paper); border: 1px solid var(--v-gray-30); font-size: var(--vs-small); line-height: 20px; }
+  .steps__bar-top { margin: 0 -14px 6px; padding: 9px 14px; background: var(--v-gray-20); font-size: 13px; line-height: 18px; font-weight: var(--vw-title); }
+  .steps__me { align-self: flex-end; max-width: 88%; padding: 9px 12px; background: var(--v-layer); }
+  .steps__file { align-self: flex-end; display: inline-flex; align-items: center; gap: var(--v-2); padding: var(--v-2) var(--v-3); border: 1px solid var(--v-gray-30); font-weight: var(--vw-medium); }
+  .steps__file svg { color: var(--v-green); }
+  .steps__asked { padding-top: var(--v-1); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; text-wrap: balance; }
+  .steps__text { display: grid; grid-template-columns: 24px minmax(0, 1fr); margin-top: 20px; font-size: 18px; line-height: 1.5; }
+  .steps__text > span { color: var(--v-ink-soft); }
+  .steps__text h3 { font-size: 18px; line-height: 1.5; font-weight: var(--vw-medium); }
+  .steps__text p { margin: 6px 0 0; max-width: 36ch; font-size: var(--vs-body); color: var(--v-ink-soft); text-wrap: balance; }
+  .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; padding-top: var(--v-4); border-top: 1px solid var(--v-line); }
+  .steps__foot p { margin: 0; max-width: none; color: var(--v-ink-soft); }
+
+  .pro__status { margin: 0 0 20px; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .pro .v-lead { max-width: 38ch; margin: 20px 0 28px; }
+  .pro .v-lead span { white-space: nowrap; }
+  .pro__agents { width: 100%; border-collapse: collapse; }
+  .pro__agents :is(th, td) { padding: var(--v-4) 0; border-bottom: 1px solid var(--v-gray-30); text-align: left; vertical-align: top; font-weight: var(--vw-medium); }
+  .pro__agents :is(th, td):first-child { width: 40%; padding-right: var(--v-4); }
+  .pro__agents td { font-weight: 400; color: var(--v-ink-soft); text-wrap: pretty; }
+  .pro__agents thead th { padding: 0 0 var(--v-3); font-size: var(--vs-small); font-weight: 400; color: var(--v-ink-soft); }
+  .pro__note { margin: var(--v-4) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+
+  @media (max-width: 760px) {
+    .product-two, .sum__row { grid-template-columns: minmax(0, 1fr); }
+    .sum__ask { padding-right: 0; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

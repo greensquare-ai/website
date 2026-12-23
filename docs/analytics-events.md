@@ -13,7 +13,7 @@ The Vercel Pro plan records two custom properties per event (eight with the Web 
 
 Campaign values come only from `utm_source`, `utm_medium` (or `gs_channel`), `utm_campaign` and `utm_content`. A value is kept only if it is on the allowlists in `src/data/campaigns.ts`; any other value is recorded as `other`. Pattern filters were tried first and let disguised email addresses, names and tokens through, so the allowlist is the mechanism. **Add a campaign's id to `src/data/campaigns.ts` before its links go out**, or its events will read `other`. The landing path is kept only as the top-level site section (`/other` for anything else). The typed email address and any decision text are never passed to analytics at all.
 
-The served PDF is identified per deployment by its SHA-256 in `src/data/frame-free-release.json`, checked at build time by `scripts/pdf-manifest.mjs`.
+The served PDF is identified per deployment by its SHA-256 in `src/data/frame-release.json`, checked at build time by `scripts/pdf-manifest.mjs`.
 
 ## Events
 

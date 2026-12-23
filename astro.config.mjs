@@ -7,7 +7,8 @@ export default defineConfig({
   site: 'https://www.greensquare.ai',
   integrations: [react(), mdx(), sitemap({ filter: (page) => !/\/(frame-storyboard|confirm|unsubscribe)\//.test(page) })],
   redirects: {
-    '/decision-frame': '/free',
+    '/free': '/product',
+    '/decision-frame': '/product',
     '/evidence': '/research',
     '/pricing': '/pro',
     '/examples': '/case-studies',
