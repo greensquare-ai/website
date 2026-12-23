@@ -1,106 +1,51 @@
 ---
 /**
- * Who is behind Frame. The people are described only through broad capability areas
- * (docs/decisions.md, 22 September 2026): no names, employers, institutions,
- * qualifications, client details or testimonials.
+ * About: why GreenSquare AI exists, in the owner's own words (23 December 2026,
+ * docs/decisions.md). One idea and three short paragraphs that fit on a laptop screen. How
+ * Frame works is on /product/, the study is on /research/ and the registration details are
+ * on the legal pages.
+ *
+ * No names, employers, institutions, qualifications or testimonials (22 September 2026).
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import ArrowOut from '../components/ArrowOut.astro';
+import { operator } from '../data/operator';
 import { withBase } from '../lib/paths';
-import { operator, practice } from '../data/operator';
-import { deviations, grid } from '../lib/benchmark';
-
-const g = grid();
-const nDev = deviations().length;
-const check = [
-  { what: 'How it works', text: 'The six questions, a full sample summary and where your data goes.', href: withBase('/product/'), link: 'How Frame works' },
-  { what: 'The case studies', text: 'Three fictional cases: a strategy decision, a board paper and a program in delivery.', href: withBase('/case-studies/'), link: 'Case studies' },
-  { what: 'The evidence', text: `A ${g.runs_total}-run study of an earlier version of the method, with all ${nDev} recorded problems. It did not make the AI a better judge than the same AI given all the facts. It does not test Frame.`, href: withBase('/research/'), link: 'What has been tested' },
-];
 ---
 <BaseLayoutV2
   title="About | GreenSquare AI"
-  description="GreenSquare AI is a small Australian business that writes and maintains Frame. Why we built it, who is behind it, what you can check for yourself and how to reach us."
+  description="Why we built GreenSquare AI: to get the question right before you ask AI for a recommendation. An approach from our experience in management consulting."
   current="about"
 >
-  <section class="v-hero about-hero">
-    <div class="v-container">
-      <h1>{practice.heading}</h1>
-      <p class="v-lead">{practice.summary}</p>
-    </div>
-  </section>
-
-  <section class="v-section" id="purpose">
+  <section class="about">
     <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>Why we built Frame</h2>
-      </div>
-      <div class="about-purpose">
-        <p>Ask AI about a decision and it answers the question you typed. It does not tell you when that was the wrong question. A guessed number or a missed option can go straight into the paper.</p>
-        <p>Frame tells the AI to ask you questions first. That first part is free and available now. Frame Pro, the paid version, is in development and <a href={withBase('/pro/')}>has an early access list</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section v-section--wash" id="people">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>Who is behind it</h2>
-      </div>
-      <div class="about-purpose">
-        <p>Frame is written by the founder of GreenSquare AI, whose work has spanned strategy, capital allocation, operating-model design, transactions, restructuring, transformation, financial analysis and execution. The method draws on how those decisions are questioned in practice.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section" id="inspect">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>What you can check for yourself</h2>
-        <p>All of this is open before you give us an email address.</p>
-      </div>
-      <dl class="d-meta about-list">
-        {check.map((row) => <div><dt>{row.what}</dt><dd>{row.text} <a href={row.href}>{row.link}</a></dd></div>)}
-      </dl>
-    </div>
-  </section>
-
-  <section class="v-section v-section--wash" id="operator">
-    <div class="v-container v-cols">
-      <div class="v-cols__head">
-        <h2>Contact and business details</h2>
-        <p>Questions about Frame, the research or this site go to <a href={`mailto:${operator.email}`}>{operator.email}</a>.</p>
-      </div>
-      <div class="d-panel about-operator">
-        <dl class="d-meta">
-          <div><dt>Business name</dt><dd>{operator.businessName}</dd></div>
-          <div><dt>Location</dt><dd>{operator.location}</dd></div>
-          <div><dt>Governing law</dt><dd>{operator.jurisdiction}</dd></div>
-          <div><dt>Contact</dt><dd><a href={`mailto:${operator.email}`}>{operator.email}</a></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="v-section about-close">
-    <div class="v-container">
-      <h2>Try it on a real decision</h2>
-      <div class="v-actions">
-        <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
-        <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
+      <h1>Get the question right first</h1>
+      <div class="about__text">
+        <p class="about__open">AI can give you a convincing answer to almost any question. It can also carry a wrong assumption from your first sentence all the way into your board paper.</p>
+        <p>We built GreenSquare AI to bring discipline to that conversation. Before you ask for a recommendation, get clear on the decision you need to make. Separate what you know from what you’re assuming. Then ask what would change your mind.</p>
+        <p>That approach comes from our experience in management consulting. <a href={withBase('/product/')}>Frame</a> brings it into the AI you already use. It asks you six questions, one at a time, then gives you a one-page summary of the decision and what to check first. You decide what to do from there.</p>
+        <div class="about__end">
+          <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+          <address>
+            <a href={`mailto:${operator.email}`}>{operator.email}</a>
+            <span>{operator.location}</span>
+          </address>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayoutV2>
 
 <style>
-  .about-hero h1 { max-width: 18ch; }
-  .about-hero .v-lead { max-width: 60ch; }
-  .about-purpose p { max-width: 62ch; }
-  .about-purpose p + p { margin-top: var(--v-4); }
-  .about-list dt { color: var(--v-ink); font-weight: var(--vw-medium); }
-  .about-list > div { grid-template-columns: minmax(9rem, 13rem) 1fr; }
-  .about-list dd a { white-space: nowrap; }
-  .about-operator { padding: var(--v-2) var(--v-5); }
-  .about-close h2 { max-width: 20ch; }
-  @media (max-width: 480px) { .about-list > div { grid-template-columns: 1fr; } }
+  .about { padding-block: clamp(56px, 7vw, 104px); }
+  .about h1 { max-width: 11ch; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
+  .about__text p { margin: 0; max-width: 62ch; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+  .about__text p + p { margin-top: var(--v-5); }
+  .about__text .about__open { max-width: 46ch; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.45; }
+  .about__text p a { text-decoration: underline; text-underline-offset: 3px; }
+  .about__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-5) var(--v-6); margin-top: var(--v-8); }
+  .about address { display: grid; font-style: normal; font-size: var(--vs-small); line-height: 1.6; }
+  .about address span { color: var(--v-ink-soft); }
+  @media (max-width: 800px) { .about h1 { max-width: none; } }
+  @media (max-width: 480px) { .about__end .v-btn { width: 100%; } }
 </style>
