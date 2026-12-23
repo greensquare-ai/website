@@ -37,6 +37,7 @@ The production build is written to `dist/`. The build also runs `scripts/check-c
 - `src/components/` contains navigation, footer, product demonstration and email capture.
 - `src/data/` and `src/lib/benchmark.ts` contain the published benchmark record and guarded accessor layer. `src/data/brief-excerpt.ts`, `src/data/products.ts`, `src/data/offer.ts` and `src/data/operator.ts` hold the quoted Decision Brief, the products, the offer and the operator, each stated once.
 - `src/styles/` contains the active design tokens and global styles.
+- `api/` contains the sign-up functions and `api/_files/frame.pdf`, the PDF they send.
 - `evidence/preregistration/` contains the frozen public study inputs.
 
 ## Deploy

@@ -6,12 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/generate-og.mjs && astro build && npm run check:copy && npm run check:excerpts && npm run check:media && npm run check:pdf",
+    "build": "node scripts/generate-og.mjs && astro build && npm run check:copy && npm run check:excerpts && npm run check:pdf",
     "check:copy": "node scripts/check-copy.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check:excerpts": "node qa/check-excerpts.mjs",
-    "check:media": "node scripts/check-media.mjs",
     "check:pdf": "node scripts/pdf-manifest.mjs",
     "qa:shots": "node qa/shots.mjs"
   },
@@ -34,5 +33,10 @@
     "@types/react-dom": "^18.3.1",
     "playwright": "1.55.0",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }

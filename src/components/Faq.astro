@@ -6,20 +6,16 @@
  */
 import { withBase } from '../lib/paths';
 import { faq, type FaqPage } from '../data/offer';
-import { check, fmt, grid } from '../lib/benchmark';
 
 export interface Props { page: FaqPage; }
 const { page } = Astro.props;
 const items = faq.filter((item) => (item.on as readonly string[]).includes(page));
-/* The study's counts come from the benchmark record, so an answer never carries a typed figure. */
-const options = check('c2');
-const study = `In a ${grid().runs_total}-run study, it had the AI compare real options in ${fmt(options.armC).text} runs, against ${fmt(options.armB).text} for the same AI given all the facts.`;
 ---
 <div class="faq">
   {items.map((item) => (
     <div id={`faq-${item.id}`}>
       <h3>{item.q}</h3>
-      <p>{item.a.replace('{study}', study)}{'link' in item && <> <a href={withBase(item.link.href)}>{item.link.label}</a></>}</p>
+      <p>{item.a}{'link' in item && <> <a href={withBase(item.link.href)}>{item.link.label}</a>{'after' in item.link && item.link.after}</>}</p>
     </div>
   ))}
 </div>

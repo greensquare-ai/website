@@ -2,6 +2,20 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-23 · Everything about Frame on one page, and the reissued PDF
+
+**Decided.** `/product/` now holds everything about Frame, in the order a reader asks: what it is, the six questions beside the summary they fill, how to start, Frame Pro, common questions and the form. `/free/` and `/decision-frame/` forward to it; `/pro/` stays as the detail page for Frame Pro. The worked example on the page is quoted word for word from page 5 of the PDF. The PDF is reissued with the plain wording, the name Frame, and one short paragraph at the top of the summary that a reader can paste into a paper or an email. It is no longer on the website: `api/_files/frame.pdf` ships with the functions, and a reader gets it from the confirmation page and the email.
+
+**Why.** The owner could not find what Frame is without hunting for a button, approved a one-page design, asked for the short paragraph, and asked for everything to go live on 22 and 23 December 2026.
+
+**What came off.** The 90-second film and its text version, the player and its checks; the illustrated agent workspace; the terms table on `/start/`, because the guide and the page now use the same words. "What happens to your data" moves from `/free/` to `/start/`.
+
+**Constraint.** The reissued PDF was tried with Claude models only, not in Microsoft Copilot or ChatGPT, and the pages do not say otherwise. The five October 2026 example runs used the version before it, and the research page says so. A guided diagram of the stages was drawn and left out for now.
+
+**What this changes in earlier entries.** The two entries of 22 December that describe the PDF and film as carrying the old wording, `/free/` as a detail page, and the agents at work on `/product/`. The 5 October film entry.
+
+**Reversed by.** Evidence that readers do not reach the form on a page this long, or a second product, which would need its own page.
+
 ## 2026-12-22 · The six questions in plain words
 
 **Decided.** Question 1 asks "why now?" and questions 2, 3 and 6 are reworded, wherever the site shows them. The agent steps and the case quote that used the same phrases change with them. Questions 4 and 5 stay as they were. The copy check fails a page that brings the old phrases back.

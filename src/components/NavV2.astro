@@ -1,7 +1,7 @@
 ---
 /**
  * The menu names what a visitor is looking for, not each product: Product, Case studies,
- * About. Products are listed on /product/, so a new one adds a tile there and not a menu
+ * About. Every product is on /product/, so a new one adds a section there and not a menu
  * item. Privacy, terms, research and the start guide sit in the footer.
  */
 import { withBase } from '../lib/paths';
@@ -9,10 +9,12 @@ import ArrowOut from './ArrowOut.astro';
 export interface Props { current?: string; }
 const { current = '' } = Astro.props;
 const links: { href: string; label: string; key: string; within?: string[] }[] = [
-  { href: withBase('/product/'), label: 'Product', key: 'product', within: ['free', 'pro'] },
+  { href: withBase('/product/'), label: 'Product', key: 'product', within: ['start', 'pro'] },
   { href: withBase('/case-studies/'), label: 'Case studies', key: 'case-studies' },
   { href: withBase('/about/'), label: 'About', key: 'about' },
 ];
+/* The Product page has its own form, so Get Frame stays on it. */
+const getFrame = current === 'product' ? '#get-frame' : withBase('/#get-frame');
 /* The page itself, or the item a detail page belongs to. */
 const state = (l: (typeof links)[number]) => (current === l.key ? 'page' : l.within?.includes(current) ? 'true' : undefined);
 ---
@@ -27,7 +29,7 @@ const state = (l: (typeof links)[number]) => (current === l.key ? 'page' : l.wit
           <a href={l.href} aria-current={state(l)}>{l.label}</a>
         ))}
       </nav>
-      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+      <a class="v-btn v-btn--green" href={getFrame}>Get Frame<ArrowOut /></a>
       <button class="v-nav__toggle" type="button" id="v-nav-toggle" aria-label="Open menu" aria-controls="v-nav-drawer" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -42,7 +44,7 @@ const state = (l: (typeof links)[number]) => (current === l.key ? 'page' : l.wit
       {links.map((l) => (
         <a href={l.href} aria-current={state(l)}>{l.label}</a>
       ))}
-      <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
+      <a class="v-btn v-btn--green" href={getFrame}>Get Frame<ArrowOut /></a>
     </div>
   </nav>
 </header>

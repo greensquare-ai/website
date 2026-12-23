@@ -8,19 +8,11 @@
 import { createHash } from 'node:crypto';
 import { frameEmail } from './_lib/emails.js';
 import { body, json, sameOrigin, settings, siteUrl } from './_lib/http.js';
+import { framePdf } from './_lib/pdf.js';
 import { saveContact, sendEmail } from './_lib/resend.js';
 import { createToken, readToken } from './_lib/token.js';
 
 const DAY = 86_400_000;
-
-async function pdfContent(url: string): Promise<string | null> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    return res.ok ? Buffer.from(await res.arrayBuffer()).toString('base64') : null;
-  } catch {
-    return null;
-  }
-}
 
 export async function POST(request: Request): Promise<Response> {
   if (!sameOrigin(request)) return json(403, { error: 'origin' });
@@ -47,7 +39,8 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const links = { download: site + download, start: `${site}/start/`, unsubscribe: `${site}/unsubscribe/?token=${leave}`, oneClick: `${site}/api/unsubscribe?token=${leave}` };
     const id = createHash('sha256').update(String(token)).digest('hex');
-    await sendEmail(frameEmail(email, links, await pdfContent(config.pdfUrl)), `frame-${id}`, config.keys);
+    const pdf = await framePdf();
+    await sendEmail(frameEmail(email, links, pdf && pdf.toString('base64')), `frame-${id}`, config.keys);
     emailed = true;
   } catch (error) {
     /* The page still offers the download, so a failed email never costs a reader the PDF. */

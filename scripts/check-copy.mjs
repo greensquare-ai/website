@@ -49,9 +49,9 @@ function visibleText(html) {
   return text.replace(/\s+/g, ' ');
 }
 
-/** The page with every element carrying one of the named `data-` markers removed. */
-function stripMarked(html, markers = 'film|guide-terms') {
-  const open = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sdata-(?:${markers})(?=[\\s=>/])[^>]*>`, 'i');
+/** The page with every element carrying the named `data-` marker removed. */
+function stripMarked(html, marker) {
+  const open = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sdata-${marker}(?=[\\s=>/])[^>]*>`, 'i');
   let out = html;
   for (let m = out.match(open); m; m = out.match(open)) {
     const tag = m[1].toLowerCase();
@@ -78,10 +78,9 @@ const RULES = [
     name: 'retired product names',
     decision: 'The products are Frame and Frame Pro; Frame Free is the old name for Frame (2026-12-22)',
     test: (text) => [
-      /* The film's picture still shows the old name, and its text equivalent quotes it. It
-         goes with the film when the PDF is reissued. The lookahead lets a product row put
-         the name Frame beside its status, "Free, available now". */
-      ...text.replace('Use Frame Free in this PDF. Ask me one question at a time.', '').matchAll(/\bFrame Free\b(?!, available now)/g),
+      /* The lookahead lets a product row put the name Frame beside its status, "Free,
+         available now". */
+      ...text.matchAll(/\bFrame Free\b(?!, available now)/g),
       ...text.matchAll(/\bCompass\b/g),
       ...text.matchAll(/\bLens(?:\s4\.0)?\b/g),
       ...text.matchAll(/The Decision(?! Brief)/g),
@@ -95,16 +94,8 @@ const RULES = [
   {
     name: 'pompous phrase',
     decision: 'The six questions are in plain words (2026-12-22)',
-    test: (text) => {
-      /* The film shows the questions as they were, and its text equivalent quotes them. */
-      const film = [
-        'What exactly are you deciding, and what made it live now?',
-        'If the immediate choice disappeared, what larger question would remain?',
-        'Which genuine third path have you not treated as real, including doing nothing?',
-      ];
-      const own = film.reduce((t, line) => t.replace(line, ''), text);
-      return [...own.matchAll(/\bmade (?:it|the decision) live\b|\bgenuine third path\b|\blarger question would\b/gi)].map((m) => m[0]);
-    },
+    test: (text) =>
+      [...text.matchAll(/\bmade (?:it|the decision) live\b|\bgenuine third path\b|\blarger question would\b/gi)].map((m) => m[0]),
   },
   {
     name: 'unannounced product names',
@@ -182,38 +173,9 @@ for (const file of htmlFiles(DIST)) {
 }
 
 /**
- * Frame has one canonical boundary. A previous FAQ said it produced a
- * recommendation while the offer record said it stopped before evaluation.
- */
-try {
-  const free = visibleText(readFileSync(join(DIST, 'free', 'index.html'), 'utf8'));
-  if (!/does not compare options, recommend a course of action or produce a Decision Brief/.test(free)) {
-    failures.push({
-      route: 'free',
-      rule: 'the Frame output boundary is missing',
-      decision: 'One canonical offer statement (2026-09-22)',
-      hits: ['required boundary sentence absent'],
-      count: 1,
-    });
-  }
-  if (/produces a recommendation/i.test(free)) {
-    failures.push({
-      route: 'free',
-      rule: 'Frame is said to produce a recommendation',
-      decision: 'Frame stops before evaluation (2026-09-22)',
-      hits: ['produces a recommendation'],
-      count: 1,
-    });
-  }
-} catch {
-  failures.push({ route: 'free', rule: 'the Frame page did not build', decision: '', hits: [], count: 1 });
-}
-
-/**
  * Frame Pro is sold as a waitlist before it exists, so its page has to keep saying so: in
  * development, no payment taken, price and sale date not decided, no agent tested, and the
- * earlier study's unfavourable finding beside any mention of testing. The agent workspace is
- * on /product/ and has to read as illustrative there.
+ * earlier study's unfavourable finding beside any mention of testing.
  */
 try {
   const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
@@ -226,11 +188,16 @@ try {
   failures.push({ route: 'pro', rule: 'the Frame Pro page did not build', decision: '', hits: [], count: 1 });
 }
 
+/**
+ * The Product page says where Frame stops, that its example is fictional and that the Frame
+ * Pro agents are not finished. A page once said that Frame produced a recommendation.
+ */
 try {
   const product = visibleText(readFileSync(join(DIST, 'product', 'index.html'), 'utf8'));
-  const missing = [/Illustrative/, /are being built/, /Coming soon/].filter((re) => !re.test(product)).map((re) => `missing: ${re.source}`);
+  const missing = [/doesn’t rank the options or recommend one/, /fictional bank/, /Coming soon/, /still being built/, /didn’t make the AI a better judge/].filter((re) => !re.test(product)).map((re) => `missing: ${re.source}`);
+  if (/produces a recommendation/i.test(product)) missing.push('found: produces a recommendation');
   if (missing.length) {
-    failures.push({ route: 'product', rule: 'the Product page no longer says the agents are illustrative and not yet available', decision: 'One Product page (2026-12-22)', hits: missing, count: missing.length });
+    failures.push({ route: 'product', rule: 'the Product page no longer says where Frame stops or what is not finished', decision: 'Everything about Frame on one page (2026-12-23)', hits: missing, count: missing.length });
   }
 } catch {
   failures.push({ route: 'product', rule: 'the Product page did not build', decision: '', hits: [], count: 1 });
@@ -302,12 +269,9 @@ for (const file of htmlFiles(DIST)) {
  * one exception is a worked case's headline, which is two sentences and is marked
  * `data-verbatim`.
  *
- * The marketing pages use plain names, not the guide's terms or the research vocabulary.
- * Regions that must quote the guide or a frozen record are marked and skipped: the film
- * and its text version (`data-film`), and anything carrying `data-guide-terms` (the terms
- * table and paste-in replies on /start/).
+ * The marketing pages use plain names, not the first PDF's terms or the research vocabulary.
  */
-const MARKETING = new Set(['home', 'product', 'free', 'pro', 'start', 'about', 'case-studies', '404.html']);
+const MARKETING = new Set(['home', 'product', 'pro', 'start', 'about', 'case-studies', '404.html']);
 const JARGON = /\b(?:handoff|load-bearing|decision underneath|interrogat\w*|preregister\w*|informed baseline|loaded (?:condition|method)|provenance|evidence gap)\b/gi;
 for (const file of htmlFiles(DIST)) {
   const route = relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\/$/, '') || 'home';
@@ -320,7 +284,7 @@ for (const file of htmlFiles(DIST)) {
     failures.push({ route, rule: 'a heading ends in a full stop', decision: 'One product page, in plain words (2026-11-10)', hits: stops.slice(0, 4), count: stops.length });
   }
   if (MARKETING.has(route)) {
-    const hits = [...visibleText(stripMarked(html)).matchAll(JARGON)].map((m) => m[0]);
+    const hits = [...visibleText(html).matchAll(JARGON)].map((m) => m[0]);
     if (hits.length) {
       failures.push({ route, rule: 'guide or research jargon on a marketing page', decision: 'One product page, in plain words (2026-11-10)', hits: [...new Set(hits)].slice(0, 6), count: hits.length });
     }
@@ -328,7 +292,7 @@ for (const file of htmlFiles(DIST)) {
 }
 
 if (failures.length === 0) {
-  console.log(`check-copy: ${RULES.length + 9} rules, no violations.`);
+  console.log(`check-copy: ${RULES.length + 8} rules, no violations.`);
   process.exit(0);
 }
 

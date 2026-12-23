@@ -7,9 +7,8 @@
  * The roster comes from src/data/agents.ts. Every agent is planned and none is tested. Price
  * and sale date are not decided.
  *
- * 22 December 2026: a detail page under Product. The agents at work now show on /product/
- * only, and the Decision Brief from the earlier method came off, because it was never Frame
- * Pro output. The rest of the wording is still the 17 December copy.
+ * 22 December 2026: a detail page under Product. The Decision Brief from the earlier method
+ * came off, because it was never Frame Pro output. The rest of the wording is still the 17 December copy.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
@@ -51,7 +50,7 @@ const standards = [
       </div>
       <div class="pro-suite" id="suite">
         <h2>The six agents</h2>
-        {agentGroups.filter((g) => proAgents.some((a) => a.group === g.id)).map((g) => (
+        {agentGroups.map((g) => (
           <section class="pro-group" aria-labelledby={`group-${g.id}`}>
             <h3 id={`group-${g.id}`}>{g.title}</h3>
             <ul>

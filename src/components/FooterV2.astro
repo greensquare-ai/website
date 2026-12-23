@@ -8,7 +8,7 @@ import { withBase } from '../lib/paths';
 import { operator } from '../data/operator';
 const year = new Date().getFullYear();
 const columns: { title: string; links: [string, string][] }[] = [
-  { title: 'Product', links: [['Overview', '/product/'], ['Frame', '/free/'], ['Frame Pro', '/pro/']] },
+  { title: 'Product', links: [['Frame', '/product/'], ['Frame Pro', '/pro/']] },
   { title: 'Resources', links: [['Case studies', '/case-studies/'], ['Start guide', '/start/'], ['Research', '/research/']] },
   { title: 'Company', links: [['About', '/about/'], [operator.email, `mailto:${operator.email}`]] },
   { title: 'Legal', links: [['Privacy policy', '/legal/privacy/'], ['Terms of use', '/legal/terms/'], ['Cookie notice', '/legal/cookies/']] },

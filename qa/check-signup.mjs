@@ -36,14 +36,14 @@ function assert(condition, message) {
 }
 
 /* ---- A stand-in for Resend ---- */
-const PDF = '%PDF-1.7 test file';
+const PDF_FILE = 'api/_files/frame.pdf';
+const PDF = fs.readFileSync(PDF_FILE);
 const resend = {};
-const reset = (over = {}) => Object.assign(resend, { sentToday: 3, sendStatus: 200, sendError: '', pdfOk: true, contacts: new Map(), emails: [], keys: new Map() }, over);
+const reset = (over = {}) => Object.assign(resend, { sentToday: 3, sendStatus: 200, sendError: '', contacts: new Map(), emails: [], keys: new Map() }, over);
 const reply = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers });
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
-  if (url.hostname === 'pdf.test') return new Response(PDF, { status: resend.pdfOk ? 200 : 500 });
   if (url.hostname !== 'api.resend.com') return realFetch(input, init);
   const method = init.method ?? 'GET';
   const key = init.headers.Authorization;
@@ -78,7 +78,7 @@ globalThis.fetch = async (input, init = {}) => {
 /* ---- The built site and the functions on one local port ---- */
 Object.assign(process.env, {
   RESEND_SENDING_KEY: 'test-sending', RESEND_CONTACTS_KEY: 'test-contacts', SIGNUP_SECRET: 'test-secret',
-  RESEND_SEGMENT_FRAME: 'seg-frame', RESEND_SEGMENT_PRO: 'seg-pro', FRAME_PDF_URL: 'https://pdf.test/frame.pdf',
+  RESEND_SEGMENT_FRAME: 'seg-frame', RESEND_SEGMENT_PRO: 'seg-pro',
   VERCEL_ENV: 'production',
 });
 const api = Object.fromEntries(await Promise.all(['subscribe', 'confirm', 'frame', 'unsubscribe'].map(async (name) => [name, await import(`../api/${name}.ts`)])));
@@ -171,14 +171,14 @@ await check('confirming saves the contact to its own list and emails the PDF onc
   const contact = resend.contacts.get('yes@example.com');
   assert(contact && !contact.unsubscribed && [...contact.segments].join() === 'seg-frame', 'contact wrong');
   const email = resend.emails.at(-1);
-  assert(Buffer.from(email.attachments[0].content, 'base64').toString() === PDF, 'PDF not attached');
+  assert(Buffer.from(email.attachments[0].content, 'base64').equals(PDF), 'PDF not attached');
   assert(email.headers['List-Unsubscribe'] && email.headers['List-Unsubscribe-Post'], 'no one-click unsubscribe');
   assert((await post('/api/confirm', { token })).status === 200 && resend.emails.length === 2, 'confirming twice sent twice');
 });
 await check('the download link gives the PDF; a changed link does not', async () => {
   const { download } = await (await post('/api/confirm', { token: createToken({ email: 'd@example.com', list: 'frame', purpose: 'confirm', exp: Date.now() + 1000 }, 'test-secret') })).json();
   const file = await realFetch(base + download);
-  assert(file.headers.get('content-type') === 'application/pdf' && (await file.text()) === PDF, 'no PDF');
+  assert(file.headers.get('content-type') === 'application/pdf' && Buffer.from(await file.arrayBuffer()).equals(PDF), 'no PDF');
   const changed = await realFetch(`${base}${download.slice(0, -2)}xx`, { redirect: 'manual' });
   assert(changed.status === 302 && changed.headers.get('location').endsWith('/#get-frame'), `status ${changed.status}`);
 });
@@ -214,8 +214,9 @@ await check('if the PDF email fails, the page still offers the download', async 
   reset({ sendStatus: 500 });
   const body = await (await post('/api/confirm', { token })).json();
   assert(body.emailed === false && body.download, JSON.stringify(body));
-  reset({ pdfOk: false });
-  await post('/api/confirm', { token });
+  reset();
+  fs.renameSync(PDF_FILE, `${PDF_FILE}.away`);
+  try { await post('/api/confirm', { token }); } finally { fs.renameSync(`${PDF_FILE}.away`, PDF_FILE); }
   assert(resend.emails.length === 1 && !resend.emails[0].attachments && /Download Frame: https/.test(resend.emails[0].text), 'no email with a link');
 });
 await check('a preview emails only its test addresses', async () => {

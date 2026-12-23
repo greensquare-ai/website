@@ -2,23 +2,17 @@
 /**
  * Start guidance for Frame. Bookmarkable and open to anyone: it is reached from the
  * accepted state of the email form and from the footer, and it is not a second gate.
- * It never links the PDF directly; a reader without the file is sent to /free/#get-free.
+ * It never links the PDF directly; a reader without the file is sent to the form on Home.
  *
  * Nothing typed or copied here is sent to GreenSquare AI. The copy buttons are handled by
  * src/scripts/frame-free-journey.ts, which records only that a copy succeeded.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import { withBase } from '../lib/paths';
-import { freeQuestions, offer } from '../data/offer';
-import { beforeAfter, plainQuestionNames, workedExample } from '../data/worked-example';
+import { offer } from '../data/offer';
+import { checkFirst } from '../data/worked-example';
 
 const free = offer.free;
-const gap = beforeAfter.checkFirst;
-/* The site's plain names beside the guide's own, which the PDF and the chat use. */
-const terms = [
-  { group: 'The six questions', rows: freeQuestions.map(([guide], i) => [plainQuestionNames[i], guide]) },
-  { group: 'The seven-part summary', rows: workedExample.parts.map((p) => [p.plain, p.guide]) },
-];
 const providers = [
   { name: 'Microsoft Copilot', href: 'https://copilot.microsoft.com/' },
   { name: 'ChatGPT', href: 'https://chatgpt.com/' },
@@ -43,11 +37,11 @@ const trouble = [
   },
   {
     problem: 'It recommends what to do',
-    fix: 'Reply: “Frame stops before evaluation. Remove the recommendation and finish the seven-part framing handoff.”',
+    fix: 'Reply: “Frame doesn’t recommend an option. Take the recommendation out and finish with the one-page summary.”',
   },
   {
     problem: 'The session was interrupted',
-    fix: 'Start a new chat, attach the PDF again and paste the starter. Then paste the answers you had already given, or the last handoff, and ask the model to continue from the next question.',
+    fix: 'Start a new chat, attach the PDF again and paste the starter. Then paste the answers you had already given, or the last summary, and ask the AI to continue from the next question.',
   },
   {
     problem: 'On a phone, the PDF opens instead of saving',
@@ -58,7 +52,7 @@ const trouble = [
 <BaseLayoutV2
   title="Start using Frame | GreenSquare AI"
   description="How to start Frame: open the PDF, attach it to a chat in Microsoft Copilot, ChatGPT or Claude, paste the starter and describe one decision."
-  current="free"
+  current="start"
   ffPage="start"
 >
   <section class="v-hero start-hero">
@@ -75,7 +69,7 @@ const trouble = [
           <span class="d-list__index">01</span>
           <div>
             <h2>Open the PDF</h2>
-            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/free/#get-free')}>get it on the Frame page</a>.</p>
+            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/#get-frame')}>get it here</a>.</p>
           </div>
         </li>
         <li id="step-attach">
@@ -118,7 +112,7 @@ const trouble = [
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>What the four labels mean</h2>
-        <p>The AI tags each important claim with one of these words, so you and anyone you share the summary with can see what is known and what is guessed.</p>
+        <p>The AI marks each important claim with one of these words, so you and anyone you share the summary with can see what is known and what is guessed.</p>
       </div>
       <dl class="d-meta start-labels">
         {free.evidenceLabels.map((row) => (
@@ -128,26 +122,17 @@ const trouble = [
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="terms">
+  <section class="v-section v-section--wash" id="data">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>The guide’s terms, in plain words</h2>
-        <p>This site uses plain names. The PDF, and so the AI in your chat, uses the guide’s own. They mean the same thing.</p>
+        <h2>GreenSquare AI never sees your decision</h2>
+        <p>Frame runs inside the AI account you choose.</p>
       </div>
-      <div class="d-table-wrap" tabindex="0" role="region" aria-label="The guide’s terms beside the site’s plain names" data-guide-terms>
-        <table class="d-table start-terms">
-          <caption>The guide’s terms beside the site’s plain names</caption>
-          <thead><tr><th scope="col">On this site</th><th scope="col">In the guide and the chat</th></tr></thead>
-          <tbody>
-            {terms.map((t) => (
-              <>
-                <tr class="group"><th scope="rowgroup" colspan="2">{t.group}</th></tr>
-                {t.rows.map(([plain, guide]) => <tr><td>{plain}</td><td>{guide}</td></tr>)}
-              </>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <dl class="d-meta start-data">
+        {free.dataFlow.map((row) => (
+          <div><dt>{row.what}</dt><dd>{row.where}</dd></div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -159,8 +144,8 @@ const trouble = [
       <div>
         <p class="start-gap">The summary ends with the one thing to check before anyone compares options. It is where the decision is most likely to change, so check it first.</p>
         <div class="d-panel start-gap__example">
-          <div class="d-panel__head"><strong>Check first</strong><span>The guide’s worked example</span></div>
-          <div class="d-panel__body"><p>{gap}</p></div>
+          <div class="d-panel__head"><strong>Check first</strong><span>A fictional bank</span></div>
+          <div class="d-panel__body"><p>{checkFirst}</p></div>
         </div>
       </div>
     </div>
@@ -172,7 +157,7 @@ const trouble = [
         <h2>If the AI goes off course</h2>
         <p>The PDF instructs the AI; it cannot force it. Paste one of these replies to bring the chat back. Some models need a second reminder.</p>
       </div>
-      <div class="start-trouble" data-guide-terms>
+      <div class="start-trouble">
         {trouble.map((row) => (
           <details><summary>{row.problem}</summary><p>{row.fix}</p></details>
         ))}
@@ -186,7 +171,7 @@ const trouble = [
       <p>{free.session}</p>
       <div class="v-actions">
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
-        <a class="v-btn" href={withBase('/free/#get-free')}>Get Frame</a>
+        <a class="v-btn" href={withBase('/#get-frame')}>Get Frame</a>
       </div>
     </div>
   </section>
@@ -205,6 +190,8 @@ const trouble = [
   .start-copy__text { margin: 0 0 var(--v-3); padding: var(--v-4); background: var(--v-panel); border: 1px solid var(--v-ink); font-family: var(--vf-body); font-size: var(--vs-small); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
   .start-copy__status { margin: var(--v-2) 0 0; font-size: var(--vs-small); color: var(--v-ink); min-height: 1.5em; }
   .start-labels > div { grid-template-columns: minmax(7rem, 9rem) 1fr; }
+  .start-data > div { grid-template-columns: minmax(8rem, 11rem) 1fr; }
+  .start-data dt { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-medium); letter-spacing: 0; color: var(--v-ink); }
   .start-word { font-weight: var(--vw-medium); }
   .start-word--given { color: var(--v-given); }
   .start-word--derived { color: var(--v-derived); }
@@ -219,6 +206,6 @@ const trouble = [
   .start-close p { max-width: 62ch; color: var(--v-ink-soft); margin-top: var(--v-3); }
   @media (max-width: 480px) {
     .start-steps > li { grid-template-columns: 1fr; gap: var(--v-2); }
-    .start-labels > div { grid-template-columns: 1fr; }
+    .start-labels > div, .start-data > div { grid-template-columns: 1fr; }
   }
 </style>

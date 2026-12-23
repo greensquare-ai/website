@@ -19,12 +19,12 @@ const base = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:4321/');
 
 /* Links the handoff names explicitly. They are checked whether or not a page links them. */
 const REQUIRED = [
-  '/research/#demonstration', '/free/#sample', '/free/#get-free', '/start/#terms',
+  '/research/#demonstration', '/product/#frame', '/product/#questions', '/product/#frame-pro', '/product/#get-frame', '/start/#troubleshooting',
   '/pro/#waitlist',
   '/case-studies/#strategy', '/case-studies/#board-paper', '/case-studies/#program-delivery',
 ];
 /* Redirects that must land on a live page, with any fragment resolving there. */
-const REDIRECTS = { '/decision-frame': '/free', '/evidence': '/research', '/pricing': '/pro', '/examples': '/case-studies', '/examples/strategy': '/case-studies/strategy' };
+const REDIRECTS = { '/free': '/product', '/decision-frame': '/product', '/evidence': '/research', '/pricing': '/pro', '/examples': '/case-studies', '/examples/strategy': '/case-studies/strategy' };
 
 const cache = new Map();
 async function fetchFinal(pathname, hops = 0) {

@@ -1,7 +1,14 @@
 {
+  "functions": {
+    "api/confirm.ts": { "includeFiles": "api/_files/**" },
+    "api/frame.ts": { "includeFiles": "api/_files/**" }
+  },
   "redirects": [
-    { "source": "/decision-frame", "destination": "/free/", "permanent": true },
-    { "source": "/decision-frame/", "destination": "/free/", "permanent": true },
+    { "source": "/free", "destination": "/product/", "permanent": true },
+    { "source": "/free/", "destination": "/product/", "permanent": true },
+    { "source": "/frame-free.pdf", "destination": "/product/", "permanent": false },
+    { "source": "/decision-frame", "destination": "/product/", "permanent": true },
+    { "source": "/decision-frame/", "destination": "/product/", "permanent": true },
     { "source": "/evidence", "destination": "/research/", "permanent": true },
     { "source": "/evidence/", "destination": "/research/", "permanent": true },
     { "source": "/pricing", "destination": "/pro/", "permanent": true },
