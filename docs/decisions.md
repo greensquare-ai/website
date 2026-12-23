@@ -2,6 +2,20 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-23 · A short About page with one idea
+
+**Decided.** `/about/` is one idea and three short paragraphs, in the owner's own words: "Get the question right first". It says why GreenSquare AI exists, that the approach comes from experience in management consulting, and that the reader decides. It ends with Get Frame, the contact address and the location, and fits on a laptop screen.
+
+**Why.** Owner, 22 and 23 December 2026: the page should be human, concise and in plain words, and about the idea rather than the people. The earlier page opened on the study, listed capability areas and repeated the Product page.
+
+**What came off.** The study summary, which stays on `/research/`; the list of capability areas; the links section; and the business details panel. The registered business name is on the legal pages and the governing law is in the terms.
+
+**Constraint.** "Management consulting" is as specific as the background gets. The rest of the 22 September entry stands: no names, employers, institutions, qualifications or client details.
+
+**What this changes in earlier entries.** The 22 September list of capability areas, and the 22 December notes that About was unchanged.
+
+**Reversed by.** The owner's decision to publish a named profile.
+
 ## 2026-12-23 · Everything about Frame on one page, and the reissued PDF
 
 **Decided.** `/product/` now holds everything about Frame, in the order a reader asks: what it is, the six questions beside the summary they fill, how to start, Frame Pro, common questions and the form. `/free/` and `/decision-frame/` forward to it; `/pro/` stays as the detail page for Frame Pro. The worked example on the page is quoted word for word from page 5 of the PDF. The PDF is reissued with the plain wording, the name Frame, and one short paragraph at the top of the summary that a reader can paste into a paper or an email. It is no longer on the website: `api/_files/frame.pdf` ships with the functions, and a reader gets it from the confirmation page and the email.
