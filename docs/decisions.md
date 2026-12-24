@@ -2,6 +2,16 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-24 · Drawings that count something, and green for the one thing to look at
+
+**Decided.** An exhibit opens with one sentence that states its finding, then a line naming the measure and the unit, a key for every colour, and a note and a source at the foot. Where it draws quantities, each small square stands for one thing (in the board paper case, $100,000). Grey is the background. One green, `--v-mark`, marks the one thing to look at, and the same green at 20%, `--v-tint`, sits behind a reader's own message. The board paper case has the first of these, up to a quarter wider than the text. The pictures on Home show a question put to Frame, and three small exhibits that follow one option through strategy, sign-off and delivery.
+
+**Why.** Owner, 24 December 2026: the exhibits should read as a consulting firm's would, and the pictures on Home should tell a story without bringing in case information. Both designs were approved from drawings before they were built.
+
+**What changes on the case pages.** The four questions stay beside the opening. Below it only the better question stays beside the text, because the exhibit needs the room. The story is set at 18px to a 760px line, the same on all three cases. The strategy and program delivery cases keep their tables until their own exhibits are agreed.
+
+**Constraint.** `--v-mark` is never a link or a button: forest is still the only clickable colour. `CostExhibit.astro` works out its totals from the figures in `cases.ts`, so a figure changes in one place. The pictures on Home carry no figures, and "Illustrative" stays on the exhibits.
+
 ## 2026-12-24 · One reason to use Frame on every page, and three rewritten cases
 
 **Decided.** The reason to use Frame, on every page, is that AI can only work with the facts it has, and it rarely says which ones are missing. The three case studies are rewritten: each opens with the situation and the problem, says why the people involved disagreed, shows how the main figure is worked out and what it leaves out, and ends with who decided what and what they gave up. `/product/` gains a short section on when to use Frame. The agents in Frame Pro are grouped by the stage they serve: analysis, sign-off, delivery, and checks at every stage. "Request early access" becomes "Tell me when it's ready".

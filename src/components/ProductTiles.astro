@@ -18,7 +18,8 @@ import { products } from '../data/products';
 </ul>
 <style>
   .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--v-5); }
-  .tile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--v-line); transition: border-color var(--v-fast) var(--v-ease); }
+  /* Picture and words share two rows, so side by side the pictures are the same height. */
+  .tile { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; border: 1px solid var(--v-line); transition: border-color var(--v-fast) var(--v-ease); }
   .tile:hover { border-color: var(--v-line-strong); }
   .tile__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 28px; }
   .tile__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--v-1) var(--v-4); width: 100%; }

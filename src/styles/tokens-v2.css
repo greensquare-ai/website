@@ -11,6 +11,7 @@
   --v-gray-10: #f4f4f4;
   --v-gray-20: #e0e0e0;
   --v-gray-30: #c6c6c6;
+  --v-gray-40: #a8a8a8;
   --v-gray-50: #8d8d8d;
   --v-gray-60: #6f6f6f;
   --v-gray-70: #525252;
@@ -30,6 +31,11 @@
   --v-green-600: #2b6a45;
   --v-green: var(--v-green-800);
   --v-green-bright: var(--v-green-600);
+
+  /* Drawings and exhibits: greys, plus this green for the one thing to look at. The tint is
+     the same green at 20%, for a reader's own message. Neither is a link or a button. */
+  --v-mark: var(--v-green-600);
+  --v-tint: rgba(43, 106, 69, 0.2);
 
   /* Names older components still use. They now resolve to the grey scale. */
   --v-green-ink: var(--v-gray-100);

@@ -28,6 +28,8 @@ export interface Props {
   /** Fixed identifier for where this form sits, used in analytics. Never user input. */
   location: string;
   dark?: boolean;
+  /** One sentence on what the address gets, ahead of the small print. */
+  about?: string;
 }
 
 type Failure = 'timeout' | 'network' | 'busy' | 'provider';
@@ -50,7 +52,7 @@ const failureText: Record<Failure, string> = {
  * The site's one form. One field. It asks for a link to be emailed, and the reader is on the
  * list only once they open that link and confirm on /confirm/.
  */
-export default function EmailCaptureForm({ list = 'frame', location, dark = false }: Props) {
+export default function EmailCaptureForm({ list = 'frame', location, dark = false, about }: Props) {
   const { button, note, sent, events } = LISTS[list];
   const uid = useId().replace(/:/g, '');
   const inputId = `email-${uid}`;
@@ -181,7 +183,7 @@ export default function EmailCaptureForm({ list = 'frame', location, dark = fals
         ) : null}
       </p>
       <p id={noteId} className="form-note">
-        {note} <a href={withBase('/legal/privacy/')}>Privacy policy</a>.
+        {about ? `${about} ` : ''}{note} <a href={withBase('/legal/privacy/')}>Privacy policy</a>.
       </p>
     </form>
   );

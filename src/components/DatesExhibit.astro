@@ -1,0 +1,75 @@
+---
+/**
+ * The agency's clash of dates as one exhibit: June to October drawn as days, once for each thing that
+ * had to be ready. An outline is when it fell with the start first proposed; green is when it falls
+ * with the start that was agreed. The months sit in one drawing, so they shrink together on a phone.
+ */
+import ExhibitFrame from './ExhibitFrame.astro';
+import type { DatesExhibit, Month } from '../data/cases';
+export interface Props { exhibit: DatesExhibit; source: string; }
+const { exhibit, source } = Astro.props;
+const { title, first, agreed, busy, rows } = exhibit;
+const months: { name: Month; short: string; days: number }[] = [
+  { name: 'June', short: 'June', days: 30 },
+  { name: 'July', short: 'July', days: 31 },
+  { name: 'August', short: 'Aug', days: 31 },
+  { name: 'September', short: 'Sept', days: 30 },
+  { name: 'October', short: 'Oct', days: 31 },
+];
+/** A day is 8 units with 2 between, seven to a row; a month is 68 wide with 8 between. */
+const STEP = 76;
+const squares = (m: number, inset = 0) => Array.from({ length: months[m].days }, (_, d) => `M${m * STEP + (d % 7) * 10 + inset} ${Math.floor(d / 7) * 10 + inset}h${8 - 2 * inset}v${8 - 2 * inset}h-${8 - 2 * inset}z`).join('');
+---
+<ExhibitFrame
+  title={title}
+  measure={['When each would fall', 'by start date']}
+  key={[{ mark: 'outline', text: `With a ${first} start` }, { mark: 'green', text: `With a ${agreed} start` }, { mark: 'light', text: 'Other days' }]}
+  unit="One square is a day"
+  columns="168px 200px 372px minmax(0, 1fr)"
+  note={source}
+>
+  <div class="ex__row ex__heads" aria-hidden="true">
+    <span>What had to be ready</span><span>The problem with {first}</span>
+    <span><span class="dates__heads"><span class="dates__busy" style={`--span: ${busy}`}>Busy season</span>{months.map((m) => <span>{m.short}</span>)}</span></span>
+    <span>What would fix it</span>
+  </div>
+  <ul class="ex__rows">
+    {rows.map((r) => (
+      <li class="ex__row">
+        <p class="ex__name dates__name ex__wide">{r.name}</p>
+        <div class="dates__problem"><p class="ex__label">The problem with {first}</p><p class="ex__text">{r.problem}</p></div>
+        <div class="dates__drawing">
+          <p class="dates__heads" aria-hidden="true"><span class="dates__busy" style={`--span: ${busy}`}>Busy season</span>{months.map((m) => <span>{m.short}</span>)}</p>
+          <svg viewBox="0 0 372 48" role="img" aria-label={`${r.before} with a ${first} start, ${r.after} with a ${agreed} start`}>
+            {months.map((m, i) => m.name === r.before
+              ? <path class="is-first" d={squares(i, 0.5)} />
+              : <path class={m.name === r.after ? 'is-agreed' : undefined} d={squares(i)} />)}
+          </svg>
+        </div>
+        <div class="dates__fix"><p class="ex__label">What would fix it</p><p class="ex__text">{r.fix}</p></div>
+      </li>
+    ))}
+  </ul>
+</ExhibitFrame>
+<style>
+  .dates__drawing { max-width: 372px; }
+  .dates__drawing svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--v-line); }
+  .dates__drawing .is-agreed { fill: var(--v-mark); }
+  .dates__drawing .is-first { fill: none; stroke: var(--v-ink); }
+  /* Five equal months, with the same gaps as the drawing below them. */
+  .dates__heads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 2.15%; width: 100%; max-width: 372px; }
+  p.dates__heads { margin-bottom: 6px; font-size: var(--vs-small); font-weight: var(--vw-title); line-height: 1.4; }
+  .dates__busy { grid-column: 1 / span var(--span); margin-bottom: 6px; padding-bottom: var(--v-1); border-bottom: 1.5px solid var(--v-gray-40); font-size: var(--vs-small); font-weight: 400; color: var(--v-ink-soft); }
+  .dates__busy + span { grid-column-start: 1; }
+  @container (min-width: 620px) {
+    .dates__drawing { grid-column: 1; }
+    .dates__problem { grid-column: 1 / -1; }
+  }
+  @container (min-width: 900px) {
+    .dates__drawing, .dates__problem { grid-column: auto; }
+    p.ex__name.dates__name { font-size: 18px; line-height: 1.35; }
+    p.dates__heads { display: none; }
+    .dates__problem, .dates__fix { padding-top: 2px; }
+    .dates__drawing { padding-top: 5px; }
+  }
+</style>

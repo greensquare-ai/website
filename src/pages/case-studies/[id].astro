@@ -3,14 +3,17 @@
  * One page per worked case, from src/data/cases.ts. The case reads as a business-school
  * teaching case: the answer, the four question lines, the story with Frame's own words
  * quoted where they apply, one exhibit and a takeaway. Every figure is fictional, so the
- * whole case carries `data-fictional`. The row of cases at the top moves between them, and
- * the four question lines stay beside the text as it is read.
+ * whole case carries `data-fictional`. The row of cases at the top moves between them. The
+ * four question lines sit beside the opening; below it the exhibit takes their room, and the
+ * better question alone stays beside the text as it is read.
  */
 import BaseLayoutV2 from '../../layouts/BaseLayoutV2.astro';
 import CaseQuestions from '../../components/CaseQuestions.astro';
 import CaseRow from '../../components/CaseRow.astro';
 import ArrowOut from '../../components/ArrowOut.astro';
-import CaseExhibit from '../../components/CaseExhibit.astro';
+import CostExhibit from '../../components/CostExhibit.astro';
+import DatesExhibit from '../../components/DatesExhibit.astro';
+import PackExhibit from '../../components/PackExhibit.astro';
 import CaseWords from '../../components/CaseWords.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { cases, type WorkedCase } from '../../data/cases';
@@ -47,7 +50,9 @@ const { item } = Astro.props;
                   </blockquote>
                 )
                 : b.kind === 'list' ? <ul class="case-list">{b.items.map((words) => <li><CaseWords words={words} /></li>)}</ul>
-                : <CaseExhibit exhibit={b.exhibit} source={item.fiction} />
+                : b.kind === 'costs' ? <CostExhibit exhibit={b.exhibit} source={item.fiction} />
+                : b.kind === 'dates' ? <DatesExhibit exhibit={b.exhibit} source={item.fiction} />
+                : <PackExhibit exhibit={b.exhibit} source={item.fiction} />
               ))}
             </section>
           ))}
@@ -56,6 +61,7 @@ const { item } = Astro.props;
             <p>{item.takeaway}</p>
           </section>
         </div>
+        <div class="case-aside" aria-hidden="true"><p>Better question</p><p>{item.questions.better}</p></div>
       </div>
     </div>
   </article>
@@ -66,17 +72,24 @@ const { item } = Astro.props;
 </BaseLayoutV2>
 
 <style>
-  .case-grid { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 6fr); grid-template-rows: auto 1fr; gap: var(--v-8) var(--v-10); align-items: start; margin-top: var(--v-8); }
-  .case-side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 88px; }
-  .case-body { grid-column: 1; padding-top: var(--v-8); border-top: 1px solid var(--v-line); }
+  /* Fifteen columns: 9 and 6 for the opening, 12 and 3 for the story and its exhibit. */
+  .case-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: var(--v-8) 0; align-items: start; margin-top: var(--v-8); }
+  .case-head { grid-column: 1 / span 9; padding-right: 38px; }
+  .case-side { grid-column: 10 / -1; padding-left: 26px; }
+  .case-body { grid-column: 1 / span 12; max-width: 960px; padding-top: var(--v-8); border-top: 1px solid var(--v-line); }
+  .case-aside { grid-column: 13 / -1; position: sticky; top: 88px; margin-top: var(--v-8); padding: 14px 0 0; border-top: 1px solid var(--v-ink); }
+  .case-aside p { margin: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .case-aside p + p { margin-top: 6px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 22px; line-height: 1.36; color: var(--v-ink); text-wrap: pretty; }
   .case-head h1 { font-size: var(--vs-h2); line-height: var(--vl-h2); letter-spacing: var(--vt-h2); }
   .case-opening { max-width: 66ch; margin: var(--v-4) 0 0; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
   .case-head h1 + .case-opening { margin-top: var(--v-5); }
   .case-head .v-notice { margin-top: var(--v-5); }
   .case-body h2 { font-family: var(--vf-body); font-weight: 400; font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); letter-spacing: 0; margin: var(--v-8) 0 var(--v-4); }
   .case-body section:first-child h2 { margin-top: 0; }
-  .case-body p { max-width: 66ch; }
-  .case-list { max-width: 66ch; margin: var(--v-4) 0; padding-left: 1.25rem; }
+  /* 760px holds the text to one line length; an exhibit runs a quarter wider. */
+  .case-body p, .case-body h2, .case-quote, .case-takeaway { max-width: 760px; }
+  .case-body p, .case-list { font-size: 18px; line-height: 1.6; }
+  .case-list { max-width: 760px; margin: var(--v-4) 0; padding-left: 1.25rem; }
   .case-list li + li { margin-top: var(--v-3); }
   .case-quote { margin: var(--v-5) 0; padding: var(--v-4) var(--v-5); background: var(--v-layer); }
   .case-quote p { margin: 0; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
@@ -86,7 +99,8 @@ const { item } = Astro.props;
   .case-takeaway p { margin: 0; font-size: var(--vs-lead); line-height: 1.4; }
   @media (max-width: 960px) {
     .case-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--v-6); }
-    .case-side { grid-column: auto; grid-row: auto; position: static; }
+    .case-head, .case-side { grid-column: auto; padding-inline: 0; }
     .case-body { grid-column: auto; padding-top: var(--v-6); }
+    .case-aside { display: none; }
   }
 </style>

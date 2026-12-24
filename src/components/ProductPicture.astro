@@ -1,51 +1,125 @@
 ---
 /**
- * The drawing on a product's tile: one question from Frame, or the three files Frame Pro is
- * being built to make. Drawn in type and rules, with no figures in the files.
+ * The picture on a product's tile. Frame: a message, and the question Frame asks back. Frame Pro:
+ * three small drawings that carry one option from analysis to endorsement to delivery, in green
+ * each time. Each has a label and no headline, so a reader has less to take in. Nothing here comes from a case, and no bar stands for a figure.
  */
 import type { Product } from '../data/products';
 import { caseById } from '../data/cases';
+import mark from '../../public/assets/logo-mark.svg?raw';
 export interface Props { kind: Product['picture']; }
 const { kind } = Astro.props;
-const { original, frameAsks } = caseById('board-paper').questions;
+const { frameAsks } = caseById('board-paper').questions;
+/* The mark takes the text colour, so the picture sets it once. */
+const logo = mark.replace(/fill="(?!none)[^"]+"/g, 'fill="currentColor"').replace('<svg ', '<svg aria-hidden="true" ');
+const bars = [
+  { name: 'Do nothing', height: 34 },
+  { name: 'A', height: 62 },
+  { name: 'B', height: 100 },
+];
+const rows = [
+  { name: 'Value', lines: [100, 70] },
+  { name: 'Cost', lines: [92, 50] },
+  { name: 'Risk', lines: [100, 62] },
+];
 ---
 {kind === 'question' ? (
   <div class="pic pic--question">
-    <p class="pic__typed"><span class="sr-only">You type: </span>{original}</p>
-    <p class="pic__asked"><span class="sr-only">Frame asks: </span>{frameAsks}</p>
+    <p class="pic__typed"><span class="sr-only">You ask: </span>Should we approve option A?</p>
+    <div class="pic__reply">
+      <p class="pic__name"><Fragment set:html={logo} />Frame<span class="sr-only"> asks:</span></p>
+      <p class="pic__asked">{frameAsks}</p>
+    </div>
   </div>
 ) : (
-  <div class="pic pic--documents" role="img" aria-label="A board paper, a workbook and a slide deck">
-    <div class="pic__file pic__paper">{[60, 100, 92, 96, 40, 100, 84, 94, 50, 90].map((w, i) => <span class:list={['pic__bar', { 'is-ink': i % 4 === 0 }]} style={`width:${w}%`} />)}</div>
-    <div class="pic__file pic__sheet">{Array.from({ length: 36 }, () => <span />)}</div>
-    <div class="pic__file pic__slide">
-      <span class="pic__bar is-ink" style="width:70%" />
-      <div class="pic__chart"><span style="height:40%" /><span style="height:62%" /><span style="height:100%" /></div>
-      <span class="pic__bar" />
+  <div class="pic pic--exhibits" role="img" aria-label="Three illustrative drawings that carry option B from analysis, to endorsement, to delivery">
+    <p class="pic__tag">Illustrative</p>
+    <div class="pic__set">
+      <div class="mini">
+        <p class="mini__title">Analysis</p>
+        <div class="mini__art">
+          <div class="mini__plot mini__bars">{bars.map((b) => <span style={`height:${b.height}%`} />)}</div>
+          <p class="mini__foot mini__bars">{bars.map((b) => <span>{b.name}</span>)}</p>
+        </div>
+      </div>
+      <div class="mini">
+        <p class="mini__title">Endorsement</p>
+        <div class="mini__art">
+          <div class="mini__plot mini__paper">{rows.map((r) => <div><span>{r.name}</span><span>{r.lines.map((w) => <i style={`width:${w}%`} />)}</span></div>)}</div>
+          <p class="mini__foot mini__foot--done">Endorsed</p>
+        </div>
+      </div>
+      <div class="mini">
+        <p class="mini__title">Delivery</p>
+        <div class="mini__art">
+          <div class="mini__plot mini__plan">{Array.from({ length: 18 }, () => <i />)}<b /><b /><b /><b /></div>
+          <p class="mini__foot mini__foot--end">Go-live</p>
+        </div>
+      </div>
     </div>
   </div>
 )}
 <style>
-  .pic { display: flex; height: 300px; background: var(--v-layer); overflow: hidden; }
-  .pic--question { flex-direction: column; justify-content: center; gap: var(--v-3); width: 100%; padding: var(--v-5); }
-  .pic--question p { margin: 0; }
-  .pic__typed { align-self: flex-end; max-width: 80%; padding: var(--v-3) var(--v-4); background: var(--v-gray-20); font-size: var(--vs-small); }
-  .pic__asked { padding: 18px 20px; background: var(--v-paper); border: 1px solid var(--v-line); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
-  .pic--question p { width: fit-content; }
-  .pic--question { padding-inline: max(var(--v-5), calc(50% - 220px)); }
+  .pic { container-type: inline-size; min-height: 300px; }
+  .pic p { margin: 0; max-width: none; color: var(--v-ink); }
 
-  .pic--documents { align-items: flex-end; justify-content: center; gap: var(--v-4); padding: 44px var(--v-5) 0; }
-  .pic__file { display: flex; flex-direction: column; background: var(--v-paper); border: 1px solid var(--v-gray-30); border-bottom: 0; }
-  .pic__bar { display: block; flex: none; width: 100%; height: 6px; background: var(--v-gray-30); }
-  .pic__bar.is-ink { background: var(--v-gray-100); }
-  .pic__paper { flex: 0 1 170px; gap: var(--v-3); height: 256px; padding: 22px 18px; }
-  .pic__sheet { flex: 0 1 200px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; height: 206px; background: var(--v-gray-30); }
-  .pic__sheet span { background: var(--v-paper); }
-  .pic__sheet span:nth-child(-n + 4) { background: var(--v-gray-20); }
-  .pic__slide { flex: 0 1 190px; gap: 14px; height: 160px; padding: 18px; }
-  .pic__chart { display: flex; align-items: flex-end; gap: var(--v-2); height: 84px; }
-  .pic__chart span { flex: 1; background: var(--v-gray-30); }
-  .pic__chart span:nth-child(2) { background: var(--v-gray-50); }
-  .pic__chart span:nth-child(3) { background: var(--v-gray-100); }
-  @media (max-width: 480px) { .pic { height: 240px; } .pic__paper { height: 200px; } .pic__sheet { height: 168px; } .pic__slide { height: 132px; } .pic__chart { height: 56px; } }
+  .pic--question { display: flex; flex-direction: column; justify-content: center; gap: var(--v-4); padding: var(--v-5) clamp(20px, 5vw, 72px); background: var(--v-paper); border-bottom: 1px solid var(--v-line); }
+  .pic .pic__typed { align-self: flex-end; padding: 11px var(--v-4); background: var(--v-tint); line-height: 1.4; }
+  .pic__reply { padding: 20px 26px 26px; background: var(--v-layer); }
+  .pic .pic__name { display: flex; align-items: center; gap: var(--v-2); font-size: var(--vs-small); font-weight: var(--vw-title); line-height: 20px; }
+  .pic__name :global(svg) { flex: none; width: 18px; height: 18px; color: var(--v-green); }
+  .pic .pic__asked { margin-top: 10px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 25px; line-height: 1.36; letter-spacing: -0.01em; text-wrap: pretty; }
+
+  .pic--exhibits { background: var(--v-layer); }
+  .pic .pic__tag { padding: var(--v-3) var(--v-4) var(--v-2); font-size: 13px; line-height: 18px; text-align: right; color: var(--v-ink-soft); }
+  .pic__set { display: grid; gap: 10px; padding: 0 var(--v-4) 20px; }
+  /* Stacked, label beside drawing, until the tile has room for three side by side. */
+  .mini { --art-w: clamp(168px, 45cqw, 220px); --art-h: 84px; display: grid; grid-template-columns: minmax(0, 1fr) var(--art-w); gap: var(--v-4); padding: 14px var(--v-4); background: var(--v-paper); border-top: 1px solid var(--v-ink); }
+  .mini .mini__title { font-size: 16px; font-weight: var(--vw-title); line-height: 1.3; }
+  .mini__plot { position: relative; height: calc(var(--art-h) + 1px); border-bottom: 1px solid var(--v-ink); }
+  .mini .mini__foot { position: relative; height: 18px; margin-top: 6px; font-size: 13px; line-height: 18px; white-space: nowrap; }
+
+  .mini__bars > span { position: absolute; bottom: 0; left: var(--at); transform: translateX(-50%); }
+  .mini__bars > :nth-child(1) { --at: 31px; }
+  .mini__bars > :nth-child(2) { --at: calc(50% + 7.5px); }
+  .mini__bars > :nth-child(3) { --at: calc(100% - 16px); }
+  .mini__plot.mini__bars > span { width: 32px; background: var(--v-gray-30); }
+  .mini__plot.mini__bars > :nth-child(2) { background: var(--v-gray-40); }
+  .mini__plot.mini__bars > :nth-child(3) { background: var(--v-mark); }
+  .mini__foot.mini__bars > span { color: var(--v-ink-soft); }
+  .mini__foot.mini__bars > :nth-child(3) { font-weight: var(--vw-title); color: var(--v-ink); }
+
+  .mini__paper { display: grid; grid-template-rows: repeat(3, 1fr); }
+  .mini__paper > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; font-size: 13px; line-height: 18px; }
+  .mini__paper > div + div { border-top: 1px solid var(--v-line); }
+  .mini__paper i { display: block; height: 4px; background: var(--v-gray-30); }
+  .mini__paper i + i { margin-top: 5px; }
+  .mini .mini__foot--done { display: flex; align-items: center; gap: 7px; font-weight: var(--vw-title); }
+  .mini__foot--done::before { content: ''; width: 10px; height: 10px; background: var(--v-mark); }
+
+  .mini__plan { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); border-top: 1px solid var(--v-line); border-left: 1px solid var(--v-line); }
+  .mini__plan i { border-right: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); }
+  .mini__plan i:nth-child(n + 13) { border-bottom: 0; }
+  .mini__plan b { position: absolute; top: calc((var(--row) + 0.5) * 100% / 3); left: calc(var(--from) * 100% / 6); width: calc(var(--span) * 100% / 6); height: min(14%, 16px); transform: translateY(-50%); background: var(--v-gray-40); }
+  .mini__plan b:nth-of-type(1) { --row: 0; --from: 0; --span: 2; }
+  .mini__plan b:nth-of-type(2) { --row: 1; --from: 1; --span: 3; }
+  .mini__plan b:nth-of-type(3) { --row: 2; --from: 3; --span: 2; }
+  .mini__plan b:nth-of-type(4) { --row: 2; left: calc(5.5 * 100% / 6); width: auto; aspect-ratio: 1; transform: translate(-50%, -50%); background: var(--v-mark); }
+  .mini .mini__foot--end { font-weight: var(--vw-title); text-align: right; }
+
+  @container (min-width: 560px) {
+    .pic__set { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 clamp(16px, 4cqw, 24px) 30px; }
+    .pic .pic__tag { padding-inline: clamp(16px, 4cqw, 24px); }
+    .mini { --art-w: 146px; --art-h: 160px; grid-template-columns: var(--art-w); grid-template-rows: 1fr auto; justify-content: center; gap: 0; min-height: 264px; padding-inline: 0; }
+  }
+  @container (max-width: 320px) {
+    .pic__set { padding-inline: var(--v-3); }
+    .mini { --art-w: 132px; gap: var(--v-3); padding-inline: var(--v-3); }
+    .mini .mini__title { font-size: 15px; }
+  }
+  @media (max-width: 560px) {
+    .pic__reply { padding: 18px 20px 22px; }
+    .pic .pic__typed { font-size: 15px; }
+    .pic .pic__asked { font-size: 21px; }
+  }
 </style>

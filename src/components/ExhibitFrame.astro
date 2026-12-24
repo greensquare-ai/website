@@ -1,0 +1,84 @@
+---
+/**
+ * What every exhibit shares: the label, the finding, the measure, the key and the note. The rows
+ * between them are the exhibit's own. Each row stacks on a phone, with a label over every part;
+ * from 900px it takes the columns in `--cols`, and one line of column heads replaces the labels.
+ */
+export interface Props {
+  /** One sentence that states the finding. */
+  title: string;
+  /** What is measured, then the unit or the comparison. */
+  measure: [string, string];
+  /** Every colour in the drawing, in the order a reader meets them. */
+  key: { mark: 'green' | 'ink' | 'outline' | 'grey' | 'light'; text: string }[];
+  /** What one square stands for, when it is the same throughout. */
+  unit?: string;
+  /** Column widths from 900px, as a grid template. */
+  columns: string;
+  note: string;
+}
+const { title, measure, key, unit, columns, note } = Astro.props;
+---
+<figure class="ex" style={`--cols: ${columns}`} data-fictional>
+  <p class="ex__tag">Exhibit</p>
+  <figcaption>
+    <p class="ex__title">{title}</p>
+    <p class="ex__measure"><strong>{measure[0]},</strong> {measure[1]}</p>
+    <p class="ex__key">{key.map((k) => <span class={`is-${k.mark}`}>{k.text}</span>)}{unit && <span class="is-plain">{unit}</span>}</p>
+  </figcaption>
+  <slot />
+  <div class="ex__notes"><p><strong>Note:</strong> {note}</p><p><strong>Source:</strong> GreenSquare AI</p></div>
+</figure>
+<style>
+  .ex { container-type: inline-size; max-width: 960px; margin: 56px 0; }
+  .ex :global(p) { margin: 0; max-width: none; color: inherit; font-size: inherit; line-height: inherit; }
+  .ex :global(strong) { font-weight: var(--vw-title); }
+  .ex .ex__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .ex .ex__title { margin-top: 20px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .ex .ex__measure { margin-top: 14px; font-size: 16px; }
+  .ex .ex__key { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 10px; font-size: var(--vs-small); line-height: 1.4; }
+  .ex__key span { display: inline-flex; align-items: center; gap: 9px; }
+  .ex__key span::before { content: ''; flex: none; box-sizing: border-box; width: 12px; height: 12px; background: var(--v-gray-40); }
+  .ex__key .is-green::before { background: var(--v-mark); }
+  .ex__key .is-ink::before { background: var(--v-ink); }
+  .ex__key .is-light::before { background: var(--v-line); }
+  .ex__key .is-outline::before { background: none; border: 1px solid var(--v-ink); }
+  .ex__key .is-plain { color: var(--v-ink-soft); }
+  .ex__key .is-plain::before { display: none; }
+
+  .ex :global(.ex__heads) { display: none; }
+  .ex :global(.ex__rows) { list-style: none; margin: var(--v-5) 0 0; padding: 0; }
+  .ex :global(.ex__rows > .ex__row) { display: grid; gap: 18px var(--v-5); padding: 22px 0 24px; border-top: 1px solid var(--v-line); }
+  .ex :global(.ex__rows > .ex__row:first-child) { border-top-color: var(--v-ink); }
+  .ex :global(.ex__name) { font-size: 20px; font-weight: var(--vw-title); line-height: 1.3; }
+  .ex :global(.ex__detail) { margin-top: var(--v-1); font-size: 16px; line-height: 1.5; color: var(--v-ink-soft); text-wrap: pretty; }
+  .ex :global(.ex__label) { font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .ex :global(.ex__text) { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+  .ex__notes { padding-top: var(--v-3); border-top: 1px solid var(--v-ink); font-size: 13px; line-height: 1.5; color: var(--v-ink-soft); }
+  .ex .ex__notes p { max-width: 860px; }
+  .ex .ex__notes p + p { margin-top: var(--v-1); }
+
+  @container (min-width: 620px) {
+    .ex :global(.ex__rows > .ex__row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ex :global(.ex__wide) { grid-column: 1 / -1; }
+  }
+  @container (min-width: 900px) {
+    .ex :global(.ex__row) { display: grid; grid-template-columns: var(--cols); gap: 0 var(--v-5); }
+    .ex :global(.ex__heads) { margin-top: var(--v-6); font-size: 15px; font-weight: var(--vw-title); line-height: 1.4; }
+    .ex :global(.ex__heads > span) { display: flex; align-items: flex-end; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); }
+    .ex :global(.ex__rows) { margin-top: 0; }
+    .ex :global(.ex__rows > .ex__row) { grid-template-columns: var(--cols); gap: 0 var(--v-5); padding: var(--v-5) 0 28px; }
+    .ex :global(.ex__rows > .ex__row:first-child) { border-top: 0; }
+    .ex :global(.ex__wide) { grid-column: auto; }
+    /* The column heads carry these for the eye; a screen reader always gets them. */
+    .ex :global(.ex__label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .ex :global(.ex__row > *) { position: relative; }
+    .ex :global(.ex__detail), .ex :global(.ex__text) { font-size: 15px; line-height: 1.45; }
+    .ex__notes { padding-top: 14px; font-size: var(--vs-small); }
+  }
+  @media (max-width: 760px) {
+    .ex { margin: var(--v-6) 0; }
+    .ex .ex__title { margin-top: var(--v-4); font-size: 20px; }
+    .ex .ex__measure { margin-top: 10px; font-size: 15px; }
+  }
+</style>
