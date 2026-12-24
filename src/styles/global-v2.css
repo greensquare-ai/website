@@ -47,7 +47,13 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
   font-feature-settings: 'liga' 1, 'kern' 1;
   interpolate-size: allow-keywords;
   caret-color: var(--v-green);
+  /* The page fills the window, so on a short page the footer sits at the bottom edge. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
+.v2 > main { flex: 1 0 auto; width: 100%; }
 .v2 img, .v2 svg, .v2 video { max-width: 100%; display: block; }
 .v2 ::selection { background: var(--v-green); color: var(--v-cream); }
 .v2 :focus-visible { outline: 2px solid var(--v-green); outline-offset: 2px; }
@@ -311,7 +317,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v2 .field-row button[type='submit']:disabled { opacity: 0.72; cursor: progress; }
 .form-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: v-spin 700ms linear infinite; }
 @keyframes v-spin { to { transform: rotate(360deg); } }
-@container (max-width: 520px) {
+@container (max-width: 480px) {
   .v2 input[type='email'] { flex-basis: 100%; }
   .v2 .field-row .btn, .v2 .field-row button[type='submit'] { flex: 1 1 100%; width: 100%; margin-top: var(--v-2); }
 }
