@@ -29,7 +29,7 @@ export function confirmEmail(to: string, list: List, link: string): Email {
   const isFrame = list === 'frame';
   const heading = isFrame ? 'Confirm your email to get Frame' : 'Confirm your email for Frame Pro';
   const what = isFrame
-    ? 'Confirm your email and we’ll send you Frame, a free six-page PDF. It makes Microsoft Copilot, ChatGPT or Claude ask you six questions about a decision before it answers.'
+    ? 'Confirm your email and we’ll send you Frame, your strategic planning assistant. It’s a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it.'
     : 'Confirm your email and we’ll write to you when Frame Pro is ready. This isn’t an order, and no payment is taken.';
   const next = 'You can unsubscribe at any time.';
   const ignore = 'The link works for two days. If this wasn’t you, ignore this email and we won’t write again.';
@@ -48,7 +48,7 @@ export function frameEmail(to: string, links: { download: string; start: string;
   const steps = [
     'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your company allows.',
     'Attach the PDF and paste this: “Use Frame in this PDF. Ask me one question at a time.”',
-    'Describe one decision that hasn’t been made yet. The AI asks six questions, then writes a one-page summary with the one thing to check first.',
+    'Describe one decision that hasn’t been made yet. Answer its questions one at a time, and the AI writes one page with the better question and the one thing to check first.',
   ];
   const ask = 'Which decision will you try it on first? Reply and tell us. We read every answer.';
   return {
