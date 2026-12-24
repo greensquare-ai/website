@@ -2,6 +2,20 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-24 · Say what each product is, not how many parts it has
+
+**Decided.** Frame is introduced as a strategic planning assistant that helps the reader frame a decision before making it and gives them one page with the better question and the one thing to check first. Frame Pro is introduced by what it will help with: turning a strategic idea into the analysis needed to gain endorsement, then supporting program delivery, with a suite of agents at each stage. Home, `/product/`, `/pro/`, the search descriptions and the emails use the same words. The number of questions stays only in instructions, on `/start/`, in the setup steps and in one answer on `/product/`. The Frame Pro groups are analysis, endorsement, delivery and every stage; "sign-off" is no longer a label.
+
+**Home.** The opening is wider, the text under the headline is two lines on a desktop, and what Frame is and where it works moves to the small print under the form. The Frame Pro picture keeps its three labels and loses its three headlines.
+
+**Exhibits.** An exhibit marks a risk in black (`--v-ink`) and only the decision in green, because green in a status report means on track. The three case exhibits share `ExhibitFrame.astro`: label, finding, measure, key, note and source.
+
+**The PDF.** Draft 4 is released with this change. It carries the labels Known, Worked out, Likely and Not known, and was tried in three practice chats with Claude models before release: nothing unchecked was marked Known, and no summary recommended an option. It was not tried in Microsoft Copilot or ChatGPT.
+
+**Why.** Owner, 24 December 2026, commenting on the drawn pages: a count of questions or agents doesn't tell a reader what the product is; "sign-off" isn't widely understood; the Home opening was too long and too narrow.
+
+**What this changes in earlier entries.** In the two entries below, the "sign-off" stage and the tables on the strategy and program delivery cases; and every place that introduced Frame by its six questions. `/about/` keeps its agreed words.
+
 ## 2026-12-24 · Drawings that count something, and green for the one thing to look at
 
 **Decided.** An exhibit opens with one sentence that states its finding, then a line naming the measure and the unit, a key for every colour, and a note and a source at the foot. Where it draws quantities, each small square stands for one thing (in the board paper case, $100,000). Grey is the background. One green, `--v-mark`, marks the one thing to look at, and the same green at 20%, `--v-tint`, sits behind a reader's own message. The board paper case has the first of these, up to a quarter wider than the text. The pictures on Home show a question put to Frame, and three small exhibits that follow one option through strategy, sign-off and delivery.
