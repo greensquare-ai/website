@@ -2,6 +2,22 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-24 · One reason to use Frame on every page, and three rewritten cases
+
+**Decided.** The reason to use Frame, on every page, is that AI can only work with the facts it has, and it rarely says which ones are missing. The three case studies are rewritten: each opens with the situation and the problem, says why the people involved disagreed, shows how the main figure is worked out and what it leaves out, and ends with who decided what and what they gave up. `/product/` gains a short section on when to use Frame. The agents in Frame Pro are grouped by the stage they serve: analysis, sign-off, delivery, and checks at every stage. "Request early access" becomes "Tell me when it's ready".
+
+**Why.** Owner, 24 December 2026: apply the standard agreed on the case studies to the rest of the site. The earlier reason, that AI answers the wrong question, does not survive our own study: given all the facts, the AI found the hidden decision without the method.
+
+**Research.** `/research/` is one short page: what was tested, what was found, what was not, and what that means for Frame. `/methodology/` is folded into `/benchmark/` and forwards there. The corrections move to `/benchmark/` word for word. The three conditions are named "Question only", "All facts" and "With the method"; the deviations and limitations keep their original words, with a note explaining the earlier names. The demonstration files stay published in the repository.
+
+**The labels.** Given, Derived, Inferred and Unknown become Known, Worked out, Likely and Not known, on the site and in the PDF. "Known" is only for something that has been checked.
+
+**What came off.** The product demonstration on `/research/` and the excerpt check that guarded it; the promise of two worked cases by email, which had not been written; the bank's cost of $24 million, which is $23 million throughout.
+
+**Constraint.** No page claims better judgement. The PDF with the new labels must be tested with an AI before it is released, because the labels change how the AI marks what a person says.
+
+**What this changes in earlier entries.** The 1 September entries on separate research routes and on the name of the third condition; the 17 December wording of the Frame Pro list; the labels quoted in the 22 and 23 December entries.
+
 ## 2026-12-24 · Home opens on what GreenSquare AI is
 
 **Decided.** The Home headline is "Have AI ask you the hard questions before you decide". The line under it says GreenSquare AI is a consulting partner inside the AI you already use, what that helps the reader do, and that Frame is a free PDF. The page title, the link preview picture and its description follow the headline.

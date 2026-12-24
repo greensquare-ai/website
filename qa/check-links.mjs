@@ -1,7 +1,7 @@
 import { request } from 'node:http';
 
 const base = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:4321/');
-const seeds = ['/', '/product/', '/pro/', '/research/', '/benchmark/', '/about/', '/methodology/', '/case-studies/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/404.html']; // QA 2026-10-09: new and legal routes added
+const seeds = ['/', '/product/', '/pro/', '/research/', '/benchmark/', '/about/', '/case-studies/', '/start/', '/legal/privacy/', '/legal/terms/', '/legal/cookies/', '/404.html']; // QA 2026-10-09: new and legal routes added
 
 const get = (pathname) => new Promise((resolve, reject) => {
   const req = request(new URL(pathname, base), (response) => {

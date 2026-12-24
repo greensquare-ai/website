@@ -231,10 +231,10 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 /* Count bars in the benchmark table: the count is the text; the bar is a reading aid. */
 .d-bar { display: grid; grid-template-columns: 4.2rem 1fr; align-items: center; gap: var(--v-3); min-width: 9rem; }
 .d-bar__track { height: 8px; background: var(--v-off); }
-.d-bar__fill { height: 100%; background: var(--v-ink-soft); width: var(--pct, 0%); }
+.d-bar__fill { display: block; height: 100%; background: var(--v-ink-soft); width: var(--pct, 0%); }
 .d-bar--loaded .d-bar__fill { background: var(--v-green); }
 .d-bar--baseline .d-bar__fill { background: var(--v-ink); }
-.d-bar--def .d-bar__fill { background: repeating-linear-gradient(90deg, var(--v-line) 0 4px, transparent 4px 8px); }
+.d-bar--def .d-bar__track { background: repeating-linear-gradient(90deg, var(--v-line) 0 4px, transparent 4px 8px); }
 
 /* ---------- prose (methodology, legal) ---------- */
 .v-prose { max-width: 70ch; }

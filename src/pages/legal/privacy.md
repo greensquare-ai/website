@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Privacy policy
 description: What personal information GreenSquare AI collects, why, who it is shared with, and where the material you put into Frame goes.
-updated: 22 December 2026
+updated: 24 December 2026
 ---
 
 GreenSquare AI runs www.greensquare.ai. This policy explains what personal information we collect, why we collect it, who we share it with, and the choices you have. It applies to everyone who visits the site, wherever you are. The [terms of use](/legal/terms/) and the [cookie notice](/legal/cookies/) sit alongside it.
@@ -24,21 +24,21 @@ Frame is a PDF field guide you attach to a chat in a model provider's product (f
 
 We keep collection to the minimum the site needs to work.
 
-- **Your email address.** You give us this when you request Frame or ask for early access to Frame Pro. This is the only personal detail you enter on the site.
+- **Your email address.** You give us this when you request Frame or join the Frame Pro list. This is the only personal detail you enter on the site.
 - **Technical and usage data.** When you load a page, our hosting provider records standard information such as your IP address, browser type, device type, the pages you view, and the time of your visit. We also collect aggregate page view counts through Vercel Web Analytics, which uses no cookies and does not identify you.
-- **Site events.** Alongside page views, the site sends Vercel Web Analytics a small set of named events: a request for Frame attempted, sent, failed or confirmed; the PDF offered on the page; a PDF link selected; the start guide viewed; the starter text copied; an example selected; and a request for early access to Frame Pro attempted, sent, failed or confirmed. Each event carries two short labels: where on the site the action happened, and the campaign label described under *Information stored in your browser*. No event carries your email address or anything you type.
+- **Site events.** Alongside page views, the site sends Vercel Web Analytics a small set of named events: a request for Frame attempted, sent, failed or confirmed; the PDF offered on the page; a PDF link selected; the start guide viewed; the starter text copied; an example selected; and a request to join the Frame Pro list attempted, sent, failed or confirmed. Each event carries two short labels: where on the site the action happened, and the campaign label described under *Information stored in your browser*. No event carries your email address or anything you type.
 
 We do not run advertising trackers. We do not build profiles of you for marketing.
 
 ## Information stored in your browser
 
-When you arrive, the site keeps a small record in your browser's local storage under the key `gs_acquisition_v3`. It holds the path of the page you first landed on and, if the link you followed carried campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content` or `gs_channel`), those tags, checked against the list below. It keeps two entries: your first visit, which is never overwritten, and your latest tagged visit. A tag's value is kept only if it is on a fixed list of the sources, channels and campaign names we use, such as `linkedin` or `newsletter`; any other value is recorded as `other`, never as written. The landing path is kept only as the site section, such as `/free/`. So an email address, a name or a code that someone put in a link is not stored.
+When you arrive, the site keeps a small record in your browser's local storage under the key `gs_acquisition_v3`. It holds the path of the page you first landed on and, if the link you followed carried campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content` or `gs_channel`), those tags, checked against the list below. It keeps two entries: your first visit, which is never overwritten, and your latest tagged visit. A tag's value is kept only if it is on a fixed list of the sources, channels and campaign names we use, such as `linkedin` or `newsletter`; any other value is recorded as `other`, never as written. The landing path is kept only as the site section, such as `/product/`. So an email address, a name or a code that someone put in a link is not stored.
 
 The record is not a cookie and is not sent anywhere on its own. A short label made from it travels with the site events described above. It stays in your browser until you clear this site's data, and if your browser blocks storage the site works without it.
 
 ## How we use your information
 
-- When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it, then two worked cases. If you ask for early access to Frame Pro, we send one email asking you to confirm and, once you do, write to you about Frame Pro, including when it goes on sale. Every email after the first includes an unsubscribe link.
+- When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it. If you ask to join the Frame Pro list, we send one email asking you to confirm and, once you do, write to you about Frame Pro, including when it goes on sale. Every email after the first includes an unsubscribe link.
 - If you do not confirm, we do not add you to a list and we do not write again. Our email provider keeps its own record that the confirmation email was sent.
 - We use technical and usage data, the site events and the browser record to keep the site running, to fix problems, and to understand which pages and links people find useful.
 
@@ -50,7 +50,7 @@ For your email address and the messages we send you, we rely on your consent, gi
 
 ## Who we share it with
 
-- **Resend (Plus Five Five, Inc., United States)** stores the Frame list and the Frame Pro early access list, and sends the emails described above.
+- **Resend (Plus Five Five, Inc., United States)** stores the Frame list and the Frame Pro list, and sends the emails described above.
 - **Google Workspace (Google LLC, United States)** carries email we send to you and email you send to us at our contact address.
 - **Vercel Inc. (United States)** hosts the site, processes technical and usage data to serve it, and provides the aggregate page view counts and site events described above.
 

@@ -19,7 +19,7 @@ const base = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:4321/');
 
 /* Links the handoff names explicitly. They are checked whether or not a page links them. */
 const REQUIRED = [
-  '/research/#demonstration', '/product/#frame', '/product/#questions', '/product/#frame-pro', '/product/#get-frame', '/start/#troubleshooting',
+  '/product/#frame', '/product/#questions', '/product/#frame-pro', '/product/#get-frame', '/start/#troubleshooting',
   '/pro/#waitlist',
   '/case-studies/#strategy', '/case-studies/#board-paper', '/case-studies/#program-delivery',
 ];

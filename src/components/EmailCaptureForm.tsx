@@ -41,7 +41,7 @@ type Status =
 
 const failureText: Record<Failure, string> = {
   timeout: 'The request took too long and was stopped. Your address is still here: try again.',
-  network: 'The request did not go through. Check your connection and try again.',
+  network: 'That didn’t go through. Check your connection and try again.',
   busy: 'We’ve sent all the emails we can today. Try again tomorrow.',
   provider: 'We couldn’t send the email. Try again in a minute.',
 };
@@ -117,7 +117,7 @@ export default function EmailCaptureForm({ list = 'frame', location, dark = fals
     return (
       <div className="capture-ready" role="status">
         <h3 className="capture-ready__heading" tabIndex={-1} ref={sentRef}>
-          {status.held ? 'Your link is on its way tomorrow' : 'Check your inbox'}
+          {status.held ? 'Your link will arrive tomorrow' : 'Check your inbox'}
         </h3>
         <p className="capture-ready__body">
           {status.held

@@ -1,8 +1,8 @@
 ---
 /**
- * Product: what Frame is, all on one page (23 December 2026, docs/decisions.md). The six
- * questions sit beside the summary they fill, then how to start, Frame Pro, the questions
- * people ask and the form. /free/ forwards here. /pro/ stays as the early access page.
+ * Product: what Frame is, all on one page (23 December 2026, docs/decisions.md). When to use
+ * it, the six questions beside the summary they fill, then how to start, Frame Pro, the
+ * questions people ask and the form. /free/ forwards here. /pro/ stays as the detail page for Frame Pro.
  *
  * A reader never has to press anything to learn what Frame is.
  */
@@ -10,31 +10,52 @@ import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import Faq from '../components/Faq.astro';
-import { proAgents } from '../data/agents';
+import { agentGroups, proAgents } from '../data/agents';
 import { offer } from '../data/offer';
 import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
 
 const { setup, starter } = offer.free;
+/** When to use it, each with the case that shows it. */
+const uses = [
+  { id: 'program-delivery', title: 'You’re reporting on a program', text: 'The committee gets a progress report when it needs a decision to make.', link: 'See the program delivery case' },
+  { id: 'board-paper', title: 'You’re asking for approval', text: 'The people approving it need to see every real option, including doing nothing.', link: 'See the board paper case' },
+  { id: 'strategy', title: 'You’re setting a date or a plan', text: 'Another team has to make it work, and you’ve only checked your side.', link: 'See the strategy case' },
+];
 ---
 <BaseLayoutV2
-  title="Frame makes your AI ask before it answers | GreenSquare AI"
+  title="Frame makes your AI ask the hard questions before it answers | GreenSquare AI"
   description="Frame is a free six-page PDF for Microsoft Copilot, ChatGPT or Claude. The AI asks six questions about your decision, then writes a one-page summary."
   current="product"
 >
   <section class="product-hero" id="frame">
     <div class="v-container">
-      <h1>Frame makes your AI ask before it answers</h1>
-      <p class="v-lead">It’s a free six-page PDF. Attach it to a chat in Microsoft Copilot, ChatGPT or Claude, and the AI asks you six questions about your decision before it says anything else.</p>
+      <h1>Frame makes your AI ask the hard questions before it answers</h1>
+      <p class="v-lead">AI can only work with the facts it has, so Frame makes it ask you for them first. It’s a free six-page PDF. Attach it to a chat in Microsoft Copilot, ChatGPT or Claude, and the AI asks six questions about your decision, then writes a one-page summary.</p>
       <a class="v-btn v-btn--green" href="#get-frame">Get Frame<ArrowOut /></a>
+    </div>
+  </section>
+
+  <section class="v-section v-section--rule" id="when">
+    <div class="v-container">
+      <h2 class="product-title">Use Frame when other people have to agree to the decision</h2>
+      <ul class="uses">
+        {uses.map((u) => (
+          <li>
+            <h3>{u.title}</h3>
+            <p>{u.text}</p>
+            <a class="v-link" href={withBase(`/case-studies/${u.id}/`)}>{u.link}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="v-section v-section--wash" id="questions" data-fictional>
     <div class="v-container">
       <div class="product-head">
-        <h2><span>Six questions in,</span> <span>one page out</span></h2>
-        <p class="v-lead">Each question fills one part of a summary you keep. Here is one for a fictional bank.</p>
+        <h2>Six questions become a one-page summary of your decision</h2>
+        <p class="v-lead">Each question fills one part of the page. The example is a fictional bank whose board has twice deferred a $23 million home loan system.</p>
       </div>
       <div class="sum">
         <div class="sum__row">
@@ -67,8 +88,8 @@ const { setup, starter } = offer.free;
         </ol>
         <div class="sum__row sum__row--last">
           <div class="sum__ask sum__ask--note">
-            <h3>Then Frame stops</h3>
-            <p>It doesn’t rank the options or recommend one. The decision stays yours.</p>
+            <h3>Frame stops after the summary, and you decide</h3>
+            <p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p>
           </div>
           <div class="sum__get">
             <p class="sum__part">The one thing to check first</p>
@@ -81,7 +102,7 @@ const { setup, starter } = offer.free;
 
   <section class="v-section" id="start">
     <div class="v-container">
-      <h2 class="product-title">Set up in under five minutes</h2>
+      <h2 class="product-title">Allow five minutes to set up and at least ten for the questions</h2>
       <ol class="steps">
         <li>
           <div class="steps__pic" role="img" aria-label="The cover of the Frame PDF">
@@ -115,8 +136,8 @@ const { setup, starter } = offer.free;
         </li>
       </ol>
       <div class="steps__foot">
-        <p>Your chat stays between you and your AI provider. GreenSquare AI never sees it.</p>
-        <a class="v-link" href={withBase('/start/')}>Open the start guide</a>
+        <p>Your chat goes to your AI provider, under its terms. GreenSquare AI never sees it.</p>
+        <a class="v-link" href={withBase('/start/')}>Read the start guide</a>
       </div>
     </div>
   </section>
@@ -125,14 +146,19 @@ const { setup, starter } = offer.free;
     <div class="v-container product-two">
       <div class="pro">
         <p class="pro__status">{offer.pro.availability}</p>
-        <h2>Frame Pro builds the work that follows</h2>
-        <p class="v-lead">Six agents carry the decision from strategy to <span>sign-off</span> to delivery.</p>
+        <h2>Frame Pro will do the work once the question is clear</h2>
+        <p class="v-lead">Someone still has to compare the options, write the paper and plan the delivery. We’re building six agents to do that. An agent is a set of instructions that your AI follows for one job.</p>
         <a class="v-btn" href={withBase('/pro/')}>{offer.pro.cta}</a>
       </div>
       <div>
         <table class="pro__agents">
-          <thead><tr><th scope="col">Agent</th><th scope="col">What it makes</th></tr></thead>
-          <tbody>{proAgents.map((a) => <tr><th scope="row">{a.name}</th><td>{a.makes}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Agent</th><th scope="col">What it will make</th></tr></thead>
+          {agentGroups.map((g) => (
+            <tbody>
+              <tr class="pro__group"><th colspan="2" scope="colgroup">{g.title}</th></tr>
+              {proAgents.filter((a) => a.group === g.id).map((a) => <tr><th scope="row">{a.name}</th><td>{a.makes}</td></tr>)}
+            </tbody>
+          ))}
         </table>
         <p class="pro__note">The six agents are still being built, and what they do may change.</p>
       </div>
@@ -148,7 +174,7 @@ const { setup, starter } = offer.free;
 
   <section class="v-section v-green" id="get-frame">
     <div class="v-container product-two">
-      <h2>Start with the decision in front of you</h2>
+      <h2>Try Frame on the decision in front of you</h2>
       <CaptureForm location="product_close" dark />
     </div>
   </section>
@@ -166,8 +192,12 @@ const { setup, starter } = offer.free;
   .product-hero h1 { max-width: 17ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .product-hero .v-lead { max-width: 60ch; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
   .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
-  .product-head h2 span { white-space: nowrap; }
   .product-head .v-lead { max-width: 72ch; margin: var(--v-4) auto 0; text-wrap: balance; }
+  .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6) var(--v-8); list-style: none; margin: 0; padding: 0; }
+  .uses li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--v-4); border-top: 1px solid var(--v-ink); }
+  .uses h3 { font-size: 20px; line-height: 1.4; font-weight: var(--vw-medium); }
+  .uses p { margin: var(--v-2) 0 var(--v-4); max-width: 40ch; color: var(--v-ink-soft); text-wrap: pretty; }
+  .uses .v-link { margin-top: auto; }
   .product-title { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
   .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
   .product-two h2 { max-width: 21ch; }
@@ -190,7 +220,7 @@ const { setup, starter } = offer.free;
   .sum .sum__part { margin-bottom: var(--v-1); font-size: var(--vs-small); }
   .sum__short { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: clamp(18px, 1.45vw, 20px); line-height: 1.5; }
   .sum__get dl { margin: 0; }
-  .sum__get dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--v-1) var(--v-3); padding: var(--v-1) 0; }
+  .sum__get dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--v-1) var(--v-3); padding: var(--v-1) 0; }
   .sum__get dt { font-size: 15px; line-height: 24px; font-weight: var(--vw-medium); }
   .sum__get dt .d-tag { font-size: 15px; font-weight: 400; }
   .sum__get dd { margin: 0; line-height: 24px; text-wrap: pretty; }
@@ -218,17 +248,17 @@ const { setup, starter } = offer.free;
 
   .pro__status { margin: 0 0 20px; font-size: var(--vs-small); color: var(--v-ink-soft); }
   .pro .v-lead { max-width: 38ch; margin: 20px 0 28px; }
-  .pro .v-lead span { white-space: nowrap; }
   .pro__agents { width: 100%; border-collapse: collapse; }
   .pro__agents :is(th, td) { padding: var(--v-4) 0; border-bottom: 1px solid var(--v-gray-30); text-align: left; vertical-align: top; font-weight: var(--vw-medium); }
   .pro__agents :is(th, td):first-child { width: 40%; padding-right: var(--v-4); }
   .pro__agents td { font-weight: 400; color: var(--v-ink-soft); text-wrap: pretty; }
   .pro__agents thead th { padding: 0 0 var(--v-3); font-size: var(--vs-small); font-weight: 400; color: var(--v-ink-soft); }
+  .pro__agents .pro__group th { width: auto; padding: var(--v-5) 0 var(--v-2); font-size: var(--vs-small); font-weight: 400; color: var(--v-ink-soft); }
   .pro__note { margin: var(--v-4) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {
     .product-two, .sum__row { grid-template-columns: minmax(0, 1fr); }
     .sum__ask { padding-right: 0; }
-    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps, .uses { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

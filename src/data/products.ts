@@ -18,14 +18,14 @@ export const products: Product[] = [
     id: 'frame',
     name: 'Frame',
     status: 'Free, available now',
-    line: 'Six questions find the real decision and the one thing to check first, before any work starts.',
+    line: 'Six questions about your decision, then a one-page summary with the one thing to check first.',
     picture: 'question',
   },
   {
     id: 'frame-pro',
     name: 'Frame Pro',
     status: 'Coming soon',
-    line: 'Six agents take the decision from strategy to sign-off to delivery.',
+    line: 'Six agents to do the analysis, write the paper, build the deck, plan the delivery and check the work.',
     picture: 'documents',
   },
 ];

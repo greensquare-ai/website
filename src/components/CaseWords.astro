@@ -1,0 +1,10 @@
+---
+/** A piece of a case: plain text, or a label in bold followed by what it means. */
+import type { CaseText } from '../data/cases';
+export interface Props { words: CaseText; }
+const { words } = Astro.props;
+---
+{typeof words === 'string' ? words : <><strong>{words.lead}:</strong> <span class="case-words">{words.text}</span></>}
+<style>
+  .case-words { font-weight: 400; }
+</style>
