@@ -26,11 +26,32 @@ export interface CaseExhibit {
   note?: string;
 }
 
+/** One option in a cost exhibit. Money is in units of $100,000, because the drawing gives each one a square. */
+export interface CostOption {
+  name: string;
+  resolves: string;
+  upfront: number;
+  annual: number;
+  /** Shown as "rising" beside the annual cost. */
+  rising?: boolean;
+  /** Years the old system keeps running, at its own cost, while this option is built. */
+  buildYears?: number;
+  remaining: string;
+}
+
+/** Keep, fix and replace, in that order. CostExhibit.astro works out the totals and the cost of waiting. */
+export interface CostExhibit {
+  title: string;
+  options: [CostOption, CostOption, CostOption];
+  note: string;
+}
+
 export type CaseBlock =
   | { kind: 'text'; text: string }
   | { kind: 'quote'; question: 1 | 2 | 3 | 4 | 5 | 6; text: string }
   | { kind: 'list'; items: CaseText[] }
-  | { kind: 'exhibit'; exhibit: CaseExhibit };
+  | { kind: 'exhibit'; exhibit: CaseExhibit }
+  | { kind: 'costs'; exhibit: CostExhibit };
 
 export interface WorkedCase {
   id: CaseId;
@@ -154,20 +175,16 @@ export const cases: WorkedCase[] = [
         heading: 'Keeping or fixing the old system would cost less upfront and more over ten years',
         blocks: [
           t('Management had shortlisted two suppliers and, after two deferrals, the board asked to hear from both. The first opened with the benefits and promised a simple migration. A director interrupted: “What does it cost us to say no again?”'),
-          t('The second supplier had a page on that, comparing the yearly cost of the old system with the cost of a new one. The figures came from a company that wanted the contract, so the chair asked management to have them checked independently and come back in a month with every option on one page.'),
+          t('The second supplier had a page on that, comparing the yearly cost of the old system with the cost of a new one. The figures came from a company that wanted the contract, so the chair asked management to have them checked independently and come back in a month with every option on one page (see the exhibit).'),
           {
-            kind: 'exhibit',
+            kind: 'costs',
             exhibit: {
-              title: 'The page management brought back',
-              head: ['', 'Keep it', 'Fix it', 'Replace it'],
-              rows: [
-                ['Upfront investment', 'None', '$7.0m', '$23.0m'],
-                ['Annual operating cost at today’s prices', '$9.1m, rising', '$7.0m, rising', '$3.3m'],
-                ['Total cost over ten years at today’s prices', '$91.0m', '$77.0m', '$67.6m'],
-                ['Problems resolved', 'None', 'Half the manual data entry and the worst security gaps', 'Most of the data entry, the side systems, the rising upkeep and the security gaps'],
-                ['Problems remaining', 'All of them, and the same decision next year', 'Half the manual data entry, rising upkeep and a 17-year-old system at the centre', 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget'],
+              title: 'Keeping the old system would cost $5.8 million a year more than running a new one',
+              options: [
+                { name: 'Keep it', resolves: 'Resolves nothing', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
+                { name: 'Fix it', resolves: 'Resolves half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
+                { name: 'Replace it', resolves: 'Resolves most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
               ],
-              figures: [0, 1, 2],
               note: 'Operating cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
             },
           },

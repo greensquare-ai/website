@@ -1,0 +1,133 @@
+---
+/**
+ * The bank's options as one exhibit: what each costs to start, to run and over ten years, drawn in
+ * squares of $100,000, beside what each resolves and leaves. Green is the one thing to look at:
+ * what waiting costs each year. Every total is worked out here from the figures in cases.ts, so
+ * the drawing, the numbers and the words cannot disagree.
+ */
+import type { CostExhibit, CostOption } from '../data/cases';
+export interface Props { exhibit: CostExhibit; source: string; }
+const { exhibit, source } = Astro.props;
+const { title, options, note } = exhibit;
+const [keep, , replace] = options;
+const YEARS = 10;
+const ROWS = 10;
+const waiting = keep.annual - replace.annual;
+const total = (o: CostOption) => o.upfront + o.annual * YEARS + (o.buildYears ?? 0) * (keep.annual - o.annual);
+/** Figures are held in units of $100,000, one per square. */
+const million = (units: number) => (units ? (units / 10).toFixed(1) : '0');
+/** Squares fill down each column of ten, so a full column is $1 million. The last ones are green. */
+const squares = (units: number, green = 0) => {
+  const path = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => `M${Math.floor((from + i) / ROWS) * 9} ${((from + i) % ROWS) * 9}h7v7h-7z`).join('');
+  return { width: Math.ceil(units / ROWS) * 9 - 2, grey: path(0, units - green), green: path(units - green, units) };
+};
+const rows = options.map((o) => ({
+  ...o,
+  total: total(o),
+  cells: [
+    { label: 'Upfront investment', units: o.upfront, text: million(o.upfront), green: 0 },
+    { label: 'Annual operating cost', units: o.annual, text: `${million(o.annual)}${o.rising ? ', rising' : ''}`, green: o === keep ? waiting : 0 },
+  ],
+}));
+---
+<figure class="cost" data-fictional>
+  <p class="cost__tag">Exhibit</p>
+  <figcaption>
+    <p class="cost__title">{title}</p>
+    <p class="cost__measure"><strong>Cost of each option at today’s prices,</strong> $ million</p>
+    <p class="cost__key"><span class="is-green">Cost of waiting, each year</span><span>All other costs</span><span class="is-plain">One square is $100,000</span></p>
+  </figcaption>
+  <div class="cost__row cost__heads" aria-hidden="true">
+    <span>Option, and problems resolved</span><span>Upfront investment</span><span>Annual operating cost</span><span>Total over ten years</span><span>Problems remaining</span>
+  </div>
+  <ul class="cost__options">
+    {rows.map((o) => (
+      <li class="cost__row">
+        <div class="cost__option"><p class="cost__name">{o.name}</p><p class="cost__resolves">{o.resolves}</p></div>
+        {o.cells.map((c) => {
+          const art = squares(c.units, c.green);
+          return (
+            <div class="cost__cell">
+              <p class="cost__label">{c.label}</p>
+              <p class="cost__figure">{c.text}</p>
+              {c.units > 0 && (
+                <div class="cost__drawing">
+                  <svg style={`--w:${art.width}`} viewBox={`0 0 ${art.width} 88`} aria-hidden="true"><path d={art.grey} />{c.green > 0 && <path class="is-green" d={art.green} />}</svg>
+                  {c.green > 0 && <p class="cost__call"><strong>${million(waiting)}m</strong>given up each year the bank waits <span>({million(keep.annual)} less {million(replace.annual)})</span></p>}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <div class="cost__cell"><p class="cost__label">Total over ten years</p><p class="cost__figure">{million(o.total)}</p></div>
+        <div class="cost__cell"><p class="cost__label">Problems remaining</p><p class="cost__left">{o.remaining}</p></div>
+      </li>
+    ))}
+  </ul>
+  <div class="cost__notes"><p><strong>Note:</strong> {source} {note}</p><p><strong>Source:</strong> GreenSquare AI</p></div>
+</figure>
+<style>
+  .cost { container-type: inline-size; max-width: 960px; margin: 56px 0; }
+  .cost p { margin: 0; max-width: none; color: inherit; font-size: inherit; line-height: inherit; }
+  .cost strong { font-weight: var(--vw-title); }
+  .cost .cost__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .cost .cost__title { margin-top: 20px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: pretty; }
+  .cost .cost__measure { margin-top: 14px; font-size: 16px; }
+  .cost .cost__key { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 10px; font-size: var(--vs-small); line-height: 1.4; }
+  .cost__key span { display: inline-flex; align-items: center; gap: 9px; }
+  .cost__key span::before { content: ''; flex: none; width: 12px; height: 12px; background: var(--v-gray-40); }
+  .cost__key .is-green::before { background: var(--v-mark); }
+  .cost__key .is-plain { color: var(--v-ink-soft); }
+  .cost__key .is-plain::before { display: none; }
+
+  .cost__heads { display: none; }
+  .cost__options { list-style: none; margin: var(--v-5) 0 0; padding: 0; }
+  .cost__options > .cost__row { display: grid; gap: 18px var(--v-5); padding: 22px 0 24px; border-top: 1px solid var(--v-line); }
+  .cost__options > .cost__row:first-child { border-top-color: var(--v-ink); }
+  .cost .cost__name { font-size: 20px; font-weight: var(--vw-title); line-height: 1.3; }
+  .cost .cost__resolves { margin-top: var(--v-1); font-size: 16px; line-height: 1.5; color: var(--v-ink-soft); text-wrap: pretty; }
+  .cost .cost__label { font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .cost .cost__figure { font-size: 18px; font-weight: var(--vw-title); line-height: 1.35; }
+  .cost .cost__left { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+  /* One unit of the drawing is a pixel in columns, and a third larger when stacked. */
+  .cost__drawing { --unit: 1.3333px; display: flex; align-items: center; gap: var(--v-3); margin-top: var(--v-2); }
+  .cost__drawing svg { flex: none; display: block; width: calc(var(--w) * var(--unit)); height: auto; fill: var(--v-gray-40); }
+  .cost__drawing .is-green { fill: var(--v-mark); }
+  .cost .cost__call { position: relative; padding-left: 26px; font-size: var(--vs-small); line-height: 1.35; }
+  .cost__call::before { content: ''; position: absolute; top: 50%; left: 0; width: 16px; height: 1.5px; background: var(--v-ink); }
+  .cost .cost__call strong { display: block; margin-bottom: var(--v-1); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 34px; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+  .cost__call span { white-space: nowrap; }
+  .cost__notes { padding-top: var(--v-3); border-top: 1px solid var(--v-ink); font-size: 13px; line-height: 1.5; color: var(--v-ink-soft); }
+  .cost .cost__notes p { max-width: 860px; }
+  .cost .cost__notes p + p { margin-top: var(--v-1); }
+
+  @container (min-width: 620px) {
+    .cost__options > .cost__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cost__option { grid-column: 1 / -1; }
+  }
+  @container (min-width: 900px) {
+    .cost .cost__row { display: grid; grid-template-columns: 166px 214px 240px 92px minmax(0, 1fr); gap: 0 var(--v-5); }
+    .cost__heads { margin-top: var(--v-6); font-size: 15px; font-weight: var(--vw-title); line-height: 1.4; }
+    .cost__heads span { display: flex; align-items: flex-end; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); }
+    .cost__options { margin-top: 0; }
+    .cost__options > .cost__row { padding: var(--v-5) 0 28px; }
+    .cost__options > .cost__row:first-child { border-top: 0; }
+    .cost__option { grid-column: auto; }
+    .cost .cost__resolves { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+    /* The column heads carry these for the eye; a screen reader always gets them. */
+    .cost .cost__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cost__cell { position: relative; }
+    .cost .cost__figure { font-size: 20px; line-height: 1.3; }
+    .cost .cost__left { padding-top: 3px; font-size: 15px; line-height: 1.45; }
+    .cost__drawing { --unit: 1px; margin-top: var(--v-3); }
+    .cost .cost__call { padding-left: 20px; }
+    .cost__call::before { width: 12px; }
+    .cost .cost__call strong { margin-bottom: 6px; font-size: 36px; }
+    .cost__notes { padding-top: 14px; font-size: var(--vs-small); }
+  }
+  @media (max-width: 760px) {
+    .cost { margin: var(--v-6) 0; }
+    .cost .cost__title { margin-top: var(--v-4); font-size: 20px; }
+    .cost .cost__measure { margin-top: 10px; font-size: 15px; }
+  }
+</style>
