@@ -1,0 +1,77 @@
+---
+/**
+ * The steering committee's report as one exhibit. Before: every page of the pack, with the page
+ * that held the risk in black. After: the new page one, with the six homes drawn for each
+ * requirement. Green marks only the decision, because in a status report green means on track.
+ */
+import ExhibitFrame from './ExhibitFrame.astro';
+import type { PackExhibit } from '../data/cases';
+export interface Props { exhibit: PackExhibit; source: string; }
+const { exhibit, source } = Astro.props;
+const { title, pages, riskPage, before, homes, rows, note } = exhibit;
+/** Pages to a row once the drawing has its full width. The line under the risk page counts from this. */
+const PER_ROW = 48;
+---
+<ExhibitFrame
+  title={title}
+  measure={['What the steering committee saw', 'before and after']}
+  key={[{ mark: 'ink', text: 'The risk' }, { mark: 'green', text: 'Decision needed' }, { mark: 'grey', text: 'Everything else' }]}
+  columns="292px 140px 216px minmax(0, 1fr)"
+  note={`${source} ${note}`}
+>
+  <p class="pack__part"><strong>Before: an {pages}-page pack</strong> <span>One square is a page</span></p>
+  <div class="pack__pages" style={`--per-row: ${PER_ROW}; --col: ${(riskPage - 1) % PER_ROW}`}>
+    <div class="pack__squares" role="img" aria-label={`${pages} pages, with the risk on page ${riskPage}`}>{Array.from({ length: pages }, (_, i) => <i class={i + 1 === riskPage ? 'is-risk' : undefined} />)}</div>
+    <p>{before}</p>
+  </div>
+  <p class="pack__part pack__part--after"><strong>After: the new page one</strong> <span>One square is a home</span></p>
+  <div class="ex__row ex__heads pack__heads" aria-hidden="true">
+    <span>Day-one requirement</span><span>The six homes</span><span>Status</span><span>What could stop it</span>
+  </div>
+  <ul class="ex__rows pack__rows">
+    {rows.map((r) => (
+      <li class="ex__row">
+        <div class="ex__wide"><p class="ex__name pack__name">{r.name}</p><p class="ex__detail">{r.need}</p></div>
+        <div class="pack__homes"><div class="pack__squares" role="img" aria-label={r.atRisk ? `${homes} homes, ${r.atRisk} of them at risk` : `${homes} homes, none at risk`}>{Array.from({ length: homes }, (_, i) => <i class={i < (r.atRisk ?? 0) ? 'is-risk' : undefined} />)}</div></div>
+        <div class="pack__status">
+          <p class="ex__label">Status</p>
+          <p class="ex__text">{r.atRisk ? <strong>{r.status}</strong> : r.status}</p>
+          {r.decision ? <p class="pack__decision">{r.decision}</p> : <p class="ex__detail">{r.detail}</p>}
+        </div>
+        <div><p class="ex__label">What could stop it</p><p class="ex__text pack__stop">{r.stop}</p></div>
+      </li>
+    ))}
+  </ul>
+</ExhibitFrame>
+<style>
+  p.pack__part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--v-4); margin-top: var(--v-5); font-size: 16px; line-height: 1.4; }
+  p.pack__part--after { margin-top: var(--v-6); }
+  .pack__part span { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .pack__squares { display: grid; grid-template-columns: repeat(auto-fill, 15px); gap: 5px; }
+  .pack__squares i { aspect-ratio: 1; background: var(--v-gray-40); }
+  .pack__squares .is-risk { background: var(--v-ink); }
+  .pack__pages { margin-top: var(--v-3); }
+  .pack__pages p { margin-top: 10px; line-height: 1.45; }
+  .pack__homes .pack__squares { grid-template-columns: repeat(auto-fill, 18px); gap: var(--v-1); }
+  .pack__rows { margin-top: var(--v-3); }
+  .pack__status .pack__decision { display: flex; align-items: center; gap: 9px; margin-top: 6px; font-size: 16px; font-weight: var(--vw-title); line-height: 1.45; }
+  .pack__decision::before { content: ''; flex: none; width: 12px; height: 12px; background: var(--v-mark); }
+  @container (min-width: 620px) {
+    .pack__homes { grid-column: 1 / -1; }
+  }
+  @container (min-width: 900px) {
+    p.pack__part { margin-top: 36px; }
+    p.pack__part--after { margin-top: 44px; }
+    .pack__pages { margin-top: 14px; }
+    .pack__pages .pack__squares { grid-template-columns: repeat(var(--per-row), minmax(0, 16px)); gap: var(--v-1); }
+    /* A line drops from the risk page to the words about it. */
+    .pack__pages p { position: relative; margin: 0 0 0 calc(var(--col) * min(20px, (100% + 4px) / var(--per-row))); padding-top: 26px; font-size: 15px; }
+    .pack__pages p::before { content: ''; position: absolute; top: 2px; left: 7px; width: 1.5px; height: 20px; background: var(--v-ink); }
+    .pack__homes { grid-column: auto; padding-top: 3px; }
+    p.ex__name.pack__name { font-size: 18px; line-height: 1.35; }
+    .pack__status .ex__text { font-size: 16px; line-height: 1.5; }
+    .pack__status .ex__detail { margin-top: 2px; }
+    .pack__status .pack__decision { font-size: 15px; }
+    p.pack__stop { padding-top: 2px; }
+  }
+</style>

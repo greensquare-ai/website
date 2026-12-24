@@ -11,8 +11,9 @@ import BaseLayoutV2 from '../../layouts/BaseLayoutV2.astro';
 import CaseQuestions from '../../components/CaseQuestions.astro';
 import CaseRow from '../../components/CaseRow.astro';
 import ArrowOut from '../../components/ArrowOut.astro';
-import CaseExhibit from '../../components/CaseExhibit.astro';
 import CostExhibit from '../../components/CostExhibit.astro';
+import DatesExhibit from '../../components/DatesExhibit.astro';
+import PackExhibit from '../../components/PackExhibit.astro';
 import CaseWords from '../../components/CaseWords.astro';
 import ClosingBand from '../../components/ClosingBand.astro';
 import { cases, type WorkedCase } from '../../data/cases';
@@ -50,7 +51,8 @@ const { item } = Astro.props;
                 )
                 : b.kind === 'list' ? <ul class="case-list">{b.items.map((words) => <li><CaseWords words={words} /></li>)}</ul>
                 : b.kind === 'costs' ? <CostExhibit exhibit={b.exhibit} source={item.fiction} />
-                : <CaseExhibit exhibit={b.exhibit} source={item.fiction} />
+                : b.kind === 'dates' ? <DatesExhibit exhibit={b.exhibit} source={item.fiction} />
+                : <PackExhibit exhibit={b.exhibit} source={item.fiction} />
               ))}
             </section>
           ))}
@@ -84,7 +86,7 @@ const { item } = Astro.props;
   .case-head .v-notice { margin-top: var(--v-5); }
   .case-body h2 { font-family: var(--vf-body); font-weight: 400; font-size: var(--vs-title-sm); line-height: var(--vl-title-sm); letter-spacing: 0; margin: var(--v-8) 0 var(--v-4); }
   .case-body section:first-child h2 { margin-top: 0; }
-  /* 760px holds the text to one line length; the cost exhibit runs a quarter wider. */
+  /* 760px holds the text to one line length; an exhibit runs a quarter wider. */
   .case-body p, .case-body h2, .case-quote, .case-takeaway { max-width: 760px; }
   .case-body p, .case-list { font-size: 18px; line-height: 1.6; }
   .case-list { max-width: 760px; margin: var(--v-4) 0; padding-left: 1.25rem; }

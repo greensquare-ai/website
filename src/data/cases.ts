@@ -17,15 +17,6 @@ export type CaseId = 'strategy' | 'board-paper' | 'program-delivery';
 /** Plain text, or a label followed by what it means. */
 export type CaseText = string | { lead: string; text: string };
 
-export interface CaseExhibit {
-  title: string;
-  head: string[];
-  rows: CaseText[][];
-  /** Rows that hold figures, by index: set in the mono face. */
-  figures?: number[];
-  note?: string;
-}
-
 /** One option in a cost exhibit. Money is in units of $100,000, because the drawing gives each one a square. */
 export interface CostOption {
   name: string;
@@ -46,12 +37,38 @@ export interface CostExhibit {
   note: string;
 }
 
+export type Month = 'June' | 'July' | 'August' | 'September' | 'October';
+
+/** What had to be ready, and the month it falls in under each start date. DatesExhibit.astro draws the days. */
+export interface DatesExhibit {
+  title: string;
+  /** The start first proposed, and the one agreed. */
+  first: string;
+  agreed: string;
+  /** Months of busy season, counted from June. */
+  busy: number;
+  rows: { name: string; problem: string; fix: string; before: Month; after: Month }[];
+}
+
+/** A pack before and after its first page was rebuilt. PackExhibit.astro draws a square for each page and home. */
+export interface PackExhibit {
+  title: string;
+  pages: number;
+  riskPage: number;
+  /** What the reader should see in the old pack. */
+  before: string;
+  homes: number;
+  rows: { name: string; need: string; status: string; detail?: string; atRisk?: number; decision?: string; stop: string }[];
+  note: string;
+}
+
 export type CaseBlock =
   | { kind: 'text'; text: string }
   | { kind: 'quote'; question: 1 | 2 | 3 | 4 | 5 | 6; text: string }
   | { kind: 'list'; items: CaseText[] }
-  | { kind: 'exhibit'; exhibit: CaseExhibit }
-  | { kind: 'costs'; exhibit: CostExhibit };
+  | { kind: 'costs'; exhibit: CostExhibit }
+  | { kind: 'dates'; exhibit: DatesExhibit }
+  | { kind: 'pack'; exhibit: PackExhibit };
 
 export interface WorkedCase {
   id: CaseId;
@@ -110,19 +127,23 @@ export const cases: WorkedCase[] = [
       {
         heading: 'Four of the five day-one requirements were on track, and clinical records needed a decision',
         blocks: [
-          t('The program director rebuilt page one around what had to happen by 1 July. The plan, the team and the facts didn’t change.'),
+          t('The program director rebuilt page one around what had to happen by 1 July (see the exhibit). The plan, the team and the facts didn’t change.'),
           {
-            kind: 'exhibit',
+            kind: 'pack',
             exhibit: {
-              title: 'The program director’s new page one',
-              head: ['Day-one requirement', 'Status, mid-May', 'What could stop it'],
+              title: 'The new page one put the risk first and asked for a decision',
+              pages: 86,
+              riskPage: 52,
+              before: 'The risk was on page 52, marked amber. The pack asked for no decision.',
+              homes: 6,
               rows: [
-                [{ lead: 'Clinical records', text: 'staff can reach accurate care and medication records, as aged care standards require' }, 'At risk in two homes, decision needed today', 'Medication records there must be re-entered by hand'],
-                [{ lead: 'Regulatory approval', text: 'the regulator adds the six homes to the group’s registration' }, 'On track, competition clearance received, aged care application lodged in April', 'A late request for more information'],
-                [{ lead: 'Workforce and payroll', text: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times' }, 'On track, 588 have accepted', '32 offers still open, first pay run not yet tested'],
-                [{ lead: 'Supply contracts', text: 'food, linen and pharmacy supply starts' }, 'On track, five homes signed, the sixth due by 31 May', 'The sixth pharmacy contract slips into June'],
-                [{ lead: 'Residents and families', text: 'all 540 residents and their families know what is changing' }, 'On track, meetings held at four homes, the last two due by 7 June', 'Questions about fees that the group can’t yet answer'],
+                { name: 'Clinical records', need: 'Staff can reach accurate care and medication records, as aged care standards require', status: 'At risk in two homes', atRisk: 2, decision: 'Decision needed today', stop: 'Medication records there must be re-entered by hand' },
+                { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'On track', detail: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
+                { name: 'Workforce and payroll', need: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times', status: 'On track', detail: '588 have accepted', stop: '32 offers still open, first pay run not yet tested' },
+                { name: 'Supply contracts', need: 'Food, linen and pharmacy supply starts', status: 'On track', detail: 'Five homes signed, the sixth due by 31 May', stop: 'The sixth pharmacy contract slips into June' },
+                { name: 'Residents and families', need: 'All 540 residents and their families know what is changing', status: 'On track', detail: 'Meetings held at four homes, the last two due by 7 June', stop: 'Questions about fees that the group can’t yet answer' },
               ],
+              note: 'Status is at mid-May.',
             },
           },
         ],
@@ -245,16 +266,18 @@ export const cases: WorkedCase[] = [
       {
         heading: 'Service delivery couldn’t be ready for 1 July on adoption, budget or cutover',
         blocks: [
-          t('The chief operating officer asked the project director to find out what was in the way. The director spent a morning with the service delivery managers and came back with one page.'),
+          t('The chief operating officer asked the project director to find out what was in the way. The director spent a morning with the service delivery managers and came back with one page (see the exhibit).'),
           {
-            kind: 'exhibit',
+            kind: 'dates',
             exhibit: {
-              title: 'Why 1 July didn’t work for service delivery',
-              head: ['', 'The problem with 1 July', 'What would fix it'],
+              title: 'A 1 October start moves training, overtime and the first new pay out of the busy season',
+              first: '1 July',
+              agreed: '1 October',
+              busy: 3,
               rows: [
-                ['Change management and adoption', '140 team leaders, who approve shifts and leave, needed two days’ training. The system wouldn’t be ready to train on until June, as the busy season started', 'Train them in September, once demand drops'],
-                ['Budget', 'Overtime to cover their shifts fell in June, when that year’s budget was already committed', 'Pay for it from the new year’s budget'],
-                ['Cutover readiness', '300 seasonal staff start in July, the hardest pay run of the year', 'Run the first new pay in October, after they finish, with two of the supplier’s specialists on site'],
+                { name: 'Change management and adoption', problem: '140 team leaders, who approve shifts and leave, needed two days’ training. The system wouldn’t be ready to train on until June, as the busy season started', fix: 'Train them in September, once demand drops', before: 'June', after: 'September' },
+                { name: 'Budget', problem: 'Overtime to cover their shifts fell in June, when that year’s budget was already committed', fix: 'Pay for it from the new year’s budget', before: 'June', after: 'September' },
+                { name: 'Cutover readiness', problem: '300 seasonal staff start in July, the hardest pay run of the year', fix: 'Run the first new pay in October, after they finish, with two of the supplier’s specialists on site', before: 'July', after: 'October' },
               ],
             },
           },

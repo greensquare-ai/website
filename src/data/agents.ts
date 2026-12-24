@@ -8,7 +8,7 @@
  * Every agent is planned and none is tested. The lines say what an agent is being built to do,
  * not what it has been shown to do.
  */
-export type GroupId = 'analysis' | 'sign-off' | 'delivery' | 'every-stage';
+export type GroupId = 'analysis' | 'endorsement' | 'delivery' | 'every-stage';
 
 export interface Agent {
   name: string;
@@ -21,7 +21,7 @@ export interface Agent {
 
 export const agentGroups: { id: GroupId; title: string; purpose: string }[] = [
   { id: 'analysis', title: 'Analysis', purpose: 'Work out the answer' },
-  { id: 'sign-off', title: 'Sign-off', purpose: 'Get the decision made' },
+  { id: 'endorsement', title: 'Endorsement', purpose: 'Get the decision made' },
   { id: 'delivery', title: 'Delivery', purpose: 'Carry it out' },
   { id: 'every-stage', title: 'Every stage', purpose: 'Check the work' },
 ];
@@ -29,8 +29,8 @@ export const agentGroups: { id: GroupId; title: string; purpose: string }[] = [
 export const proAgents: Agent[] = [
   { name: 'Strategy', group: 'analysis', line: 'Will do the research and compare the options.', makes: 'An analysis of the options, starting with the research' },
   { name: 'Excel', group: 'analysis', line: 'Will build the workbook behind the numbers.', makes: 'The workbook behind the numbers' },
-  { name: 'Board paper', group: 'sign-off', line: 'Will write the paper that asks for the decision.', makes: 'The paper that goes up for sign-off' },
-  { name: 'Presentation', group: 'sign-off', line: 'Will build the deck for a team, steering committee or board.', makes: 'A deck for a team, steering committee or board' },
+  { name: 'Board paper', group: 'endorsement', line: 'Will write the paper that asks for the decision.', makes: 'The paper that goes up for endorsement' },
+  { name: 'Presentation', group: 'endorsement', line: 'Will build the deck for a team, steering committee or board.', makes: 'A deck for a team, steering committee or board' },
   { name: 'Program delivery', group: 'delivery', line: 'Will build the plan, roadmap, registers, dashboard and status report.', makes: 'A delivery plan, roadmap, registers, dashboard and status report' },
   { name: 'QA', group: 'every-stage', line: 'Will list what to fix before anything goes out.', makes: 'A list of what to fix before anything goes out' },
 ];

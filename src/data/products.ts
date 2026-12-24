@@ -18,14 +18,14 @@ export const products: Product[] = [
     id: 'frame',
     name: 'Frame',
     status: 'Free, available now',
-    line: 'Six questions about your decision, then a one-page summary with the one thing to check first.',
+    line: 'Your strategic planning assistant. It helps you frame a decision before you make it, and gives you one page with the better question and the one thing to check first.',
     picture: 'question',
   },
   {
     id: 'frame-pro',
     name: 'Frame Pro',
     status: 'Coming soon',
-    line: 'Six agents to do the analysis, write the paper, build the deck, plan the delivery and check the work.',
+    line: 'It will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery, with a suite of agents to help you deliver the work at each stage.',
     picture: 'documents',
   },
 ];

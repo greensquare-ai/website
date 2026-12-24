@@ -12,14 +12,16 @@ export interface Props {
   dark?: boolean;
   /** Hydrate on load rather than when visible. Use for a form in the first screen. */
   eager?: boolean;
+  /** One sentence on what the address gets, ahead of the small print, where nothing above the form says it. */
+  about?: FormProps['about'];
 }
-const { list = 'frame', location, dark = false, eager = false } = Astro.props;
+const { list = 'frame', location, dark = false, eager = false, about } = Astro.props;
 const subject = list === 'pro' ? 'Frame Pro' : 'Frame';
 ---
 <div class="capture-island">
   {eager
-    ? <EmailCaptureForm client:load list={list} location={location} dark={dark} />
-    : <EmailCaptureForm client:visible list={list} location={location} dark={dark} />}
+    ? <EmailCaptureForm client:load list={list} location={location} dark={dark} about={about} />
+    : <EmailCaptureForm client:visible list={list} location={location} dark={dark} about={about} />}
 </div>
 <noscript>
   <p class="capture-noscript">The email form needs JavaScript, which is turned off in this browser. Write to <a href={`mailto:hello@greensquare.ai?subject=${encodeURIComponent(subject)}`}>hello@greensquare.ai</a> and we’ll {list === 'pro' ? 'add you to the Frame Pro list' : 'send you Frame'}.</p>
