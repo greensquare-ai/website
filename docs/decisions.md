@@ -2,6 +2,14 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-24 · Home opens on what GreenSquare AI is
+
+**Decided.** The Home headline is "Have AI ask you the hard questions before you decide". The line under it says GreenSquare AI is a consulting partner inside the AI you already use, what that helps the reader do, and that Frame is a free PDF. The page title, the link preview picture and its description follow the headline.
+
+**Why.** Owner, 24 December 2026: the earlier headline named a steering committee, and most readers are not part of one. The number of questions is a detail for `/product/`, not the opening.
+
+**Constraint.** "Consulting partner" describes a role. The page makes no claim of better judgement, because `/research/` records that the earlier method did not establish one.
+
 ## 2026-12-23 · A short About page with one idea
 
 **Decided.** `/about/` is one idea and three short paragraphs, in the owner's own words: "Get the question right first". It says why GreenSquare AI exists, that the approach comes from experience in management consulting, and that the reader decides. It ends with Get Frame, the contact address and the location, and fits on a laptop screen.
