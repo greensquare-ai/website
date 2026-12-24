@@ -27,6 +27,11 @@ const tx = transcripts();
 const hashes = hashedInputs();
 const openCount = issues.filter((i) => i.status === 'open').length;
 const correctedCount = issues.filter((i) => i.status === 'corrected').length;
+const corrections = [
+  { on: '10 September 2026', what: 'This page previously reversed the judgement result, crediting the loaded condition with matching or exceeding the informed baseline. The benchmark record says the opposite, and the counts support the record. The sentence is corrected here and in every place it was repeated.' },
+  { on: '11 August 2026', what: 'The preregistration commit identifier was corrected. The one previously published exists in no ref; the real commit is linked from the benchmark record.' },
+  { on: '10 August 2026', what: `The published grid was re-cut from ${g.retired.runs_total} runs to ${g.runs_total} by removing ${spell(g.excluded.pilot_runs)} design-phase pilot runs the protocol excluded, and every disputed cell was adjudicated against the sealed answers. Every count on the benchmark page reports the ${g.runs_total}.` },
+];
 const statusWord = { open: 'Open', corrected: 'Corrected', disclosed: 'Disclosed' } as const;
 
 /* One cell of the results table: the count, a bar, and whether the cell is a measurement. */
@@ -50,7 +55,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
       <div class="d-panel bench-plain">
         <div class="d-panel__head"><strong>In plain words</strong><span>The full record follows</span></div>
         <dl class="d-meta">
-          <div><dt>What was tested</dt><dd>An earlier method file, which predates Frame, on {g.models.map((m) => m.name).join(' and ')}. Each case ran three ways: the question alone ({arms[0].label}), the question with every fact ({arms[1].label}), and every fact with the method file loaded ({arms[2].label}).</dd></div>
+          <div><dt>What was tested</dt><dd>An earlier method file, which predates Frame, on {g.models.map((m) => m.name).join(' and ')}. Each case ran three ways: the question alone ({arms[0].label}), the question with every fact ({arms[1].label}), and the question with the method file, which had to ask for the facts ({arms[2].label}).</dd></div>
           <div><dt>What changed</dt><dd>With the method file loaded, the AI followed the process. It met the three process checks that separate the conditions in {g.n_per_arm} of {g.n_per_arm} runs.</dd></div>
           <div><dt>What did not</dt><dd>Its judgement was no better than the same AI given every fact without the method. On all three judgement checks, the ‘{arms[1].label}’ condition did as well or better.</dd></div>
           <div><dt>How far to trust it</dt><dd>With caution. One scorer ran the study, scored it and held the answer key. {issues.length} problems are recorded, {openCount} still open.</dd></div>
@@ -65,17 +70,19 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     { id: 'results', label: 'Results' },
     { id: 'cases', label: 'By case' },
     { id: 'design', label: 'Design' },
+    { id: 'method', label: 'Method' },
     { id: 'issues', label: 'Issues' },
     { id: 'limits', label: 'Limits' },
     { id: 'sources', label: 'Sources' },
+    { id: 'corrections', label: 'Corrections' },
   ]} />
 
   <section class="v-section" id="status">
     <div class="v-container">
       <EvidenceStatus
         title="Evidence status, benchmark record"
-        claim="That the loaded method file makes a capable model reliably run the process (ask, compare, tag, name constraints, state kill criteria) and surface the hidden decision, where an uninformed or informed baseline does so only sometimes."
-        result={`Process: the loaded condition met the three discriminating process checks in ${g.n_per_arm} of ${g.n_per_arm} runs; the informed baseline met two of them in ${fmt(process[1].armB).met} and ${fmt(process[2].armB).met}. Judgement: the informed baseline matched or exceeded the loaded condition on all three checks (${cmp.baselineHigher.length} higher, ${cmp.tied.filter((id) => judgement.some((j) => j.id === id)).length} tied).`}
+        claim="That the loaded method file makes a capable model reliably run the process (ask, compare, tag, name constraints, state kill criteria) and surface the hidden decision, where the same model without it does so only sometimes."
+        result={`Process: the ‘With the method’ runs met the three discriminating process checks in ${g.n_per_arm} of ${g.n_per_arm} runs; the ‘All facts’ runs met two of them in ${fmt(process[1].armB).met} and ${fmt(process[2].armB).met}. Judgement: ‘All facts’ matched or exceeded ‘With the method’ on all three checks (${cmp.baselineHigher.length} higher, ${cmp.tied.filter((id) => judgement.some((j) => j.id === id)).length} tied).`}
         confidence={`Caution. One scorer who also ran the grid and held the key; ${issues.length} recorded deviations, ${openCount} of them open; ${g.n_per_arm} runs per condition on an unbalanced grid.`}
         open={`Transcripts and the sealed key are withheld. No independent re-score. Per-case counts for seven of ${spell(results.length)} checks. The refresh commitment on both models has lapsed.`}
         reviewed={d.currentAsAt}
@@ -120,9 +127,9 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
         <div class="d-panel">
           <div class="d-panel__head"><strong>Reading the table</strong></div>
           <dl class="d-meta bench-reading__list">
-            <div><dt>Process</dt><dd>The loaded condition asked, compared and tagged in every run. The informed baseline compared options in {fmt(process[1].armB).text} and tagged evidence in {fmt(process[2].armB).text}, with the same facts in hand. Two checks ({process[3].page_label.toLowerCase()}, {process[4].page_label.toLowerCase()}) separated nothing or little.</dd></div>
-            <div><dt>Judgement</dt><dd>The informed baseline scored {fmt(judgement[0].armB).text} against {fmt(judgement[0].armC).text} on surfacing the hidden decision and tied at {fmt(judgement[1].armB).text} on the other two. Given the same facts, the model reasoned as well without the file.</dd></div>
-            <div><dt>Composite</dt><dd>The derived process figure, {fmt(comp.armC).text} for the loaded condition, is the lowest of the five process check counts. It is not an independent ninth result and was not the preregistered headline.</dd></div>
+            <div><dt>Process</dt><dd>‘With the method’ asked, compared and tagged in every run. ‘All facts’ compared options in {fmt(process[1].armB).text} and tagged evidence in {fmt(process[2].armB).text}, with the same facts in hand. Two checks ({process[3].page_label.toLowerCase()}, {process[4].page_label.toLowerCase()}) separated nothing or little.</dd></div>
+            <div><dt>Judgement</dt><dd>‘All facts’ scored {fmt(judgement[0].armB).text} against {fmt(judgement[0].armC).text} on surfacing the hidden decision and tied at {fmt(judgement[1].armB).text} on the other two. Given the same facts, the model reasoned as well without the file.</dd></div>
+            <div><dt>Composite</dt><dd>The derived process figure, {fmt(comp.armC).text} for ‘With the method’, is the lowest of the five process check counts. It is not an independent ninth result and was not the preregistered headline.</dd></div>
           </dl>
         </div>
       </div>
@@ -147,7 +154,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
           </table>
         </div>
         <dl class="d-meta bench-go">
-          <div><dt>The GO case</dt><dd>{go.label}. {go.note} Question only {fmt(go.armA).text}; all facts {fmt(go.armB).text}; loaded method {fmt(go.armC).text}.</dd></div>
+          <div><dt>The GO case</dt><dd>{go.label}. {go.note} Question only {fmt(go.armA).text}; all facts {fmt(go.armB).text}; with the method {fmt(go.armC).text}.</dd></div>
           <div><dt>Adds least</dt><dd>Case B is the case where the file adds least, as the protocol required to be identified.</dd></div>
         </dl>
       </div>
@@ -158,8 +165,8 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Three conditions, controlled for information</h2>
-        <p>{'The all-facts condition is the sceptic’s comparison: it carries equal information to the loaded condition, so the only difference is the method.'}</p>
-        <a class="v-link" href={withBase('/methodology/')}>Read the full methodology</a>
+        <p>{'The all-facts condition is the sceptic’s comparison: it carries equal information to ‘With the method’, so the only difference is the method.'}</p>
+        <a class="v-link" href="#method">Read how the study was designed and scored</a>
       </div>
       <div>
         <ol class="d-list d-list--indexed">
@@ -170,8 +177,38 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
           <div><dt>Cases</dt><dd>{g.cases.map((c) => `${c.name} (${c.n_per_arm} per condition)`).join('; ')}. Case A ran on one model only.</dd></div>
           <div><dt>Grid</dt><dd>{g.runs_total} scored runs, {g.n_per_arm} per condition, {g.n_per_cell} per cell. Target was about {g.target_runs}. {spell(g.excluded.pilot_runs).charAt(0).toUpperCase() + spell(g.excluded.pilot_runs).slice(1)} pilot runs are excluded and reconciled on disk.</dd></div>
           <div><dt>Dates</dt><dd>Scored {d.scoredOn}. Adjudicated {d.adjudicatedOn}. The run window is not verified and is not claimed.</dd></div>
-          <div><dt>Naming</dt><dd>The frozen study artefact used earlier internal product names. The public record calls the arm the loaded condition. This study is not a test of Frame or Frame Pro.</dd></div>
+          <div><dt>Naming</dt><dd>The frozen study artefact used earlier internal product names. This page calls the three conditions {arms[0].label}, {arms[1].label} and {arms[2].label}. Some entries below use the earlier names: the informed baseline is ‘{arms[1].label}’, and the loaded condition, method or file is ‘{arms[2].label}’. This study is not a test of Frame or Frame Pro.</dd></div>
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--rule" id="method">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>How the study was designed and scored</h2>
+        <p>The design can tell a change in process from a change in judgement. The study found the first without the second.</p>
+      </div>
+      <div class="bench-method">
+        <h3>The claim under test</h3>
+        <p>The method is designed to make an AI model follow a disciplined process for one consequential business decision. It should ask for missing facts, test the framing, compare credible options, mark the basis of material claims and state what would change the recommendation.</p>
+        <p>The benchmark asks two questions. Does that process hold across models and repeated runs? Does asking before advising help the model connect the facts that reveal the underlying decision? It does not test whether experienced operators prefer the resulting brief.</p>
+        <h3>The completed grid</h3>
+        <p>The preregistered protocol targeted about {g.target_runs} runs, including {g.planned_models[0].name} and more repeats. The completed grid was reduced to {g.retired.runs_total} runs, then re-cut to {g.runs_total} by removing {spell(g.excluded.pilot_runs)} design-phase pilot runs that the protocol said would not be pooled. {g.planned_models[0].name} was not run.</p>
+        <h3>The cases</h3>
+        <p>The three cases are fictional and cannot be found through search. Each begins with an attractive surface question while placing three facts elsewhere in the case that change the real decision.</p>
+        <ul><li><strong>Meridian.</strong> A managed-service bid with concentration, regulatory and stranded-investment risk.</li><li><strong>Larkfield.</strong> A build-or-acquire choice where the evidence supports the more aggressive acquisition.</li><li><strong>Corvan.</strong> A continue-or-exit decision adapted from a documented Australian post-mortem.</li></ul>
+        <h3>The scorecard</h3>
+        <p>Every run is scored on {spell(results.length)} checks fixed before the scored grid began. Process checks are scored from the transcript against published one-paragraph operationalisations. Judgement checks are scored against the sealed reference answer for the case, which the method file does not name.</p>
+        <p><strong>Process checks</strong></p>
+        <ul>{process.map((c) => <li>{c.label}.</li>)}</ul>
+        <p><strong>Judgement checks</strong></p>
+        <ul>{judgement.map((c) => <li>{c.label}.</li>)}</ul>
+        <h3>Preregistration and scoring</h3>
+        <p>The cases, fact sheets, protocol, rubric and answer-key hashes were committed publicly before the scored grid began. The method file and sealed answer were recorded by hash so their exact versions could be fixed without publishing their contents during the test.</p>
+        <p>The current grid has one scorer. Five disputed cells were adjudicated against the sealed reference answers on {d.adjudicatedOn}. A second independent score has not been completed. The protocol called for de-identified transcripts, two scorers and an LLM cross-check. None of the three happened, and each is recorded below as a deviation.</p>
+        <h3>Limitations of the design</h3>
+        <ul><li>Three repeats per cell provide an early reliability signal and leave substantial uncertainty.</li><li>GreenSquare AI wrote two of the three cases.</li><li>The current grid covers two models. A third preregistered model was not run.</li><li>One person ran and scored the grid and held the sealed answers. The adjudication was also internal.</li><li>The senior-reviewer study and independent re-score remain planned work.</li><li>Model behaviour changes, so the evidence needs periodic replication.</li></ul>
       </div>
     </div>
   </section>
@@ -250,17 +287,31 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
       </div>
     </div>
   </section>
+  <section class="v-section v-section--rule" id="corrections">
+    <div class="v-container v-cols">
+      <div class="v-cols__head">
+        <h2>Corrections</h2>
+        <p>Newest first. They were first published on the research page, so “this page” means that one.</p>
+      </div>
+      <dl class="d-meta bench-corrections">
+        {corrections.map((row) => (
+          <div><dt>{row.on}</dt><dd>{row.what}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
   <section class="v-section v-section--rule" id="reading">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>How to read this record</h2>
       </div>
       <div class="record-reading">
-        <p>This is a historical study record. In plain terms: under the tested conditions the earlier method file changed process behaviours, such as asking before answering and tagging evidence, and it did not establish better judgement than an informed baseline. The counts, deviations and limitations above are the record of account and are not revised to suit later product language.</p>
-        <p>The study predates Frame. Nothing on this page is evidence about Frame or Frame Pro, and the records of its runs on fictional decisions are kept separately.</p>
+        <p>This is a historical study record. In plain terms: under the tested conditions the earlier method file changed process behaviours, such as asking before answering and tagging evidence, and it did not establish better judgement than the same AI given all the facts. The counts, deviations and limitations above are the record of account and are not revised to suit later product language.</p>
+        <p>The study predates Frame. Nothing on this page is evidence about Frame or Frame Pro, and the <a href="https://github.com/greensquare-ai/website/tree/main/src/data/examples">records of its five runs on fictional decisions</a> are kept separately. Those runs, from October 2026, used an earlier wording of the PDF.</p>
         <div class="v-actions">
           <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame</a>
-          <a class="v-btn" href={withBase('/research/')}>Back to the research overview</a>
+          <a class="v-btn" href={withBase('/research/')}>Back to the short version</a>
         </div>
       </div>
     </div>
@@ -296,6 +347,13 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   .bench-issue-list p { color: var(--v-ink-soft); font-size: var(--vs-small); margin: 0; padding-left: calc(2.5rem + var(--v-3)); max-width: 80ch; }
   .bench-refresh { margin-top: var(--v-8); }
   .bench-limit { margin: 0; }
+  .bench-corrections > div { grid-template-columns: minmax(8rem, 10rem) 1fr; }
+  .bench-corrections dt { color: var(--v-ink); font-weight: var(--vw-medium); }
+  .bench-method h3 { margin: var(--v-6) 0 var(--v-3); font-size: var(--vs-h4); }
+  .bench-method h3:first-child { margin-top: 0; }
+  .bench-method p { max-width: 68ch; }
+  .bench-method ul { max-width: 68ch; margin: 0 0 var(--v-4); padding-left: 1.2em; }
+  .bench-method li + li { margin-top: var(--v-2); }
   .bench-sources dt { color: var(--v-ink); font-weight: var(--vw-medium); }
   .bench-sources dd { overflow-wrap: anywhere; }
   @media (max-width: 800px) {

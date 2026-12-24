@@ -15,7 +15,7 @@
  * and ship date are not decided, so `pro` says so and describes neither.
  *
  * 17 December 2026. The price is no longer published: Frame Pro is coming soon, with an
- * early access list.
+ * Frame Pro list.
  *
  * 22 December 2026. Frame comes by email only, once the address is confirmed. It is called
  * Frame, with no beta label; `Frame Free` was its name until then.
@@ -27,30 +27,29 @@ export const offer = {
     cta: 'Get Frame',
     oneLine: 'A free six-page PDF for Microsoft Copilot, ChatGPT or Claude. Confirm your email and we’ll send it to you.',
     /** Shown beside every form, before submission. */
-    emailExchange: 'We’ll email you a link to confirm, then the PDF and two worked cases. No newsletter. Unsubscribe any time.',
+    emailExchange: 'We’ll email you a link to confirm, then the PDF. No newsletter. Unsubscribe any time.',
     /** Shown once the link has been sent, after a line that names the address. */
     sent: 'Open it to confirm and get Frame.',
     starter: 'Use Frame in this PDF. Ask me one question at a time.',
     starterTemplate: [
-      'The decision I am considering is:',
-      'It became relevant because:',
-      'The facts and constraints I know are:',
-      'The owner and due date, if known, are:',
-      'What I do not know is:',
+      'The decision I’m working on:',
+      'Why it needs deciding now:',
+      'What I know, including any limits:',
+      'Who decides, and by when:',
+      'What I don’t know:',
     ],
-    session: 'The PDF is written to take about ten minutes for one decision. Frame stops once the question is clear: it doesn’t rank the options or recommend one.',
     /** The three steps from download to the first question. /start/ expands them. */
     setup: [
       { title: 'Get the PDF', text: 'Enter your email, then open the link we send you.' },
       { title: 'Attach it to a new chat', text: 'Use Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
-      { title: 'Describe one decision', text: 'Answer the six questions one at a time. The PDF is written to take about ten minutes.' },
+      { title: 'Describe one decision', text: 'Answer the six questions one at a time. Allow at least ten minutes.' },
     ],
     /** The PDF's four labels, as page 4 prints them. */
     evidenceLabels: [
-      { tag: 'given', label: 'Given', meaning: 'You supplied it, or it has been checked.', sounds: '‘The contract says ...’' },
-      { tag: 'derived', label: 'Derived', meaning: 'Calculated from given facts.', sounds: '‘That works out to ...’' },
-      { tag: 'inferred', label: 'Inferred', meaning: 'Reasoned from what is known, but not checked.', sounds: '‘If sales hold up, then ...’' },
-      { tag: 'unknown', label: 'Unknown', meaning: 'It matters, and nobody knows it yet.', sounds: '‘We haven’t asked them ...’' },
+      { tag: 'given', label: 'Known', meaning: 'It has been checked.', sounds: '‘The contract says ...’' },
+      { tag: 'derived', label: 'Worked out', meaning: 'Calculated from what is known.', sounds: '‘That works out to ...’' },
+      { tag: 'inferred', label: 'Likely', meaning: 'You believe it, or it follows from what is known, but nobody has checked it.', sounds: '‘If sales hold up, then ...’' },
+      { tag: 'unknown', label: 'Not known', meaning: 'It matters, and nobody knows it yet.', sounds: '‘We haven’t asked them ...’' },
     ],
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Resend. Unsubscribing stops the emails; we delete your record on request.' },
@@ -65,17 +64,17 @@ export const offer = {
     /** 17 December 2026: the price comes off every page (owner). Frame Pro reads as
         coming soon, and scripts/check-copy.mjs now lets no page show a price. */
     availability: 'Coming soon',
-    cta: 'Request early access',
+    cta: 'Tell me when it’s ready',
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
         pack. Every agent but Frame is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
-    oneLine: 'Frame stops at the question. Frame Pro, the paid version, is being built to carry on from there: compare the options, build the numbers, write the board paper and the deck, plan the delivery and check it all before it goes out.',
+    oneLine: 'Frame Pro is the paid version we’re building. It will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery, with a suite of agents to help you deliver the work at each stage.',
     waitlist: {
-      joining: 'Joining is not an order. No payment is taken and you can leave at any time.',
+      joining: 'We’ll email you when it’s ready. This isn’t an order, and no payment is taken.',
       /** Shown beside the form, before submission. */
       emailExchange: 'We’ll email you a link to confirm, then write when Frame Pro is ready. Unsubscribe any time.',
       /** Shown once the link has been sent, after a line that names the address. */
-      sent: 'Open it to join the early access list. No payment is taken.',
+      sent: 'Open it to join the Frame Pro list. No payment is taken.',
     },
   },
 } as const;
@@ -85,16 +84,15 @@ export const offer = {
  * an answer that the page already gives elsewhere is not repeated there.
  */
 export const faq = [
-  { id: 'private', on: ['pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
-  { id: 'tested', on: ['product'], q: 'Has it been tested?', a: 'Not in a study. An earlier version of the method was, and it didn’t make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
-  { id: 'questionnaire', on: ['product'], q: 'Is it just a questionnaire?', a: 'No. The PDF gives the AI rules to follow. It adapts each question to what you have already said, and challenges vague answers.' },
-  { id: 'drift', on: ['product'], q: 'What if the AI ignores the PDF?', a: 'It can happen. The PDF instructs the AI; it can’t force it.', link: { href: '/start/#troubleshooting', label: 'Paste one of these replies', after: ' to bring the chat back.' } },
+  { id: 'ask', on: ['product'], q: 'Can’t I just ask the AI to question me?', a: 'You can. Frame saves you working out what to ask. It gives the AI six questions in order, tells it to challenge vague answers and tells it not to recommend an option.' },
+  { id: 'drift', on: ['product'], q: 'What if the AI ignores the PDF?', a: 'It can happen. If it does,', link: { href: '/start/#troubleshooting', label: 'paste one of these replies', after: ' to bring the chat back.' } },
   { id: 'cost', on: ['product'], q: 'What does it cost?', a: 'Frame is free, with no payment details. The price of Frame Pro isn’t decided yet.' },
-  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built, and none of its agents has been tested yet. An earlier version of the method, which did write a Decision Brief, was tested in our own study, published on this site. It changed how the AI worked, but it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
-  { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
-  { id: 'pro-files', on: ['pro'], q: 'Will it make the Word, Excel and PowerPoint files?', a: 'Where your AI can create files, the agents are written to produce them. Where it cannot, you get the content ready to paste. Which one you get depends on your AI account and plan.' },
-  { id: 'pro-price', on: ['pro'], q: 'What will it cost?', a: 'Neither the price nor the sale date is decided. We’ll publish the price before Frame Pro goes on sale. Requesting early access commits you to nothing.' },
+  { id: 'tested', on: ['product'], q: 'Has it been tested?', a: 'Not in a study. We tested an earlier version. It made the AI ask first and mark its evidence, but it didn’t make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/product/', label: 'See how Frame works' } },
+  { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
+  { id: 'pro-price', on: ['pro'], q: 'What will it cost?', a: 'Neither the price nor the sale date is decided. We’ll publish the price before Frame Pro goes on sale. Joining the list commits you to nothing.' },
+  { id: 'private', on: ['pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
+  { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built, and none of its agents has been tested. We tested an earlier version of the method in our own study, and it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
 ] as const;
 
 export type FaqPage = 'product' | 'pro';

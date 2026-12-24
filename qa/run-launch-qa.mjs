@@ -109,7 +109,6 @@ for (const viewport of viewports) {
       };
       const grounds = new Map();
       for (const sec of main.querySelectorAll('section')) {
-        if (sec.closest('[data-product-demo]')) continue;
         const g = ground(sec);
         if (!grounds.has(g)) grounds.set(g, name(sec));
       }
@@ -158,32 +157,27 @@ for (const viewport of viewports) {
     if (route === '/case-studies/') {
       /* One case at a time, chosen from the row, and the choice survives in the address. */
       const shown = () => page.locator('.case-panel:visible').evaluateAll((els) => els.map((el) => el.id).join());
-      if (await shown() !== 'strategy') errors.push(`Expected the strategy case first, found ${await shown()}`);
+      if (await shown() !== 'program-delivery') errors.push(`Expected the program delivery case first, found ${await shown()}`);
       await page.getByRole('tab', { name: 'Board paper' }).click();
       if (await shown() !== 'board-paper' || !page.url().endsWith('#board-paper')) errors.push('Choosing a case did not switch the panel and the address');
       await page.getByRole('tab', { name: 'Board paper' }).press('ArrowRight');
-      if (await shown() !== 'program-delivery') errors.push('Arrow keys do not move along the row of cases');
+      if (await shown() !== 'strategy') errors.push('Arrow keys do not move along the row of cases');
       await page.goto(base + route + '#board-paper');
       await page.reload();
       if (await shown() !== 'board-paper') errors.push('A link to a case does not open it');
       if (!/illustrative/i.test(state.body) || !/fictional/i.test(state.body)) errors.push('The page does not say the cases are illustrative and fictional');
     }
     if (route === '/pro/') {
-      if (await page.getByRole('button', { name: /Request early access/i }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
+      if (await page.getByRole('button', { name: 'Tell me when it’s ready' }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
       /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
-      if (!/coming soon/i.test(state.body) || !/No payment is taken/.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
+      if (!/coming soon/i.test(state.body) || !/no payment is taken/i.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }
     if (route === '/research/') {
-      const tabs = page.getByRole('tab');
-      if (await tabs.count() !== 3) errors.push('Product demo tabs missing');
-      else {
-        await page.getByRole('tab', { name: /Decision Brief/i }).click();
-        if (!await page.getByRole('tabpanel', { name: /Decision Brief/i }).isVisible()) errors.push('Decision Brief panel did not activate');
-        if (!/demo=brief/.test(page.url())) errors.push('Product demo state not deep-linked');
-        await page.getByRole('tab', { name: /Decision Brief/i }).press('Home');
-        if (await page.locator('[data-demo-tab="brought"]').getAttribute('aria-selected') !== 'true') errors.push('Product demo keyboard navigation failed');
-      }
-      if (!/does not validate Frame,/i.test(state.body)) errors.push('Research plan boundary missing');
+      /* One short page (24 December 2026): it says what was not tested, shows both sets of
+         counts and leads to the full record. */
+      if (!/Frame itself hasn’t been tested in a study/.test(state.body) || !/didn’t improve the AI’s judgement/.test(state.body)) errors.push('Research does not say what was not tested, or what was not found');
+      if (await page.locator('main table').count() !== 2) errors.push('Research needs its two tables');
+      if (await page.locator('main a[href="/benchmark/"]').count() < 1) errors.push('Research does not lead to the full record');
     }
 
     if (viewport.name === 'mobile') {

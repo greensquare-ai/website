@@ -179,7 +179,7 @@ for (const file of htmlFiles(DIST)) {
  */
 try {
   const pro = visibleText(readFileSync(join(DIST, 'pro', 'index.html'), 'utf8'));
-  const required = [/in development/i, /No payment is taken/, /Neither the price nor the sale date is decided/, /did not make the AI a better judge/, /none of its agents has been tested/];
+  const required = [/in development/i, /no payment is taken/i, /Neither the price nor the sale date is decided/, /did not make the AI a better judge/, /none of its agents has been tested/];
   const missing = required.filter((re) => !re.test(pro)).map((re) => `missing: ${re.source}`);
   if (missing.length) {
     failures.push({ route: 'pro', rule: 'the Frame Pro page no longer says what is not settled', decision: 'A Frame Pro waitlist, coming soon (2026-12-15, price removed 2026-12-17)', hits: missing, count: missing.length });
@@ -256,7 +256,7 @@ try {
 for (const file of htmlFiles(DIST)) {
   const route = relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\/$/, '') || 'home';
   const text = visibleText(readFileSync(file, 'utf8'));
-  const reversed = [...text.matchAll(/loaded (?:condition|method)[^.]{0,60}matched or exceeded[^.]{0,40}baseline/gi)].map((m) => m[0]);
+  const reversed = [...text.matchAll(/(?:loaded (?:condition|method)|with the method’?)[^.]{0,60}matched or exceeded[^.]{0,40}(?:baseline|all facts)/gi)].map((m) => m[0]);
   if (reversed.length) {
     failures.push({ route, rule: 'the judgement result is stated the wrong way round', decision: 'One controlled research statement (2026-09-10)', hits: reversed.slice(0, 3), count: reversed.length });
   }

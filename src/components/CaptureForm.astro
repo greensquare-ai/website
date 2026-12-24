@@ -5,24 +5,26 @@
  */
 import EmailCaptureForm, { type Props as FormProps } from './EmailCaptureForm.tsx';
 export interface Props {
-  /** Which list the address joins: Frame, or Frame Pro early access. */
+  /** Which list the address joins: Frame, or the people to tell when Frame Pro is ready. */
   list?: FormProps['list'];
   /** Fixed analytics identifier for this placement, e.g. 'home_hero'. */
   location: string;
   dark?: boolean;
   /** Hydrate on load rather than when visible. Use for a form in the first screen. */
   eager?: boolean;
+  /** One sentence on what the address gets, ahead of the small print, where nothing above the form says it. */
+  about?: FormProps['about'];
 }
-const { list = 'frame', location, dark = false, eager = false } = Astro.props;
-const subject = list === 'pro' ? 'Frame Pro early access' : 'Frame';
+const { list = 'frame', location, dark = false, eager = false, about } = Astro.props;
+const subject = list === 'pro' ? 'Frame Pro' : 'Frame';
 ---
 <div class="capture-island">
   {eager
-    ? <EmailCaptureForm client:load list={list} location={location} dark={dark} />
-    : <EmailCaptureForm client:visible list={list} location={location} dark={dark} />}
+    ? <EmailCaptureForm client:load list={list} location={location} dark={dark} about={about} />
+    : <EmailCaptureForm client:visible list={list} location={location} dark={dark} about={about} />}
 </div>
 <noscript>
-  <p class="capture-noscript">The email form needs JavaScript, which is turned off in this browser. Write to <a href={`mailto:hello@greensquare.ai?subject=${encodeURIComponent(subject)}`}>hello@greensquare.ai</a> and we’ll {list === 'pro' ? 'add you to the early access list' : 'send you Frame'}.</p>
+  <p class="capture-noscript">The email form needs JavaScript, which is turned off in this browser. Write to <a href={`mailto:hello@greensquare.ai?subject=${encodeURIComponent(subject)}`}>hello@greensquare.ai</a> and we’ll {list === 'pro' ? 'add you to the Frame Pro list' : 'send you Frame'}.</p>
 </noscript>
 <style>
   .capture-noscript { margin: 0 0 var(--v-2); font-size: var(--vs-small); }

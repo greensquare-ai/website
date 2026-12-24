@@ -26,23 +26,28 @@ const org = {
 };
 ---
 <BaseLayoutV2
-  title="Frame: have AI test your decision before the steering committee does | GreenSquare AI"
-  description="Frame is a free six-page PDF for Microsoft Copilot, ChatGPT or Claude. The AI asks six questions that set up the decision before you write the paper."
+  title="Frame: have AI ask you the hard questions before you decide | GreenSquare AI"
+  description="A consulting partner inside the AI you already use. Start with Frame, a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it."
   current="home"
 >
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
 
   <section class="home-hero" id="get-frame">
     <div class="v-container">
-      <h1>Have AI test your decision before the steering committee does</h1>
-      <p class="v-lead">Frame gives the AI you already use six questions to ask before it answers.</p>
-      <div class="home-hero__form"><CaptureForm location="home_hero" eager /></div>
+      <h1>Have AI ask you the hard questions before you decide</h1>
+      <p class="v-lead">GreenSquare AI is a consulting partner inside the AI you already use. It helps you see what you’re really deciding, and what you’re assuming, before you commit.</p>
+      <div class="home-hero__form">
+        <CaptureForm location="home_hero" eager about="Frame is a free PDF you attach to a chat in Microsoft Copilot, ChatGPT or Claude." />
+      </div>
     </div>
   </section>
 
   <section class="v-section v-section--rule" id="products">
     <div class="v-container">
-      <h2 class="home-products">Frame sets up the decision, and Frame Pro builds the work</h2>
+      <div class="home-products">
+        <h2>AI can only work with the facts it has</h2>
+        <p class="v-lead">Leave something out, and the gap runs through the paper and the recommendation.</p>
+      </div>
       <ProductTiles />
     </div>
   </section>
@@ -50,39 +55,40 @@ const org = {
   <section class="v-section v-section--wash" id="cases" data-fictional>
     <div class="v-container">
       <div class="home-head">
-        <h2>A better question could change the work</h2>
+        <h2>Three stuck decisions, and the question that moved each one</h2>
         <a class="v-link" href={withBase('/case-studies/')}>All case studies</a>
       </div>
+      <p class="home-cases__note">These cases are illustrative. The organisations, people and figures are fictional.</p>
       <div class="home-case home-cases__head" aria-hidden="true"><span>Case</span><span>Original question</span><span>Better question</span></div>
       <ul class="home-cases">
         {cases.map((c) => (
           <li>
             <a class="home-case" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`}>
-              <span class="home-case__type"><strong>{c.type}</strong><span>{c.sector}</span></span>
+              <span class="home-case__type"><strong>{c.type}</strong><span>{c.sector}: {c.context}</span></span>
               <span class="home-case__from"><span class="home-case__label">Original question</span>{c.questions.original}</span>
               <span class="home-case__to"><span class="home-case__label">Better question</span>{c.questions.better}</span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="home-cases__note">Illustrative cases. The organisations, people and figures are fictional.</p>
     </div>
   </section>
 
-  <ClosingBand heading="Try it on the decision in front of you">
+  <ClosingBand heading="Try Frame on the decision in front of you">
     <a class="v-btn v-btn--on-green" href="#get-frame">Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
 
 <style>
   .home-hero { padding-block: clamp(4rem, 10vw, 9.25rem); text-align: center; }
-  .home-hero h1 { max-width: 21ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
-  .home-hero .v-lead { text-wrap: balance; max-width: 44ch; margin: var(--v-5) auto 0; }
-  .home-hero__form { max-width: 560px; margin: 40px auto 0; text-align: left; }
+  .home-hero h1 { max-width: 28ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
+  .home-hero .v-lead { text-wrap: balance; max-width: 760px; margin: var(--v-5) auto 0; }
+  .home-hero__form { max-width: 760px; margin: 40px auto 0; text-align: left; }
 
-  .home-products { margin-bottom: 40px; max-width: 30ch; }
-  .home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--v-3) var(--v-8); margin-bottom: 40px; }
-  .home-head h2 { max-width: 22ch; }
+  .home-products { margin-bottom: 40px; }
+  .home-products .v-lead { max-width: 60ch; margin: var(--v-3) 0 0; }
+  .home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--v-3) var(--v-8); }
+  .home-head h2 { max-width: 26ch; }
 
   .home-cases { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); }
   .home-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-2) 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; }
@@ -96,7 +102,7 @@ const org = {
   /* On a wide screen the column heads carry these for the eye; a screen reader always gets them. */
   .home-case__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .home-cases > li { position: relative; }
-  .home-cases__note { margin: 20px 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .home-cases__note { margin: var(--v-3) 0 40px; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {
     .home-cases__head { display: none; }

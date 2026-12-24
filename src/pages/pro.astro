@@ -1,6 +1,6 @@
 ---
 /**
- * Frame Pro, coming soon: the detail page for the early access list. The form sits beside
+ * Frame Pro, coming soon: the detail page for the list of people to tell when it is ready. The form sits beside
  * the six agents, then how the pack is used, the standard every agent is written to, and the
  * questions people ask.
  *
@@ -8,8 +8,8 @@
  * and sale date are not decided.
  *
  * 22 December 2026: a detail page under Product. The Decision Brief from the earlier method
- * came off, because it was never Frame Pro output. The rest of the wording is still the 17 December copy.
- */
+ * came off, because it was never Frame Pro output. 24 December 2026: every
+ * line about an agent says "will", because none is finished. */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
 import CaptureForm from '../components/CaptureForm.astro';
@@ -21,27 +21,27 @@ import { withBase } from '../lib/paths';
 
 const { pro } = offer;
 const steps = [
-  ['Attach the pack', 'One file, in a new chat in Microsoft Copilot, ChatGPT or Claude. Claude users can add it as skills instead.'],
-  ['Say what you are working on', 'Describe the decision or the draft, or name an agent: "QA this board paper". The pack picks the agent and says which one is running.'],
-  ['Get the work back, checked', 'Each agent follows its own method and runs its own checks before it hands back. You can move to the next agent without repeating yourself.'],
+  ['Attach Frame Pro', 'It will be one file, for a new chat in Microsoft Copilot, ChatGPT or Claude.'],
+  ['Say what you’re working on', 'Describe the decision or the draft, or name an agent: “QA this board paper”. Frame Pro will pick the agent and tell you which one is running.'],
+  ['Get the work back', 'Each agent will check its own work, and the QA agent will list what to fix across all of it.'],
 ];
 const standards = [
-  'The answer comes first, and the story holds when you read only the headings.',
-  'Every fact is marked given, derived, inferred or unknown.',
-  'Every figure ties to its source, and a gap is marked, never filled with a guess.',
-  'Every next step has an owner and a date.',
+  'The answer will come first, and the headings alone will tell the story.',
+  'Every fact will be marked known, worked out, likely or not known.',
+  'Every figure will show its source, and the agent will be told to mark a gap instead of guessing.',
+  'Every next step will have an owner and a date.',
 ];
 ---
 <BaseLayoutV2
   title="Frame Pro: agents for decision work, coming soon | GreenSquare AI"
-  description="Frame Pro is six agents that take a decision from strategy to sign-off to delivery: Strategy, Excel, Board paper, Presentation, Program delivery and QA. In development and coming soon. Request early access: no payment is taken."
+  description="Frame Pro will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery. Coming soon."
   current="pro"
 >
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
         <p class="v-kicker">Frame Pro, coming soon</p>
-        <h1>From the question to a paper you can table</h1>
+        <h1>Frame Pro will turn a clear question into the analysis, the paper and the plan</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <div class="pro-hero__form">
           <p class="pro-hero__offer-line">{pro.status}. {pro.waitlist.joining}</p>
@@ -49,10 +49,11 @@ const standards = [
         </div>
       </div>
       <div class="pro-suite" id="suite">
-        <h2>The six agents</h2>
+        <h2>A suite of agents will support each stage, from analysis to delivery</h2>
+        <p class="pro-suite__note">An agent is a set of instructions that your AI follows for one job. They will all come in one file.</p>
         {agentGroups.map((g) => (
           <section class="pro-group" aria-labelledby={`group-${g.id}`}>
-            <h3 id={`group-${g.id}`}>{g.title}</h3>
+            <div class="pro-group__head"><h3 id={`group-${g.id}`}>{g.title}</h3><p>{g.purpose}</p></div>
             <ul>
               {proAgents.filter((a) => a.group === g.id).map((a) => <li><strong>{a.name}</strong><span>{a.line}</span></li>)}
             </ul>
@@ -65,14 +66,14 @@ const standards = [
   <section class="v-section v-section--wash" id="how">
     <div class="v-container pro-how">
       <div>
-        <h2>How it works</h2>
+        <h2>You’ll attach one file, describe the decision and get the work back</h2>
         <ol class="pro-steps">
           {steps.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
         </ol>
-        <p class="pro-note">Where your AI can create Word, Excel or PowerPoint files, the agents are written to produce them. Where it cannot, you get the content ready to paste. That depends on your account and plan.</p>
+        <p class="pro-note">Where your AI can create Word, Excel or PowerPoint files, the agents will produce them. Where it can’t, you’ll get the content ready to paste. That depends on your account and plan.</p>
       </div>
       <div class="pro-standards">
-        <h3>Every agent is written to one standard</h3>
+        <h3>Every agent will put the answer first and show its sources</h3>
         <ul>{standards.map((s) => <li>{s}</li>)}</ul>
       </div>
     </div>
@@ -80,12 +81,12 @@ const standards = [
 
   <section class="v-section" id="questions">
     <div class="v-container">
-      <h2>Questions</h2>
+      <h2>Common questions</h2>
       <Faq page="pro" />
     </div>
   </section>
 
-  <ClosingBand heading="Start with the question today" text="Frame is the first step, and it is free now.">
+  <ClosingBand heading="Try Frame on the decision in front of you" text="It’s the first step, and it’s free now.">
     <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
@@ -93,14 +94,16 @@ const standards = [
 <style>
   .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--v-8); }
   .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
-  .pro-hero h1 { max-width: 16ch; }
+  .pro-hero h1 { max-width: 20ch; }
   .pro-hero .v-lead { max-width: 48ch; color: var(--v-ink); }
   .pro-hero__form { max-width: 32rem; margin-top: var(--v-6); }
   .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: var(--vw-medium); font-size: var(--vs-small); }
   @media (max-width: 960px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
 
-  .pro-suite h2 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-h4); line-height: 1.4; letter-spacing: 0; margin-bottom: var(--v-4); }
-  .pro-group { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--v-3) var(--v-5); padding: var(--v-5) 0; border-top: 1px solid var(--v-line); }
+  .pro-suite h2 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-h4); line-height: 1.4; letter-spacing: 0; margin-bottom: var(--v-2); }
+  .pro-suite__note { margin: 0 0 var(--v-4); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .pro-group__head p { margin: 2px 0 0; font-size: var(--vs-small); line-height: 1.45; color: var(--v-ink-soft); }
+  .pro-group { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--v-3) var(--v-5); padding: var(--v-5) 0; border-top: 1px solid var(--v-line); }
   .pro-group h3 { margin: 0; font-family: var(--vf-mono); font-weight: 400; font-size: var(--vs-meta); line-height: 1.8; letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
   .pro-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-4); }
   .pro-group li { display: grid; gap: 2px; font-size: var(--vs-small); line-height: 1.45; }

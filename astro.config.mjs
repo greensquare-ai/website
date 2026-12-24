@@ -10,6 +10,7 @@ export default defineConfig({
     '/free': '/product',
     '/decision-frame': '/product',
     '/evidence': '/research',
+    '/methodology': '/benchmark',
     '/pricing': '/pro',
     '/examples': '/case-studies',
     '/examples/strategy': '/case-studies/strategy',

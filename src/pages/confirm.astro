@@ -22,7 +22,7 @@ import { offer } from '../data/offer';
     <div class="v-container confirm__inner">
       <h1 id="confirm-heading" tabindex="-1">Confirm your email to get Frame</h1>
       <div data-state="ready">
-        <p class="v-lead" id="confirm-lead">One press, then your download starts here and we email you a copy.</p>
+        <p class="v-lead" id="confirm-lead">Press the button to confirm. You can then download Frame, and we’ll email you a copy.</p>
         <button type="button" class="v-btn v-btn--green" id="confirm-button">Confirm and get Frame</button>
         <p class="form-status form-status--error" id="confirm-error" role="alert" hidden></p>
       </div>
@@ -64,7 +64,7 @@ import { offer } from '../data/offer';
   const error = document.getElementById('confirm-error') as HTMLElement;
 
   const heading = document.getElementById('confirm-heading') as HTMLElement;
-  const headings = { frame: 'You’re in. Here’s Frame', pro: 'You’re on the early access list', expired: 'This link no longer works' };
+  const headings = { frame: 'Your email is confirmed. Here’s Frame', pro: 'You’re on the Frame Pro list', expired: 'This link no longer works' };
 
   const show = (state: keyof typeof headings) => {
     document.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => { el.hidden = el.dataset.state !== state; });
@@ -73,7 +73,7 @@ import { offer } from '../data/offer';
   };
 
   if (isPro) {
-    heading.textContent = 'Confirm your email for Frame Pro early access';
+    heading.textContent = 'Confirm your email for Frame Pro';
     document.getElementById('confirm-lead')!.textContent = 'One press and you’re on the list. No payment is taken.';
     button.textContent = 'Confirm my email';
     document.querySelectorAll<HTMLElement>('.confirm__form').forEach((el) => { el.hidden = el.dataset.list !== 'pro'; });

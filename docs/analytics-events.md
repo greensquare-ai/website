@@ -31,7 +31,7 @@ The served PDF is identified per deployment by its SHA-256 in `src/data/frame-re
 | `frame_pro_waitlist_attempt` | A valid address is submitted on the waitlist form | A waitlist request was attempted | Anything was accepted |
 | `frame_pro_waitlist_success` | `/api/subscribe` accepts the request | Resend accepted the confirmation email | The address is confirmed, or the person will buy |
 | `frame_pro_waitlist_error` | The function or Resend refuses, the network fails or 20 seconds pass | The request failed | The visitor gave up |
-| `frame_pro_waitlist_confirmed` | `/api/confirm` accepts the link | The address is confirmed and on the early access list | The person will buy |
+| `frame_pro_waitlist_confirmed` | `/api/confirm` accepts the link | The address is confirmed and on the Frame Pro list | The person will buy |
 
 The three signup event names keep the retired product name on purpose: they are the keys of a running time series.
 

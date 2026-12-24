@@ -14,6 +14,8 @@
     { "source": "/decision-frame/", "destination": "/product/", "permanent": true },
     { "source": "/evidence", "destination": "/research/", "permanent": true },
     { "source": "/evidence/", "destination": "/research/", "permanent": true },
+    { "source": "/methodology", "destination": "/benchmark/#method", "permanent": false },
+    { "source": "/methodology/", "destination": "/benchmark/#method", "permanent": false },
     { "source": "/pricing", "destination": "/pro/", "permanent": true },
     { "source": "/pricing/", "destination": "/pro/", "permanent": true },
     { "source": "/examples", "destination": "/case-studies/", "permanent": true },

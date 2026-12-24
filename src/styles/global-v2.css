@@ -231,10 +231,10 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 /* Count bars in the benchmark table: the count is the text; the bar is a reading aid. */
 .d-bar { display: grid; grid-template-columns: 4.2rem 1fr; align-items: center; gap: var(--v-3); min-width: 9rem; }
 .d-bar__track { height: 8px; background: var(--v-off); }
-.d-bar__fill { height: 100%; background: var(--v-ink-soft); width: var(--pct, 0%); }
+.d-bar__fill { display: block; height: 100%; background: var(--v-ink-soft); width: var(--pct, 0%); }
 .d-bar--loaded .d-bar__fill { background: var(--v-green); }
 .d-bar--baseline .d-bar__fill { background: var(--v-ink); }
-.d-bar--def .d-bar__fill { background: repeating-linear-gradient(90deg, var(--v-line) 0 4px, transparent 4px 8px); }
+.d-bar--def .d-bar__track { background: repeating-linear-gradient(90deg, var(--v-line) 0 4px, transparent 4px 8px); }
 
 /* ---------- prose (methodology, legal) ---------- */
 .v-prose { max-width: 70ch; }
@@ -402,9 +402,9 @@ html:not(.js) .capture-island { display: none; }
 }
 
 /* ---------- editorial patterns ----------
-   A topic line and a meta row around the h1, exhibits with a title and a source line, an
-   "at a glance" panel, example cards and a plan path. The leaf marks an evidence class or a
-   status and nothing else, numerals are plain figures, and no dot separates two labels. */
+   A topic line and a meta row around the h1, an "at a glance" panel, example cards and a
+   plan path. The leaf marks an evidence class or a status and nothing else, numerals are plain
+   figures, and no dot separates two labels. */
 .v-kicker { display: flex; align-items: center; gap: 10px; font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); margin: 0 0 var(--v-5); max-width: none; }
 .v-metarow { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--vs-meta); color: var(--v-ink-soft); margin: var(--v-4) 0 0; max-width: none; }
 .v-metarow > * { display: inline-flex; align-items: center; }
@@ -421,13 +421,6 @@ html:not(.js) .capture-island { display: none; }
 /* A Carbon inline notice: the page uses it to state a limit or a disclosure. */
 .v-notice { margin: 0; padding: var(--v-3) var(--v-4); border-left: 3px solid var(--v-ink); background: var(--v-layer); font-size: var(--vs-small); line-height: 1.43; max-width: 80ch; }
 .v-notice--on-layer { background: var(--v-paper); }
-.v-exhibit { margin: 0; }
-.v-exhibit__label { display: block; margin: 0 0 var(--v-3); font-size: var(--vs-h4); font-weight: var(--vw-title); line-height: 1.4; color: var(--v-ink); max-width: none; }
-.v-exhibit__label strong { display: block; margin-bottom: var(--v-1); font-family: var(--vf-mono); font-size: var(--vs-meta); font-weight: 400; letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
-.v-exhibit__source { margin: var(--v-3) 0 0; font-size: var(--vs-meta); line-height: 1.5; letter-spacing: var(--vt-meta); color: var(--v-ink-faint); max-width: 80ch; }
-.v-green .v-exhibit__label, .v-green .v-exhibit__label strong { color: var(--v-cream); }
-.v-green .v-exhibit__source { color: var(--v-cream-faint); }
-.v-green .v-exhibit__source a { color: var(--v-cream-soft); }
 .v-sheet { background: var(--v-panel); color: var(--v-ink); border: 1px solid var(--v-line); border-radius: var(--v-radius); overflow: hidden; }
 .v-sheet__bar { display: flex; align-items: center; gap: 7px; padding: 11px 22px; border-bottom: 1px solid var(--v-line); background: var(--v-layer); font-size: var(--vs-meta); font-weight: 500; color: var(--v-ink-soft); }
 .v-sheet__head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--v-2); padding: 12px 24px; background: var(--v-gray-20); color: var(--v-ink); font-size: var(--vs-meta); font-weight: var(--vw-medium); }

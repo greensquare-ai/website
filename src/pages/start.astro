@@ -22,7 +22,7 @@ const providers = [
 const trouble = [
   {
     problem: 'The PDF will not attach',
-    fix: 'Check that your account and the model you chose accept file attachments in a chat; this varies by plan and model. Try another model in the same account. If none accepts files, open the PDF, copy its text and paste it into the chat above the starter.',
+    fix: 'Check that your account and the model you chose accept file attachments in a chat; this varies by plan and model. Try another model in the same account. If none accepts files, open the PDF, copy its text and paste it into the chat above the message in step 3.',
   },
   {
     problem: 'The AI answers straight away',
@@ -34,7 +34,7 @@ const trouble = [
   },
   {
     problem: 'It states facts you did not give it',
-    fix: 'Quote the claim back and reply: “I did not tell you this. Mark it Unknown unless I supply it, and do not add facts, options, owners or dates.”',
+    fix: 'Quote the claim back and reply: “I did not tell you this. Mark it Not known, and do not add facts, options, owners or dates.”',
   },
   {
     problem: 'It recommends what to do',
@@ -42,7 +42,7 @@ const trouble = [
   },
   {
     problem: 'The session was interrupted',
-    fix: 'Start a new chat, attach the PDF again and paste the starter. Then paste the answers you had already given, or the last summary, and ask the AI to continue from the next question.',
+    fix: 'Start a new chat, attach the PDF again and paste the message in step 3. Then paste the answers you had already given, or the last summary, and ask the AI to continue from the next question.',
   },
   {
     problem: 'On a phone, the PDF opens instead of saving',
@@ -51,15 +51,15 @@ const trouble = [
 ];
 ---
 <BaseLayoutV2
-  title="Start using Frame | GreenSquare AI"
-  description="How to start Frame: open the PDF, attach it to a chat in Microsoft Copilot, ChatGPT or Claude, paste the starter and describe one decision."
+  title="How to use Frame on your first decision | GreenSquare AI"
+  description="How to start Frame: open the PDF, attach it to a chat in Microsoft Copilot, ChatGPT or Claude, paste one message and describe one decision."
   current="start"
   ffPage="start"
 >
   <section class="v-hero start-hero">
     <div class="v-container">
-      <h1>Start using Frame</h1>
-      <p class="v-lead">Three steps. The PDF is written to take about ten minutes for one decision. Keep this page open beside the chat.</p>
+      <h1>How to use Frame on your first decision</h1>
+      <p class="v-lead">Three steps: about five minutes to set up and at least ten for the questions. Keep this page open beside the chat.</p>
     </div>
   </section>
 
@@ -70,39 +70,40 @@ const trouble = [
           <span class="d-list__index">1</span>
           <div>
             <h2>Open the PDF</h2>
-            <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/#get-frame')}>get it here</a>.</p>
+            <p>Use the copy we emailed you. If you don’t have it yet, <a href={withBase('/#get-frame')}>get it here</a>.</p>
           </div>
         </li>
         <li id="step-attach">
           <span class="d-list__index">2</span>
           <div>
             <h2>Attach it to a new chat</h2>
-            <p>Start a new chat in an account you are allowed to use for this decision, and attach the PDF. The links below open each public service; they do not attach the file. If your company has its own sign-in, use that.</p>
+            <p>Start a new chat in an account your company allows, and attach the PDF. These links open each service; they don’t attach the file. If your company has its own sign-in, use that.</p>
             <ul class="start-providers">
               {providers.map((p) => (
                 <li><a class="v-btn" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>
               ))}
             </ul>
-            <p class="start-note">Whether you can attach a PDF depends on your account and plan. If a button has moved, look for the option to add a file to your message.</p>
+            <p class="start-note">Whether you can attach a PDF depends on your account and plan. Look for the option to add a file beside the message box.</p>
           </div>
         </li>
         <li id="step-paste">
           <span class="d-list__index">3</span>
           <div>
-            <h2>Paste the starter and describe one decision</h2>
+            <h2>Paste this message and describe one decision</h2>
+            <p>Pick a decision that hasn’t been made yet and that other people have to accept, such as an investment, a date or a change of plan.</p>
             <p>Paste this as your first message, with the PDF attached.</p>
             <div class="start-copy">
               <pre class="start-copy__text" id="starter-text">{free.starter}</pre>
-              <button type="button" class="v-btn" data-ff-copy="starter-text" data-ff-location="start_starter" hidden>Copy the starter</button>
+              <button type="button" class="v-btn" data-ff-copy="starter-text" data-ff-location="start_starter" hidden>Copy the message</button>
               <p class="start-copy__status" id="starter-text-status" aria-live="polite"></p>
             </div>
-            <p>If it helps, fill in this outline and paste it below the starter. It is optional.</p>
+            <p>If it helps, fill in this outline and paste it below the message. It’s optional.</p>
             <div class="start-copy">
               <pre class="start-copy__text" id="starter-template">{free.starterTemplate.join('\n')}</pre>
               <button type="button" class="v-btn" data-ff-copy="starter-template" data-ff-location="start_template" hidden>Copy the outline</button>
               <p class="start-copy__status" id="starter-template-status" aria-live="polite"></p>
             </div>
-            <p class="start-note">You can also select either text by hand. Nothing you copy here is sent to GreenSquare AI: the site records only that a copy happened, never the text. What you type in the chat goes to the AI service you chose, under its terms.</p>
+            <p class="start-note">We never see what you copy or type. The site records only that a copy button was pressed. Your chat goes to the AI service you chose, under its terms.</p>
           </div>
         </li>
       </ol>
@@ -112,8 +113,8 @@ const trouble = [
   <section class="v-section v-section--rule" id="labels">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>What the four labels mean</h2>
-        <p>The AI marks each important claim with one of these words, so you and anyone you share the summary with can see what is known and what is guessed.</p>
+        <h2>The summary shows what is known and what is guessed</h2>
+        <p>The AI marks each important claim with one of four labels, so anyone you share it with can see how far to rely on it.</p>
       </div>
       <dl class="d-meta start-labels">
         {free.evidenceLabels.map((row) => (
@@ -140,10 +141,10 @@ const trouble = [
   <section class="v-section" id="gap">
     <div class="v-container v-cols">
       <div class="v-cols__head">
-        <h2>Check this first</h2>
+        <h2>Check the one fact most likely to change the decision</h2>
       </div>
       <div>
-        <p class="start-gap">The summary ends with the one thing to check before anyone compares options. It is where the decision is most likely to change, so check it first.</p>
+        <p class="start-gap">The summary ends with one thing to check. Do it before anyone compares the options.</p>
         <div class="d-panel start-gap__example">
           <div class="d-panel__head"><strong>Check first</strong><span>A fictional bank</span></div>
           <div class="d-panel__body"><p>{checkFirst}</p></div>
@@ -169,7 +170,7 @@ const trouble = [
   <section class="v-section v-section--rule start-close">
     <div class="v-container">
       <h2>You still make the decision</h2>
-      <p>{free.session}</p>
+      <p>Frame stops once the question is clear. The case studies show three fictional teams using a better question to decide.</p>
       <div class="v-actions">
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
         <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>

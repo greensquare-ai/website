@@ -182,7 +182,7 @@ await check('the download link gives the PDF; a changed link does not', async ()
   const changed = await realFetch(`${base}${download.slice(0, -2)}xx`, { redirect: 'manual' });
   assert(changed.status === 302 && changed.headers.get('location').endsWith('/#get-frame'), `status ${changed.status}`);
 });
-await check('Pro early access joins its own list and gets no PDF', async () => {
+await check('Frame Pro joins its own list and gets no PDF', async () => {
   reset();
   await post('/api/subscribe', { email: 'pro@example.com', list: 'pro' });
   const body = await (await post('/api/confirm', { token: tokenOf(linkIn(CONFIRM)) })).json();
@@ -270,7 +270,7 @@ await check('home to PDF: sign up, open the link, confirm, download', async () =
   await page.goto(linkIn(CONFIRM), { waitUntil: 'load' });
   assert(resend.contacts.size === 0, 'opening the link confirmed the address');
   await page.getByRole('button', { name: 'Confirm and get Frame' }).click();
-  await page.getByRole('heading', { name: 'You’re in. Here’s Frame' }).waitFor();
+  await page.getByRole('heading', { name: 'Your email is confirmed. Here’s Frame' }).waitFor();
   assert(resend.contacts.has('reader@example.com'), 'not on the list');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download the PDF' }).click()]);
   assert(download.suggestedFilename() === 'Frame.pdf', download.suggestedFilename());
@@ -281,14 +281,14 @@ await check('home to PDF: sign up, open the link, confirm, download', async () =
   assert(errors.length === 0, errors.join());
   await close();
 });
-await check('Pro page to early access list', async () => {
+await check('Pro page to the Frame Pro list', async () => {
   reset();
   const { page, close } = await open('/pro/');
   await fill(page, 'pro@example.com');
   await page.getByRole('heading', { name: 'Check your inbox' }).waitFor();
   await page.goto(linkIn(CONFIRM), { waitUntil: 'load' });
   await page.getByRole('button', { name: 'Confirm my email' }).click();
-  await page.getByRole('heading', { name: 'You’re on the early access list' }).waitFor();
+  await page.getByRole('heading', { name: 'You’re on the Frame Pro list' }).waitFor();
   assert(resend.contacts.get('pro@example.com').segments.has('seg-pro'), 'wrong list');
   await close();
 });
@@ -304,7 +304,7 @@ await check('a bad address is explained, kept and focused, and no request goes o
 });
 await check('held, busy, refused and offline each say what happened and what to do', async () => {
   const cases = [
-    [{ sentToday: 95 }, 'on its way tomorrow', '.capture-ready'],
+    [{ sentToday: 95 }, 'arrive tomorrow', '.capture-ready'],
     [{ sendStatus: 429, sendError: 'daily_quota_exceeded' }, 'Try again tomorrow', '.form-status--error'],
     [{ sendStatus: 500 }, 'Try again in a minute', '.form-status--error'],
   ];
@@ -336,7 +336,7 @@ await check('a slow answer shows progress and sends once', async () => {
 });
 await check('an old link explains itself and offers a new one on the right list', async () => {
   reset();
-  for (const [query, button] of [['', 'Get Frame'], ['?list=pro&token=x', 'Request early access']]) {
+  for (const [query, button] of [['', 'Get Frame'], ['?list=pro&token=x', 'Tell me when it’s ready']]) {
     const { page, close } = await open(`/confirm/${query}`);
     if (query) await page.getByRole('button', { name: 'Confirm my email' }).click();
     await page.getByRole('heading', { name: 'This link no longer works' }).waitFor();
@@ -358,7 +358,7 @@ await check('the unsubscribe page takes one press', async () => {
   await close();
 });
 await check('without scripts, both forms give way to an email address', async () => {
-  for (const [route, subject] of [['/', 'Frame'], ['/pro/', 'Frame%20Pro%20early%20access']]) {
+  for (const [route, subject] of [['/', 'Frame'], ['/pro/', 'Frame%20Pro']]) {
     const { page, close } = await open(route, { javaScriptEnabled: false });
     assert(await page.locator('.capture-island button[type=submit]:visible').count() === 0, `${route} shows a dead button`);
     assert(await page.locator(`a[href$="subject=${subject}"]`).first().isVisible(), `${route} has no email route`);
