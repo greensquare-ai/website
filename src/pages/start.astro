@@ -8,6 +8,7 @@
  * src/scripts/frame-free-journey.ts, which records only that a copy succeeded.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
+import ArrowOut from '../components/ArrowOut.astro';
 import { withBase } from '../lib/paths';
 import { offer } from '../data/offer';
 import { checkFirst } from '../data/worked-example';
@@ -66,14 +67,14 @@ const trouble = [
     <div class="v-container">
       <ol class="start-steps">
         <li id="step-open">
-          <span class="d-list__index">01</span>
+          <span class="d-list__index">1</span>
           <div>
             <h2>Open the PDF</h2>
             <p>Use the copy we emailed you. If you do not have it yet, <a href={withBase('/#get-frame')}>get it here</a>.</p>
           </div>
         </li>
         <li id="step-attach">
-          <span class="d-list__index">02</span>
+          <span class="d-list__index">2</span>
           <div>
             <h2>Attach it to a new chat</h2>
             <p>Start a new chat in an account you are allowed to use for this decision, and attach the PDF. The links below open each public service; they do not attach the file. If your company has its own sign-in, use that.</p>
@@ -86,7 +87,7 @@ const trouble = [
           </div>
         </li>
         <li id="step-paste">
-          <span class="d-list__index">03</span>
+          <span class="d-list__index">3</span>
           <div>
             <h2>Paste the starter and describe one decision</h2>
             <p>Paste this as your first message, with the PDF attached.</p>
@@ -116,7 +117,7 @@ const trouble = [
       </div>
       <dl class="d-meta start-labels">
         {free.evidenceLabels.map((row) => (
-          <div><dt><span class={`start-word start-word--${row.tag}`}>{row.label}</span></dt><dd>{row.meaning} <span class="start-sounds">Sounds like: {row.sounds}</span></dd></div>
+          <div><dt><span class={`d-tag d-tag--${row.tag}`}>{row.label}</span></dt><dd>{row.meaning} <span class="start-sounds">Sounds like: {row.sounds}</span></dd></div>
         ))}
       </dl>
     </div>
@@ -171,7 +172,7 @@ const trouble = [
       <p>{free.session}</p>
       <div class="v-actions">
         <a class="v-btn" href={withBase('/case-studies/')}>See the case studies</a>
-        <a class="v-btn" href={withBase('/#get-frame')}>Get Frame</a>
+        <a class="v-btn v-btn--green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
       </div>
     </div>
   </section>
@@ -192,11 +193,7 @@ const trouble = [
   .start-labels > div { grid-template-columns: minmax(7rem, 9rem) 1fr; }
   .start-data > div { grid-template-columns: minmax(8rem, 11rem) 1fr; }
   .start-data dt { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-medium); letter-spacing: 0; color: var(--v-ink); }
-  .start-word { font-weight: var(--vw-medium); }
-  .start-word--given { color: var(--v-given); }
-  .start-word--derived { color: var(--v-derived); }
-  .start-word--inferred { color: var(--v-inferred); }
-  .start-word--unknown { color: var(--v-unknown); }
+  .start-labels .d-tag { font-size: 15px; }
   .start-sounds { display: block; margin-top: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .start-gap { margin-top: 0; max-width: 62ch; }
   .start-gap__example { margin-top: var(--v-5); }
