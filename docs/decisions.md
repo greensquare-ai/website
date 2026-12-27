@@ -2,6 +2,20 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-27 · Frame Pro's three stages are Decide, Plan and Deliver
+
+**Decided.** Frame Pro's agents are grouped as Decide (choose the strategy), Plan (work out how to do it) and Deliver (carry it out). They replace Analysis, Endorsement and Delivery everywhere: the Home picture, `/product/`, `/pro/`, the search descriptions and page 6 of the PDF. The plan has two uses, to win approval or to show what delivery will take when no approval is needed. The Program delivery agent has a job in both Plan and Deliver, so an agent in `agents.ts` holds a list of jobs, one for each stage it works in.
+
+**The picture.** Plan shows the steps in outline and ends at "Ready to start". Deliver shows the same steps filled in, ending at "Go-live". The person's message to Frame now states a goal as well as an option.
+
+**The cases.** The order is Strategy, Board paper, Program delivery on every page, to match the stages. The Home section says what the cases are and what they show, then what to take from them, and the table gains what each team decided, so it supports the headline. It says "show how", not "prove", because the cases are fictional.
+
+**The closing line.** Every page that ended on "Try Frame on the decision in front of you" now ends on "Frame your next major decision before you commit". "Executive" was considered and left out: "executive decision" also means a quick call made alone, and it would leave out the people who prepare decisions for executives.
+
+**Why.** Owner, 27 December 2026, commenting on the drawn pages: a reader shouldn't be confused by a stage name; the middle stage is the deeper work on how to carry a strategy out; the cases should follow the product's sequence; and the old Home heading didn't say what the reader was about to look at.
+
+**What this changes in earlier entries.** The stage names and the drawings in the entries below, and the order of the cases.
+
 ## 2026-12-24 · Say what each product is, not how many parts it has
 
 **Decided.** Frame is introduced as a strategic planning assistant that helps the reader frame a decision before making it and gives them one page with the better question and the one thing to check first. Frame Pro is introduced by what it will help with: turning a strategic idea into the analysis needed to gain endorsement, then supporting program delivery, with a suite of agents at each stage. Home, `/product/`, `/pro/`, the search descriptions and the emails use the same words. The number of questions stays only in instructions, on `/start/`, in the setup steps and in one answer on `/product/`. The Frame Pro groups are analysis, endorsement, delivery and every stage; "sign-off" is no longer a label.

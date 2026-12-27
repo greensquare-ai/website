@@ -55,11 +55,12 @@ const org = {
   <section class="v-section v-section--wash" id="cases" data-fictional>
     <div class="v-container">
       <div class="home-head">
-        <h2>Three stuck decisions, and the question that moved each one</h2>
+        <h2>Three case studies show how a better question leads to a decision</h2>
         <a class="v-link" href={withBase('/case-studies/')}>All case studies</a>
       </div>
+      <p class="v-lead home-cases__lead">Each team had done accurate work but was asking the wrong question. If your own decision is stuck, check the question before you redo the work.</p>
       <p class="home-cases__note">These cases are illustrative. The organisations, people and figures are fictional.</p>
-      <div class="home-case home-cases__head" aria-hidden="true"><span>Case</span><span>Original question</span><span>Better question</span></div>
+      <div class="home-case home-cases__head" aria-hidden="true"><span>Case</span><span>Original question</span><span>Better question</span><span>What they decided</span></div>
       <ul class="home-cases">
         {cases.map((c) => (
           <li>
@@ -67,6 +68,7 @@ const org = {
               <span class="home-case__type"><strong>{c.type}</strong><span>{c.sector}: {c.context}</span></span>
               <span class="home-case__from"><span class="home-case__label">Original question</span>{c.questions.original}</span>
               <span class="home-case__to"><span class="home-case__label">Better question</span>{c.questions.better}</span>
+              <span class="home-case__out"><span class="home-case__label">What they decided</span>{c.decided}</span>
             </a>
           </li>
         ))}
@@ -74,7 +76,7 @@ const org = {
     </div>
   </section>
 
-  <ClosingBand heading="Try Frame on the decision in front of you">
+  <ClosingBand heading="Frame your next major decision before you commit">
     <a class="v-btn v-btn--on-green" href="#get-frame">Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
@@ -88,10 +90,10 @@ const org = {
   .home-products { margin-bottom: 40px; }
   .home-products .v-lead { max-width: 60ch; margin: var(--v-3) 0 0; }
   .home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--v-3) var(--v-8); }
-  .home-head h2 { max-width: 26ch; }
+  .home-head h2 { max-width: 34ch; }
 
   .home-cases { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); }
-  .home-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-2) 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; }
+  .home-case { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 0.8fr); gap: var(--v-2) 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; }
   .home-cases__head { padding: 0 0 var(--v-3); border-top: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
   .home-case__type { display: flex; flex-direction: column; }
   .home-case__type strong { font-size: 18px; font-weight: var(--vw-medium); }
@@ -102,6 +104,8 @@ const org = {
   /* On a wide screen the column heads carry these for the eye; a screen reader always gets them. */
   .home-case__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .home-cases > li { position: relative; }
+  .home-case__out { text-wrap: balance; }
+  .home-cases__lead { max-width: 760px; margin: var(--v-3) 0 0; }
   .home-cases__note { margin: var(--v-3) 0 40px; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {

@@ -157,11 +157,11 @@ for (const viewport of viewports) {
     if (route === '/case-studies/') {
       /* One case at a time, chosen from the row, and the choice survives in the address. */
       const shown = () => page.locator('.case-panel:visible').evaluateAll((els) => els.map((el) => el.id).join());
-      if (await shown() !== 'program-delivery') errors.push(`Expected the program delivery case first, found ${await shown()}`);
+      if (await shown() !== 'strategy') errors.push(`Expected the strategy case first, found ${await shown()}`);
       await page.getByRole('tab', { name: 'Board paper' }).click();
       if (await shown() !== 'board-paper' || !page.url().endsWith('#board-paper')) errors.push('Choosing a case did not switch the panel and the address');
       await page.getByRole('tab', { name: 'Board paper' }).press('ArrowRight');
-      if (await shown() !== 'strategy') errors.push('Arrow keys do not move along the row of cases');
+      if (await shown() !== 'program-delivery') errors.push('Arrow keys do not move along the row of cases');
       await page.goto(base + route + '#board-paper');
       await page.reload();
       if (await shown() !== 'board-paper') errors.push('A link to a case does not open it');

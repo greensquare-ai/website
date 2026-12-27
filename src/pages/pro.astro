@@ -16,7 +16,7 @@ import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Faq from '../components/Faq.astro';
 import { offer } from '../data/offer';
-import { agentGroups, proAgents } from '../data/agents';
+import { agentGroups, jobsAt } from '../data/agents';
 import { withBase } from '../lib/paths';
 
 const { pro } = offer;
@@ -34,14 +34,14 @@ const standards = [
 ---
 <BaseLayoutV2
   title="Frame Pro: agents for decision work, coming soon | GreenSquare AI"
-  description="Frame Pro will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery. Coming soon."
+  description="Frame Pro will help you decide on a strategy, plan how to carry it out, then deliver it, with a suite of agents to help at each stage. Coming soon."
   current="pro"
 >
   <section class="v-hero pro-hero" id="waitlist">
     <div class="v-container pro-hero__grid">
       <div>
         <p class="v-kicker">Frame Pro, coming soon</p>
-        <h1>Frame Pro will turn a clear question into the analysis, the paper and the plan</h1>
+        <h1>Frame Pro will take you from a clear question to a plan you can deliver</h1>
         <p class="v-lead">{pro.oneLine}</p>
         <div class="pro-hero__form">
           <p class="pro-hero__offer-line">{pro.status}. {pro.waitlist.joining}</p>
@@ -49,13 +49,13 @@ const standards = [
         </div>
       </div>
       <div class="pro-suite" id="suite">
-        <h2>A suite of agents will support each stage, from analysis to delivery</h2>
+        <h2>A suite of agents will help you decide, plan and deliver</h2>
         <p class="pro-suite__note">An agent is a set of instructions that your AI follows for one job. They will all come in one file.</p>
         {agentGroups.map((g) => (
           <section class="pro-group" aria-labelledby={`group-${g.id}`}>
             <div class="pro-group__head"><h3 id={`group-${g.id}`}>{g.title}</h3><p>{g.purpose}</p></div>
             <ul>
-              {proAgents.filter((a) => a.group === g.id).map((a) => <li><strong>{a.name}</strong><span>{a.line}</span></li>)}
+              {jobsAt(g.id).map((j) => <li><strong>{j.name}</strong><span>{j.line}</span></li>)}
             </ul>
           </section>
         ))}
@@ -86,7 +86,7 @@ const standards = [
     </div>
   </section>
 
-  <ClosingBand heading="Try Frame on the decision in front of you" text="It’s the first step, and it’s free now.">
+  <ClosingBand heading="Frame your next major decision before you commit" text="It’s the first step, and it’s free now.">
     <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
