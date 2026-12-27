@@ -4,7 +4,8 @@
  * it, how one set of answers led to a better question, then how to start, Frame Pro, the
  * questions people ask and the form. /free/ forwards here. /pro/ stays as the detail page for Frame Pro.
  *
- * A reader never has to press anything to learn what Frame is.
+ * A reader never has to press anything to learn what Frame is. Only the full list of questions
+ * and answers opens on a press.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
@@ -77,8 +78,8 @@ const uses = [
         </ol>
       </details>
       <div class="after">
-        <div><h3>The summary opens with a short version</h3><p>One paragraph to paste into a paper or email: the situation, what makes it hard and the better question.</p></div>
-        <div><h3>Frame stops after the summary, and you decide</h3><p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p></div>
+        <h3>Frame stops after the summary, and you decide</h3>
+        <p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p>
       </div>
     </div>
   </section>
@@ -163,9 +164,9 @@ const uses = [
   .asked li p { margin: var(--v-1) 0 0; max-width: 68ch; text-wrap: pretty; }
   .asked li .asked__part { margin: 0; font-size: var(--vs-small); line-height: 24px; color: var(--v-ink-soft); }
   .asked strong { font-weight: var(--vw-medium); }
-  .after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-5) 56px; margin-top: 40px; }
-  .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; }
-  .after p { margin: var(--v-1) 0 0; max-width: 60ch; color: var(--v-ink-soft); text-wrap: pretty; }
+  .after { margin-top: 40px; }
+  .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; text-wrap: balance; }
+  .after p { margin: var(--v-1) 0 0; max-width: 72ch; color: var(--v-ink-soft); text-wrap: pretty; }
 
   .start__title { max-width: 24em; margin-bottom: clamp(28px, 3.4vw, 48px); text-wrap: balance; }
   .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; padding-top: var(--v-4); border-top: 1px solid var(--v-line); }
@@ -182,7 +183,7 @@ const uses = [
   .pro__note { margin: var(--v-4) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {
-    .product-two, .after, .asked li { grid-template-columns: minmax(0, 1fr); }
+    .product-two, .asked li { grid-template-columns: minmax(0, 1fr); }
     .uses { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
