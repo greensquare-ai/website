@@ -2,9 +2,10 @@
 /**
  * One picture for each case on Home: the chart a consulting team would put in front of that
  * audience, cut down to a single point. Strategy: when each requirement falls, before and after.
- * Board paper: what each option costs over ten years. Program delivery: how one decision took the
- * homes ready for day one from four to six. The figures come from the exhibit in cases.ts, so a
- * picture can't disagree with its case.
+ * Board paper: what each option costs over ten years. Program delivery: the one day-one requirement
+ * at risk and the decision that met it. Black is the risk and green the decision, because green in
+ * a status report means on track. The facts come from the exhibit in cases.ts, so a picture can't
+ * disagree with its case.
  */
 import type { CostOption, WorkedCase } from '../data/cases';
 export interface Props { c: WorkedCase; }
@@ -23,14 +24,10 @@ const running = (o: CostOption) => o.annual * 10 + (o.buildYears ?? 0) * ((costs
 const total = (o: CostOption) => o.upfront + running(o);
 const most = costs ? Math.max(...costs.options.map(total)) : 1;
 const million = (units: number) => (units / 10).toFixed(1);
-const kept = pack?.rows.find((r) => r.atRisk)?.atRisk ?? 0;
-/* A bridge: where the group stood, what the decision added, and where that left it. */
-const ready = pack ? pack.homes - kept : 0;
-const steps = pack ? [
-  { text: 'On track in mid-May', from: 0, homes: ready, mark: 'is-before' },
-  { text: `Seller’s system kept ${pack.extraDays} more days`, from: ready, homes: kept, mark: 'is-mark', plus: true },
-  { text: `Ready on ${pack.dayOne}`, from: 0, homes: pack.homes, mark: 'is-after' },
-] : [];
+const risk = pack?.rows.find((r) => r.atRisk);
+const onTrack = pack?.rows.filter((r) => !r.atRisk) ?? [];
+const decision = pack && `keep the seller’s system ${pack.extraDays} more\u00a0days`;
+const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 ---
 {dates && (
   <div class="cp cp--dates" role="img" aria-label={`When each requirement would fall. Starting on ${dates.first}: ${dates.rows.map((r) => `${r.name} in ${r.before}`).join(', ')}, all in the busy season. Starting on ${dates.agreed}: ${dates.rows.map((r) => `${r.name} in ${r.after}`).join(', ')}, all after it.`}>
@@ -64,11 +61,19 @@ const steps = pack ? [
     <ul class="cp__key"><li><i class="is-upfront"></i><i class="is-upfront is-chosen"></i>Upfront</li><li><i class="is-running"></i><i class="is-running is-chosen"></i>Running</li></ul>
   </div>
 )}
-{pack && kept > 0 && (
-  <div class="cp" role="img" aria-label={`Homes ready for day one. ${ready} of ${pack.homes} were on track in mid-May. Keeping the seller’s system for ${pack.extraDays} more days added ${kept}, so all ${pack.homes} were ready on ${pack.dayOne}.`}>
-    <p class="cp__title"><strong>Homes ready for day one</strong>Number of homes</p>
-    <div class="bridge" style={`--homes:${pack.homes}`}>
-      {steps.map((b) => <div class="bridge__step"><p>{b.text}</p><i class={b.mark} style={`--from:${b.from};--n:${b.homes}`}>{b.plus && '+'}{b.homes}</i></div>)}
+{pack && risk && (
+  <div class="cp" role="img" aria-label={`Readiness for day one, ${pack.dayOne}, as it stood in mid-May. ${risk.name}: ${risk.status.toLowerCase()}. Decision: ${decision}. On track: ${onTrack.map((r) => r.name.toLowerCase()).join(', ')}.`}>
+    <p class="cp__title"><strong>Day-one readiness</strong>{count[pack.rows.length]} requirements, mid-May</p>
+    <div class="ready">
+      <div class="ready__risk">
+        <p class="ready__name"><i></i>{risk.name}</p>
+        <p>{risk.status}</p>
+        <p class="ready__decision">Decision: {decision}</p>
+      </div>
+      <div class="ready__rest">
+        <p><i></i>On track</p>
+        {onTrack.map((r) => <p>{r.name}</p>)}
+      </div>
     </div>
   </div>
 )}
@@ -77,8 +82,6 @@ const steps = pack ? [
   .cp p { margin: 0; max-width: none; font-size: 13px; line-height: 18px; color: var(--v-ink); }
   .cp strong { display: block; font-weight: var(--vw-title); }
   .cp i { flex: none; display: block; box-sizing: border-box; }
-  .cp .is-before { background: var(--v-gray-30); }
-  .cp .is-after { background: var(--v-gray-60); }
   .cp .is-mark { background: var(--v-mark); }
   .cp .is-first { background: var(--v-paper); border: 1.5px solid var(--v-ink); }
   .cp .is-upfront { background: var(--v-gray-60); }
@@ -115,11 +118,17 @@ const steps = pack ? [
   .cols .is-chosen p { font-weight: var(--vw-title); }
   .cols .cols__name { margin-inline: -9px; padding-top: 6px; border-top: 1px solid var(--v-ink); }
 
-  /* Program delivery: three bars across, the second starting where the first ends. */
-  .bridge { flex: 1; display: grid; gap: 14px; margin-top: 18px; }
-  .bridge__step { display: flex; flex-direction: column; gap: 5px; }
-  .bridge i { flex: 1; display: grid; align-items: center; position: relative; left: calc(var(--from) / var(--homes) * 100%); width: calc(var(--n) / var(--homes) * 100%); min-height: 38px; padding-left: 12px; font-size: 20px; font-style: normal; font-weight: var(--vw-title); line-height: 1; color: var(--v-ink); }
-  .bridge .is-mark, .bridge .is-after { color: var(--v-paper); }
+  /* Program delivery: the requirement at risk takes the room, and the rest share one line of status. */
+  .ready { flex: 1; display: flex; flex-direction: column; margin-top: 12px; }
+  .ready__risk { flex: 1; display: flex; flex-direction: column; }
+  .ready i { width: 11px; height: 11px; background: var(--v-gray-40); }
+  .ready p:has(i) { display: flex; align-items: center; gap: 9px; font-weight: var(--vw-title); }
+  .ready__risk p { padding-left: 20px; }
+  .ready__risk .ready__name { padding-left: 0; font-size: 15px; line-height: 20px; }
+  .ready__name i { background: var(--v-ink); }
+  .ready__risk .ready__decision { flex: 1; max-height: 96px; display: grid; align-items: center; margin-top: 8px; padding: 10px 12px 10px 20px; font-size: 15px; font-weight: var(--vw-title); line-height: 20px; text-wrap: balance; color: var(--v-paper); background: var(--v-mark); }
+  .ready__rest { margin-top: 14px; }
+  .ready__rest p + p { padding-left: 20px; color: var(--v-ink-soft); }
 
   @media (max-width: 560px), (min-width: 761px) and (max-width: 960px) {
     .cp--dates { padding: 20px; }
