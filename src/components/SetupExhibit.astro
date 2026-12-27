@@ -2,7 +2,8 @@
 /**
  * How long Frame takes, drawn to scale: about five minutes to set up, at least ten for the
  * questions, then the one-page summary in green. The steps sit under the time they take, so the
- * first two share the five minutes. The questions have no fixed end, so their bar fades out.
+ * first two share the five minutes. Three solid blocks and nothing else: the gap before the green
+ * is where the minutes stop, and the heading says that ten is the least the questions take.
  */
 import { offer } from '../data/offer';
 import { summaryParts } from '../data/worked-example';
@@ -12,7 +13,7 @@ const [get, attach, describe] = offer.free.setup;
   <p class="time__title"><strong>Time to your one-page summary</strong><span>Minutes, to scale</span></p>
   <div class="time__bar" aria-hidden="true">
     <p class="time__ticks"><span>0</span><span>5</span><span>15</span></p>
-    <i class="is-setup"></i><i class="is-asking"></i><i class="is-open"></i><i class="is-page"></i>
+    <i class="is-setup"></i><i class="is-asking"></i><i class="is-page"></i>
   </div>
   <div class="time__cols">
     <div class="time__col">
@@ -36,24 +37,24 @@ const [get, attach, describe] = offer.free.setup;
   </div>
 </div>
 <style>
-  /* Fifteen parts for the fifteen minutes, then the open end and the summary. */
-  .time { --five: calc((100% - 236px) / 3); }
+  /* Three fives make the fifteen minutes. The summary sits apart, because it isn't time. */
+  .time { --gap: 16px; --page: 180px; --five: calc((100% - var(--gap) - var(--page)) / 3); }
   .time p { margin: 0; max-width: none; }
   .time__title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--v-5); padding-top: 14px; border-top: 1px solid var(--v-ink); }
   .time__title strong { font-size: 18px; font-weight: var(--vw-title); }
   .time__title span { font-size: var(--vs-small); line-height: 27px; color: var(--v-ink-soft); }
-  .time__bar { position: relative; display: grid; grid-template-columns: var(--five) calc(var(--five) * 2) 56px 180px; margin-top: 44px; }
+  .time__bar { position: relative; display: grid; grid-template-columns: var(--five) calc(var(--five) * 2) var(--page); margin-top: 44px; }
   .time__bar i { height: 40px; }
   .time__bar .is-setup, .time__head.is-setup::before { background: var(--v-gray-60); }
   .time__bar .is-asking, .time__head.is-asking::before { background: var(--v-gray-30); }
-  .time__bar .is-open { background: repeating-linear-gradient(90deg, transparent 0 5px, var(--v-gray-30) 5px 10px); margin-right: 16px; }
   .time__bar .is-page, .time__head.is-page::before { background: var(--v-mark); }
+  .time__bar .is-page { margin: 0 calc(var(--gap) * -1) 0 var(--gap); }
   .time__ticks { position: absolute; inset: -24px 0 auto; height: 24px; font-size: var(--vs-small); line-height: 20px; color: var(--v-ink-soft); }
   .time__ticks span { position: absolute; padding-left: 7px; border-left: 1px solid var(--v-ink); height: 24px; }
   .time__ticks span:nth-child(2) { left: var(--five); }
   .time__ticks span:nth-child(3) { left: calc(var(--five) * 3); }
 
-  .time__cols { display: grid; grid-template-columns: var(--five) calc(var(--five) * 2 + 56px) 180px; margin-top: 14px; }
+  .time__cols { display: grid; grid-template-columns: var(--five) calc(var(--five) * 2 + var(--gap)) var(--page); margin-top: 14px; }
   .time__col { padding-right: 40px; }
   .time__col:last-child { padding-right: 0; }
   .time .time__head { font-size: 17px; font-weight: var(--vw-title); line-height: 1.4; }
@@ -73,10 +74,8 @@ const [get, attach, describe] = offer.free.setup;
   .time .better { stroke: var(--v-mark); stroke-width: 4; }
 
   @media (max-width: 1100px) {
-    .time { --five: calc((100% - 64px) / 3); }
-    .time__bar { grid-template-columns: var(--five) calc(var(--five) * 2) 24px 40px; }
+    .time { --gap: 6px; --page: 40px; }
     .time__bar i { height: 24px; }
-    .time__bar .is-open { margin-right: 4px; }
     .time__cols { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
     .time__col { padding-right: 0; }
     /* Under one another the heads no longer sit below their bar, so each carries its colour. */
