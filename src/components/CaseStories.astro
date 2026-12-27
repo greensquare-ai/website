@@ -68,7 +68,8 @@ const stories: { id: CaseId; headline: string; asked: string; better: string }[]
   .story .v-link:focus-visible { outline: none; }
   .story:has(.v-link:focus-visible) { outline: 2px solid var(--v-green); outline-offset: 4px; }
 
-  @media (max-width: 1100px) {
+  /* Beside the text in a narrower column, the two smaller pictures would stretch and leave gaps. */
+  @media (max-width: 1240px) {
     .story { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
   }
   @media (max-width: 760px) {

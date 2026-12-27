@@ -1,9 +1,10 @@
 ---
 /**
- * One picture for each case on Home: the chart a consulting team would put in front of that
- * audience, cut down to a single point. Strategy: when each requirement falls, before and after.
- * Board paper: what each option costs over ten years. Program delivery: which system holds each
- * home's medication records, before and after day one. The figures come from the exhibit in cases.ts, so a picture can't disagree with its case.
+ * One picture for each case on Home: what a consulting team would put in front of that audience,
+ * cut down to a single point. Strategy: when each requirement falls, before and after. Board paper:
+ * what each option costs over ten years. Program delivery: day-one readiness under a steering
+ * committee's three jobs, with the decision in green. The facts come from the exhibit in cases.ts,
+ * so a picture can't disagree with its case.
  */
 import type { CostOption, WorkedCase } from '../data/cases';
 export interface Props { c: WorkedCase; }
@@ -22,9 +23,15 @@ const running = (o: CostOption) => o.annual * 10 + (o.buildYears ?? 0) * ((costs
 const total = (o: CostOption) => o.upfront + running(o);
 const most = costs ? Math.max(...costs.options.map(total)) : 1;
 const million = (units: number) => (units / 10).toFixed(1);
-const kept = pack?.rows.find((r) => r.atRisk)?.atRisk ?? 0;
-/* Drawn to scale in days: 30 before day one, the extra days, then 20 more. The case gives no other dates, so none is shown. */
-const share = (days: number) => `${(days / (30 + (pack?.extraDays ?? 0) + 20)) * 100}%`;
+const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+const risk = pack?.rows.find((r) => r.atRisk);
+const onTrack = pack?.rows.filter((r) => !r.atRisk) ?? [];
+/* Three headings of one kind, so the picture doesn't mix a requirement, a decision and a status. */
+const ready = pack && risk ? [
+  { name: 'Risk management', text: `${risk.name} at\u00a0risk` },
+  { name: 'Decision-making', text: `Keep the seller’s system ${pack.extraDays} more\u00a0days`, chosen: true },
+  { name: 'Program management', text: `${count[onTrack.length]} other requirements on\u00a0track` },
+] : [];
 ---
 {dates && (
   <div class="cp cp--dates" role="img" aria-label={`When each requirement would fall. Starting on ${dates.first}: ${dates.rows.map((r) => `${r.name} in ${r.before}`).join(', ')}, all in the busy season. Starting on ${dates.agreed}: ${dates.rows.map((r) => `${r.name} in ${r.after}`).join(', ')}, all after it.`}>
@@ -58,32 +65,21 @@ const share = (days: number) => `${(days / (30 + (pack?.extraDays ?? 0) + 20)) *
     <ul class="cp__key"><li><i class="is-upfront"></i><i class="is-upfront is-chosen"></i>Upfront</li><li><i class="is-running"></i><i class="is-running is-chosen"></i>Running</li></ul>
   </div>
 )}
-{pack && kept > 0 && (
-  <div class="cp" role="img" aria-label={`Which system holds the medication records in each of ${pack.homes} homes. In ${pack.homes - kept} homes, the seller’s until ${pack.dayOne}, then the group’s. In the other ${kept}, the seller’s for ${pack.extraDays} more days, then the group’s. No home has a gap.`}>
-    <p class="cp__title"><strong>Which system holds the records</strong>Medication records, by home</p>
-    <div class="hold" style={`--day-one:${share(30)}`}>
-      <div class="hold__row"><span></span><div class="hold__track"><p class="hold__day">{pack.dayOne}</p></div></div>
-      {Array.from({ length: pack.homes }, (_, h) => (
-        <div class="hold__row">
-          <p>Home {h + 1}</p>
-          <div class="hold__track">
-            <i class="is-seller" style={`width:${share(30)}`} />
-            {h < kept && <i class="is-mark" style={`width:${share(pack.extraDays)}`}>{pack.extraDays} days</i>}
-            <i class="is-group" />
-          </div>
-        </div>
-      ))}
+{pack && ready.length > 0 && (
+  <div class="cp" role="img" aria-label={`Readiness for day one, ${pack.dayOne}, as it stood in mid-May. ${ready.map((r) => `${r.name}: ${r.text}.`).join(' ')}`}>
+    <p class="cp__title"><strong>Day-one readiness</strong>{count[pack.rows.length]} requirements, mid-May</p>
+    <div class="ready">
+      {ready.map((r) => <div class:list={{ 'is-chosen': r.chosen }}><p><span>{r.name}</span>{r.text}</p></div>)}
     </div>
-    <ul class="cp__key"><li><i class="is-seller"></i>Seller’s</li><li><i class="is-group"></i>Group’s</li><li><i class="is-mark"></i>Seller’s, kept {pack.extraDays} more days</li></ul>
   </div>
 )}
 <style>
   .cp { display: flex; flex-direction: column; padding: 20px; background: var(--v-layer); border-top: 1px solid var(--v-ink); }
   .cp p { margin: 0; max-width: none; font-size: 13px; line-height: 18px; color: var(--v-ink); }
   .cp strong { display: block; font-weight: var(--vw-title); }
+  /* The same size as the exhibit titles on /product/. */
+  .cp .cp__title strong { font-size: 18px; line-height: 24px; }
   .cp i { flex: none; display: block; box-sizing: border-box; }
-  .cp .is-seller { background: var(--v-gray-60); }
-  .cp .is-group { background: var(--v-gray-30); }
   .cp .is-mark { background: var(--v-mark); }
   .cp .is-first { background: var(--v-paper); border: 1.5px solid var(--v-ink); }
   .cp .is-upfront { background: var(--v-gray-60); }
@@ -120,16 +116,13 @@ const share = (days: number) => `${(days / (30 + (pack?.extraDays ?? 0) + 20)) *
   .cols .is-chosen p { font-weight: var(--vw-title); }
   .cols .cols__name { margin-inline: -9px; padding-top: 6px; border-top: 1px solid var(--v-ink); }
 
-  /* Program delivery: one bar per home, and a line down through them at day one. */
-  .hold { flex: 1; display: grid; grid-template-rows: auto repeat(6, minmax(22px, 1fr)); margin: 14px 0; }
-  .hold__row { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: stretch; }
-  .hold__row > p { align-self: center; }
-  .hold__track { position: relative; display: flex; gap: 2px; padding: 3px 0; }
-  .hold__track::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--day-one); width: 2px; background: var(--v-ink); }
-  .hold__track i { display: grid; place-items: center; min-width: 0; font-size: 12px; font-style: normal; font-weight: var(--vw-medium); line-height: 1; color: var(--v-paper); }
-  .hold__track .is-group { flex: 1; }
-  .hold .hold__day { position: relative; left: var(--day-one); width: max-content; padding-bottom: 3px; font-weight: var(--vw-title); transform: translateX(-50%); }
-  .hold__row:first-child .hold__track::after { top: 24px; }
+  /* Program delivery: three headings of one kind. The decision's soft green runs to the edges, so all the text shares one left edge. */
+  .ready { flex: 1; display: grid; align-content: space-between; margin: 14px -20px 0; }
+  .ready div { padding: 10px 20px; }
+  .ready div:last-child { padding-bottom: 0; }
+  .ready .is-chosen { background: color-mix(in srgb, var(--v-mark) 20%, var(--v-paper)); }
+  .ready p { font-size: 15px; font-weight: var(--vw-medium); line-height: 20px; }
+  .ready span { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 400; line-height: 18px; color: var(--v-ink-soft); }
 
   @media (max-width: 560px), (min-width: 761px) and (max-width: 960px) {
     .cp--dates { padding: 20px; }
