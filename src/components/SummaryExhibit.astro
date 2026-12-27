@@ -1,0 +1,96 @@
+---
+/**
+ * How the bank's answers led to a better question, answer first: the question it started with and
+ * the reframed one under two solid blocks, then the three parts of its summary that explain the
+ * change. Two answers and the words they led to share a soft green ground. Spacing holds the rest
+ * together, with no arrows and no lines between answers (owner, 27 December 2026). The words are the
+ * summary's own (worked-example.ts, page 5 of the PDF), some cut short, and the build stops if a cut
+ * no longer matches. The full summary is in the list under the exhibit.
+ */
+import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
+import { caseById } from '../data/cases';
+
+const cut = (from: string | undefined, words: string) => {
+  if (!from?.includes(words)) throw new Error(`Not in the worked example: ${words}`);
+  return words;
+};
+const [, real, option] = summaryParts;
+const reasons: { part: string; before?: string; text: string; led?: boolean }[] = [
+  { part: real.part, before: cut(real.text, 'The bank would still have slow loans and rising upkeep.'), text: cut(real.text, 'What would another year of that cost?'), led: true },
+  { part: option.part, text: cut(option.text, 'Spend less and fix the worst of the old system.'), led: true },
+  { part: 'The one thing to check first', text: cut(checkFirst, 'Which costs the bank would avoid by starting this year.') },
+];
+/* The reframed question ends the short version. The words two answers led to are marked. */
+const reframed = cut(shortVersion, 'Should the bank keep, fix or replace the system, and what would another year of waiting cost?')
+  .split(/(keep, fix or replace the system|what would another year of waiting cost)/);
+---
+<figure class="led">
+  <p class="led__tag">Exhibit</p>
+  <figcaption class="led__title">Two answers changed the bank’s question</figcaption>
+  <div class="led__questions">
+    <div class="led__from">
+      <h3>Initial question</h3>
+      <p>{caseById('board-paper').questions.original}</p>
+    </div>
+    <div class="led__to">
+      <h3>Reframed question</h3>
+      <p>{reframed.map((words, i) => (i % 2 ? <mark>{words}</mark> : words))}</p>
+    </div>
+  </div>
+  <h3 class="led__from-summary">From the bank’s one-page summary</h3>
+  <dl class="led__reasons">
+    {reasons.map((r) => (
+      <div><dt>{r.part}</dt><dd>{r.before && `${r.before} `}{r.led ? <mark>{r.text}</mark> : r.text}</dd></div>
+    ))}
+  </dl>
+  <p class="led__key"><i></i>The answers that changed the question, and the words they led to</p>
+  <div class="led__notes"><p><strong>Note:</strong> Illustrative. The bank, its people and its figures are fictional.</p><p><strong>Source:</strong> GreenSquare AI</p></div>
+</figure>
+<style>
+  .led { margin: 0; }
+  .led p { margin: 0; max-width: none; }
+  .led mark { padding: 0 .14em; margin-inline: -.14em; background: var(--v-tint); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .led__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .led__title { margin: 20px 0 24px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+
+  /* The blocks match the three phases further down the page: same height, same gap, same greys. */
+  .led__questions, .led__reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--v-1); margin: 0; }
+  .led__to { grid-column: span 2; }
+  .led__questions > div > *, .led__reasons > div { padding-inline: 20px 36px; }
+  .led__questions h3 { padding-block: 18px; line-height: 1.4; color: var(--v-paper); }
+  .led__from h3 { background: var(--v-gray-60); }
+  .led__to h3 { background: var(--v-mark); }
+  .led__questions p { padding-top: 28px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); text-wrap: balance; }
+  .led__from p { font-size: 24px; line-height: 1.4; color: var(--v-ink-soft); }
+  .led__to p { font-size: 40px; line-height: 1.28; letter-spacing: -0.015em; }
+  /* The serif's own box is taller than its line, so the ground covers only the height of the words. */
+  .led__to mark { background: linear-gradient(transparent 19%, var(--v-tint) 19% 91%, transparent 91%); }
+
+  /* This heading spans the row, so the first reason doesn't read as part of the initial question. */
+  .led__from-summary { margin-top: 64px; padding-inline: 20px; line-height: 1.4; }
+  .led__reasons { margin-top: 20px; }
+  .led__reasons dt { font-size: var(--vs-small); line-height: 20px; color: var(--v-ink-soft); }
+  .led__reasons dd { margin: 6px 0 0; font-size: 20px; line-height: 1.5; font-weight: var(--vw-medium); text-wrap: balance; }
+  .led__key { display: flex; align-items: center; gap: 9px; margin-top: 40px !important; padding-left: 20px; font-size: var(--vs-small); line-height: 1.4; }
+  .led__key i { flex: none; width: 12px; height: 12px; background: var(--v-tint); }
+  .led__notes { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .led__notes strong { font-weight: var(--vw-title); }
+
+  @media (max-width: 1100px) {
+    .led__to p { font-size: 32px; }
+    .led__from p { font-size: 21px; }
+    .led__questions > div > *, .led__reasons > div { padding-right: 20px; }
+  }
+  @media (max-width: 860px) {
+    .led__title { margin-top: var(--v-4); font-size: 20px; }
+    .led__questions, .led__reasons { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .led__to { grid-column: auto; }
+    .led__questions p { padding-top: 20px; padding-right: 0; }
+    .led__from-summary { margin-top: 48px; }
+    .led__reasons { row-gap: 24px; }
+    .led__reasons dd { font-size: 18px; }
+  }
+  @media (max-width: 560px) {
+    .led__to p { font-size: 28px; }
+  }
+</style>

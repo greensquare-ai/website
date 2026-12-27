@@ -1,7 +1,7 @@
 ---
 /**
  * Product: what Frame is, all on one page (23 December 2026, docs/decisions.md). When to use
- * it, the six questions beside the summary they fill, then how to start, Frame Pro, the
+ * it, how one set of answers led to a better question, then how to start, Frame Pro, the
  * questions people ask and the form. /free/ forwards here. /pro/ stays as the detail page for Frame Pro.
  *
  * A reader never has to press anything to learn what Frame is.
@@ -11,9 +11,10 @@ import ArrowOut from '../components/ArrowOut.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import Faq from '../components/Faq.astro';
 import SetupExhibit from '../components/SetupExhibit.astro';
+import SummaryExhibit from '../components/SummaryExhibit.astro';
 import { agentGroups, jobsAt } from '../data/agents';
 import { offer } from '../data/offer';
-import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
+import { summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
 
 /** When to use it, each with the case that shows it. */
@@ -55,48 +56,29 @@ const uses = [
   <section class="v-section v-section--wash" id="questions" data-fictional>
     <div class="v-container">
       <div class="product-head">
-        <h2>Your answers become a one-page summary of the decision</h2>
-        <p class="v-lead">Each question fills one part of the page. The example is a fictional bank whose board has twice deferred a $23 million home loan system.</p>
+        <h2>Your answers lead to a better question, on one page</h2>
+        <p class="v-lead">The example is a fictional bank whose board has twice deferred a $23 million home loan system.</p>
       </div>
-      <div class="sum">
-        <div class="sum__row">
-          <div class="sum__ask sum__ask--note">
-            <h3>It opens with the short version</h3>
-            <p>One paragraph to paste into a paper or email: the situation, what makes it hard and the better question.</p>
-          </div>
-          <div class="sum__get sum__get--first">
-            <p class="sum__title"><strong>Your one-page summary</strong><span>A fictional bank</span></p>
-            <p class="sum__part">The short version</p>
-            <p class="sum__short">{shortVersion}</p>
-          </div>
-        </div>
-        <ol class="sum__questions">
-          {summaryParts.map((row, i) => (
-            <li class="sum__row">
-              <div class="sum__ask"><span class="sum__n" aria-hidden="true">{i + 1}</span><h3>{row.question}</h3></div>
-              <div class="sum__get">
-                <p class="sum__part">{row.part}</p>
-                {row.text && <p>{row.text}</p>}
-                {row.limits && (
-                  <dl>{row.limits.map((l) => <div><dt>{l.status}</dt><dd>{l.text}</dd></div>)}</dl>
-                )}
-                {row.evidence && (
-                  <dl>{row.evidence.map((e) => <div><dt><span class={`d-tag d-tag--${e.tone}`}>{e.label}</span></dt><dd>{e.text}</dd></div>)}</dl>
-                )}
+      <SummaryExhibit />
+      <details class="asked">
+        <summary>See the questions Frame asks, and the bank’s answers</summary>
+        <ol>
+          {summaryParts.map((p) => (
+            <li>
+              <h3>{p.question}</h3>
+              <div>
+                <p class="asked__part">{p.part}</p>
+                {p.text && <p>{p.text}</p>}
+                {p.limits?.map((l) => <p><strong>{l.status}:</strong> {l.text}</p>)}
+                {p.evidence?.map((e) => <p><strong>{e.label}:</strong> {e.text}</p>)}
               </div>
             </li>
           ))}
         </ol>
-        <div class="sum__row sum__row--last">
-          <div class="sum__ask sum__ask--note">
-            <h3>Frame stops after the summary, and you decide</h3>
-            <p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p>
-          </div>
-          <div class="sum__get">
-            <p class="sum__part">The one thing to check first</p>
-            <p><strong>{checkFirst}</strong></p>
-          </div>
-        </div>
+      </details>
+      <div class="after">
+        <div><h3>The summary opens with a short version</h3><p>One paragraph to paste into a paper or email: the situation, what makes it hard and the better question.</p></div>
+        <div><h3>Frame stops after the summary, and you decide</h3><p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p></div>
       </div>
     </div>
   </section>
@@ -162,8 +144,8 @@ const uses = [
   .product-hero h1 { max-width: 30ch; text-wrap: balance; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .product-hero .v-lead { max-width: 760px; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
   .product-hero__note { max-width: none; margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); text-wrap: balance; }
-  .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
-  .product-head .v-lead { max-width: 72ch; margin: var(--v-4) auto 0; text-wrap: balance; }
+  .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .product-head .v-lead { max-width: none; margin: var(--v-3) 0 0; }
   .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6) var(--v-8); list-style: none; margin: 0; padding: 0; }
   .uses li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--v-4); border-top: 1px solid var(--v-ink); }
   .uses h3 { font-size: 20px; line-height: 1.4; font-weight: var(--vw-medium); }
@@ -173,31 +155,17 @@ const uses = [
   .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
   .product-two h2 { max-width: 21ch; }
 
-  /* The questions on the grey ground, the page they fill in white beside them. */
-  .sum { --sum-line: var(--v-gray-30); }
-  .sum p { margin: 0; max-width: none; text-wrap: pretty; }
-  .sum__questions { list-style: none; margin: 0; padding: 0; }
-  .sum__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .sum__ask { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-content: start; padding: 22px clamp(20px, 3vw, 48px) 22px 0; border-top: 1px solid var(--sum-line); }
-  .sum__ask--note { display: block; }
-  .sum__ask h3 { max-width: 46ch; font-size: 17px; line-height: 1.45; font-weight: var(--vw-medium); text-wrap: pretty; }
-  .sum__ask p { margin-top: var(--v-1); max-width: 46ch; color: var(--v-ink-soft); }
-  .sum__n { font-size: 17px; line-height: 1.45; color: var(--v-ink-soft); }
-  .sum__get { padding: 22px clamp(20px, 2.4vw, 36px); background: var(--v-paper); border: solid var(--sum-line); border-width: 0 1px; box-shadow: inset 0 1px 0 var(--v-line); }
-  .sum__get--first { padding-block: 18px 26px; border-top-width: 1px; box-shadow: none; }
-  .sum__title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--v-1) var(--v-4); font-size: var(--vs-small); }
-  .sum__title span, .sum .sum__part { color: var(--v-ink-soft); }
-  .sum .sum__title { margin-bottom: var(--v-4); }
-  .sum .sum__part { margin-bottom: var(--v-1); font-size: var(--vs-small); }
-  .sum__short { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: clamp(18px, 1.45vw, 20px); line-height: 1.5; }
-  .sum__get dl { margin: 0; }
-  .sum__get dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--v-1) var(--v-3); padding: var(--v-1) 0; }
-  .sum__get dt { font-size: 15px; line-height: 24px; font-weight: var(--vw-medium); }
-  .sum__get dt .d-tag { font-size: 15px; font-weight: 400; }
-  .sum__get dd { margin: 0; line-height: 24px; text-wrap: pretty; }
-  .sum__get strong { font-weight: var(--vw-medium); }
-  .sum__row--last .sum__ask { border-bottom: 1px solid var(--sum-line); }
-  .sum__row--last .sum__get { border-bottom-width: 1px; box-shadow: inset 0 2px 0 var(--v-green); }
+  .asked { margin-top: 28px; border: 0; }
+  .asked ol { display: grid; gap: 28px; margin: var(--v-4) 0 0; padding: 0; list-style: none; }
+  .asked li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--v-2) var(--v-1); margin: 0; }
+  .asked li > * { padding-inline: 20px 36px; }
+  .asked h3 { font-size: 17px; line-height: 1.45; font-weight: var(--vw-medium); text-wrap: pretty; }
+  .asked li p { margin: var(--v-1) 0 0; max-width: 68ch; text-wrap: pretty; }
+  .asked li .asked__part { margin: 0; font-size: var(--vs-small); line-height: 24px; color: var(--v-ink-soft); }
+  .asked strong { font-weight: var(--vw-medium); }
+  .after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-5) 56px; margin-top: 40px; }
+  .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; }
+  .after p { margin: var(--v-1) 0 0; max-width: 60ch; color: var(--v-ink-soft); text-wrap: pretty; }
 
   .start__title { max-width: 24em; margin-bottom: clamp(28px, 3.4vw, 48px); text-wrap: balance; }
   .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; padding-top: var(--v-4); border-top: 1px solid var(--v-line); }
@@ -214,8 +182,7 @@ const uses = [
   .pro__note { margin: var(--v-4) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {
-    .product-two, .sum__row { grid-template-columns: minmax(0, 1fr); }
-    .sum__ask { padding-right: 0; }
+    .product-two, .after, .asked li { grid-template-columns: minmax(0, 1fr); }
     .uses { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
