@@ -18,14 +18,14 @@ const first = cases[0].id;
 ---
 <BaseLayoutV2
   title="Case studies | GreenSquare AI"
-  description="Three illustrative case studies: a program delivery, a board paper and a strategy decision. See the question each one started with and the better question Frame leads to."
+  description="Three illustrative case studies: a strategy decision, a board paper and a program delivery. See the question each one started with and the better question Frame leads to."
   current="case-studies"
 >
   <section class="v-section cases" data-fictional>
     <div class="v-container">
       <header class="cases__head">
         <h1>Case studies</h1>
-        <p class="v-lead">Three illustrative cases where accurate work didn’t lead to a decision. The first team hadn’t asked for one, the second hadn’t shown the other options, and the third hadn’t checked an assumption.</p>
+        <p class="v-lead">Three illustrative cases where accurate work didn’t lead to a decision. The first team hadn’t checked an assumption, the second hadn’t shown the other options, and the third hadn’t asked for a decision.</p>
         <CaseRow current={first} panels />
       </header>
       {cases.map((c) => (
@@ -48,7 +48,7 @@ const first = cases[0].id;
     </div>
   </section>
 
-  <ClosingBand heading="Try Frame on the decision in front of you">
+  <ClosingBand heading="Frame your next business decision before you commit">
     <a class="v-btn v-btn--on-green" href={withBase('/#get-frame')}>Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>

@@ -113,6 +113,13 @@ const RULES = [
     test: (text) => [...text.matchAll(/\b(?:works best (?:with|on)|built for|optimised for|recommended by|endorsed by|partnered with)\s+(?:Claude|ChatGPT|Gemini|OpenAI|Anthropic|Google)\b/gi)].map((m) => m[0]),
   },
   {
+    name: 'a time estimate',
+    decision: 'No page says how long Frame takes (2026-12-27)',
+    /* A worked case may give a time as part of its story, so its regions are left out. */
+    strip: 'fictional',
+    test: (text) => [...text.matchAll(/\b(?:\d+|an?|two|three|five|ten|fifteen|twenty|thirty|few|half an)[\s-]+(?:minutes?|hours?)\b|\bin minutes\b/gi)].map((m) => m[0]),
+  },
+  {
     name: 'a placeholder left in visible copy',
     decision: 'Bracketed slots and TODOs never ship',
     test: (text) => [...text.matchAll(/\[(?:to be confirmed|TODO|TBC|placeholder)[^\]]*\]|\bTODO\b/g)].map((m) => m[0]),

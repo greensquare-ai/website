@@ -1,0 +1,81 @@
+---
+/** The three cases on Home, set out like the front of an insights page: one lead story, then two more. */
+import CasePicture from './CasePicture.astro';
+import { caseById } from '../data/cases';
+import type { CaseId } from '../data/cases';
+import { withBase } from '../lib/paths';
+
+/** What happened, then the question the team had asked and the better one. Strategy leads. */
+const stories: { id: CaseId; headline: string; asked: string; better: string }[] = [
+  {
+    id: 'strategy',
+    headline: 'An agency moved its new payroll system to 1 October, a date both divisions could meet',
+    asked: 'It had asked what each month of delay would cost.',
+    better: 'The better question was what a 1 July start would require of the front line in its busiest month, and whether another date would work for both divisions.',
+  },
+  {
+    id: 'board-paper',
+    headline: 'A bank’s board approved a $23 million replacement that will save about $5.8 million a year',
+    asked: 'The paper had asked it to approve a replacement.',
+    better: 'The better question was whether to keep, fix or replace its home loan system, and what another year of waiting would cost.',
+  },
+  {
+    id: 'program-delivery',
+    headline: 'An aged care group had all six homes ready to run safely from day one',
+    asked: 'An 86-page pack had reported how each workstream was tracking.',
+    better: 'The better question was what the steering committee had to decide that day so that all six homes could run safely on 1 July.',
+  },
+];
+---
+<ul class="stories">
+  {stories.map((s) => {
+    const c = caseById(s.id);
+    return (
+      <li class="story">
+        <CasePicture c={c} />
+        <div class="story__words">
+          <p class="story__type"><strong>{c.type}</strong>{c.sector}, illustrative</p>
+          <h3>{s.headline}</h3>
+          <p class="story__text">{s.asked} <span>{s.better}</span></p>
+          <a class="v-link" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`} aria-label={`Read the ${c.type.toLowerCase()} case`}>Read the case</a>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .stories { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .story { position: relative; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 28px; margin: 0; }
+  .story > :global(.cp) { min-height: 272px; }
+  .story__words { display: flex; flex-direction: column; align-items: flex-start; }
+  .story p { margin: 0; max-width: none; }
+  .story .story__type { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .story__type strong { margin-right: 8px; font-weight: var(--vw-title); color: var(--v-ink); }
+  .story h3 { margin: 8px 0 0; font-size: 20px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .story .story__text { margin-top: 12px; color: var(--v-ink-soft); }
+  .story__text span { color: var(--v-ink); }
+  .story .v-link { margin-top: 16px; }
+
+  .story:first-child { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .story:first-child > :global(.cp) { min-height: 376px; }
+  .story:first-child h3 { max-width: 26ch; margin-top: 12px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 34px; font-weight: 400; line-height: 1.2; letter-spacing: -0.015em; }
+  .story:first-child .story__text { max-width: 50ch; margin-top: 20px; font-size: 18px; line-height: 1.55; }
+  .story:first-child .v-link { margin-top: 24px; }
+
+  /* The whole story follows its link. */
+  .story .v-link::after { content: ''; position: absolute; inset: 0; }
+  .story:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .story .v-link:focus-visible { outline: none; }
+  .story:has(.v-link:focus-visible) { outline: 2px solid var(--v-green); outline-offset: 4px; }
+
+  /* Beside the text in a narrower column, the two smaller pictures would stretch and leave gaps. */
+  @media (max-width: 1240px) {
+    .story { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+  }
+  @media (max-width: 760px) {
+    .stories { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .story:first-child { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .story:first-child > :global(.cp) { min-height: 0; }
+    .story:first-child h3 { font-size: 28px; }
+  }
+</style>

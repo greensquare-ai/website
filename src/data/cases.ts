@@ -17,7 +17,7 @@ export type CaseId = 'strategy' | 'board-paper' | 'program-delivery';
 /** Plain text, or a label followed by what it means. */
 export type CaseText = string | { lead: string; text: string };
 
-/** One option in a cost exhibit. Money is in units of $100,000, because the drawing gives each one a square. */
+/** One option in a cost exhibit. Money is in units of $100,000, so every figure is a whole number. */
 export interface CostOption {
   name: string;
   resolves: string;
@@ -30,16 +30,22 @@ export interface CostOption {
   remaining: string;
 }
 
-/** Keep, fix and replace, in that order. CostExhibit.astro works out the totals and the cost of waiting. */
+/** Keep, fix and replace, in that order. `tenYears` works out what each one adds up to. */
 export interface CostExhibit {
   title: string;
   options: [CostOption, CostOption, CostOption];
   note: string;
 }
 
+/** Ten years of an option, undiscounted: the running cost, with the old system kept on while a new one is built, and the total. */
+export function tenYears(o: CostOption, keep: CostOption) {
+  const running = o.annual * 10 + (o.buildYears ?? 0) * (keep.annual - o.annual);
+  return { running, total: o.upfront + running };
+}
+
 export type Month = 'June' | 'July' | 'August' | 'September' | 'October';
 
-/** What had to be ready, and the month it falls in under each start date. DatesExhibit.astro draws the days. */
+/** What had to be ready, and the month it falls in under each start date. DatesExhibit.astro draws the move. */
 export interface DatesExhibit {
   title: string;
   /** The start first proposed, and the one agreed. */
@@ -50,15 +56,21 @@ export interface DatesExhibit {
   rows: { name: string; problem: string; fix: string; before: Month; after: Month }[];
 }
 
-/** A pack before and after its first page was rebuilt. PackExhibit.astro draws a square for each page and home. */
+/** A pack before and after its first page was rebuilt. PackExhibit.astro draws the old pack, then the new page. */
 export interface PackExhibit {
   title: string;
   pages: number;
   riskPage: number;
   /** What the reader should see in the old pack. */
   before: string;
-  homes: number;
-  rows: { name: string; need: string; status: string; detail?: string; atRisk?: number; decision?: string; stop: string }[];
+  /** Day one, and how many more days the seller's system runs in the homes at risk. */
+  dayOne: string;
+  extraDays: number;
+  /** `status` is where the requirement stands. One is at risk; the rest are on track, and `stop` is what could change that. */
+  rows: { name: string; need: string; status: string; atRisk?: boolean; stop?: string }[];
+  /** What the new page asks for, and the two ways to do it. */
+  decision: string;
+  choices: { cost: string; text: string }[];
   note: string;
 }
 
@@ -85,6 +97,8 @@ export interface WorkedCase {
   /** The answer first: what happened, why and what was decided. It opens the case's own page. */
   opening: string[];
   questions: { original: string; frameAsks: string; better: string; checkFirst: string };
+  /** What the better question led to, in a few words, for the list on Home. */
+  outcome: string;
   sections: { heading: string; blocks: CaseBlock[] }[];
   takeaway: string;
   description: string;
@@ -93,145 +107,6 @@ export interface WorkedCase {
 const t = (text: string): CaseBlock => ({ kind: 'text', text });
 
 export const cases: WorkedCase[] = [
-  {
-    id: 'program-delivery',
-    type: 'Program delivery',
-    sector: 'Aged care',
-    context: 'getting six homes ready for day one of an acquisition',
-    pattern: 'A buried decision',
-    headline: 'An aged care group was ready for day one after an acquisition, once its steering committee was asked how to meet the one resident safety requirement at risk',
-    fiction: 'Illustrative. The group, its people and its figures are fictional.',
-    brief: 'An aged care group was acquiring six homes, and 1 July was day one. At two of them, medication records wouldn’t be in its system in time. The steering committee’s 86-page pack left this on page 52 and asked for no decision. Once it was on page one, the committee chose to keep the seller’s system running for 30 more days.',
-    opening: [
-      'An aged care group was acquiring six homes from another operator, and 1 July was day one, when it would start running them. It had to be ready in five areas: clinical records, regulatory approval, workforce and payroll, supply contracts, and residents and families. Clinical records were at risk. Aged care standards require a current, accurate record of every resident’s medicines, because a mistake could mean a resident is given the wrong medicine. At two homes, those records wouldn’t be in the group’s system in time.',
-      'The steering committee wanted to know what could stop the handover, but its 86-page pack left this on page 52 and asked for no decision. Once it was on page one, the committee had a clear choice: pay extra nurses to rush the records, or pay the seller to keep its system running for longer. It chose the seller’s system for 30 days, because it didn’t want medication records re-entered under time pressure. That cost $85,000, against $140,000 for the nurses.',
-    ],
-    questions: {
-      original: 'How is each workstream tracking?',
-      frameAsks: 'What exactly are you deciding, and why now?',
-      better: 'What must we decide today so that all six homes can run safely on 1 July?',
-      checkFirst: 'Whether the records have to move by 1 July, or staff only need to reach them from that date',
-    },
-    sections: [
-      {
-        heading: 'The committee needed to know whether the group was ready for day one, and the pack reported progress by workstream',
-        blocks: [
-          t('The group ran 31 homes, and the six new ones would bring 540 residents and 620 staff. From day one, it would be responsible for the residents, the staff and the homes’ compliance.'),
-          t('A steering committee of five executives met every month to approve spending and settle whatever the program team couldn’t. Its pack gave every workstream its own pages.'),
-          t('The executives wanted to know whether the homes would be ready and what could stop them. The answer was spread across a dozen pages, so they asked. The chief operating officer asked in the meeting, phoned the people lead and then emailed the program director, and got three slightly different answers. The committee then asked for two more weekly reports, and by May the team was spending two days a week on reporting.'),
-          t('The biggest risk to day one was on page 52. At two of the six homes, medication records had to be re-entered by hand, and the work wouldn’t be finished by 1 July.'),
-          { kind: 'quote', question: 1, text: 'State the decision in one sentence, then say why it has to be made now.' },
-          t('The pack couldn’t do that. It marked the risk amber and never asked the committee to decide anything.'),
-        ],
-      },
-      {
-        heading: 'Four of the five day-one requirements were on track, and clinical records needed a decision',
-        blocks: [
-          t('The program director rebuilt page one around what had to happen by 1 July (see the exhibit). The plan, the team and the facts didn’t change.'),
-          {
-            kind: 'pack',
-            exhibit: {
-              title: 'The new page one put the risk first and asked for a decision',
-              pages: 86,
-              riskPage: 52,
-              before: 'The risk was on page 52, marked amber. The pack asked for no decision.',
-              homes: 6,
-              rows: [
-                { name: 'Clinical records', need: 'Staff can reach accurate care and medication records, as aged care standards require', status: 'At risk in two homes', atRisk: 2, decision: 'Decision needed today', stop: 'Medication records there must be re-entered by hand' },
-                { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'On track', detail: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
-                { name: 'Workforce and payroll', need: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times', status: 'On track', detail: '588 have accepted', stop: '32 offers still open, first pay run not yet tested' },
-                { name: 'Supply contracts', need: 'Food, linen and pharmacy supply starts', status: 'On track', detail: 'Five homes signed, the sixth due by 31 May', stop: 'The sixth pharmacy contract slips into June' },
-                { name: 'Residents and families', need: 'All 540 residents and their families know what is changing', status: 'On track', detail: 'Meetings held at four homes, the last two due by 7 June', stop: 'Questions about fees that the group can’t yet answer' },
-              ],
-              note: 'Status is at mid-May.',
-            },
-          },
-        ],
-      },
-      {
-        heading: 'The committee extended the seller’s system for 30 days at a cost of $85,000, instead of rushing the clinical records',
-        blocks: [
-          t('The old pack had treated moving every record by 1 July as the requirement. What the homes needed was for staff to reach accurate records on the day, and there were two practical ways to do that. Paper charts weren’t one of them, because staff would still have had to copy the same records by hand.'),
-          t('The group could spend $140,000 on extra nurses to re-enter and double-check the records in time. Or it could agree a transition service with the seller. For $85,000, the seller would keep its system running in the two homes for another 30 days, while the group’s own staff re-entered the records in normal hours. The next monthly meeting was in mid-June, two weeks before day one, which was too late to arrange either one.'),
-          t('The director of care, who sat on the committee, didn’t want medication records re-entered under time pressure. The chief financial officer didn’t want to depend on the seller after the sale. They worked it through with each other, and the program director spoke only when they needed a fact.'),
-          t('The committee chose the 30 days. That cost $55,000 less, but the group would rely on the seller for a month after the sale. So the committee set two conditions. The seller had to agree in writing before handover, covering system access, privacy and support. The director of care had to confirm that staff could reach accurate records from the first day.'),
-          t('The group took over all six homes on 1 July, and staff could reach accurate records from the first day.'),
-        ],
-      },
-    ],
-    takeaway: 'When a program has a fixed date, such as day one of an acquisition, list what each function must have in place and whether it is on track. Put the requirement at risk on page one of the steering committee’s report, with the options, their costs and the decision you need. Keep the workstream detail behind that page.',
-    description: 'A fictional aged care group is getting six homes ready for day one of an acquisition, and its 86-page pack hides the one decision it needs. An illustrative program delivery case.',
-  },
-  {
-    id: 'board-paper',
-    type: 'Board paper',
-    sector: 'Banking',
-    context: 'whether to replace a 17-year-old home loan system',
-    pattern: 'A missing alternative',
-    headline: 'A bank’s board approved a new home loan system, although the old one still worked, because keeping it would cost more over time',
-    fiction: 'Illustrative. The bank, its people and its figures are fictional.',
-    brief: 'A mid-size bank’s home loan system was 17 years old, and the board had deferred a replacement twice. The old system still worked, and management had never shown what waiting would cost. Once every option was on one page, the board approved the $23 million replacement.',
-    opening: [
-      'A mid-size bank’s home loan system was 17 years old. Staff retyped loan details by hand, upkeep rose every year and the risk of a cyber attack was growing. Borrowers waited nine days for a decision, against three at the closest rival. The board had still deferred a replacement twice. The old system worked, half the directors wanted to spend the money elsewhere, and management had never shown what waiting would cost.',
-      'The board then asked for every option on one page, and management compared keeping, fixing and replacing the system. A new system would remove most of the manual work and cut the yearly running cost from $9.1 million to $3.3 million. Fixing the old one would only put off the replacement. The board approved the $23 million replacement, because each further year of delay would push back savings of about $5.8 million a year, keep borrowers waiting and leave the bank exposed to a cyber attack.',
-    ],
-    questions: {
-      original: 'Should we approve the replacement?',
-      frameAsks: 'What other option have you not seriously considered, including doing nothing?',
-      better: 'Should we keep, fix or replace the system, and what would another year of waiting cost us?',
-      checkFirst: 'Which costs the bank would avoid by starting this year',
-    },
-    sections: [
-      {
-        heading: 'Half the board saw an ageing system slowing loans and raising cyber risk, and half wanted to spend the money elsewhere',
-        blocks: [
-          t('The old system still worked, but 30 staff retyped loan details from it into another system, which held up every application. Three side systems existed only to fill its gaps.'),
-          t('The directors were split on which risk mattered more. Half were concerned about the age of the system. Upkeep would keep rising, the risk of a cyber attack would keep growing, and borrowers could go to faster rivals. The other half were more concerned about the $23 million and two years of disruption. They wanted to put the money into other parts of the business while the old system still worked.'),
-          t('Management’s third paper ran to 48 pages on faster decisions, better data and less manual work. Nobody disputed those benefits, but the paper didn’t say why the bank should pay for them this year.'),
-          { kind: 'quote', question: 3, text: 'It has to be an option you could really choose. ‘Do nothing for six months’ and ‘A, but half the size’ both count.' },
-          t('That test would have turned up two options the paper didn’t cover. The bank could keep the old system, as the board had chosen each time it deferred, or it could spend less and fix the worst of it.'),
-        ],
-      },
-      {
-        heading: 'Keeping or fixing the old system would cost less upfront and more over ten years',
-        blocks: [
-          t('Management had shortlisted two suppliers and, after two deferrals, the board asked to hear from both. The first opened with the benefits and promised a simple migration. A director interrupted: “What does it cost us to say no again?”'),
-          t('The second supplier had a page on that, comparing the yearly cost of the old system with the cost of a new one. The figures came from a company that wanted the contract, so the chair asked management to have them checked independently and come back in a month with every option on one page (see the exhibit).'),
-          {
-            kind: 'costs',
-            exhibit: {
-              title: 'Keeping the old system would cost $5.8 million a year more than running a new one',
-              options: [
-                { name: 'Keep it', resolves: 'Resolves nothing', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
-                { name: 'Fix it', resolves: 'Resolves half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
-                { name: 'Replace it', resolves: 'Resolves most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
-              ],
-              note: 'Operating cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
-            },
-          },
-          t('Over ten years, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
-        ],
-      },
-      {
-        heading: 'The board approved the replacement, because delay meant higher running costs, slower loans and a growing cyber risk',
-        blocks: [
-          t('The directors who wanted to spend the money elsewhere had treated waiting as free. The page showed that another delay would cost the bank in three ways.'),
-          {
-            kind: 'list',
-            items: [
-              { lead: 'Running cost', text: 'the old system cost $9.1 million a year to run, against $3.3 million for a new one. Each year of delay would push back savings of about $5.8 million a year, and more as upkeep rose.' },
-              { lead: 'Customers', text: 'borrowers would keep waiting three times as long as they would at the bank’s closest rival.' },
-              { lead: 'Cyber risk', text: 'the bank was relying on temporary controls to cover security gaps, and its regulator expected those gaps to be fixed.' },
-            ],
-          },
-          t('Only the running cost could be given a figure, so the $5.8 million left out the other two.'),
-          t('The board approved the $23.0 million, knowing that it couldn’t go to other parts of the business and that no saving would arrive during the two-year build. Management could have brought that page to the first meeting.'),
-        ],
-      },
-    ],
-    takeaway: 'Before you ask a board to fund an investment, set out every option it could really choose, including doing nothing. For each one, show the upfront investment, the annual cost and the problems that would remain. Then the board can compare the cost of acting with the cost of waiting, and make the decision.',
-    description: 'A fictional bank’s board defers replacing its home loan system twice, because the paper never shows what waiting would cost. An illustrative board paper case.',
-  },
   {
     id: 'strategy',
     type: 'Strategy',
@@ -251,6 +126,7 @@ export const cases: WorkedCase[] = [
       better: 'What would a 1 July start require of service delivery, and is there a date that works for both divisions?',
       checkFirst: 'What service delivery has on in June and July',
     },
+    outcome: 'A start on 1 October that both divisions could meet',
     sections: [
       {
         heading: 'The 1 July start was at risk because it suited corporate services and not service delivery',
@@ -294,6 +170,153 @@ export const cases: WorkedCase[] = [
     ],
     takeaway: 'Before you propose a cutover date to another division, ask what that date would mean for its change management, budget and readiness. Be clear on the proposed date, the cost to both divisions and the cutover plan. Then give the other division everything it needs to make the decision.',
     description: 'A fictional federal agency costs a delay to its new payroll system before asking whether the start date works for the front line. An illustrative strategy case.',
+  },
+  {
+    id: 'board-paper',
+    type: 'Board paper',
+    sector: 'Banking',
+    context: 'whether to replace a 17-year-old home loan system',
+    pattern: 'A missing alternative',
+    headline: 'A bank’s board approved a new home loan system, although the old one still worked, because keeping it would cost more over time',
+    fiction: 'Illustrative. The bank, its people and its figures are fictional.',
+    brief: 'A mid-size bank’s home loan system was 17 years old, and the board had deferred a replacement twice. The old system still worked, and management had never shown what waiting would cost. Once every option was on one page, the board approved the $23 million replacement.',
+    opening: [
+      'A mid-size bank’s home loan system was 17 years old. Staff retyped loan details by hand, upkeep rose every year and the risk of a cyber attack was growing. Borrowers waited nine days for a decision, against three at the closest rival. The board had still deferred a replacement twice. The old system worked, half the directors wanted to spend the money elsewhere, and management had never shown what waiting would cost.',
+      'The board then asked for every option on one page, and management compared keeping, fixing and replacing the system. A new system would remove most of the manual work and cut the yearly running cost from $9.1 million to $3.3 million. Fixing the old one would only put off the replacement. The board approved the $23 million replacement, because each further year of delay would push back savings of about $5.8 million a year, keep borrowers waiting and leave the bank exposed to a cyber attack.',
+    ],
+    questions: {
+      original: 'Should we approve the replacement?',
+      frameAsks: 'What other option have you not seriously considered, including doing nothing?',
+      better: 'Should we keep, fix or replace the system, and what would another year of waiting cost us?',
+      checkFirst: 'Which costs the bank would avoid by starting this year',
+    },
+    outcome: 'A $23 million replacement that will save about $5.8 million a year',
+    sections: [
+      {
+        heading: 'Half the board saw an ageing system slowing loans and raising cyber risk, and half wanted to spend the money elsewhere',
+        blocks: [
+          t('The old system still worked, but 30 staff retyped loan details from it into another system, which held up every application. Three side systems existed only to fill its gaps.'),
+          t('The directors were split on which risk mattered more. Half were concerned about the age of the system. Upkeep would keep rising, the risk of a cyber attack would keep growing, and borrowers could go to faster rivals. The other half were more concerned about the $23 million and two years of disruption. They wanted to put the money into other parts of the business while the old system still worked.'),
+          t('Management’s third paper ran to 48 pages on faster decisions, better data and less manual work. Nobody disputed those benefits, but the paper didn’t say why the bank should pay for them this year.'),
+          { kind: 'quote', question: 3, text: 'It has to be an option you could really choose. ‘Do nothing for six months’ and ‘A, but half the size’ both count.' },
+          t('That test would have turned up two options the paper didn’t cover. The bank could keep the old system, as the board had chosen each time it deferred, or it could spend less and fix the worst of it.'),
+        ],
+      },
+      {
+        heading: 'Keeping or fixing the old system would cost less upfront and more over ten years',
+        blocks: [
+          t('Management had shortlisted two suppliers and, after two deferrals, the board asked to hear from both. The first opened with the benefits and promised a simple migration. A director interrupted: “What does it cost us to say no again?”'),
+          t('The second supplier had a page on that, comparing the yearly cost of the old system with the cost of a new one. The figures came from a company that wanted the contract, so the chair asked management to have them checked independently and come back in a month with every option on one page (see the exhibit).'),
+          {
+            kind: 'costs',
+            exhibit: {
+              title: 'Replacing the system would cost the most upfront and the least over ten years',
+              options: [
+                { name: 'Keep it', resolves: 'None', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
+                { name: 'Fix it', resolves: 'Half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
+                { name: 'Replace it', resolves: 'Most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
+              ],
+              note: 'Running cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
+            },
+          },
+          t('Over ten years, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
+        ],
+      },
+      {
+        heading: 'The board approved the replacement, because delay meant higher running costs, slower loans and a growing cyber risk',
+        blocks: [
+          t('The directors who wanted to spend the money elsewhere had treated waiting as free. The page showed that another delay would cost the bank in three ways.'),
+          {
+            kind: 'list',
+            items: [
+              { lead: 'Running cost', text: 'the old system cost $9.1 million a year to run, against $3.3 million for a new one. Each year of delay would push back savings of about $5.8 million a year, and more as upkeep rose.' },
+              { lead: 'Customers', text: 'borrowers would keep waiting three times as long as they would at the bank’s closest rival.' },
+              { lead: 'Cyber risk', text: 'the bank was relying on temporary controls to cover security gaps, and its regulator expected those gaps to be fixed.' },
+            ],
+          },
+          t('Only the running cost could be given a figure, so the $5.8 million left out the other two.'),
+          t('The board approved the $23.0 million, knowing that it couldn’t go to other parts of the business and that no saving would arrive during the two-year build. Management could have brought that page to the first meeting.'),
+        ],
+      },
+    ],
+    takeaway: 'Before you ask a board to fund an investment, set out every option it could really choose, including doing nothing. For each one, show the upfront investment, the annual cost and the problems that would remain. Then the board can compare the cost of acting with the cost of waiting, and make the decision.',
+    description: 'A fictional bank’s board defers replacing its home loan system twice, because the paper never shows what waiting would cost. An illustrative board paper case.',
+  },
+  {
+    id: 'program-delivery',
+    type: 'Program delivery',
+    sector: 'Aged care',
+    context: 'getting six homes ready for day one of an acquisition',
+    pattern: 'A buried decision',
+    headline: 'An aged care group was ready for day one after an acquisition, once its steering committee was asked how to meet the one resident safety requirement at risk',
+    fiction: 'Illustrative. The group, its people and its figures are fictional.',
+    brief: 'An aged care group was acquiring six homes, and 1 July was day one. At two of them, medication records wouldn’t be in its system in time. The steering committee’s 86-page pack left this on page 52 and asked for no decision. Once it was on page one, the committee chose to keep the seller’s system running for 30 more days.',
+    opening: [
+      'An aged care group was acquiring six homes from another operator, and 1 July was day one, when it would start running them. It had to be ready in five areas: clinical records, regulatory approval, workforce and payroll, supply contracts, and residents and families. Clinical records were at risk. Aged care standards require a current, accurate record of every resident’s medicines, because a mistake could mean a resident is given the wrong medicine. At two homes, those records wouldn’t be in the group’s system in time.',
+      'The steering committee wanted to know what could stop the handover, but its 86-page pack left this on page 52 and asked for no decision. Once it was on page one, the committee had a clear choice: pay extra nurses to rush the records, or pay the seller to keep its system running for longer. It chose the seller’s system for 30 days, because it didn’t want medication records re-entered under time pressure. That cost $85,000, against $140,000 for the nurses.',
+    ],
+    questions: {
+      original: 'How is each workstream tracking?',
+      frameAsks: 'What exactly are you deciding, and why now?',
+      better: 'What must we decide today so that all six homes can run safely on 1 July?',
+      checkFirst: 'Whether the records have to move by 1 July, or staff only need to reach them from that date',
+    },
+    outcome: 'All six homes ready to run safely from day one',
+    sections: [
+      {
+        heading: 'The committee needed to know whether the group was ready for day one, and the pack reported progress by workstream',
+        blocks: [
+          t('The group ran 31 homes, and the six new ones would bring 540 residents and 620 staff. From day one, it would be responsible for the residents, the staff and the homes’ compliance.'),
+          t('A steering committee of five executives met every month to approve spending and settle whatever the program team couldn’t. Its pack gave every workstream its own pages.'),
+          t('The executives wanted to know whether the homes would be ready and what could stop them. The answer was spread across a dozen pages, so they asked. The chief operating officer asked in the meeting, phoned the people lead and then emailed the program director, and got three slightly different answers. The committee then asked for two more weekly reports, and by May the team was spending two days a week on reporting.'),
+          t('The biggest risk to day one was on page 52. At two of the six homes, medication records had to be re-entered by hand, and the work wouldn’t be finished by 1 July.'),
+          { kind: 'quote', question: 1, text: 'State the decision in one sentence, then say why it has to be made now.' },
+          t('The pack couldn’t do that. It marked the risk amber and never asked the committee to decide anything.'),
+        ],
+      },
+      {
+        heading: 'Four of the five day-one requirements were on track, and clinical records needed a decision',
+        blocks: [
+          t('The program director rebuilt page one around what had to happen by 1 July (see the exhibit). The plan, the team and the facts didn’t change.'),
+          {
+            kind: 'pack',
+            exhibit: {
+              title: 'The new page one put the risk first and asked for a decision',
+              pages: 86,
+              riskPage: 52,
+              before: 'The risk was on page 52, marked amber. The pack asked for no decision.',
+              dayOne: '1 July',
+              extraDays: 30,
+              rows: [
+                { name: 'Clinical records', need: 'Aged care standards require a current, accurate record of every resident’s medicines', status: 'At two of the six homes, medication records must be re-entered by hand, and the work won’t be finished by 1 July', atRisk: true },
+                { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
+                { name: 'Workforce and payroll', need: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times', status: '588 have accepted', stop: '32 offers still open, first pay run not yet tested' },
+                { name: 'Supply contracts', need: 'Food, linen and pharmacy supply starts', status: 'Five homes signed, the sixth due by 31 May', stop: 'The sixth pharmacy contract slips into June' },
+                { name: 'Residents and families', need: 'All 540 residents and their families know what is changing', status: 'Meetings held at four homes, the last two due by 7 June', stop: 'Questions about fees that the group can’t yet answer' },
+              ],
+              decision: 'Keep the seller’s system 30\u00a0more\u00a0days, or rush the records',
+              choices: [
+                { cost: '$85,000', text: 'The seller keeps its system running in the two homes for 30 more days' },
+                { cost: '$140,000', text: 'Extra nurses re-enter and double-check the records in time' },
+              ],
+              note: 'Status is at mid-May.',
+            },
+          },
+        ],
+      },
+      {
+        heading: 'The committee extended the seller’s system for 30 days at a cost of $85,000, instead of rushing the clinical records',
+        blocks: [
+          t('The old pack had treated moving every record by 1 July as the requirement. What the homes needed was for staff to reach accurate records on the day, and there were two practical ways to do that. Paper charts weren’t one of them, because staff would still have had to copy the same records by hand.'),
+          t('The group could spend $140,000 on extra nurses to re-enter and double-check the records in time. Or it could agree a transition service with the seller. For $85,000, the seller would keep its system running in the two homes for another 30 days, while the group’s own staff re-entered the records in normal hours. The next monthly meeting was in mid-June, two weeks before day one, which was too late to arrange either one.'),
+          t('The director of care, who sat on the committee, didn’t want medication records re-entered under time pressure. The chief financial officer didn’t want to depend on the seller after the sale. They worked it through with each other, and the program director spoke only when they needed a fact.'),
+          t('The committee chose the 30 days. That cost $55,000 less, but the group would rely on the seller for a month after the sale. So the committee set two conditions. The seller had to agree in writing before handover, covering system access, privacy and support. The director of care had to confirm that staff could reach accurate records from the first day.'),
+          t('The group took over all six homes on 1 July, and staff could reach accurate records from the first day.'),
+        ],
+      },
+    ],
+    takeaway: 'When a program has a fixed date, such as day one of an acquisition, list what each function must have in place and whether it is on track. Put the requirement at risk on page one of the steering committee’s report, with the options, their costs and the decision you need. Keep the workstream detail behind that page.',
+    description: 'A fictional aged care group is getting six homes ready for day one of an acquisition, and its 86-page pack hides the one decision it needs. An illustrative program delivery case.',
   },
 ];
 

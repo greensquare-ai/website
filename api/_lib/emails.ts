@@ -44,7 +44,7 @@ export function confirmEmail(to: string, list: List, link: string): Email {
 
 export function frameEmail(to: string, links: { download: string; start: string; unsubscribe: string; oneClick: string }, pdf: string | null): Email {
   const heading = 'Frame, and how to use it';
-  const intro = pdf ? 'Frame is attached. Allow five minutes to set up and at least ten for the questions.' : 'Your copy of Frame is ready to download. Allow five minutes to set up and at least ten for the questions.';
+  const intro = pdf ? 'Frame is attached. Three steps get you started.' : 'Your copy of Frame is ready to download. Three steps get you started.';
   const steps = [
     'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your company allows.',
     'Attach the PDF and paste this: “Use Frame in this PDF. Ask me one question at a time.”',

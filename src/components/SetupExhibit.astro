@@ -1,0 +1,44 @@
+---
+/**
+ * How Frame works, as three phases. Each solid block heads a column: one sentence on what the
+ * phase achieves, then its three themes, level with the themes beside them. No lines and no
+ * times (owner, 27 December 2026).
+ */
+import { offer } from '../data/offer';
+---
+<div class="phases">
+  <p class="phases__title">How Frame works, in three phases</p>
+  <ol>
+    {offer.free.phases.map((phase) => (
+      <li>
+        <h3>{phase.name}</h3>
+        <p class="phases__summary">{phase.summary}</p>
+        {phase.themes.map((theme) => <div class="phases__theme"><h4>{theme.title}</h4><p>{theme.text}</p></div>)}
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .phases p { margin: 0; max-width: none; }
+  .phases .phases__title { padding: 14px 0 20px; border-top: 1px solid var(--v-ink); font-size: 18px; font-weight: var(--vw-title); }
+  .phases ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--v-1); margin: 0; padding: 0; }
+  .phases li { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; margin: 0; }
+  .phases li > * { padding-inline: 20px 36px; }
+  .phases h3 { padding-block: 18px; line-height: 1.4; }
+  .phases li:nth-child(1) h3 { color: var(--v-paper); background: var(--v-gray-60); }
+  .phases li:nth-child(2) h3 { background: var(--v-gray-30); }
+  .phases li:nth-child(3) h3 { color: var(--v-paper); background: var(--v-mark); }
+  .phases .phases__summary { padding-top: 24px; font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+  .phases__theme { padding-top: 28px; }
+  .phases h4 { font-size: 17px; line-height: 1.45; }
+  .phases__theme p { margin-top: 4px; color: var(--v-ink-soft); text-wrap: balance; }
+
+  @media (max-width: 860px) {
+    .phases ol { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+    .phases li { display: block; }
+    .phases li > * { padding-right: 0; }
+    .phases h3 { padding-right: 20px; }
+    .phases .phases__summary { padding-top: 20px; }
+    .phases__theme { padding-top: 22px; }
+  }
+</style>

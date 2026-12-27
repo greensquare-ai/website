@@ -25,7 +25,7 @@ export const products: Product[] = [
     id: 'frame-pro',
     name: 'Frame Pro',
     status: 'Coming soon',
-    line: 'It will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery, with a suite of agents to help you deliver the work at each stage.',
+    line: 'It will help you decide on a strategy, plan how to carry it out, then deliver it, with a suite of agents to help at each stage. The plan will help you win approval or, if you don’t need it, show what delivery will take.',
     picture: 'documents',
   },
 ];

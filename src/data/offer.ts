@@ -38,11 +38,35 @@ export const offer = {
       'Who decides, and by when:',
       'What I don’t know:',
     ],
-    /** The three steps from download to the first question. /start/ expands them. */
-    setup: [
-      { title: 'Get the PDF', text: 'Enter your email, then open the link we send you.' },
-      { title: 'Attach it to a new chat', text: 'Use Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
-      { title: 'Describe one decision', text: 'Answer the six questions one at a time. Allow at least ten minutes.' },
+    /** How Frame works, in three phases: what each one achieves, then what happens in it. */
+    phases: [
+      {
+        name: 'Setup',
+        summary: 'Give your AI the instructions it needs to interview you.',
+        themes: [
+          { title: 'Download Frame', text: 'Enter your email, then open the link we send you.' },
+          { title: 'Upload it to your preferred AI tool', text: 'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
+          { title: 'Ask your AI to begin', text: 'The instructions in Frame take over, and your AI starts a discovery interview.' },
+        ],
+      },
+      {
+        name: 'Discovery',
+        summary: 'Your AI asks one question at a time and challenges vague answers, to find out what you’re really deciding.',
+        themes: [
+          { title: 'Define the decision', text: 'It starts with “What exactly are you deciding, and why now?”, then looks for the problem behind it.' },
+          { title: 'Widen the options', text: 'It asks for an option you haven’t seriously considered, including doing nothing.' },
+          { title: 'Test the assumptions', text: 'It finds the belief everything rests on, and the limits nobody has checked.' },
+        ],
+      },
+      {
+        name: 'Synthesis',
+        summary: 'Your AI turns your answers into one page you can share with the people making the decision.',
+        themes: [
+          { title: 'Reframe the question', text: 'You get a better question, in a short paragraph to paste into a paper or an email.' },
+          { title: 'Separate fact from assumption', text: 'Each important claim is labelled, so others can check your thinking.' },
+          { title: 'Identify what to check first', text: 'It names the missing fact that would most change the answer.' },
+        ],
+      },
     ],
     /** The PDF's four labels, as page 4 prints them. */
     evidenceLabels: [
@@ -68,7 +92,7 @@ export const offer = {
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
         pack. Every agent but Frame is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
-    oneLine: 'Frame Pro is the paid version we’re building. It will help you turn a strategic idea into the analysis you need to gain endorsement, then support you through program delivery, with a suite of agents to help you deliver the work at each stage.',
+    oneLine: 'Frame Pro is the paid version we’re building. It will help you decide on a strategy, plan how to carry it out, then deliver it, with a suite of agents to help at each stage.',
     waitlist: {
       joining: 'We’ll email you when it’s ready. This isn’t an order, and no payment is taken.',
       /** Shown beside the form, before submission. */

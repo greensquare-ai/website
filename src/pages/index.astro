@@ -14,7 +14,7 @@ import CaptureForm from '../components/CaptureForm.astro';
 import ArrowOut from '../components/ArrowOut.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import ProductTiles from '../components/ProductTiles.astro';
-import { cases } from '../data/cases';
+import CaseStories from '../components/CaseStories.astro';
 
 const org = {
   '@context': 'https://schema.org',
@@ -26,16 +26,16 @@ const org = {
 };
 ---
 <BaseLayoutV2
-  title="Frame: have AI ask you the hard questions before you decide | GreenSquare AI"
-  description="A consulting partner inside the AI you already use. Start with Frame, a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it."
+  title="AI will answer any question, so start with the right one | GreenSquare AI"
+  description="GreenSquare AI is a guardrail for your biggest decisions. Start with Frame, a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it."
   current="home"
 >
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
 
   <section class="home-hero" id="get-frame">
     <div class="v-container">
-      <h1>Have AI ask you the hard questions before you decide</h1>
-      <p class="v-lead">GreenSquare AI is a consulting partner inside the AI you already use. It helps you see what you’re really deciding, and what you’re assuming, before you commit.</p>
+      <h1>AI will answer any question, so start with the right one</h1>
+      <p class="v-lead">GreenSquare AI is a guardrail for your biggest decisions. It gets the AI you already use to question your thinking, as a consulting partner would, before you commit.</p>
       <div class="home-hero__form">
         <CaptureForm location="home_hero" eager about="Frame is a free PDF you attach to a chat in Microsoft Copilot, ChatGPT or Claude." />
       </div>
@@ -52,29 +52,19 @@ const org = {
     </div>
   </section>
 
-  <section class="v-section v-section--wash" id="cases" data-fictional>
+  <section class="v-section v-section--rule" id="cases" data-fictional>
     <div class="v-container">
       <div class="home-head">
-        <h2>Three stuck decisions, and the question that moved each one</h2>
+        <h2>Three case studies show how a better question leads to a better outcome</h2>
+        <p class="v-lead">Each team had framed the problem too narrowly: as a cost, an approval or a status report. A better question avoided a rushed start, a third deferral and a gap in medication records.</p>
         <a class="v-link" href={withBase('/case-studies/')}>All case studies</a>
       </div>
+      <CaseStories />
       <p class="home-cases__note">These cases are illustrative. The organisations, people and figures are fictional.</p>
-      <div class="home-case home-cases__head" aria-hidden="true"><span>Case</span><span>Original question</span><span>Better question</span></div>
-      <ul class="home-cases">
-        {cases.map((c) => (
-          <li>
-            <a class="home-case" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`home_${c.id}`}>
-              <span class="home-case__type"><strong>{c.type}</strong><span>{c.sector}: {c.context}</span></span>
-              <span class="home-case__from"><span class="home-case__label">Original question</span>{c.questions.original}</span>
-              <span class="home-case__to"><span class="home-case__label">Better question</span>{c.questions.better}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <ClosingBand heading="Try Frame on the decision in front of you">
+  <ClosingBand heading="Frame your next business decision before you commit">
     <a class="v-btn v-btn--on-green" href="#get-frame">Get Frame<ArrowOut /></a>
   </ClosingBand>
 </BaseLayoutV2>
@@ -87,26 +77,9 @@ const org = {
 
   .home-products { margin-bottom: 40px; }
   .home-products .v-lead { max-width: 60ch; margin: var(--v-3) 0 0; }
-  .home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--v-3) var(--v-8); }
-  .home-head h2 { max-width: 26ch; }
-
-  .home-cases { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--v-line); }
-  .home-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-2) 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; }
-  .home-cases__head { padding: 0 0 var(--v-3); border-top: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .home-case__type { display: flex; flex-direction: column; }
-  .home-case__type strong { font-size: 18px; font-weight: var(--vw-medium); }
-  .home-case__type span { font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .home-case__from { color: var(--v-ink-soft); }
-  .home-case__to { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 20px; line-height: 1.4; }
-  a.home-case:hover .home-case__to, a.home-case:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  /* On a wide screen the column heads carry these for the eye; a screen reader always gets them. */
-  .home-case__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .home-cases > li { position: relative; }
-  .home-cases__note { margin: var(--v-3) 0 40px; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
-
-  @media (max-width: 760px) {
-    .home-cases__head { display: none; }
-    .home-case { grid-template-columns: minmax(0, 1fr); gap: var(--v-4); padding: var(--v-5) 0; }
-    .home-case__label { position: static; display: block; width: auto; height: auto; clip: auto; margin-bottom: 2px; font-family: var(--vf-body); font-size: var(--vs-small); line-height: 1.43; color: var(--v-ink-soft); }
-  }
+  .home-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--v-4) var(--v-8); margin-bottom: 40px; }
+  .home-head h2 { grid-column: 1 / -1; max-width: 34ch; }
+  .home-head .v-lead { max-width: 920px; margin: 0; }
+  .home-cases__note { margin: 48px 0 0; padding-top: var(--v-3); border-top: 1px solid var(--v-line); max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  @media (max-width: 760px) { .home-head { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
 </style>
