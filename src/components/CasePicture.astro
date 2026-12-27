@@ -1,0 +1,140 @@
+---
+/**
+ * One picture for each case on Home: the chart a consulting team would put in front of that
+ * audience, cut down to a single point. Strategy: when each requirement falls, before and after.
+ * Board paper: what each option costs over ten years. Program delivery: which system holds each
+ * home's medication records, before and after day one. The figures come from the exhibit in cases.ts, so a picture can't disagree with its case.
+ */
+import type { CostOption, WorkedCase } from '../data/cases';
+export interface Props { c: WorkedCase; }
+const { c } = Astro.props;
+const blocks = c.sections.flatMap((s) => s.blocks);
+const dates = blocks.find((b) => b.kind === 'dates')?.exhibit;
+const costs = blocks.find((b) => b.kind === 'costs')?.exhibit;
+const pack = blocks.find((b) => b.kind === 'pack')?.exhibit;
+
+const months = ['June', 'July', 'August', 'September', 'October'];
+/** The middle of a month, as a share of the five drawn. */
+const at = (month: string) => ((months.indexOf(month) + 0.5) / months.length) * 100;
+
+/* The same sum as CostExhibit.astro, in units of $100,000: the old system runs on while a new one is built. */
+const running = (o: CostOption) => o.annual * 10 + (o.buildYears ?? 0) * ((costs?.options[0].annual ?? 0) - o.annual);
+const total = (o: CostOption) => o.upfront + running(o);
+const most = costs ? Math.max(...costs.options.map(total)) : 1;
+const million = (units: number) => (units / 10).toFixed(1);
+const kept = pack?.rows.find((r) => r.atRisk)?.atRisk ?? 0;
+/* Drawn to scale in days: 30 before day one, the extra days, then 20 more. The case gives no other dates, so none is shown. */
+const share = (days: number) => `${(days / (30 + (pack?.extraDays ?? 0) + 20)) * 100}%`;
+---
+{dates && (
+  <div class="cp cp--dates" role="img" aria-label={`When each requirement would fall. Starting on ${dates.first}: ${dates.rows.map((r) => `${r.name} in ${r.before}`).join(', ')}, all in the busy season. Starting on ${dates.agreed}: ${dates.rows.map((r) => `${r.name} in ${r.after}`).join(', ')}, all after it.`}>
+    <p class="cp__title"><strong>When each requirement would fall</strong>By start date</p>
+    <div class="shift">
+      <div class="shift__row shift__heads"><span></span><p class="shift__track">{months.map((m) => <span>{m.slice(0, 3)}</span>)}</p></div>
+      {dates.rows.map((r) => (
+        <div class="shift__row">
+          <p>{r.name}</p>
+          <div class="shift__track" style={`--from:${at(r.before)}%;--to:${at(r.after)}%`}><b /><i class="is-first" /><i class="is-mark" /></div>
+        </div>
+      ))}
+      <div class="shift__row shift__season"><span></span><div class="shift__track"><p style={`width:${(dates.busy / months.length) * 100}%`}>Busy season</p></div></div>
+    </div>
+    <ul class="cp__key"><li><i class="is-first"></i>{dates.first} start, first proposed</li><li><i class="is-mark"></i>{dates.agreed} start, agreed</li></ul>
+  </div>
+)}
+{costs && (
+  <div class="cp cp--costs" role="img" aria-label={`Cost over ten years, undiscounted. ${costs.options.map((o) => `${o.name}: $${million(total(o))} million`).join('. ')}.`}>
+    <p class="cp__title"><strong>Cost over ten years</strong>$ million, undiscounted</p>
+    <div class="cols">
+      {costs.options.map((o, i) => (
+        <div class:list={['cols__one', i === costs.options.length - 1 && 'is-chosen']}>
+          <p class="cols__total">{million(total(o))}</p>
+          {o.upfront > 0 && <i class="is-upfront" style={`--h:${o.upfront / most}`} />}
+          <i class="is-running" style={`--h:${running(o) / most}`} />
+          <p class="cols__name">{o.name.replace(' it', '')}</p>
+        </div>
+      ))}
+    </div>
+    <ul class="cp__key"><li><i class="is-upfront"></i><i class="is-upfront is-chosen"></i>Upfront</li><li><i class="is-running"></i><i class="is-running is-chosen"></i>Running</li></ul>
+  </div>
+)}
+{pack && kept > 0 && (
+  <div class="cp" role="img" aria-label={`Which system holds the medication records in each of ${pack.homes} homes. In ${pack.homes - kept} homes, the seller’s until ${pack.dayOne}, then the group’s. In the other ${kept}, the seller’s for ${pack.extraDays} more days, then the group’s. No home has a gap.`}>
+    <p class="cp__title"><strong>Which system holds the records</strong>Medication records, by home</p>
+    <div class="hold" style={`--day-one:${share(30)}`}>
+      <div class="hold__row"><span></span><div class="hold__track"><p class="hold__day">{pack.dayOne}</p></div></div>
+      {Array.from({ length: pack.homes }, (_, h) => (
+        <div class="hold__row">
+          <p>Home {h + 1}</p>
+          <div class="hold__track">
+            <i class="is-seller" style={`width:${share(30)}`} />
+            {h < kept && <i class="is-mark" style={`width:${share(pack.extraDays)}`}>{pack.extraDays} days</i>}
+            <i class="is-group" />
+          </div>
+        </div>
+      ))}
+    </div>
+    <ul class="cp__key"><li><i class="is-seller"></i>Seller’s</li><li><i class="is-group"></i>Group’s</li><li><i class="is-mark"></i>Seller’s, kept {pack.extraDays} more days</li></ul>
+  </div>
+)}
+<style>
+  .cp { display: flex; flex-direction: column; padding: 20px; background: var(--v-layer); border-top: 1px solid var(--v-ink); }
+  .cp p { margin: 0; max-width: none; font-size: 13px; line-height: 18px; color: var(--v-ink); }
+  .cp strong { display: block; font-weight: var(--vw-title); }
+  .cp i { flex: none; display: block; box-sizing: border-box; }
+  .cp .is-seller { background: var(--v-gray-60); }
+  .cp .is-group { background: var(--v-gray-30); }
+  .cp .is-mark { background: var(--v-mark); }
+  .cp .is-first { background: var(--v-paper); border: 1.5px solid var(--v-ink); }
+  .cp .is-upfront { background: var(--v-gray-60); }
+  .cp .is-running { background: var(--v-gray-30); }
+  .cp .is-chosen .is-upfront, .cp .is-upfront.is-chosen { background: var(--v-mark); }
+  .cp .is-chosen .is-running, .cp .is-running.is-chosen { background: color-mix(in srgb, var(--v-mark) 45%, var(--v-layer)); }
+  .cp__key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; font-size: 13px; line-height: 18px; }
+  .cp__key li { display: flex; align-items: center; gap: 7px; margin: 0; }
+  .cp__key i { width: 11px; height: 11px; }
+  .cp__key i + i { margin-left: -5px; }
+
+  /* Strategy: each requirement moves out of the shaded months. */
+  .cp--dates { padding: 28px 32px; }
+  .cp--dates .cp__title, .cp--dates .cp__key { font-size: 14px; }
+  .shift { flex: 1; display: grid; grid-template-rows: auto repeat(3, minmax(56px, 1fr)) auto; margin: 18px 0 20px; }
+  .shift__row { display: grid; grid-template-columns: minmax(96px, 148px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .shift__row > p { align-self: center; font-size: 14px; }
+  .shift__track { position: relative; background: linear-gradient(90deg, var(--v-gray-20) 60%, transparent 60%); }
+  .shift__row + .shift__row .shift__track { border-top: 1px solid var(--v-gray-30); }
+  .shift__heads .shift__track { display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 0; text-align: center; }
+  .shift__track i { position: absolute; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); }
+  .shift__track .is-first { left: var(--from); }
+  .shift__track .is-mark { left: var(--to); }
+  .shift__track b { position: absolute; top: 50%; left: calc(var(--from) + 9px); width: calc(var(--to) - var(--from) - 24px); height: 2px; margin-top: -1px; background: var(--v-ink); }
+  .shift__track b::after { content: ''; position: absolute; top: 50%; right: 0; width: 7px; height: 7px; border-top: 2px solid var(--v-ink); border-right: 2px solid var(--v-ink); transform: translateY(-50%) rotate(45deg); }
+  .shift__season .shift__track p { padding: 6px 0 7px; text-align: center; font-weight: var(--vw-medium); }
+
+  /* Board paper: stacked columns on one base line. */
+  .cols { --tall: 128px; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; margin: 16px 0 14px; }
+  .cols__one { display: flex; flex-direction: column; text-align: center; }
+  .cols i { height: calc(var(--h) * var(--tall)); }
+  .cols i + i { border-top: 2px solid var(--v-layer); }
+  .cols .cols__total { margin-bottom: 4px; font-size: 15px; font-weight: var(--vw-medium); }
+  .cols .is-chosen p { font-weight: var(--vw-title); }
+  .cols .cols__name { margin-inline: -9px; padding-top: 6px; border-top: 1px solid var(--v-ink); }
+
+  /* Program delivery: one bar per home, and a line down through them at day one. */
+  .hold { flex: 1; display: grid; grid-template-rows: auto repeat(6, minmax(22px, 1fr)); margin: 14px 0; }
+  .hold__row { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: stretch; }
+  .hold__row > p { align-self: center; }
+  .hold__track { position: relative; display: flex; gap: 2px; padding: 3px 0; }
+  .hold__track::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--day-one); width: 2px; background: var(--v-ink); }
+  .hold__track i { display: grid; place-items: center; min-width: 0; font-size: 12px; font-style: normal; font-weight: var(--vw-medium); line-height: 1; color: var(--v-paper); }
+  .hold__track .is-group { flex: 1; }
+  .hold .hold__day { position: relative; left: var(--day-one); width: max-content; padding-bottom: 3px; font-weight: var(--vw-title); transform: translateX(-50%); }
+  .hold__row:first-child .hold__track::after { top: 24px; }
+
+  @media (max-width: 560px), (min-width: 761px) and (max-width: 960px) {
+    .cp--dates { padding: 20px; }
+    .shift__row { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+    .shift__row > p { font-size: 13px; }
+    .shift__track i { width: 16px; height: 16px; }
+  }
+</style>
