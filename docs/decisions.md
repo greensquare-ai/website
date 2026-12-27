@@ -14,6 +14,8 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **The closing line.** Every page that ended on "Try Frame on the decision in front of you" now ends on "Frame your next business decision before you commit". "Executive" was considered and left out: "executive decision" also means a quick call made alone, and it would leave out the people who prepare decisions for executives.
 
+**The setup section on `/product/`.** One time bar, drawn to scale, replaces the three mock-up screens: about five minutes to set up, at least ten for the questions, then the one-page summary in green. Each step sits under the time it takes and says what the reader will have at the end of it. Frame's first question stays in view. "As little as 15 minutes" is our estimate, the same five and ten as on `/start/`: nobody has timed a real person yet, so correct it if a timed run says otherwise.
+
 **Why.** Owner, 27 December 2026, commenting on the drawn pages: a reader shouldn't be confused by a stage name; the middle stage is the deeper work on how to carry a strategy out; the cases should follow the product's sequence; and the old Home heading didn't say what the reader was about to look at.
 
 **What this changes in earlier entries.** The stage names and the drawings in the entries below, and the order of the cases.
