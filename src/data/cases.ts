@@ -58,6 +58,9 @@ export interface PackExhibit {
   /** What the reader should see in the old pack. */
   before: string;
   homes: number;
+  /** Day one, and how many more days the seller's system runs in the homes at risk. */
+  dayOne: string;
+  extraDays: number;
   rows: { name: string; need: string; status: string; detail?: string; atRisk?: number; decision?: string; stop: string }[];
   note: string;
 }
@@ -274,6 +277,8 @@ export const cases: WorkedCase[] = [
               riskPage: 52,
               before: 'The risk was on page 52, marked amber. The pack asked for no decision.',
               homes: 6,
+              dayOne: '1 July',
+              extraDays: 30,
               rows: [
                 { name: 'Clinical records', need: 'Staff can reach accurate care and medication records, as aged care standards require', status: 'At risk in two homes', atRisk: 2, decision: 'Decision needed today', stop: 'Medication records there must be re-entered by hand' },
                 { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'On track', detail: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
