@@ -2,7 +2,9 @@
 /**
  * The picture on a product's tile. Frame: a message, and the question Frame asks back. Frame Pro:
  * three small drawings that carry one option from the decision to a plan to delivery, in green
- * each time. The plan is drawn in outline, and delivery fills the same plan in. Each has a label and no headline, so a reader has less to take in. Nothing here comes from a case, and no bar stands for a figure.
+ * each time. Decide is a chart, Plan is a tree that breaks the option into its work, and Deliver
+ * puts the same three streams of work on dates. Each has a label and no headline, so a reader has
+ * less to take in. Nothing here comes from a case, and no bar stands for a figure.
  */
 import type { Product } from '../data/products';
 import { caseById } from '../data/cases';
@@ -17,6 +19,8 @@ const bars = [
   { name: 'A', height: 62 },
   { name: 'B', height: 100 },
 ];
+/* The plan as a tree: the option, its three streams of work, and two steps in each. Per cent of the drawing's height. */
+const streams = [0, 1, 2].map((n) => ({ y: (n * 2 + 1) * 100 / 6, steps: [n * 2, n * 2 + 1].map((s) => (s + 0.5) * 100 / 6) }));
 ---
 {kind === 'question' ? (
   <div class="pic pic--question">
@@ -27,7 +31,7 @@ const bars = [
     </div>
   </div>
 ) : (
-  <div class="pic pic--exhibits" role="img" aria-label="Three illustrative drawings that carry option B from the decision, to a plan, to delivery">
+  <div class="pic pic--exhibits" role="img" aria-label="Three illustrative drawings. A chart picks option B, a tree breaks it into its work, and a timeline delivers that work">
     <p class="pic__tag">Illustrative</p>
     <div class="pic__set">
       <div class="mini">
@@ -40,8 +44,15 @@ const bars = [
       <div class="mini">
         <p class="mini__title">Plan</p>
         <div class="mini__art">
-          <div class="mini__plot mini__plan mini__plan--drawn">{Array.from({ length: 18 }, () => <i />)}<b /><b /><b /><b /></div>
-          <p class="mini__foot mini__foot--done">Ready to start</p>
+          <div class="mini__plot mini__tree">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              {streams.map((s) => <path d={`M10 50H29V${s.y}H50`} />)}
+              {streams.map((s) => s.steps.map((y) => <path d={`M50 ${s.y}H73V${y}H97`} />))}
+            </svg>
+            <b class="is-option" style="top:50%">B</b>
+            {streams.map((s) => <><b class="is-stream" style={`top:${s.y}%`} />{s.steps.map((y) => <b class="is-step" style={`top:${y}%`} />)}</>)}
+          </div>
+          <p class="mini__foot mini__foot--mid">Ready to start</p>
         </div>
       </div>
       <div class="mini">
@@ -84,8 +95,15 @@ const bars = [
   .mini__foot.mini__bars > span { color: var(--v-ink-soft); }
   .mini__foot.mini__bars > :nth-child(3) { font-weight: var(--vw-title); color: var(--v-ink); }
 
-  .mini .mini__foot--done { display: flex; align-items: center; gap: 7px; font-weight: var(--vw-title); }
-  .mini__foot--done::before { content: ''; width: 10px; height: 10px; background: var(--v-mark); }
+  /* A tree has no axis, so it has no line under it. */
+  .mini__plot.mini__tree { border-bottom: 0; }
+  .mini__tree svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .mini__tree path { fill: none; stroke: var(--v-gray-50); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .mini__tree b { position: absolute; width: var(--side); height: var(--side); transform: translateY(-50%); }
+  .mini__tree .is-option { --side: 30px; left: 0; display: grid; place-items: center; background: var(--v-mark); color: var(--v-paper); font-size: 15px; font-weight: var(--vw-title); line-height: 1; }
+  .mini__tree .is-stream { --side: clamp(14px, calc(var(--art-h) * .15), 24px); left: 50%; transform: translate(-50%, -50%); background: var(--v-gray-40); }
+  .mini__tree .is-step { --side: clamp(9px, calc(var(--art-h) * .09), 14px); right: 0; background: var(--v-paper); box-shadow: inset 0 0 0 1.5px var(--v-gray-60); }
+  .mini .mini__foot--mid { font-weight: var(--vw-title); text-align: center; }
 
   .mini__plan { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); border-top: 1px solid var(--v-line); border-left: 1px solid var(--v-line); }
   .mini__plan i { border-right: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); }
@@ -95,7 +113,6 @@ const bars = [
   .mini__plan b:nth-of-type(2) { --row: 1; --from: 1; --span: 3; }
   .mini__plan b:nth-of-type(3) { --row: 2; --from: 3; --span: 2; }
   .mini__plan b:nth-of-type(4) { --row: 2; left: calc(5.5 * 100% / 6); width: auto; aspect-ratio: 1; transform: translate(-50%, -50%); background: var(--v-mark); }
-  .mini__plan--drawn b:nth-of-type(n) { background: var(--v-paper); box-shadow: inset 0 0 0 1.5px var(--v-gray-60); }
   .mini .mini__foot--end { font-weight: var(--vw-title); text-align: right; }
 
   @container (min-width: 560px) {
