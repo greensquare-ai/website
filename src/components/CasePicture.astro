@@ -6,7 +6,7 @@
  * committee's three jobs, with the decision in green. The facts come from the exhibit in cases.ts,
  * so a picture can't disagree with its case.
  */
-import type { CostOption, WorkedCase } from '../data/cases';
+import { tenYears, type WorkedCase } from '../data/cases';
 export interface Props { c: WorkedCase; }
 const { c } = Astro.props;
 const blocks = c.sections.flatMap((s) => s.blocks);
@@ -18,10 +18,8 @@ const months = ['June', 'July', 'August', 'September', 'October'];
 /** The middle of a month, as a share of the five drawn. */
 const at = (month: string) => ((months.indexOf(month) + 0.5) / months.length) * 100;
 
-/* The same sum as CostExhibit.astro, in units of $100,000: the old system runs on while a new one is built. */
-const running = (o: CostOption) => o.annual * 10 + (o.buildYears ?? 0) * ((costs?.options[0].annual ?? 0) - o.annual);
-const total = (o: CostOption) => o.upfront + running(o);
-const most = costs ? Math.max(...costs.options.map(total)) : 1;
+const priced = costs?.options.map((o) => ({ ...o, ...tenYears(o, costs.options[0]) })) ?? [];
+const most = Math.max(...priced.map((o) => o.total));
 const million = (units: number) => (units / 10).toFixed(1);
 const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const risk = pack?.rows.find((r) => r.atRisk);
@@ -50,14 +48,14 @@ const ready = pack && risk ? [
   </div>
 )}
 {costs && (
-  <div class="cp cp--costs" role="img" aria-label={`Cost over ten years, undiscounted. ${costs.options.map((o) => `${o.name}: $${million(total(o))} million`).join('. ')}.`}>
+  <div class="cp cp--costs" role="img" aria-label={`Cost over ten years, undiscounted. ${priced.map((o) => `${o.name}: $${million(o.total)} million`).join('. ')}.`}>
     <p class="cp__title"><strong>Cost over ten years</strong>$ million, undiscounted</p>
     <div class="cols">
-      {costs.options.map((o, i) => (
-        <div class:list={['cols__one', i === costs.options.length - 1 && 'is-chosen']}>
-          <p class="cols__total">{million(total(o))}</p>
+      {priced.map((o, i) => (
+        <div class:list={['cols__one', i === priced.length - 1 && 'is-chosen']}>
+          <p class="cols__total">{million(o.total)}</p>
           {o.upfront > 0 && <i class="is-upfront" style={`--h:${o.upfront / most}`} />}
-          <i class="is-running" style={`--h:${running(o) / most}`} />
+          <i class="is-running" style={`--h:${o.running / most}`} />
           <p class="cols__name">{o.name.replace(' it', '')}</p>
         </div>
       ))}

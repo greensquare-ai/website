@@ -140,10 +140,17 @@ for (const viewport of viewports) {
       if (/registered Australian business|Who is behind/i.test(state.body)) errors.push('Home talks about the business behind the product');
     }
     if (route === '/product/') {
-      /* Everything about Frame is open on the page (23 December 2026): the six questions, the
-         summary they fill and one form, which Get Frame at the top leads to. */
-      if (await page.locator('.sum__questions > li:visible').count() !== 6) errors.push('The six questions are not all open on the page');
-      if (await page.locator('details, [role="tab"], video').count()) errors.push('Something about Frame is behind a press or a video');
+      /* What Frame is and does is open on the page (23 December 2026): the reframed question, the
+         three reasons for it, the three phases and one form, which Get Frame at the top leads to.
+         One thing opens on a press, the full list of questions and answers (27 December 2026). */
+      if (await page.locator('.led__to p:visible').count() !== 1) errors.push('The reframed question is not in view');
+      if (await page.locator('.led__reasons dd:visible').count() !== 3) errors.push('The three reasons for the reframed question are not in view');
+      if (await page.locator('main details').count() !== 1 || await page.locator('details:not(.asked), [role="tab"], video').count()) errors.push('Something about Frame, besides the list of questions, is behind a press or a video');
+      await page.locator('.asked summary').click();
+      /* The list opens with a short transition, so wait for its last answer. */
+      await page.locator('.asked li').last().waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+      if (await page.locator('.asked li:visible').count() !== 6) errors.push('The list of questions does not open to all six');
+      await page.locator('.asked summary').click();
       if (await page.getByLabel('Email address').count() !== 1) errors.push('/product/ needs exactly one email field');
       if (!/Coming soon/.test(state.body) || !/still being built/.test(state.body)) errors.push('Pro boundary missing');
       await page.locator('main').getByRole('link', { name: 'Get Frame' }).click();

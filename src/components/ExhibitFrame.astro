@@ -9,22 +9,20 @@ export interface Props {
   title: string;
   /** What is measured, then the unit or the comparison. */
   measure: [string, string];
-  /** Every colour in the drawing, in the order a reader meets them. */
-  key: { mark: 'green' | 'ink' | 'outline' | 'grey' | 'light'; text: string }[];
-  /** What one square stands for, when it is the same throughout. */
-  unit?: string;
+  /** Every colour in the drawing, in the order a reader meets them. Leave it out where each label sits in or beside its colour. */
+  key?: { mark: 'green' | 'ink' | 'outline' | 'grey' | 'light'; text: string }[];
   /** Column widths from 900px, as a grid template. */
   columns: string;
   note: string;
 }
-const { title, measure, key, unit, columns, note } = Astro.props;
+const { title, measure, key, columns, note } = Astro.props;
 ---
 <figure class="ex" style={`--cols: ${columns}`} data-fictional>
   <p class="ex__tag">Exhibit</p>
   <figcaption>
     <p class="ex__title">{title}</p>
     <p class="ex__measure"><strong>{measure[0]},</strong> {measure[1]}</p>
-    <p class="ex__key">{key.map((k) => <span class={`is-${k.mark}`}>{k.text}</span>)}{unit && <span class="is-plain">{unit}</span>}</p>
+    {key && <p class="ex__key">{key.map((k) => <span class={`is-${k.mark}`}>{k.text}</span>)}</p>}
   </figcaption>
   <slot />
   <div class="ex__notes"><p><strong>Note:</strong> {note}</p><p><strong>Source:</strong> GreenSquare AI</p></div>
@@ -43,8 +41,6 @@ const { title, measure, key, unit, columns, note } = Astro.props;
   .ex__key .is-ink::before { background: var(--v-ink); }
   .ex__key .is-light::before { background: var(--v-line); }
   .ex__key .is-outline::before { background: none; border: 1px solid var(--v-ink); }
-  .ex__key .is-plain { color: var(--v-ink-soft); }
-  .ex__key .is-plain::before { display: none; }
 
   .ex :global(.ex__heads) { display: none; }
   .ex :global(.ex__rows) { list-style: none; margin: var(--v-5) 0 0; padding: 0; }

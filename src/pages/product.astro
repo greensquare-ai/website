@@ -4,7 +4,8 @@
  * it, how one set of answers led to a better question, then how to start, Frame Pro, the
  * questions people ask and the form. /free/ forwards here. /pro/ stays as the detail page for Frame Pro.
  *
- * A reader never has to press anything to learn what Frame is.
+ * A reader never has to press anything to learn what Frame is. Only the full list of questions
+ * and answers opens on a press.
  */
 import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
@@ -164,7 +165,7 @@ const uses = [
   .asked li .asked__part { margin: 0; font-size: var(--vs-small); line-height: 24px; color: var(--v-ink-soft); }
   .asked strong { font-weight: var(--vw-medium); }
   .after { margin-top: 40px; }
-  .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; }
+  .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; text-wrap: balance; }
   .after p { margin: var(--v-1) 0 0; max-width: 72ch; color: var(--v-ink-soft); text-wrap: pretty; }
 
   .start__title { max-width: 24em; margin-bottom: clamp(28px, 3.4vw, 48px); text-wrap: balance; }

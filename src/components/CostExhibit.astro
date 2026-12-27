@@ -1,89 +1,92 @@
 ---
 /**
- * The bank's options as one exhibit: what each costs to start, to run and over ten years, drawn in
- * squares of $100,000, beside what each resolves and leaves. Green is the one thing to look at:
- * what waiting costs each year. Every total is worked out here from the figures in cases.ts, so
- * the drawing, the numbers and the words cannot disagree.
+ * The bank's options as one exhibit: the cost columns from Home, with the running cost and the
+ * problems each option solves and leaves set out underneath it. Every column is a full ten years,
+ * undiscounted. Green is the option the board chose. The totals come from `tenYears` in cases.ts,
+ * so the drawing, the numbers and the words cannot disagree.
  */
 import ExhibitFrame from './ExhibitFrame.astro';
-import type { CostExhibit, CostOption } from '../data/cases';
+import { tenYears, type CostExhibit } from '../data/cases';
 export interface Props { exhibit: CostExhibit; source: string; }
 const { exhibit, source } = Astro.props;
 const { title, options, note } = exhibit;
 const [keep, , replace] = options;
-const YEARS = 10;
-const ROWS = 10;
-const waiting = keep.annual - replace.annual;
-const total = (o: CostOption) => o.upfront + o.annual * YEARS + (o.buildYears ?? 0) * (keep.annual - o.annual);
-/** Figures are held in units of $100,000, one per square. */
-const million = (units: number) => (units ? (units / 10).toFixed(1) : '0');
-/** Squares fill down each column of ten, so a full column is $1 million. The last ones are green. */
-const squares = (units: number, green = 0) => {
-  const path = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => `M${Math.floor((from + i) / ROWS) * 9} ${((from + i) % ROWS) * 9}h7v7h-7z`).join('');
-  return { width: Math.ceil(units / ROWS) * 9 - 2, grey: path(0, units - green), green: path(units - green, units) };
-};
-const rows = options.map((o) => ({
-  ...o,
-  total: total(o),
-  cells: [
-    { label: 'Upfront investment', units: o.upfront, text: million(o.upfront), green: 0 },
-    { label: 'Annual operating cost', units: o.annual, text: `${million(o.annual)}${o.rising ? ', rising' : ''}`, green: o === keep ? waiting : 0 },
-  ],
-}));
+/** Figures are held in units of $100,000. */
+const million = (units: number) => (units / 10).toFixed(1);
+const columns = options.map((o) => ({ ...o, ...tenYears(o, keep), chosen: o === replace }));
+const most = Math.max(...columns.map((o) => o.total));
+const saving = million(keep.annual - replace.annual);
 ---
 <ExhibitFrame
   title={title}
-  measure={['Cost of each option at today’s prices', '$ million']}
-  key={[{ mark: 'green', text: 'Cost of waiting, each year' }, { mark: 'grey', text: 'All other costs' }]}
-  unit="One square is $100,000"
-  columns="166px 214px 240px 92px minmax(0, 1fr)"
+  measure={['Cost of each option over ten years', '$ million at today’s prices, undiscounted']}
+  columns="148px repeat(3, minmax(0, 1fr))"
   note={`${source} ${note}`}
 >
-  <div class="ex__row ex__heads" aria-hidden="true">
-    <span>Option, and problems resolved</span><span>Upfront investment</span><span>Annual operating cost</span><span>Total over ten years</span><span>Problems remaining</span>
+  <div class="cost">
+    <div class="cost__row cost__chart" role="img" aria-label={`${columns.map((o) => `${o.name}: $${million(o.total)} million, ${o.upfront ? `$${million(o.upfront)} million of it upfront` : 'none of it upfront'}`).join('. ')}.`}>
+      {columns.map((o) => (
+        <div class:list={['cost__column', { 'is-chosen': o.chosen }]}>
+          <p>{million(o.total)}</p>
+          {o.upfront > 0 && <i class="is-upfront" style={`--h: ${o.upfront / most}`}>Upfront {million(o.upfront)}</i>}
+          <i class="is-running" style={`--h: ${o.running / most}`}>Running{o.upfront > 0 && ` ${million(o.running)}`}</i>
+        </div>
+      ))}
+    </div>
+    <div class="cost__row cost__names" aria-hidden="true">{columns.map((o) => <p>{o.name}</p>)}</div>
+    <div class="cost__row">
+      <p class="cost__label">Annual running cost</p>
+      {columns.map((o) => <div><span class="cost__who">{o.name}</span><p class="cost__figure">{million(o.annual)}{o.rising && ', rising'}</p>{o.chosen && <p class="cost__saving">{saving} less than keeping it</p>}</div>)}
+    </div>
+    <div class="cost__row cost__row--words">
+      <p class="cost__label">Problems resolved</p>
+      {columns.map((o) => <div><span class="cost__who">{o.name}</span><p>{o.resolves}</p></div>)}
+    </div>
+    <div class="cost__row cost__row--words">
+      <p class="cost__label">Problems remaining</p>
+      {columns.map((o) => <div><span class="cost__who">{o.name}</span><p>{o.remaining}</p></div>)}
+    </div>
   </div>
-  <ul class="ex__rows">
-    {rows.map((o) => (
-      <li class="ex__row">
-        <div class="ex__wide"><p class="ex__name">{o.name}</p><p class="ex__detail cost__resolves">{o.resolves}</p></div>
-        {o.cells.map((c) => {
-          const art = squares(c.units, c.green);
-          return (
-            <div>
-              <p class="ex__label">{c.label}</p>
-              <p class="cost__figure">{c.text}</p>
-              {c.units > 0 && (
-                <div class="cost__drawing">
-                  <svg style={`--w:${art.width}`} viewBox={`0 0 ${art.width} 88`} aria-hidden="true"><path d={art.grey} />{c.green > 0 && <path class="is-green" d={art.green} />}</svg>
-                  {c.green > 0 && <p class="cost__call"><strong>${million(waiting)}m</strong>given up each year the bank waits <span>({million(keep.annual)} less {million(replace.annual)})</span></p>}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        <div><p class="ex__label">Total over ten years</p><p class="cost__figure">{million(o.total)}</p></div>
-        <div><p class="ex__label">Problems remaining</p><p class="ex__text cost__left">{o.remaining}</p></div>
-      </li>
-    ))}
-  </ul>
 </ExhibitFrame>
 <style>
-  p.cost__figure { font-size: 18px; font-weight: var(--vw-title); line-height: 1.35; }
-  /* One unit of the drawing is a pixel in columns, and a third larger when stacked. */
-  .cost__drawing { --unit: 1.3333px; display: flex; align-items: center; gap: var(--v-3); margin-top: var(--v-2); }
-  .cost__drawing svg { flex: none; display: block; width: calc(var(--w) * var(--unit)); height: auto; fill: var(--v-gray-40); }
-  .cost__drawing .is-green { fill: var(--v-mark); }
-  .cost__drawing .cost__call { position: relative; padding-left: 26px; font-size: var(--vs-small); line-height: 1.35; }
-  .cost__call::before { content: ''; position: absolute; top: 50%; left: 0; width: 16px; height: 1.5px; background: var(--v-ink); }
-  .cost__drawing .cost__call strong { display: block; margin-bottom: var(--v-1); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 34px; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-  .cost__call span { white-space: nowrap; }
+  .cost { margin-top: var(--v-5); padding-bottom: var(--v-5); }
+  .cost__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-2) var(--v-3); }
+  .cost__row p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+  .cost__row + .cost__row { margin-top: var(--v-5); }
+  .cost__row .cost__label { grid-column: 1 / -1; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .cost__row .cost__figure { font-size: 18px; font-weight: var(--vw-title); line-height: 1.35; }
+  .cost__row .cost__saving { margin-top: 2px; font-size: var(--vs-small); line-height: 1.4; }
+
+  .cost__chart { --tall: 264px; align-items: end; }
+  .cost__chart p { margin-bottom: 6px; font-size: 20px; font-weight: var(--vw-title); line-height: 1.3; }
+  .cost__chart i { display: block; box-sizing: border-box; height: calc(var(--h) * var(--tall)); padding: 1px 8px 0; font-size: 13px; font-style: normal; line-height: 18px; white-space: nowrap; }
+  .cost__chart i + i { padding-top: 6px; border-top: 2px solid var(--v-paper); }
+  .cost__chart i:only-of-type { padding-top: 6px; }
+  .cost__chart .is-upfront { background: var(--v-gray-60); color: var(--v-paper); }
+  .cost__chart .is-running { background: var(--v-gray-30); }
+  .cost__chart .is-chosen .is-upfront { padding-top: 6px; background: var(--v-mark); }
+  .cost__chart .is-chosen .is-running { background: color-mix(in srgb, var(--v-mark) 45%, var(--v-paper)); }
+  .cost .cost__names { margin-top: 0; padding-top: 10px; border-top: 1px solid var(--v-ink); }
+  .cost .cost__names p { font-size: 18px; font-weight: var(--vw-title); line-height: 1.35; }
+
+  /* The option's name sits above the columns; a stacked row of words says it again. */
+  .cost__who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @container (max-width: 619.98px) {
+    .cost__row--words { grid-template-columns: minmax(0, 1fr); gap: var(--v-3); }
+    .cost__row--words .cost__who { position: static; display: block; width: auto; height: auto; clip: auto; font-size: 16px; font-weight: var(--vw-title); line-height: 1.5; }
+  }
+  @container (min-width: 620px) {
+    .cost__row { column-gap: var(--v-5); }
+  }
   @container (min-width: 900px) {
-    div > .cost__resolves { margin-top: 6px; }
-    p.cost__figure { font-size: 20px; line-height: 1.3; }
-    div > .cost__left { padding-top: 3px; }
-    .cost__drawing { --unit: 1px; margin-top: var(--v-3); }
-    .cost__drawing .cost__call { padding-left: 20px; }
-    .cost__call::before { width: 12px; }
-    .cost__drawing .cost__call strong { margin-bottom: 6px; font-size: 36px; }
+    .cost { margin-top: var(--v-6); padding-bottom: 28px; }
+    .cost__row { grid-template-columns: var(--cols); }
+    .cost__row > :first-child { grid-column: 1; }
+    .cost__chart > :first-child, .cost__names > :first-child { grid-column: 2; }
+    .cost__row p { font-size: 15px; line-height: 1.45; }
+    .cost__row .cost__label { padding-top: 1px; font-size: 15px; font-weight: var(--vw-title); color: var(--v-ink); }
+    .cost__row .cost__figure { font-size: 20px; line-height: 1.2; }
+    .cost__chart p { font-size: 24px; }
+    .cost__chart i { padding-inline: 12px; font-size: 14px; }
   }
 </style>

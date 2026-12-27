@@ -1,36 +1,30 @@
 ---
 /**
- * The agency's clash of dates as one exhibit: June to October drawn as days, once for each thing that
- * had to be ready. An outline is when it fell with the start first proposed; green is when it falls
- * with the start that was agreed. The months sit in one drawing, so they shrink together on a phone.
+ * The agency's clash of dates as one exhibit: the timeline from Home, with the problem and the fix
+ * beside each requirement. An outline is the month it fell in with the start first proposed; green
+ * is the month it falls in with the start that was agreed. The busy season is one shaded block, so
+ * the reader sees each requirement leave it.
  */
 import ExhibitFrame from './ExhibitFrame.astro';
 import type { DatesExhibit, Month } from '../data/cases';
 export interface Props { exhibit: DatesExhibit; source: string; }
 const { exhibit, source } = Astro.props;
 const { title, first, agreed, busy, rows } = exhibit;
-const months: { name: Month; short: string; days: number }[] = [
-  { name: 'June', short: 'June', days: 30 },
-  { name: 'July', short: 'July', days: 31 },
-  { name: 'August', short: 'Aug', days: 31 },
-  { name: 'September', short: 'Sept', days: 30 },
-  { name: 'October', short: 'Oct', days: 31 },
-];
-/** A day is 8 units with 2 between, seven to a row; a month is 68 wide with 8 between. */
-const STEP = 76;
-const squares = (m: number, inset = 0) => Array.from({ length: months[m].days }, (_, d) => `M${m * STEP + (d % 7) * 10 + inset} ${Math.floor(d / 7) * 10 + inset}h${8 - 2 * inset}v${8 - 2 * inset}h-${8 - 2 * inset}z`).join('');
+const months: Month[] = ['June', 'July', 'August', 'September', 'October'];
+/** The middle of a month, as a share of the five drawn. */
+const at = (month: Month) => ((months.indexOf(month) + 0.5) / months.length) * 100;
+const shade = `--busy: ${(busy / months.length) * 100}%`;
 ---
 <ExhibitFrame
   title={title}
-  measure={['When each would fall', 'by start date']}
-  key={[{ mark: 'outline', text: `With a ${first} start` }, { mark: 'green', text: `With a ${agreed} start` }, { mark: 'light', text: 'Other days' }]}
-  unit="One square is a day"
+  measure={['When each requirement would fall', 'by start date']}
+  key={[{ mark: 'outline', text: `${first} start, first proposed` }, { mark: 'green', text: `${agreed} start, agreed` }]}
   columns="168px 200px 372px minmax(0, 1fr)"
   note={source}
 >
   <div class="ex__row ex__heads" aria-hidden="true">
     <span>What had to be ready</span><span>The problem with {first}</span>
-    <span><span class="dates__heads"><span class="dates__busy" style={`--span: ${busy}`}>Busy season</span>{months.map((m) => <span>{m.short}</span>)}</span></span>
+    <span class="dates__head"><span class="dates__heads" style={shade}><span class="dates__busy">Busy season</span>{months.map((m) => <span>{m.slice(0, 3)}</span>)}</span></span>
     <span>What would fix it</span>
   </div>
   <ul class="ex__rows">
@@ -38,13 +32,9 @@ const squares = (m: number, inset = 0) => Array.from({ length: months[m].days },
       <li class="ex__row">
         <p class="ex__name dates__name ex__wide">{r.name}</p>
         <div class="dates__problem"><p class="ex__label">The problem with {first}</p><p class="ex__text">{r.problem}</p></div>
-        <div class="dates__drawing">
-          <p class="dates__heads" aria-hidden="true"><span class="dates__busy" style={`--span: ${busy}`}>Busy season</span>{months.map((m) => <span>{m.short}</span>)}</p>
-          <svg viewBox="0 0 372 48" role="img" aria-label={`${r.before} with a ${first} start, ${r.after} with a ${agreed} start`}>
-            {months.map((m, i) => m.name === r.before
-              ? <path class="is-first" d={squares(i, 0.5)} />
-              : <path class={m.name === r.after ? 'is-agreed' : undefined} d={squares(i)} />)}
-          </svg>
+        <div class="dates__drawing" style={shade}>
+          <p class="dates__heads" aria-hidden="true"><span class="dates__busy">Busy season</span>{months.map((m) => <span>{m.slice(0, 3)}</span>)}</p>
+          <div class="dates__track" role="img" aria-label={`${r.before} with a ${first} start, ${r.after} with a ${agreed} start`} style={`--from: ${at(r.before)}%; --to: ${at(r.after)}%`}><b /><i class="is-first" /><i class="is-agreed" /></div>
         </div>
         <div class="dates__fix"><p class="ex__label">What would fix it</p><p class="ex__text">{r.fix}</p></div>
       </li>
@@ -52,24 +42,30 @@ const squares = (m: number, inset = 0) => Array.from({ length: months[m].days },
   </ul>
 </ExhibitFrame>
 <style>
-  .dates__drawing { max-width: 372px; }
-  .dates__drawing svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--v-line); }
-  .dates__drawing .is-agreed { fill: var(--v-mark); }
-  .dates__drawing .is-first { fill: none; stroke: var(--v-ink); }
-  /* Five equal months, with the same gaps as the drawing below them. */
-  .dates__heads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 2.15%; width: 100%; max-width: 372px; }
-  p.dates__heads { margin-bottom: 6px; font-size: var(--vs-small); font-weight: var(--vw-title); line-height: 1.4; }
-  .dates__busy { grid-column: 1 / span var(--span); margin-bottom: 6px; padding-bottom: var(--v-1); border-bottom: 1.5px solid var(--v-gray-40); font-size: var(--vs-small); font-weight: 400; color: var(--v-ink-soft); }
-  .dates__busy + span { grid-column-start: 1; }
+  .dates__heads, .dates__track { background: linear-gradient(90deg, var(--v-gray-20) var(--busy), transparent var(--busy)); }
+  .dates__heads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: 8px 0; text-align: center; }
+  p.dates__heads { font-size: var(--vs-small); line-height: 1.4; }
+  .dates__busy { grid-column: 1 / -1; width: var(--busy); margin-bottom: 2px; font-weight: var(--vw-title); }
+  .dates__track { position: relative; height: 56px; }
+  .dates__track i { position: absolute; top: 50%; box-sizing: border-box; width: 20px; height: 20px; transform: translate(-50%, -50%); }
+  .dates__track .is-first { left: var(--from); background: var(--v-paper); border: 1.5px solid var(--v-ink); }
+  .dates__track .is-agreed { left: var(--to); background: var(--v-mark); }
+  .dates__track b { position: absolute; top: 50%; left: calc(var(--from) + 10px); width: calc(var(--to) - var(--from) - 26px); height: 2px; margin-top: -1px; background: var(--v-ink); }
+  .dates__track b::after { content: ''; position: absolute; top: 50%; right: 0; width: 7px; height: 7px; border-top: 2px solid var(--v-ink); border-right: 2px solid var(--v-ink); transform: translateY(-50%) rotate(45deg); }
   @container (min-width: 620px) {
-    .dates__drawing { grid-column: 1; }
-    .dates__problem { grid-column: 1 / -1; }
+    .dates__problem { grid-column: 1; }
+    .dates__drawing { grid-column: 1 / -1; grid-row: 2; }
   }
   @container (min-width: 900px) {
-    .dates__drawing, .dates__problem { grid-column: auto; }
+    .dates__drawing, .dates__problem { grid-column: auto; grid-row: auto; }
     p.ex__name.dates__name { font-size: 18px; line-height: 1.35; }
     p.dates__heads { display: none; }
     .dates__problem, .dates__fix { padding-top: 2px; }
-    .dates__drawing { padding-top: 5px; }
+    /* The shade runs from the month names to the foot of the last row, so the season reads as one block. */
+    .dates__drawing { display: flex; margin: calc(-1 * var(--v-5)) 0 -28px; }
+    .dates__track { flex: 1; height: auto; min-height: 92px; }
+    .ex__heads > .dates__head { padding-bottom: 0; }
+    .dates__head .dates__heads { padding-bottom: 10px; }
+    .dates__head .dates__heads > span:not(.dates__busy) { font-weight: 400; }
   }
 </style>
