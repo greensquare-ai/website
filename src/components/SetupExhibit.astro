@@ -1,0 +1,90 @@
+---
+/**
+ * How long Frame takes, drawn to scale: about five minutes to set up, at least ten for the
+ * questions, then the one-page summary in green. The steps sit under the time they take, so the
+ * first two share the five minutes. The questions have no fixed end, so their bar fades out.
+ */
+import { offer } from '../data/offer';
+import { summaryParts } from '../data/worked-example';
+const [get, attach, describe] = offer.free.setup;
+---
+<div class="time">
+  <p class="time__title"><strong>Time to your one-page summary</strong><span>Minutes, to scale</span></p>
+  <div class="time__bar" aria-hidden="true">
+    <p class="time__ticks"><span>0</span><span>5</span><span>15</span></p>
+    <i class="is-setup"></i><i class="is-asking"></i><i class="is-open"></i><i class="is-page"></i>
+  </div>
+  <div class="time__cols">
+    <div class="time__col">
+      <p class="time__head is-setup">Set up, about 5 minutes</p>
+      <ol>
+        {[{ ...get, have: 'The Frame PDF' }, { ...attach, have: 'A chat that asks you one question at a time' }].map((s, i) => (
+          <li><h3><span>{i + 1}</span>{s.title}</h3><p>{s.text}</p><p class="time__have"><span>You’ll have</span>{s.have}</p></li>
+        ))}
+      </ol>
+    </div>
+    <div class="time__col">
+      <p class="time__head is-asking">Answer the questions, at least 10 minutes</p>
+      <ol start="3"><li><h3><span>3</span>{describe.title}</h3><p>{describe.text}</p></li></ol>
+      <p class="time__asked"><span>Frame starts by asking</span>{summaryParts[0].question}</p>
+    </div>
+    <div class="time__col">
+      <p class="time__head is-page">One-page summary</p>
+      <p class="time__have"><span>You’ll have</span>The better question and the one thing to check first, on one page</p>
+      <svg viewBox="0 0 92 118" width="92" height="118" aria-hidden="true"><path class="sheet" d="M.5.5h91v117H.5z"></path><path class="lines" d="M12 15h30M12 48h30M54 48h26M12 55h26M54 55h22M12 74h30M54 74h26M12 81h22M54 81h26M12 101h56"></path><path class="better" d="M12 27h68M12 35h46"></path></svg>
+    </div>
+  </div>
+</div>
+<style>
+  /* Fifteen parts for the fifteen minutes, then the open end and the summary. */
+  .time { --five: calc((100% - 236px) / 3); }
+  .time p { margin: 0; max-width: none; }
+  .time__title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--v-5); padding-top: 14px; border-top: 1px solid var(--v-ink); }
+  .time__title strong { font-size: 18px; font-weight: var(--vw-title); }
+  .time__title span { font-size: var(--vs-small); line-height: 27px; color: var(--v-ink-soft); }
+  .time__bar { position: relative; display: grid; grid-template-columns: var(--five) calc(var(--five) * 2) 56px 180px; margin-top: 44px; }
+  .time__bar i { height: 40px; }
+  .time__bar .is-setup, .time__head.is-setup::before { background: var(--v-gray-60); }
+  .time__bar .is-asking, .time__head.is-asking::before { background: var(--v-gray-30); }
+  .time__bar .is-open { background: repeating-linear-gradient(90deg, transparent 0 5px, var(--v-gray-30) 5px 10px); margin-right: 16px; }
+  .time__bar .is-page, .time__head.is-page::before { background: var(--v-mark); }
+  .time__ticks { position: absolute; inset: -24px 0 auto; height: 24px; font-size: var(--vs-small); line-height: 20px; color: var(--v-ink-soft); }
+  .time__ticks span { position: absolute; padding-left: 7px; border-left: 1px solid var(--v-ink); height: 24px; }
+  .time__ticks span:nth-child(2) { left: var(--five); }
+  .time__ticks span:nth-child(3) { left: calc(var(--five) * 3); }
+
+  .time__cols { display: grid; grid-template-columns: var(--five) calc(var(--five) * 2 + 56px) 180px; margin-top: 14px; }
+  .time__col { padding-right: 40px; }
+  .time__col:last-child { padding-right: 0; }
+  .time .time__head { font-size: 17px; font-weight: var(--vw-title); line-height: 1.4; }
+  .time ol { list-style: none; margin: 22px 0 0; padding: 0; }
+  .time li { margin: 0; padding: 16px 0 20px; border-top: 1px solid var(--v-line); }
+  .time h3 { display: flex; gap: 10px; font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; }
+  .time h3 span { font-weight: 400; color: var(--v-ink-soft); }
+  .time li > p { margin-top: 4px; padding-left: 20px; color: var(--v-ink-soft); text-wrap: pretty; }
+  .time li > .time__have { margin-top: 10px; color: var(--v-ink); }
+  .time__have span, .time__asked span { display: block; font-size: var(--vs-small); line-height: 20px; color: var(--v-ink-soft); }
+  .time .time__asked { max-width: 560px; margin-top: 18px; padding-left: 20px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 32px; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+  .time__asked span { margin-bottom: 4px; font-family: var(--vf-body); letter-spacing: 0; }
+  .time__col:last-child .time__have { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--v-line); }
+  .time svg { display: block; margin-top: 20px; fill: none; }
+  .time .sheet { fill: var(--v-paper); stroke: var(--v-gray-50); }
+  .time .lines { stroke: var(--v-gray-30); stroke-width: 3; }
+  .time .better { stroke: var(--v-mark); stroke-width: 4; }
+
+  @media (max-width: 1100px) {
+    .time { --five: calc((100% - 64px) / 3); }
+    .time__bar { grid-template-columns: var(--five) calc(var(--five) * 2) 24px 40px; }
+    .time__bar i { height: 24px; }
+    .time__bar .is-open { margin-right: 4px; }
+    .time__cols { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+    .time__col { padding-right: 0; }
+    /* Under one another the heads no longer sit below their bar, so each carries its colour. */
+    .time .time__head { display: flex; align-items: center; gap: 10px; }
+    .time__head::before { content: ''; flex: none; width: 12px; height: 12px; }
+    .time ol, .time__col:last-child .time__have { margin-top: 12px; }
+    .time .time__asked { margin-top: 4px; font-size: 26px; }
+    .time__col:last-child .time__have, .time svg { margin-left: 20px; }
+    .time__col:last-child .time__have { padding-top: 0; border-top: 0; }
+  }
+</style>
