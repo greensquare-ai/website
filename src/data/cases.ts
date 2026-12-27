@@ -85,8 +85,8 @@ export interface WorkedCase {
   /** The answer first: what happened, why and what was decided. It opens the case's own page. */
   opening: string[];
   questions: { original: string; frameAsks: string; better: string; checkFirst: string };
-  /** What the team decided, in a few words, for the list on Home. */
-  decided: string;
+  /** What the better question led to, in a few words, for the list on Home. */
+  outcome: string;
   sections: { heading: string; blocks: CaseBlock[] }[];
   takeaway: string;
   description: string;
@@ -114,7 +114,7 @@ export const cases: WorkedCase[] = [
       better: 'What would a 1 July start require of service delivery, and is there a date that works for both divisions?',
       checkFirst: 'What service delivery has on in June and July',
     },
-    decided: 'Start on 1 October instead of 1 July',
+    outcome: 'A start on 1 October that both divisions could meet',
     sections: [
       {
         heading: 'The 1 July start was at risk because it suited corporate services and not service delivery',
@@ -178,7 +178,7 @@ export const cases: WorkedCase[] = [
       better: 'Should we keep, fix or replace the system, and what would another year of waiting cost us?',
       checkFirst: 'Which costs the bank would avoid by starting this year',
     },
-    decided: 'Replace the system, for $23 million',
+    outcome: 'A $23 million replacement that will save about $5.8 million a year',
     sections: [
       {
         heading: 'Half the board saw an ageing system slowing loans and raising cyber risk, and half wanted to spend the money elsewhere',
@@ -249,7 +249,7 @@ export const cases: WorkedCase[] = [
       better: 'What must we decide today so that all six homes can run safely on 1 July?',
       checkFirst: 'Whether the records have to move by 1 July, or staff only need to reach them from that date',
     },
-    decided: 'Keep the seller’s records system running for 30 more days',
+    outcome: 'All six homes ready to run safely from day one',
     sections: [
       {
         heading: 'The committee needed to know whether the group was ready for day one, and the pack reported progress by workstream',

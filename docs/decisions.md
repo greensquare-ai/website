@@ -8,9 +8,9 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **The picture.** Plan shows the steps in outline and ends at "Ready to start". Deliver shows the same steps filled in, ending at "Go-live". The person's message to Frame now states a goal as well as an option.
 
-**The cases.** The order is Strategy, Board paper, Program delivery on every page, to match the stages. The Home section says what the cases are and what they show, then what to take from them, and the table gains what each team decided, so it supports the headline. It says "show how", not "prove", because the cases are fictional.
+**The cases.** The order is Strategy, Board paper, Program delivery on every page, to match the stages. The Home section says what the cases are and what they show, then what to take from them, and the table gains the better outcome in each case, so it supports the headline. The line under it uses "framed the problem too narrowly", which is McKinsey's wording for the mistake, and names what each team avoided. The claim is about these cases only: it says "show how", not "prove", because they are fictional, and no page says Frame leads to better outcomes, because the study didn't test that.
 
-**The closing line.** Every page that ended on "Try Frame on the decision in front of you" now ends on "Frame your next major decision before you commit". "Executive" was considered and left out: "executive decision" also means a quick call made alone, and it would leave out the people who prepare decisions for executives.
+**The closing line.** Every page that ended on "Try Frame on the decision in front of you" now ends on "Frame your next business decision before you commit". "Executive" was considered and left out: "executive decision" also means a quick call made alone, and it would leave out the people who prepare decisions for executives.
 
 **Why.** Owner, 27 December 2026, commenting on the drawn pages: a reader shouldn't be confused by a stage name; the middle stage is the deeper work on how to carry a strategy out; the cases should follow the product's sequence; and the old Home heading didn't say what the reader was about to look at.
 
