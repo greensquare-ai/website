@@ -16,9 +16,9 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **The opening of `/product/`.** The headline says what Frame is, "Your strategic planning assistant, inside the AI you already use", and the line under it says what it does. As on Home, each is two lines at desktop width. The free PDF and the AI tools it works in move to a small line under the button.
 
-**Time estimates.** No page or email says how long Frame takes. The setup section below is the last one, and its minutes go when its redesign is agreed.
+**Time estimates.** No page, email or part of the Frame PDF says how long Frame takes. `scripts/check-copy.mjs` fails the build if a page does.
 
-**The setup section on `/product/`.** One time bar, drawn to scale, replaces the three mock-up screens: about five minutes to set up, at least ten for the questions, then the one-page summary in green. Each step sits under the time it takes and says what the reader will have at the end of it. Frame's first question stays in view. "As little as 15 minutes" is our estimate, the same five and ten as on `/start/`: nobody has timed a real person yet, so correct it if a timed run says otherwise.
+**The setup section on `/product/`.** The headline is "Frame gets the AI you already use to interview you before it answers". Three phases, one to each solid block of colour, replace the three mock-up screens: Setup, Discovery and Synthesis. Under each is one sentence on what the phase achieves, then three themes that start with a verb. The phase names are one kind of word, and so are the themes. Frame's first question stays in view under Discovery.
 
 **Why.** Owner, 27 December 2026, commenting on the drawn pages: a reader shouldn't be confused by a stage name; the middle stage is the deeper work on how to carry a strategy out; the cases should follow the product's sequence; and the old Home heading didn't say what the reader was about to look at.
 
