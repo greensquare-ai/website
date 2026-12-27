@@ -2,6 +2,14 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-27 · The bank case gives its condition, and About stops counting questions
+
+**Decided.** The bank case now says "Over ten years, before discounting, replacing was the cheapest option". `/about/` says Frame "helps you frame the decision before you make it", in place of "asks you six questions, one at a time".
+
+**Why.** At 8% a year, fixing and replacing cost about the same, so the claim holds only before discounting. The exhibit title is unchanged, because the line under it says "undiscounted". A product is described by what it does for the reader, not by how many questions it asks.
+
+**What would reverse it.** New figures in the case that make replacing the cheapest option after discounting as well.
+
 ## 2026-12-27 · Frame Pro's three stages are Decide, Plan and Deliver
 
 **Decided.** Frame Pro's agents are grouped as Decide (choose the strategy), Plan (work out how to do it) and Deliver (carry it out). They replace Analysis, Endorsement and Delivery everywhere: the Home picture, `/product/`, `/pro/`, the search descriptions and page 6 of the PDF. The plan has two uses, to win approval or to show what delivery will take when no approval is needed. The Program delivery agent has a job in both Plan and Deliver, so an agent in `agents.ts` holds a list of jobs, one for each stage it works in.

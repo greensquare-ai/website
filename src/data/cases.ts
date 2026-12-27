@@ -219,7 +219,7 @@ export const cases: WorkedCase[] = [
               note: 'Running cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
             },
           },
-          t('Over ten years, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
+          t('Over ten years, before discounting, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
         ],
       },
       {
