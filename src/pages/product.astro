@@ -24,15 +24,16 @@ const uses = [
 ];
 ---
 <BaseLayoutV2
-  title="Frame makes your AI ask the hard questions before it answers | GreenSquare AI"
+  title="Frame, your strategic planning assistant | GreenSquare AI"
   description="Frame is your strategic planning assistant: a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it."
   current="product"
 >
   <section class="product-hero" id="frame">
     <div class="v-container">
-      <h1>Frame makes your AI ask the hard questions before it answers</h1>
-      <p class="v-lead">Frame is your strategic planning assistant. AI can only work with the facts it has, so Frame makes it ask you for them, then gives you one page with the better question and the one thing to check first. It’s a free PDF you attach to a chat in Microsoft Copilot, ChatGPT or Claude.</p>
+      <h1>Your strategic planning assistant, inside the AI you already use</h1>
+      <p class="v-lead">Frame questions you about a decision before you make it, then gives you one page with the better question and the one thing to check first.</p>
       <a class="v-btn v-btn--green" href="#get-frame">Get Frame<ArrowOut /></a>
+      <p class="product-hero__note">Frame is a free PDF you attach to a chat in Microsoft Copilot, ChatGPT or Claude.</p>
     </div>
   </section>
 
@@ -158,8 +159,9 @@ const uses = [
 
 <style>
   .product-hero { padding-block: clamp(56px, 7vw, 104px); text-align: center; }
-  .product-hero h1 { max-width: 17ch; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
-  .product-hero .v-lead { max-width: 60ch; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
+  .product-hero h1 { max-width: 30ch; text-wrap: balance; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
+  .product-hero .v-lead { max-width: 760px; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
+  .product-hero__note { max-width: none; margin: var(--v-4) 0 0; font-size: var(--vs-small); color: var(--v-ink-soft); text-wrap: balance; }
   .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
   .product-head .v-lead { max-width: 72ch; margin: var(--v-4) auto 0; text-wrap: balance; }
   .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6) var(--v-8); list-style: none; margin: 0; padding: 0; }
