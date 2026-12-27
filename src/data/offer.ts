@@ -42,7 +42,7 @@ export const offer = {
     setup: [
       { title: 'Get the PDF', text: 'Enter your email, then open the link we send you.' },
       { title: 'Attach it to a new chat', text: 'Use Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
-      { title: 'Describe one decision', text: 'Answer the six questions one at a time. Allow at least ten minutes.' },
+      { title: 'Describe one decision', text: 'Answer the six questions one at a time.' },
     ],
     /** The PDF's four labels, as page 4 prints them. */
     evidenceLabels: [
