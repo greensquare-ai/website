@@ -10,12 +10,12 @@ import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import Faq from '../components/Faq.astro';
+import SetupExhibit from '../components/SetupExhibit.astro';
 import { agentGroups, jobsAt } from '../data/agents';
 import { offer } from '../data/offer';
 import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
 
-const { setup, starter } = offer.free;
 /** When to use it, each with the case that shows it. */
 const uses = [
   { id: 'strategy', title: 'You’re setting a date or a plan', text: 'Another team has to make it work, and you’ve only checked your side.', link: 'See the strategy case' },
@@ -102,39 +102,8 @@ const uses = [
 
   <section class="v-section" id="start">
     <div class="v-container">
-      <h2 class="product-title">Allow five minutes to set up and at least ten for the questions</h2>
-      <ol class="steps">
-        <li>
-          <div class="steps__pic" role="img" aria-label="The cover of the Frame PDF">
-            <div class="steps__pdf">
-              <img src={withBase('/assets/gs-lockup-forest.svg')} alt="" width="92" height="10" />
-              <span class="steps__name">Frame</span>
-              {[92, 78, 86, 70, 94, 62].map((w) => <span class="steps__bar" style={`width:${w}%`} />)}
-            </div>
-          </div>
-          <div class="steps__text"><span aria-hidden="true">1</span><div><h3>{setup[0].title}</h3><p>{setup[0].text}</p></div></div>
-        </li>
-        <li>
-          <div class="steps__pic" role="img" aria-label="A chat with the Frame PDF attached">
-            <div class="steps__chat">
-              <span class="steps__bar-top">Your AI account</span>
-              <span class="steps__file"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1h8l4 4v10H1zM9 1v4h4"></path></svg>Frame.pdf</span>
-              <span class="steps__me">{starter}</span>
-            </div>
-          </div>
-          <div class="steps__text"><span aria-hidden="true">2</span><div><h3>{setup[1].title}</h3><p>{setup[1].text}</p></div></div>
-        </li>
-        <li>
-          <div class="steps__pic" role="img" aria-label="The AI asks the first question">
-            <div class="steps__chat">
-              <span class="steps__bar-top">Your AI account</span>
-              <span class="steps__me">Should we approve the replacement?</span>
-              <span class="steps__asked">{summaryParts[0].question}</span>
-            </div>
-          </div>
-          <div class="steps__text"><span aria-hidden="true">3</span><div><h3>{setup[2].title}</h3><p>{setup[2].text}</p></div></div>
-        </li>
-      </ol>
+      <h2 class="start__title">You can frame a decision in as little as 15 minutes, in the AI you already use</h2>
+      <SetupExhibit />
       <div class="steps__foot">
         <p>Your chat goes to your AI provider, under its terms. GreenSquare AI never sees it.</p>
         <a class="v-link" href={withBase('/start/')}>Read the start guide</a>
@@ -228,21 +197,7 @@ const uses = [
   .sum__row--last .sum__ask { border-bottom: 1px solid var(--sum-line); }
   .sum__row--last .sum__get { border-bottom-width: 1px; box-shadow: inset 0 2px 0 var(--v-green); }
 
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--v-5); list-style: none; margin: 0; padding: 0; }
-  .steps__pic { display: flex; justify-content: center; height: 236px; padding: 28px clamp(12px, 2vw, 28px) 0; overflow: hidden; background: var(--v-layer); }
-  .steps__pdf { display: flex; flex-direction: column; gap: 11px; width: 176px; height: 228px; padding: 20px 18px; background: var(--v-paper); border: 1px solid var(--v-gray-30); }
-  .steps__name { margin: 6px 0 2px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 26px; line-height: 1.1; }
-  .steps__bar { height: 6px; background: linear-gradient(90deg, var(--v-green) 6px, transparent 6px 15px, var(--v-gray-30) 15px); }
-  .steps__chat { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; height: 220px; padding: 0 14px; background: var(--v-paper); border: 1px solid var(--v-gray-30); font-size: var(--vs-small); line-height: 20px; }
-  .steps__bar-top { margin: 0 -14px 6px; padding: 9px 14px; background: var(--v-gray-20); font-size: 13px; line-height: 18px; font-weight: var(--vw-title); }
-  .steps__me { align-self: flex-end; max-width: 88%; padding: 9px 12px; background: var(--v-layer); }
-  .steps__file { align-self: flex-end; display: inline-flex; align-items: center; gap: var(--v-2); padding: var(--v-2) var(--v-3); border: 1px solid var(--v-gray-30); font-weight: var(--vw-medium); }
-  .steps__file svg { color: var(--v-green); }
-  .steps__asked { padding-top: var(--v-1); font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; text-wrap: balance; }
-  .steps__text { display: grid; grid-template-columns: 24px minmax(0, 1fr); margin-top: 20px; font-size: 18px; line-height: 1.5; }
-  .steps__text > span { color: var(--v-ink-soft); }
-  .steps__text h3 { font-size: 18px; line-height: 1.5; font-weight: var(--vw-medium); }
-  .steps__text p { margin: 6px 0 0; max-width: 36ch; font-size: var(--vs-body); color: var(--v-ink-soft); text-wrap: balance; }
+  .start__title { max-width: 24em; margin-bottom: clamp(28px, 3.4vw, 48px); text-wrap: balance; }
   .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; padding-top: var(--v-4); border-top: 1px solid var(--v-line); }
   .steps__foot p { margin: 0; max-width: none; color: var(--v-ink-soft); }
 
@@ -259,6 +214,6 @@ const uses = [
   @media (max-width: 760px) {
     .product-two, .sum__row { grid-template-columns: minmax(0, 1fr); }
     .sum__ask { padding-right: 0; }
-    .steps, .uses { grid-template-columns: minmax(0, 1fr); }
+    .uses { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
