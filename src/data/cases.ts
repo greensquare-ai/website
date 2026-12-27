@@ -17,7 +17,7 @@ export type CaseId = 'strategy' | 'board-paper' | 'program-delivery';
 /** Plain text, or a label followed by what it means. */
 export type CaseText = string | { lead: string; text: string };
 
-/** One option in a cost exhibit. Money is in units of $100,000, because the drawing gives each one a square. */
+/** One option in a cost exhibit. Money is in units of $100,000, so every figure is a whole number. */
 export interface CostOption {
   name: string;
   resolves: string;
@@ -30,16 +30,22 @@ export interface CostOption {
   remaining: string;
 }
 
-/** Keep, fix and replace, in that order. CostExhibit.astro works out the totals and the cost of waiting. */
+/** Keep, fix and replace, in that order. `tenYears` works out what each one adds up to. */
 export interface CostExhibit {
   title: string;
   options: [CostOption, CostOption, CostOption];
   note: string;
 }
 
+/** Ten years of an option, undiscounted: the running cost, with the old system kept on while a new one is built, and the total. */
+export function tenYears(o: CostOption, keep: CostOption) {
+  const running = o.annual * 10 + (o.buildYears ?? 0) * (keep.annual - o.annual);
+  return { running, total: o.upfront + running };
+}
+
 export type Month = 'June' | 'July' | 'August' | 'September' | 'October';
 
-/** What had to be ready, and the month it falls in under each start date. DatesExhibit.astro draws the days. */
+/** What had to be ready, and the month it falls in under each start date. DatesExhibit.astro draws the move. */
 export interface DatesExhibit {
   title: string;
   /** The start first proposed, and the one agreed. */
@@ -50,18 +56,21 @@ export interface DatesExhibit {
   rows: { name: string; problem: string; fix: string; before: Month; after: Month }[];
 }
 
-/** A pack before and after its first page was rebuilt. PackExhibit.astro draws a square for each page and home. */
+/** A pack before and after its first page was rebuilt. PackExhibit.astro draws the old pack, then the new page. */
 export interface PackExhibit {
   title: string;
   pages: number;
   riskPage: number;
   /** What the reader should see in the old pack. */
   before: string;
-  homes: number;
   /** Day one, and how many more days the seller's system runs in the homes at risk. */
   dayOne: string;
   extraDays: number;
-  rows: { name: string; need: string; status: string; detail?: string; atRisk?: number; decision?: string; stop: string }[];
+  /** `status` is where the requirement stands. One is at risk; the rest are on track, and `stop` is what could change that. */
+  rows: { name: string; need: string; status: string; atRisk?: boolean; stop?: string }[];
+  /** What the new page asks for, and the two ways to do it. */
+  decision: string;
+  choices: { cost: string; text: string }[];
   note: string;
 }
 
@@ -201,13 +210,13 @@ export const cases: WorkedCase[] = [
           {
             kind: 'costs',
             exhibit: {
-              title: 'Keeping the old system would cost $5.8 million a year more than running a new one',
+              title: 'Replacing the system would cost the most upfront and the least over ten years',
               options: [
-                { name: 'Keep it', resolves: 'Resolves nothing', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
-                { name: 'Fix it', resolves: 'Resolves half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
-                { name: 'Replace it', resolves: 'Resolves most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
+                { name: 'Keep it', resolves: 'None', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
+                { name: 'Fix it', resolves: 'Half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
+                { name: 'Replace it', resolves: 'Most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
               ],
-              note: 'Operating cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
+              note: 'Running cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
             },
           },
           t('Over ten years, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
@@ -276,15 +285,19 @@ export const cases: WorkedCase[] = [
               pages: 86,
               riskPage: 52,
               before: 'The risk was on page 52, marked amber. The pack asked for no decision.',
-              homes: 6,
               dayOne: '1 July',
               extraDays: 30,
               rows: [
-                { name: 'Clinical records', need: 'Staff can reach accurate care and medication records, as aged care standards require', status: 'At risk in two homes', atRisk: 2, decision: 'Decision needed today', stop: 'Medication records there must be re-entered by hand' },
-                { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'On track', detail: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
-                { name: 'Workforce and payroll', need: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times', status: 'On track', detail: '588 have accepted', stop: '32 offers still open, first pay run not yet tested' },
-                { name: 'Supply contracts', need: 'Food, linen and pharmacy supply starts', status: 'On track', detail: 'Five homes signed, the sixth due by 31 May', stop: 'The sixth pharmacy contract slips into June' },
-                { name: 'Residents and families', need: 'All 540 residents and their families know what is changing', status: 'On track', detail: 'Meetings held at four homes, the last two due by 7 June', stop: 'Questions about fees that the group can’t yet answer' },
+                { name: 'Clinical records', need: 'Aged care standards require a current, accurate record of every resident’s medicines', status: 'At two of the six homes, medication records must be re-entered by hand, and the work won’t be finished by 1 July', atRisk: true },
+                { name: 'Regulatory approval', need: 'The regulator adds the six homes to the group’s registration', status: 'Competition clearance received, aged care application lodged in April', stop: 'A late request for more information' },
+                { name: 'Workforce and payroll', need: '620 staff are employed and paid by the group, with a registered nurse on duty in every home at all times', status: '588 have accepted', stop: '32 offers still open, first pay run not yet tested' },
+                { name: 'Supply contracts', need: 'Food, linen and pharmacy supply starts', status: 'Five homes signed, the sixth due by 31 May', stop: 'The sixth pharmacy contract slips into June' },
+                { name: 'Residents and families', need: 'All 540 residents and their families know what is changing', status: 'Meetings held at four homes, the last two due by 7 June', stop: 'Questions about fees that the group can’t yet answer' },
+              ],
+              decision: 'Keep the seller’s system 30\u00a0more\u00a0days, or rush the records',
+              choices: [
+                { cost: '$85,000', text: 'The seller keeps its system running in the two homes for 30 more days' },
+                { cost: '$140,000', text: 'Extra nurses re-enter and double-check the records in time' },
               ],
               note: 'Status is at mid-May.',
             },
