@@ -1,0 +1,102 @@
+---
+/**
+ * How the bank's answers led to a better question, as one exhibit: the question it started with,
+ * what each part of its summary said, and the question it was left with. Two answers and the words
+ * they led to share a soft green ground, the one thing to look at. The words are the summary's own
+ * (worked-example.ts, page 5 of the PDF), some of them cut short, and the build stops if a cut no
+ * longer matches. On a phone the better question comes straight after the first one.
+ */
+import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
+import { caseById } from '../data/cases';
+
+const cut = (from: string | undefined, words: string) => {
+  if (!from?.includes(words)) throw new Error(`Not in the worked example: ${words}`);
+  return words;
+};
+const [started, real, option, rests, limits, known] = summaryParts;
+const answers: { part: string; before?: string; text: string; led?: boolean }[] = [
+  { part: started.part, text: cut(started.text, 'Approve $23 million to replace the home loan system.') },
+  { part: real.part, before: cut(real.text, 'The bank would still have slow loans and rising upkeep.'), text: cut(real.text, 'What would another year of that cost?'), led: true },
+  { part: option.part, text: cut(option.text, 'Spend less and fix the worst of the old system.'), led: true },
+  { part: rests.part, text: cut(rests.text, 'Waiting costs the bank more than acting.') },
+  { part: limits.part, before: `${limits.limits![1].status}:`, text: cut(limits.limits![1].text, 'The whole system has to be replaced.') },
+  { part: known.part, before: `${known.evidence![3].label}:`, text: known.evidence![3].text },
+];
+/* The better question ends the short version. The words two answers led to are marked. */
+const better = cut(shortVersion, 'Should the bank keep, fix or replace the system, and what would another year of waiting cost?')
+  .split(/(keep, fix or replace the system|what would another year of waiting cost)/);
+---
+<figure class="led">
+  <p class="led__tag">Exhibit</p>
+  <figcaption class="led__title">Two answers changed the bank’s question</figcaption>
+  <div class="led__flow">
+    <div class="led__from">
+      <p class="led__head"><span>First question</span></p>
+      <p class="led__first">{caseById('board-paper').questions.original}</p>
+    </div>
+    <div class="led__answers">
+      <p class="led__head"><span>What the answers showed</span></p>
+      <dl>
+        {answers.map((a) => (
+          <div class={a.led ? 'is-led' : undefined}><dt>{a.part}</dt><dd>{a.before && `${a.before} `}{a.led ? <mark>{a.text}</mark> : a.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div class="led__to">
+      <p class="led__head"><span>Better question</span></p>
+      <p class="led__better">{better.map((words, i) => (i % 2 ? <mark>{words}</mark> : words))}</p>
+      <div class="led__check"><p>The one thing to check first</p><p>{checkFirst}</p></div>
+    </div>
+  </div>
+  <p class="led__key"><i></i>The answers that changed the question, and the words they led to</p>
+  <div class="led__notes"><p><strong>Note:</strong> Illustrative. The bank, its people and its figures are fictional.</p><p><strong>Source:</strong> GreenSquare AI</p></div>
+</figure>
+<style>
+  .led { --gap: 56px; margin: 0; }
+  .led p { margin: 0; max-width: none; }
+  .led mark { padding: .06em .14em; margin-inline: -.14em; background: var(--v-tint); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .led__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .led__title { margin-top: 20px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .led__flow { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap); margin-top: 36px; }
+  /* One line runs across the three heads, with an arrow into each new column. */
+  .led__head { position: relative; font-size: var(--vs-small); font-weight: var(--vw-title); line-height: 20px; }
+  .led__from .led__head::before, .led__answers .led__head::before { content: ''; position: absolute; top: 10px; left: 0; right: calc(var(--gap) * -1 + 12px); height: 1px; background: var(--v-ink); }
+  .led__from .led__head::after, .led__answers .led__head::after { content: ''; position: absolute; top: 7px; right: calc(var(--gap) * -1 + 12px); width: 7px; height: 7px; border-top: 1px solid var(--v-ink); border-right: 1px solid var(--v-ink); transform: rotate(45deg); }
+  .led__head span { position: relative; padding-right: 12px; background: var(--v-layer); }
+
+  .led__first { margin-top: 20px !important; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 21px; line-height: 1.4; color: var(--v-ink-soft); text-wrap: balance; }
+  .led__answers dl { margin: 8px 0 0; }
+  .led__answers dl > div { padding: 13px 0 14px; border-top: 1px solid var(--v-gray-30); color: var(--v-ink-soft); }
+  .led__answers dl > div:first-child { border-top: 0; }
+  .led__answers dt { font-size: var(--vs-small); line-height: 20px; }
+  .led__answers dd { margin: 2px 0 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+  .led__answers .is-led dd { color: var(--v-ink); }
+  .led__answers mark { display: inline-block; padding-block: 0; }
+  .led__better { margin-top: 14px !important; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 40px; line-height: 1.28; letter-spacing: -0.015em; text-wrap: balance; }
+  /* The serif's own box is taller than its line, so the ground covers only the height of the words. */
+  .led__better mark { padding-block: 0; background: linear-gradient(transparent 19%, var(--v-tint) 19% 91%, transparent 91%); }
+  .led__check { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--v-gray-30); }
+  .led__check p:first-child { font-size: var(--vs-small); line-height: 20px; color: var(--v-ink-soft); }
+  .led__check p + p { margin-top: 2px; font-size: 17px; line-height: 1.5; }
+  .led__key { display: flex; align-items: center; gap: 9px; margin-top: 28px !important; font-size: var(--vs-small); line-height: 1.4; }
+  .led__key i { flex: none; width: 12px; height: 12px; background: var(--v-tint); }
+  .led__notes { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .led__notes strong { font-weight: var(--vw-title); }
+
+  @media (max-width: 1100px) {
+    .led__flow { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .led__to { order: 1; }
+    .led__answers { order: 2; }
+    .led__head { padding-top: 10px; border-top: 1px solid var(--v-ink); }
+    .led__head::before, .led__head::after { display: none; }
+    .led__first, .led__better { margin-top: 6px !important; }
+    .led__better { font-size: 36px; }
+    .led__check { margin-top: 24px; }
+  }
+  @media (max-width: 760px) {
+    .led__title { margin-top: var(--v-4); font-size: 20px; }
+    .led__flow { margin-top: 24px; }
+    .led__better { font-size: 30px; }
+    .led__first { font-size: 20px; }
+  }
+</style>
