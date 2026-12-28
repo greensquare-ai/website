@@ -92,7 +92,7 @@ export const offer = {
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
         pack. Every agent but Frame is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
-    oneLine: 'Frame Pro is the paid version we’re building. It will help you decide on a strategy, plan how to carry it out, then deliver it, with a suite of agents to help at each stage.',
+    oneLine: 'Frame Pro is the paid version we’re building, with a suite of agents to help at each stage.',
     waitlist: {
       joining: 'We’ll email you when it’s ready. This isn’t an order, and no payment is taken.',
       /** Shown beside the form, before submission. */
