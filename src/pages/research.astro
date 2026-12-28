@@ -108,5 +108,18 @@ const modelNames = g.models.map((m) => m.name).join(' and ');
   .research ul { margin: var(--v-3) 0 0; padding-left: 1.2em; max-width: 66ch; }
   .research li + li { margin-top: var(--v-2); }
   .research .d-table-wrap { margin-top: var(--v-4); }
+  /* All three ways fit on a phone, because the last column is the result. */
+  @media (max-width: 640px) {
+    .research .d-table-wrap::before { content: none; }
+    .research .d-table { table-layout: fixed; }
+    .research .d-table th, .research .d-table td { padding-inline: 8px; }
+    .research .d-table th:first-child { width: 36%; }
+    .research .d-table thead th { white-space: normal; vertical-align: bottom; }
+    .research .d-table th[scope='row'] { position: static; box-shadow: none; }
+  }
+  @media (max-width: 360px) {
+    .research .d-table { font-size: var(--vs-meta); }
+    .research .d-table th, .research .d-table td { padding-inline: 5px; }
+  }
   .research .v-actions { margin-top: var(--v-5); }
 </style>

@@ -34,8 +34,8 @@ const agents: { name: string; from: number; to: number; makes: { at: number; end
       <li class={a.name === 'QA' ? 'every' : undefined}>
         <h3>{a.name}</h3>
         {stages.map((g, n) => {
-          const works = n + 1 >= a.from && n + 1 <= a.to;
-          return <i class:list={[works ? g.id : 'none', { joined: works && n + 1 < a.to }]} style={`--at: ${n + 1}`} aria-hidden="true"></i>;
+          const works = n + 1 >= a.from && a.to >= n + 1;
+          return <i class:list={[works ? g.id : 'none', { joined: works && a.to > n + 1 }]} style={`--at: ${n + 1}`} aria-hidden="true"></i>;
         })}
         {a.makes.map((m) => <p class={a.name === 'QA' ? undefined : stages[m.at - 1].id} style={`grid-column: ${m.at + 1} / ${m.end + 2}`}><span class="sr-only">{a.name === 'QA' ? 'Every stage' : stages[m.at - 1].title}: </span>{m.text}</p>)}
       </li>

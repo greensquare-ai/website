@@ -108,7 +108,15 @@ export interface WorkedCase {
 
 const t = (text: string): CaseBlock => ({ kind: 'text', text });
 
-export const cases: WorkedCase[] = [
+/** Keeps a date, an amount, "re-entered" or "86-page" on one line. The description is for search results, so it stays plain. */
+const tie = <T>(value: T): T =>
+  JSON.parse(JSON.stringify(value), (key, text) =>
+    typeof text !== 'string' || key === 'description' ? text : text
+      .replace(/(\$[\d.,]+) (million)/g, '$1\u00a0$2')
+      .replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)\b/g, '$1\u00a0$2')
+      .replace(/\b(re|\d+)-(enter|page)/g, '$1-\u2060$2'));
+
+export const cases: WorkedCase[] = tie<WorkedCase[]>([
   {
     id: 'strategy',
     type: 'Strategy',
@@ -320,6 +328,6 @@ export const cases: WorkedCase[] = [
     takeaway: 'When a program has a fixed date, such as day one of an acquisition, list what each function must have in place and whether it is on track. Put the requirement at risk on page one of the steering committee’s report, with the options, their costs and the decision you need. Keep the workstream detail behind that page.',
     description: 'A fictional aged care group is getting six homes ready for day one of an acquisition, and its 86-page pack hides the one decision it needs. An illustrative program delivery case.',
   },
-];
+]);
 
 export const caseById = (id: CaseId) => cases.find((c) => c.id === id)!;
