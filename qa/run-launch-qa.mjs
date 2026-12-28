@@ -143,7 +143,7 @@ for (const viewport of viewports) {
       /* What Frame is and does is open on the page (23 December 2026): the reframed question, the
          three reasons for it, the three phases and one form, which Get Frame at the top leads to.
          One thing opens on a press, the full list of questions and answers (27 December 2026). */
-      if (await page.locator('.led__to p:visible').count() !== 1) errors.push('The reframed question is not in view');
+      if (await page.locator('.led__to p:not(.led__context):visible').count() !== 1) errors.push('The reframed question is not in view');
       if (await page.locator('.led__reasons dd:visible').count() !== 3) errors.push('The three reasons for the reframed question are not in view');
       if (await page.locator('main details').count() !== 1 || await page.locator('details:not(.asked), [role="tab"], video').count()) errors.push('Something about Frame, besides the list of questions, is behind a press or a video');
       await page.locator('.asked summary').click();

@@ -185,9 +185,9 @@ export const cases: WorkedCase[] = [
       'The board then asked for every option on one page, and management compared keeping, fixing and replacing the system. A new system would remove most of the manual work and cut the yearly running cost from $9.1 million to $3.3 million. Fixing the old one would only put off the replacement. The board approved the $23 million replacement, because each further year of delay would push back savings of about $5.8 million a year, keep borrowers waiting and leave the bank exposed to a cyber attack.',
     ],
     questions: {
-      original: 'Should we approve the replacement?',
+      original: 'We need board approval for a $23 million IT system upgrade. So I can start drafting the board paper, what are some pros and cons?',
       frameAsks: 'What other option have you not seriously considered, including doing nothing?',
-      better: 'Should we keep, fix or replace the system, and what would another year of waiting cost us?',
+      better: 'Should we keep, fix or replace our home loan system, and what would another year of waiting cost us?',
       checkFirst: 'Which costs the bank would avoid by starting this year',
     },
     outcome: 'A $23 million replacement that will save about $5.8 million a year',

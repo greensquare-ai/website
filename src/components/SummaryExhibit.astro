@@ -3,11 +3,13 @@
  * How the bank's answers led to a better question, answer first: the question it started with and
  * the reframed one under two solid blocks, then the three parts of its summary that explain the
  * change. Two answers and the words they led to share a soft green ground. Spacing holds the rest
- * together, with no arrows and no lines between answers (owner, 27 December 2026). The words are the
- * summary's own (worked-example.ts, page 5 of the PDF), some cut short, and the build stops if a cut
- * no longer matches. The full summary is in the list under the exhibit.
+ * together, with no arrows and no lines between answers (owner, 27 December 2026). Both questions are
+ * the bank case's (cases.ts), in the bank's own voice: the first is a prompt someone would really type
+ * (owner, 28 December 2026). The three parts are the summary's own words (worked-example.ts, page 5 of
+ * the PDF), some cut short, and the build stops if a cut no longer matches. The full summary is in the
+ * list under the exhibit.
  */
-import { checkFirst, shortVersion, summaryParts } from '../data/worked-example';
+import { checkFirst, summaryParts } from '../data/worked-example';
 import { caseById } from '../data/cases';
 
 const cut = (from: string | undefined, words: string) => {
@@ -20,9 +22,10 @@ const reasons: { part: string; before?: string; text: string; led?: boolean }[] 
   { part: option.part, text: cut(option.text, 'Spend less and fix the worst of the old system.'), led: true },
   { part: 'The one thing to check first', text: cut(checkFirst, 'Which costs the bank would avoid by starting this year.') },
 ];
-/* The reframed question ends the short version. The words two answers led to are marked. */
-const reframed = cut(shortVersion, 'Should the bank keep, fix or replace the system, and what would another year of waiting cost?')
-  .split(/(keep, fix or replace the system|what would another year of waiting cost)/);
+const { original, better } = caseById('board-paper').questions;
+/* The words two answers led to are marked. */
+const reframed = better.split(/(keep, fix or replace our home loan system|what would another year of waiting cost us)/);
+if (reframed.length !== 5) throw new Error(`The words to mark are not in the reframed question: ${better}`);
 ---
 <figure class="led">
   <p class="led__tag">Exhibit</p>
@@ -30,11 +33,12 @@ const reframed = cut(shortVersion, 'Should the bank keep, fix or replace the sys
   <div class="led__questions">
     <div class="led__from">
       <h3>Initial question</h3>
-      <p>{caseById('board-paper').questions.original}</p>
+      <p>{original}</p>
     </div>
     <div class="led__to">
       <h3>Reframed question</h3>
       <p>{reframed.map((words, i) => (i % 2 ? <mark>{words}</mark> : words))}</p>
+      <p class="led__context">The board has deferred the $23 million replacement twice. Half the directors would rather spend the money elsewhere while the old system still works.</p>
     </div>
   </div>
   <h3 class="led__from-summary">From the bank’s one-page summary</h3>
@@ -63,6 +67,7 @@ const reframed = cut(shortVersion, 'Should the bank keep, fix or replace the sys
   .led__questions p { padding-top: 28px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); text-wrap: balance; }
   .led__from p { font-size: 24px; line-height: 1.4; color: var(--v-ink-soft); }
   .led__to p { font-size: 40px; line-height: 1.28; letter-spacing: -0.015em; }
+  .led__questions .led__context { padding-top: 20px; font-family: var(--vf-body); font-size: 18px; line-height: 1.5; letter-spacing: 0; color: var(--v-ink-soft); text-wrap: pretty; }
   /* The serif's own box is taller than its line, so the ground covers only the height of the words. */
   .led__to mark { background: linear-gradient(transparent 19%, var(--v-tint) 19% 91%, transparent 91%); }
 

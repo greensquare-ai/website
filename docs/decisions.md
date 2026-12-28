@@ -2,6 +2,14 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-28 · The bank's first question is a prompt someone would type
+
+**Decided.** The bank case starts from "We need board approval for a $23 million IT system upgrade. So I can start drafting the board paper, what are some pros and cons?", in place of "Should we approve the replacement?". The reframed question is "Should we keep, fix or replace our home loan system, and what would another year of waiting cost us?". On `/product/` two sentences under it say why the board keeps deferring. `/product/`, `/case-studies/` and the bank case page all take both questions from `cases.ts`.
+
+**Why.** Nobody types the old question. A realistic prompt asks for the pros and cons of one option, which is the mistake the reframed question corrects. The PDF is unchanged, so the exhibit's reframed question is no longer word for word the one on page 5, but it asks the same thing.
+
+**What would reverse it.** Real first prompts from users that look different from this one.
+
 ## 2026-12-28 · Frame Pro on `/product/` shows one question per stage
 
 **Decided.** An exhibit replaces the table of agents: Decide, Plan and Deliver, each with the question it answers and the documents that answer it. The headline is "Once the question is clear, Frame Pro will help you decide, plan and deliver". The agents' names stay on `/pro/`.
