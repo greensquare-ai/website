@@ -61,7 +61,7 @@ const first = cases[0].id;
   .cases__head :global(.choices a:hover) { background: var(--v-layer); }
   .cases__head :global(.choices a.is-current) { background: var(--v-gray-20); }
 
-  .case-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px var(--v-10); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--v-line); }
+  .case-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px var(--v-10); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); }
   /* A link to a case lands with the row of cases still in view. */
   .case-panel { scroll-margin-top: 400px; }
   /* One case at a time. With scripts off, all three stay on the page. */
@@ -69,18 +69,16 @@ const first = cases[0].id;
   .case-panel__sector { margin: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
   .case-panel h2 { margin-top: 20px; font-size: 36px; line-height: 1.2; }
   .case-panel__summary { margin: 20px 0 var(--v-5); max-width: 56ch; color: var(--v-ink-soft); }
-  .case-panel dl { margin: 0; background: var(--v-layer); border: 1px solid var(--v-line); }
-  .case-panel dl > div { padding: 18px var(--v-5); }
-  .case-panel dl > div + div { border-top: 1px solid var(--v-line); }
+  .case-panel dl { display: grid; gap: 4px; margin: 0; }
+  .case-panel dl > div { padding: 18px var(--v-5); background: var(--v-layer); }
   .case-panel dt { margin-bottom: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .case-panel dd { margin: 0; text-wrap: pretty; }
-  .case-panel .is-better { background: var(--v-paper); }
-  .case-panel .is-better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 26px; line-height: 1.35; }
-  .cases__note { margin: var(--v-8) 0 0; padding-top: var(--v-4); border-top: 1px solid var(--v-line); max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .case-panel dl > .is-better { background: var(--v-tint); }
+  .case-panel .is-better dd { font-weight: var(--vw-title); }
+  .cases__note { margin: var(--v-8) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
   @media (max-width: 860px) {
     .case-panel { grid-template-columns: minmax(0, 1fr); }
     .case-panel h2 { font-size: 26px; }
-    .case-panel .is-better dd { font-size: 21px; }
   }
   @media (max-width: 560px) { .case-panel dl > div { padding: var(--v-4); } }
 </style>

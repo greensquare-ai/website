@@ -91,7 +91,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="results">
+  <section class="v-section" id="results">
     <div class="v-container">
       <div class="bench-head">
         <h2>{spell(results.length).charAt(0).toUpperCase() + spell(results.length).slice(1)} preregistered checks, scored out of {g.n_per_arm} per condition</h2>
@@ -136,7 +136,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="cases">
+  <section class="v-section" id="cases">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Direction, split by case</h2>
@@ -161,7 +161,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="design">
+  <section class="v-section" id="design">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Three conditions, controlled for information</h2>
@@ -183,7 +183,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="method">
+  <section class="v-section" id="method">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>How the study was designed and scored</h2>
@@ -213,7 +213,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="issues">
+  <section class="v-section" id="issues">
     <div class="v-container">
       <div class="bench-head">
         <h2>{issues.length} protocol deviations: {openCount} open, {correctedCount} corrected, {issues.length - openCount - correctedCount} disclosed</h2>
@@ -260,7 +260,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="limits">
+  <section class="v-section" id="limits">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>What this benchmark cannot establish</h2>
@@ -269,7 +269,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="sources">
+  <section class="v-section" id="sources">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>What is public, and what is withheld</h2>
@@ -287,7 +287,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
       </div>
     </div>
   </section>
-  <section class="v-section v-section--rule" id="corrections">
+  <section class="v-section" id="corrections">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>Corrections</h2>
@@ -301,7 +301,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="reading">
+  <section class="v-section" id="reading">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>How to read this record</h2>

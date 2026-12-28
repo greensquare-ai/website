@@ -2,6 +2,42 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-28 · Thin lines go under sub-headers, and nowhere else
+
+**Decided.** A thin line goes under a sub-header, with its text below it, and only where sub-headers sit side by side in columns or title an exhibit. There are no lines above sections, between list items or around boxes: space and the white and grey grounds separate those. On a phone, where columns stack, sub-headers use bold type and space. Data tables and chart axes keep their lines. The rule is written at the layout section of `global-v2.css`, and `v-section--rule` is gone.
+
+**What moved.** Exhibits and the three case charts on Home carry the line under the title, in place of one above it and one above the source. "Common questions" and "Use Frame when" have it under each question or heading. The four questions at the top of each case are now grey blocks, with the better question in soft green and bold, at the same size as the others.
+
+**Left alone.** The two product cards on Home, whose picture the owner approved as drawn; form fields and text to copy; the menu and the footer; the agents block on `/pro/`, which is being redrawn; and the tables and panels on `/benchmark/`.
+
+**Why.** Most lines sat above things, where they divided instead of introducing, and there were too many of them. Consulting papers put the line under the sub-header.
+
+**What would reverse it.** Readers missing where one section ends and the next begins.
+
+## 2026-12-28 · The bank's first question is a prompt someone would type
+
+**Decided.** The bank case starts from "We need board approval for a $23 million IT system upgrade. So I can start drafting the board paper, what are some pros and cons?", in place of "Should we approve the replacement?". The reframed question is "Should we keep, fix or replace our home loan system, and what would another year of waiting cost us?". On `/product/` two sentences under it say why the board keeps deferring. `/product/`, `/case-studies/` and the bank case page all take both questions from `cases.ts`.
+
+**Why.** Nobody types the old question. A realistic prompt asks for the pros and cons of one option, which is the mistake the reframed question corrects. The PDF is unchanged, so the exhibit's reframed question is no longer word for word the one on page 5, but it asks the same thing.
+
+**What would reverse it.** Real first prompts from users that look different from this one.
+
+## 2026-12-28 · Frame Pro on `/product/` shows one question per stage
+
+**Decided.** An exhibit replaces the table of agents: Decide, Plan and Deliver, each with the question it answers and the documents that answer it. The headline is "Once the question is clear, Frame Pro will help you decide, plan and deliver". The agents' names stay on `/pro/`.
+
+**Why.** The table listed agents, whose names are different kinds of thing (a discipline, a piece of software, a document). A reader wants to know what they will end up with. Two other drawings were considered: sample pages from each stage, and every document set out by stage.
+
+**What would reverse it.** The agents being built to make different documents from the ones named here.
+
+## 2026-12-27 · The bank case gives its condition, and About stops counting questions
+
+**Decided.** The bank case now says "Over ten years, before discounting, replacing was the cheapest option". `/about/` says Frame "helps you frame the decision before you make it", in place of "asks you six questions, one at a time".
+
+**Why.** At 8% a year, fixing and replacing cost about the same, so the claim holds only before discounting. The exhibit title is unchanged, because the line under it says "undiscounted". A product is described by what it does for the reader, not by how many questions it asks.
+
+**What would reverse it.** New figures in the case that make replacing the cheapest option after discounting as well.
+
 ## 2026-12-27 · Frame Pro's three stages are Decide, Plan and Deliver
 
 **Decided.** Frame Pro's agents are grouped as Decide (choose the strategy), Plan (work out how to do it) and Deliver (carry it out). They replace Analysis, Endorsement and Delivery everywhere: the Home picture, `/product/`, `/pro/`, the search descriptions and page 6 of the PDF. The plan has two uses, to win approval or to show what delivery will take when no approval is needed. The Program delivery agent has a job in both Plan and Deliver, so an agent in `agents.ts` holds a list of jobs, one for each stage it works in.

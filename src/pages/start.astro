@@ -110,7 +110,7 @@ const trouble = [
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="labels">
+  <section class="v-section" id="labels">
     <div class="v-container v-cols">
       <div class="v-cols__head">
         <h2>The summary shows what is known and what is guessed</h2>
@@ -167,7 +167,7 @@ const trouble = [
     </div>
   </section>
 
-  <section class="v-section v-section--rule start-close">
+  <section class="v-section start-close">
     <div class="v-container">
       <h2>You still make the decision</h2>
       <p>Frame stops once the question is clear. The case studies show three fictional teams using a better question to decide.</p>
@@ -182,8 +182,8 @@ const trouble = [
 <style>
   .start-hero { padding-bottom: var(--v-4); }
   .start-hero h1 { font-size: var(--vs-h1); }
-  .start-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-ink); }
-  .start-steps > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--v-4); padding: var(--v-6) 0; border-bottom: 1px solid var(--v-line); }
+  .start-steps { list-style: none; display: grid; gap: var(--v-10); margin: 0; padding: 0; }
+  .start-steps > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--v-4); margin: 0; }
   .start-steps h2 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-h3); line-height: var(--vl-h3); letter-spacing: var(--vt-h3); }
   .start-steps p { max-width: 64ch; margin-top: var(--v-3); }
   .start-providers { list-style: none; margin: var(--v-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-3); }
@@ -197,9 +197,11 @@ const trouble = [
   .start-labels .d-tag { font-size: 15px; }
   .start-sounds { display: block; margin-top: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .start-gap { margin-top: 0; max-width: 62ch; }
-  .start-gap__example { margin-top: var(--v-5); }
+  .start-gap__example { margin-top: var(--v-5); border: 0; background: var(--v-layer); }
+  .start-gap__example .d-panel__head { border-bottom: 0; background: var(--v-gray-20); }
   .start-gap__example .d-panel__body p { margin: 0; }
-  .start-trouble details:first-of-type { border-top: 1px solid var(--v-line); }
+  .start-trouble { display: grid; gap: 4px; }
+  .start-trouble details { padding: var(--v-4) 20px; border: 0; background: var(--v-paper); }
   .start-trouble p { color: var(--v-ink-soft); font-size: var(--vs-small); margin-bottom: var(--v-2); }
   .start-close p { max-width: 62ch; color: var(--v-ink-soft); margin-top: var(--v-3); }
   @media (max-width: 480px) {

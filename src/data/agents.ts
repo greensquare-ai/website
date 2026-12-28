@@ -8,6 +8,9 @@
  * 27 December 2026: the groups are the three stages of the work, decide, plan and deliver, so an
  * agent that works in two of them (Program delivery) has a job in each.
  *
+ * 28 December 2026: /product/ shows each stage as the question it answers and the documents that
+ * answer it (`proStages`). The agents' names stay on /pro/.
+ *
  * Every agent is planned and none is tested. The lines say what an agent is being built to do,
  * not what it has been shown to do.
  */
@@ -17,8 +20,6 @@ export interface Job {
   group: GroupId;
   /** What it does at this stage, for /pro/. */
   line: string;
-  /** What it makes at this stage, for /product/. */
-  makes: string;
 }
 
 export interface Agent {
@@ -34,20 +35,49 @@ export const agentGroups: { id: GroupId; title: string; purpose: string }[] = [
 ];
 
 export const proAgents: Agent[] = [
-  { name: 'Strategy', jobs: [{ group: 'decide', line: 'Will do the research and compare the options.', makes: 'An analysis of the options, starting with the research' }] },
-  { name: 'Excel', jobs: [{ group: 'decide', line: 'Will build the workbook behind the numbers.', makes: 'The workbook behind the numbers' }] },
+  { name: 'Strategy', jobs: [{ group: 'decide', line: 'Will do the research and compare the options.' }] },
+  { name: 'Excel', jobs: [{ group: 'decide', line: 'Will build the workbook behind the numbers.' }] },
   {
     name: 'Program delivery',
     jobs: [
-      { group: 'plan', line: 'Will build the plan and the roadmap.', makes: 'A delivery plan and roadmap' },
-      { group: 'deliver', line: 'Will build the registers, dashboard and status report.', makes: 'Registers, a dashboard and a status report' },
+      { group: 'plan', line: 'Will build the plan and the roadmap.' },
+      { group: 'deliver', line: 'Will build the registers, dashboard and status report.' },
     ],
   },
-  { name: 'Board paper', jobs: [{ group: 'plan', line: 'Will write the paper that asks for approval.', makes: 'The paper that asks for approval' }] },
-  { name: 'Presentation', jobs: [{ group: 'plan', line: 'Will build the deck for a team, steering committee or board.', makes: 'A deck for a team, steering committee or board' }] },
-  { name: 'QA', jobs: [{ group: 'every-stage', line: 'Will list what to fix before anything goes out.', makes: 'A list of what to fix before anything goes out' }] },
+  { name: 'Board paper', jobs: [{ group: 'plan', line: 'Will write the paper that asks for approval.' }] },
+  { name: 'Presentation', jobs: [{ group: 'plan', line: 'Will build the deck for a team, steering committee or board.' }] },
+  { name: 'QA', jobs: [{ group: 'every-stage', line: 'Will list what to fix before anything goes out.' }] },
 ];
 
 /** The jobs at one stage, each with the name of the agent that does it. */
 export const jobsAt = (group: GroupId) =>
   proAgents.flatMap((a) => a.jobs.filter((j) => j.group === group).map((j) => ({ name: a.name, ...j })));
+
+/** Frame Pro on /product/: each stage's question, and the documents that answer it. */
+export const proStages: { name: string; question: string; documents: { name: string; text: string }[] }[] = [
+  {
+    name: 'Decide',
+    question: 'Which option should we choose?',
+    documents: [
+      { name: 'Strategy paper', text: 'One recommendation, with the options compared' },
+      { name: 'Workbook', text: 'The figures, and what would change the answer' },
+    ],
+  },
+  {
+    name: 'Plan',
+    question: 'What will it take, and who has to agree?',
+    documents: [
+      { name: 'Delivery plan', text: 'The work, the owners, the dates and the budget' },
+      { name: 'Board paper', text: 'The ask, the options, the cost and the risks' },
+      { name: 'Presentation', text: 'A short deck for the people who have to agree' },
+    ],
+  },
+  {
+    name: 'Deliver',
+    question: 'Are we on track, and what needs a decision now?',
+    documents: [
+      { name: 'Status report', text: 'One page that starts with the decision needed today' },
+      { name: 'Program workbook', text: 'The roadmap, the registers and a dashboard' },
+    ],
+  },
+];
