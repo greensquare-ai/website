@@ -3,7 +3,8 @@
  * Frame Pro on /pro/: one row for each agent, with a solid bar under the stages it works in. Program
  * delivery is one agent across two stages and QA checks all three, which a list by stage couldn't
  * show. The stage colours are the ones on /product/. No dates, because the bars are stages of the
- * work and not a timeline (owner, 28 December 2026).
+ * work and not a timeline (owner, 28 December 2026). A stage an agent doesn't work in is an outlined
+ * white cell, so the grid reads as complete (owner, the same day).
  */
 import { agentGroups } from '../data/agents';
 
@@ -11,7 +12,7 @@ const stages = agentGroups.filter((g) => g.id !== 'every-stage');
 /** Stages count from 1. Each line sits under the stage it starts in and runs to the bar's end. */
 const agents: { name: string; from: number; to: number; makes: { at: number; end: number; text: string }[] }[] = [
   { name: 'Strategy', from: 1, to: 1, makes: [{ at: 1, end: 1, text: 'The options compared' }] },
-  { name: 'Excel', from: 1, to: 1, makes: [{ at: 1, end: 1, text: 'The workbook behind the numbers' }] },
+  { name: 'Workbook', from: 1, to: 1, makes: [{ at: 1, end: 1, text: 'The financial model behind the numbers' }] },
   { name: 'Board paper', from: 2, to: 2, makes: [{ at: 2, end: 2, text: 'The paper that asks for approval' }] },
   { name: 'Presentation', from: 2, to: 2, makes: [{ at: 2, end: 2, text: 'The deck for a team, steering committee or board' }] },
   { name: 'Program delivery', from: 2, to: 3, makes: [
@@ -31,7 +32,9 @@ const agents: { name: string; from: number; to: number; makes: { at: number; end
     {agents.map((a) => (
       <li>
         <h3>{a.name}</h3>
-        <i style={`grid-column: ${a.from + 1} / ${a.to + 2}; --from: ${a.from}; --to: ${a.to + 1}`} aria-hidden="true">{stages.slice(a.from - 1, a.to).map((g) => <b class={g.id}></b>)}</i>
+        {stages.map((g, n) => n + 1 === a.from
+          ? <i style={`grid-column: ${a.from + 1} / ${a.to + 2}; --from: ${a.from}; --to: ${a.to + 1}`} aria-hidden="true">{stages.slice(a.from - 1, a.to).map((b) => <b class={b.id}></b>)}</i>
+          : (n + 1 < a.from || n + 1 > a.to) && <u style={`grid-column: ${n + 2}; --at: ${n + 1}`} aria-hidden="true"></u>)}
         {a.makes.map((m) => <p style={`grid-column: ${m.at + 1} / ${m.end + 2}`}><span class="sr-only">{a.name === 'QA' ? 'Every stage' : stages[m.at - 1].title}: </span>{m.text}</p>)}
       </li>
     ))}
@@ -56,6 +59,7 @@ const agents: { name: string; from: number; to: number; makes: { at: number; end
   .map__agents li { min-height: 72px; }
   .map__agents h3 { grid-row: 1; align-self: center; padding-right: 16px; font-size: 17px; line-height: 1.4; font-weight: var(--vw-title); }
   .map__agents i { grid-row: 1; background: var(--v-layer); }
+  .map__agents u { grid-row: 1; border: 1px solid var(--v-line); background: var(--v-paper); }
   .map__agents b { display: none; }
   .map__agents p { position: relative; grid-row: 1; align-self: center; padding: 12px 20px; font-size: 17px; line-height: 1.4; font-weight: var(--vw-medium); text-wrap: balance; }
   .map__notes { margin-top: 32px; font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
@@ -79,6 +83,7 @@ const agents: { name: string; from: number; to: number; makes: { at: number; end
     .map__agents h3 { grid-column: 1 / -1; grid-row: auto; font-size: 17px; }
     .map__agents p { grid-column: 1 / -1 !important; grid-row: auto; padding: 0; font-weight: 400; line-height: 1.5; text-wrap: pretty; }
     .map__agents i { order: 1; grid-column: var(--from) / var(--to) !important; grid-row: auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 16px; margin-top: 10px; background: none; }
+    .map__agents u { order: 1; grid-column: var(--at) !important; grid-row: auto; height: 16px; margin-top: 10px; }
     .map__agents b { display: block; background: var(--v-gray-70); }
     .map__agents .plan { background: var(--v-gray-40); }
     .map__agents .deliver { background: var(--v-tint); }

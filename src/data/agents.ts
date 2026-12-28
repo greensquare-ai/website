@@ -36,7 +36,7 @@ export const agentGroups: { id: GroupId; title: string; purpose: string }[] = [
 
 export const proAgents: Agent[] = [
   { name: 'Strategy', jobs: [{ group: 'decide', line: 'Will do the research and compare the options.' }] },
-  { name: 'Excel', jobs: [{ group: 'decide', line: 'Will build the workbook behind the numbers.' }] },
+  { name: 'Workbook', jobs: [{ group: 'decide', line: 'Will build the financial model behind the numbers.' }] },
   {
     name: 'Program delivery',
     jobs: [
