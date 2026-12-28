@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Terms of use
 description: The terms governing use of the GreenSquare AI website and Frame.
-updated: 24 December 2026
+updated: 28 December 2026
 ---
 
 These terms govern your use of www.greensquare.ai, run by GreenSquare AI, and of Frame, the free guide it offers. By using the site or requesting Frame, you agree to them. The [privacy policy](/legal/privacy/) and the [cookie notice](/legal/cookies/) form part of these terms.
@@ -17,7 +17,7 @@ Joining the Frame Pro list asks us to email you about Frame Pro, including when 
 
 ## Frame
 
-**What you receive.** A six-page PDF field guide, sent to you by email and offered for download once you confirm your address. We may revise it as the method improves. We may tell you by email when a revised file is available.
+**What you receive.** A six-page PDF, sent to you by email and offered for download once you confirm your address. We may revise it as the method improves. We may tell you by email when a revised file is available.
 
 **Emails.** When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it. If you do not confirm, we do not add you to a list or send the PDF. Every email after the first carries an unsubscribe link. The [privacy policy](/legal/privacy/) explains how unsubscribing differs from asking us to delete your record.
 
@@ -27,7 +27,7 @@ Joining the Frame Pro list asks us to email you about Frame Pro, including when 
 
 **What you may not do with the file.** The PDF, the writing on this site and the methodology behind Frame are ours, protected by copyright and other rights. You may not republish the file, resell it, present it as your own, or remove the GreenSquare AI attribution printed on its pages.
 
-**Confidentiality.** Frame runs inside the model provider you choose. Nothing you put into that session reaches GreenSquare AI, and we hold no confidentiality obligation in respect of it, because we never see it. Your obligations to your own clients and employer, and the model provider's terms, govern what you may place in the session.
+**Confidentiality.** Frame runs inside the AI provider you choose. Nothing you put into that session reaches GreenSquare AI, and we hold no confidentiality obligation in respect of it, because we never see it. Your obligations to your own clients and employer, and the AI provider's terms, govern what you may place in the session.
 
 **Support.** Frame comes with no service level. Questions to hello@greensquare.ai are answered by the person who maintains the method, as time allows.
 
@@ -47,7 +47,7 @@ We aim to keep the site available, but we do not guarantee it will always be rea
 
 ## Third-party services
 
-The site relies on third-party providers, including Resend for the email lists and the emails described above, and Vercel for hosting, to run its functions. The model provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
+The site relies on third-party providers, including Resend for the email lists and the emails described above, and Vercel for hosting, to run its functions. The AI provider you use Frame with is your choice and your contract. We are not responsible for the content or practices of services we do not control.
 
 ## Our responsibility to you
 

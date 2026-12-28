@@ -14,9 +14,9 @@ import BaseLayoutV2 from '../layouts/BaseLayoutV2.astro';
 import ArrowOut from '../components/ArrowOut.astro';
 import CaptureForm from '../components/CaptureForm.astro';
 import ClosingBand from '../components/ClosingBand.astro';
+import AgentMap from '../components/AgentMap.astro';
 import Faq from '../components/Faq.astro';
 import { offer } from '../data/offer';
-import { agentGroups, jobsAt } from '../data/agents';
 import { withBase } from '../lib/paths';
 
 const { pro } = offer;
@@ -26,10 +26,10 @@ const steps = [
   ['Get the work back', 'Each agent will check its own work, and the QA agent will list what to fix across all of it.'],
 ];
 const standards = [
-  'The answer will come first, and the headings alone will tell the story.',
-  'Every fact will be marked known, worked out, likely or not known.',
-  'Every figure will show its source, and the agent will be told to mark a gap instead of guessing.',
-  'Every next step will have an owner and a date.',
+  'Put the answer first, and make the headings alone tell the story.',
+  'Mark every fact as known, worked out, likely or not known.',
+  'Show the source of every figure, and mark a gap instead of guessing.',
+  'Give every next step an owner and a date.',
 ];
 ---
 <BaseLayoutV2
@@ -41,41 +41,35 @@ const standards = [
     <div class="v-container pro-hero__grid">
       <div>
         <p class="v-kicker">Frame Pro, coming soon</p>
-        <h1>Frame Pro will take you from a clear question to a plan you can deliver</h1>
+        <h1>Once the question is clear, Frame Pro will help you decide, plan and deliver</h1>
         <p class="v-lead">{pro.oneLine}</p>
-        <div class="pro-hero__form">
-          <p class="pro-hero__offer-line">{pro.status}. {pro.waitlist.joining}</p>
-          <CaptureForm list="pro" location="pro_hero" eager />
-        </div>
       </div>
-      <div class="pro-suite" id="suite">
-        <h2>A suite of agents will help you decide, plan and deliver</h2>
-        <p class="pro-suite__note">An agent is a set of instructions that your AI follows for one job. They will all come in one file.</p>
-        {agentGroups.map((g) => (
-          <section class="pro-group" aria-labelledby={`group-${g.id}`}>
-            <div class="pro-group__head"><h3 id={`group-${g.id}`}>{g.title}</h3><p>{g.purpose}</p></div>
-            <ul>
-              {jobsAt(g.id).map((j) => <li><strong>{j.name}</strong><span>{j.line}</span></li>)}
-            </ul>
-          </section>
-        ))}
+      <div class="pro-hero__form">
+        <p class="pro-hero__offer-line">{pro.status}. {pro.waitlist.joining}</p>
+        <CaptureForm list="pro" location="pro_hero" eager />
       </div>
     </div>
   </section>
 
+  <section class="v-section pro-suite" id="suite">
+    <div class="v-container">
+      <h2>The agents will carry one decision from strategy through to delivery</h2>
+      <p class="v-lead pro-suite__lead">An agent is a set of instructions that your AI follows for one job. They will all come in one file.</p>
+      <AgentMap />
+    </div>
+  </section>
+
   <section class="v-section v-section--wash" id="how">
-    <div class="v-container pro-how">
-      <div>
-        <h2>You’ll attach one file, describe the decision and get the work back</h2>
-        <ol class="pro-steps">
-          {steps.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
-        </ol>
-        <p class="pro-note">Where your AI can create Word, Excel or PowerPoint files, the agents will produce them. Where it can’t, you’ll get the content ready to paste. That depends on your account and plan.</p>
-      </div>
+    <div class="v-container">
+      <h2>You’ll attach one file, describe the decision and get the work back</h2>
+      <ol class="pro-steps">
+        {steps.map(([title, text], i) => <li><h3><span class="pro-steps__n">{i + 1}</span>{title}</h3><p>{text}</p></li>)}
+      </ol>
       <div class="pro-standards">
-        <h3>Every agent will put the answer first and show its sources</h3>
+        <h3>Every agent will be told to put the answer first and show its sources</h3>
         <ul>{standards.map((s) => <li>{s}</li>)}</ul>
       </div>
+      <p class="pro-note">Where your AI can create Word, Excel or PowerPoint files, the agents will produce them. Where it can’t, you’ll get the content ready to paste. That depends on your account and plan.</p>
     </div>
   </section>
 
@@ -93,32 +87,34 @@ const standards = [
 
 <style>
   .pro-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--v-8); }
-  .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .pro-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
   .pro-hero h1 { max-width: 20ch; }
   .pro-hero .v-lead { max-width: 48ch; color: var(--v-ink); }
-  .pro-hero__form { max-width: 32rem; margin-top: var(--v-6); }
+  .pro-hero__form { max-width: 32rem; }
   .pro-hero__offer-line { margin: 0 0 var(--v-3); font-weight: var(--vw-medium); font-size: var(--vs-small); }
   @media (max-width: 960px) { .pro-hero__grid { grid-template-columns: 1fr; gap: var(--v-6); } }
 
-  .pro-suite h2 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-h4); line-height: 1.4; letter-spacing: 0; margin-bottom: var(--v-2); }
-  .pro-suite__note { margin: 0 0 var(--v-4); font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .pro-group__head p { margin: 2px 0 0; font-size: var(--vs-small); line-height: 1.45; color: var(--v-ink-soft); }
-  .pro-group { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--v-3) var(--v-5); padding: var(--v-5) 0; border-top: 1px solid var(--v-line); }
-  .pro-group h3 { margin: 0; font-family: var(--vf-mono); font-weight: 400; font-size: var(--vs-meta); line-height: 1.8; letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
-  .pro-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-4); }
-  .pro-group li { display: grid; gap: 2px; font-size: var(--vs-small); line-height: 1.45; }
-  .pro-group li strong { font-weight: var(--vw-title); }
-  .pro-group li span { color: var(--v-ink-soft); }
-  @media (max-width: 480px) { .pro-group { grid-template-columns: 1fr; } }
+  .pro-suite { padding-top: 0; }
+  .pro-suite h2 { max-width: 24ch; text-wrap: balance; }
+  .pro-suite .pro-suite__lead { max-width: 60ch; margin: var(--v-3) 0 clamp(40px, 4.4vw, 64px); }
 
-  .pro-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .pro-steps { list-style: none; margin: var(--v-6) 0 0; padding: 0; display: grid; gap: var(--v-5); }
-  .pro-steps li { display: grid; gap: 2px; }
-  .pro-steps li strong { font-weight: var(--vw-medium); }
-  .pro-steps li > span { color: var(--v-ink-soft); }
+  #how h2 { max-width: 26ch; text-wrap: balance; }
+  .pro-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 0 48px; margin: clamp(40px, 4.4vw, 64px) 0 0; padding: 0; }
+  .pro-steps li { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
+  .pro-steps__n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; font-size: 16px; font-weight: var(--vw-title); color: var(--v-paper); background: var(--v-gray-70); }
+  .pro-steps h3 { display: flex; align-items: flex-end; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 20px; line-height: 1.4; }
+  .pro-steps p { margin: var(--v-3) 0 0; max-width: 40ch; color: var(--v-ink-soft); text-wrap: pretty; }
+  .pro-standards { margin-top: clamp(48px, 5vw, 72px); }
+  .pro-standards h3 { margin: 0 0 var(--v-4); font-size: 20px; line-height: 1.4; }
+  .pro-standards ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; }
+  .pro-standards li { margin: 0; padding: 20px 24px 24px; background: var(--v-paper); font-weight: var(--vw-medium); line-height: 1.5; text-wrap: pretty; }
   .pro-note { margin-top: var(--v-6); color: var(--v-ink-soft); font-size: var(--vs-small); max-width: 60ch; }
-  .pro-standards { background: var(--v-paper); border-radius: var(--v-radius); padding: var(--v-6); }
-  .pro-standards h3 { margin: 0 0 var(--v-4); }
-  .pro-standards ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-4); }
-  @media (max-width: 860px) { .pro-how { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .pro-standards ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .pro-steps { grid-template-columns: minmax(0, 1fr); gap: var(--v-6); }
+    .pro-steps li { display: block; }
+    .pro-steps h3 { align-items: center; padding-bottom: 0; border-bottom: 0; }
+    .pro-steps p { margin-top: var(--v-2); max-width: none; }
+    .pro-standards ul { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

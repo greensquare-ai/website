@@ -14,6 +14,7 @@ import Faq from '../components/Faq.astro';
 import ProExhibit from '../components/ProExhibit.astro';
 import SetupExhibit from '../components/SetupExhibit.astro';
 import SummaryExhibit from '../components/SummaryExhibit.astro';
+import QuestionsExhibit from '../components/QuestionsExhibit.astro';
 import { offer } from '../data/offer';
 import { summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
@@ -22,7 +23,7 @@ import { withBase } from '../lib/paths';
 const uses = [
   { id: 'strategy', title: 'You’re setting a date or a plan', text: 'Another team has to make it work, and you’ve only checked your side.', link: 'See the strategy case' },
   { id: 'board-paper', title: 'You’re asking for approval', text: 'The people approving it need to see every real option, including doing nothing.', link: 'See the board paper case' },
-  { id: 'program-delivery', title: 'You’re reporting on a program', text: 'The committee gets a progress report when it needs a decision to make.', link: 'See the program delivery case' },
+  { id: 'program-delivery', title: 'You’re reporting on a program', text: 'The committee gets a progress report when it needs to be asked for a decision.', link: 'See the program delivery case' },
 ];
 ---
 <BaseLayoutV2
@@ -58,25 +59,10 @@ const uses = [
     <div class="v-container">
       <div class="product-head">
         <h2>Your answers lead to a better question, on one page</h2>
-        <p class="v-lead">The example is a fictional bank whose board has twice deferred a $23 million home loan system.</p>
+        <p class="v-lead">The example is a fictional bank that wants to replace its home loan system.</p>
       </div>
       <SummaryExhibit />
-      <details class="asked">
-        <summary>See the questions Frame asks, and the bank’s answers</summary>
-        <ol>
-          {summaryParts.map((p) => (
-            <li>
-              <h3>{p.question}</h3>
-              <div>
-                <p class="asked__part">{p.part}</p>
-                {p.text && <p>{p.text}</p>}
-                {p.limits?.map((l) => <p><strong>{l.status}:</strong> {l.text}</p>)}
-                {p.evidence?.map((e) => <p><strong>{e.label}:</strong> {e.text}</p>)}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </details>
+      <div class="asked-in-the-open"><QuestionsExhibit /></div>
       <div class="after">
         <h3>Frame stops after the summary, and you decide</h3>
         <p>It doesn’t rank the options or recommend one. You have a clearer question, and one thing to check before anyone compares the options.</p>
@@ -131,6 +117,7 @@ const uses = [
 </script>
 
 <style>
+  .asked-in-the-open { margin-top: clamp(56px, 6vw, 88px); }
   .product-hero { padding-block: clamp(56px, 7vw, 104px); text-align: center; }
   .product-hero h1 { max-width: 30ch; text-wrap: balance; margin-inline: auto; font-size: var(--vs-hero); line-height: var(--vl-hero); letter-spacing: var(--vt-hero); }
   .product-hero .v-lead { max-width: 760px; margin: var(--v-5) auto var(--v-6); text-wrap: balance; }
@@ -141,7 +128,7 @@ const uses = [
   .uses li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: start; margin: 0; }
   .uses h3 { display: flex; align-items: flex-end; justify-self: stretch; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 20px; line-height: 1.4; }
   .uses p { margin: var(--v-3) 0 var(--v-4); max-width: 40ch; color: var(--v-ink-soft); text-wrap: pretty; }
-  .product-title { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
+  .product-title { margin-bottom: clamp(28px, 3.4vw, 48px); max-width: 24ch; text-wrap: balance; }
   .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
   .product-two h2 { max-width: 21ch; }
 

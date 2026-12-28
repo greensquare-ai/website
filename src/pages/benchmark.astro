@@ -50,7 +50,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   <section class="v-hero bench-hero">
     <div class="v-container">
       <h1>An earlier method changed the process, but did not beat a fully briefed AI on judgement</h1>
-      <p class="v-hero__dateline">Benchmark record. Scored {d.scoredOn}, adjudicated {d.adjudicatedOn}, current as at {d.currentAsAt}.</p>
+      <p class="v-hero__dateline">Benchmark record. Scored {d.scoredOn}, adjudicated {d.adjudicatedOn}, counts current as at {d.currentAsAt}. This page was last corrected on {corrections[0].on}.</p>
       <p class="v-lead">{g.runs_total} preregistered runs across {g.models.map((m) => m.name).join(' and ')}, three fictional cases and three conditions, scored on {spell(results.length)} checks. Every count, every deviation and every limitation is on this page.</p>
       <div class="d-panel bench-plain">
         <div class="d-panel__head"><strong>In plain words</strong><span>The full record follows</span></div>
@@ -169,8 +169,8 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
         <a class="v-link" href="#method">Read how the study was designed and scored</a>
       </div>
       <div>
-        <ol class="d-list d-list--indexed">
-          {arms.map((arm, index) => <li><span class="d-list__index">{String(index + 1).padStart(2, '0')}</span><div><h3>{arm.label}</h3><p>{arm.note}</p></div></li>)}
+        <ol class="d-list">
+          {arms.map((arm) => <li><div><h3>{arm.label}</h3><p>{arm.note}</p></div></li>)}
         </ol>
         <dl class="d-meta bench-design">
           <div><dt>Models</dt><dd>{g.models.map((m) => m.name).join('; ')}. {g.planned_models[0].name} was preregistered and not run.</dd></div>
@@ -240,7 +240,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
         {issues.map((issue) => (
           <li id={`dev-${issue.n}`}>
             <details>
-              <summary><span class="bench-issue-list__n">{String(issue.n).padStart(2, '0')}</span><span class="bench-issue-list__title">{issue.title}</span><span class={`d-status d-status--${issue.status}`}>{statusWord[issue.status as keyof typeof statusWord]}</span></summary>
+              <summary><span class="bench-issue-list__n">{issue.n}</span><span class="bench-issue-list__title">{issue.title}</span><span class={`d-status d-status--${issue.status}`}>{statusWord[issue.status as keyof typeof statusWord]}</span></summary>
               <p>{issue.detail}</p>
             </details>
           </li>
@@ -265,7 +265,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
       <div class="v-cols__head">
         <h2>What this benchmark cannot establish</h2>
       </div>
-      <ol class="d-list d-list--indexed">{limits.map((item, index) => <li><span class="d-list__index">{String(index + 1).padStart(2, '0')}</span><p class="bench-limit">{item}</p></li>)}</ol>
+      <ul class="d-list bench-limits">{limits.map((item) => <li><p class="bench-limit">{item}</p></li>)}</ul>
     </div>
   </section>
 
@@ -339,7 +339,7 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
   .bench-issues th[scope='row'] a:hover { text-decoration: underline; }
   .bench-issues td:nth-child(3) { min-width: 20rem; }
   .bench-issues__owner { white-space: nowrap; color: var(--v-ink-soft); font-size: var(--vs-meta); }
-  .bench-issue-list { list-style: none; margin: var(--v-8) 0 0; padding: 0; border-top: 1px solid var(--v-ink); }
+  .bench-issue-list { list-style: none; margin: var(--v-8) 0 0; padding: 0; }
   .bench-issue-list summary { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--v-3); align-items: baseline; }
   .bench-issue-list summary::after { display: none; }
   .bench-issue-list__n { font-size: var(--vs-meta); font-weight: 500; color: var(--v-ink-soft); font-variant-numeric: tabular-nums; }
@@ -361,6 +361,19 @@ const cell = (item: (typeof results)[number], arm: 'armA' | 'armB' | 'armC') => 
     .bench-issue-list summary .d-status { grid-column: 2; }
     .bench-issue-list p { padding-left: 0; }
   }
+  /* Light restyle, 28 December: plain labels, no lines between items or around boxes, solid blocks. Tables keep their lines. */
+  .d-meta > div { border-top: 0; }
+  .d-meta dt { font-family: var(--vf-body); font-size: var(--vs-small); letter-spacing: 0; padding-top: 0; }
+  .d-panel { border: 0; background: var(--v-layer); }
+  .d-panel__head { border-bottom: 0; background: var(--v-gray-20); color: var(--v-ink); }
+  .d-panel__foot { border-top: 0; }
+  .d-list { border-top: 0; }
+  .d-list > li { padding: 0 0 var(--v-4); border-bottom: 0; }
+  .bench-limits { list-style: disc; padding-left: 1.2em; max-width: 68ch; }
+  .bench-limits > li { display: list-item; padding-bottom: var(--v-3); }
+  .bench-issue-list { display: grid; gap: 4px; border-top: 0; }
+  .bench-issue-list details { padding: var(--v-3) var(--v-4); border-bottom: 0; background: var(--v-layer); }
+  .bench-issue-list details[open] p { margin-top: var(--v-2); }
   .bench-plain { margin-top: var(--v-6); max-width: 76ch; }
   .bench-plain .d-meta { padding: var(--v-2) var(--v-5); }
   .bench-plain .d-meta > div { grid-template-columns: minmax(8rem, 12rem) 1fr; }

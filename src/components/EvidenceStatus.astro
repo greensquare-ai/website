@@ -31,6 +31,11 @@ const { claim, result, confidence, open, reviewed, relevance, title = 'Evidence 
   .evidence-status__list { padding: var(--v-2) var(--v-5); }
   .evidence-status__list > div { grid-template-columns: minmax(8rem, 10rem) 1fr; padding: 12px 0; }
   .evidence-status__list dd { font-size: var(--vs-body); }
-  .evidence-status__relevance { color: var(--v-signal); font-weight: 500; }
+  .evidence-status__relevance { font-weight: var(--vw-title); }
+  /* A solid block: no outline, no lines between rows, plain labels. */
+  .evidence-status { border: 0; background: var(--v-layer); }
+  .evidence-status > .d-panel__head { border-bottom: 0; background: var(--v-gray-70); color: var(--v-paper); }
+  .evidence-status__list > div { border-top: 0; }
+  .evidence-status__list dt { font-family: var(--vf-body); font-size: var(--vs-small); letter-spacing: 0; padding-top: 3px; color: var(--v-ink); font-weight: var(--vw-medium); }
   @media (max-width: 480px) { .evidence-status__list > div { grid-template-columns: 1fr; } }
 </style>
