@@ -82,6 +82,8 @@ const groups: { name: string; questions: string[]; label?: string; finding: stri
     .asks__questions { padding: 20px 16px 24px; }
     .asks .asks__label { display: block; font-size: var(--vs-small); font-weight: 400; line-height: 20px; color: var(--v-ink-soft); }
     .asks__finding { padding: 16px 16px 20px; }
+    /* Soft ink is too faint on the mid grey block: 3.3 to 1. */
+    .asks__questions .asks__label { color: var(--v-ink); }
     .asks__finding .asks__label { margin-bottom: 6px; }
   }
 </style>

@@ -16,7 +16,6 @@ import SetupExhibit from '../components/SetupExhibit.astro';
 import SummaryExhibit from '../components/SummaryExhibit.astro';
 import QuestionsExhibit from '../components/QuestionsExhibit.astro';
 import { offer } from '../data/offer';
-import { summaryParts } from '../data/worked-example';
 import { withBase } from '../lib/paths';
 
 /** When to use it, each with the case that shows it. */
@@ -132,14 +131,6 @@ const uses = [
   .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
   .product-two h2 { max-width: 21ch; }
 
-  .asked { margin-top: 28px; border: 0; }
-  .asked ol { display: grid; gap: 28px; margin: var(--v-4) 0 0; padding: 0; list-style: none; }
-  .asked li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--v-2) var(--v-1); margin: 0; }
-  .asked li > * { padding-inline: 20px 36px; }
-  .asked h3 { font-size: 17px; line-height: 1.45; font-weight: var(--vw-medium); text-wrap: pretty; }
-  .asked li p { margin: var(--v-1) 0 0; max-width: 68ch; text-wrap: pretty; }
-  .asked li .asked__part { margin: 0; font-size: var(--vs-small); line-height: 24px; color: var(--v-ink-soft); }
-  .asked strong { font-weight: var(--vw-medium); }
   .after { margin-top: 40px; }
   .after h3 { font-size: 17px; font-weight: var(--vw-medium); line-height: 1.45; text-wrap: balance; }
   .after p { margin: var(--v-1) 0 0; max-width: 72ch; color: var(--v-ink-soft); text-wrap: pretty; }
@@ -155,7 +146,7 @@ const uses = [
   .pro__foot p { margin: 0; max-width: none; color: var(--v-ink-soft); }
 
   @media (max-width: 760px) {
-    .product-two, .asked li { grid-template-columns: minmax(0, 1fr); }
+    .product-two { grid-template-columns: minmax(0, 1fr); }
     .uses { grid-template-columns: minmax(0, 1fr); }
     .uses li { display: block; }
     .uses h3 { display: block; padding-bottom: 0; border-bottom: 0; }

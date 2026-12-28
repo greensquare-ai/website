@@ -142,15 +142,12 @@ for (const viewport of viewports) {
     if (route === '/product/') {
       /* What Frame is and does is open on the page (23 December 2026): the reframed question, the
          three reasons for it, the three phases and one form, which Get Frame at the top leads to.
-         One thing opens on a press, the full list of questions and answers (27 December 2026). */
+         Nothing opens on a press: the questions and the bank's answers are a table in the open
+         (28 December 2026). */
       if (await page.locator('.led__to p:not(.led__context):visible').count() !== 1) errors.push('The reframed question is not in view');
       if (await page.locator('.led__reasons dd:visible').count() !== 3) errors.push('The three reasons for the reframed question are not in view');
-      if (await page.locator('main details').count() !== 1 || await page.locator('details:not(.asked), [role="tab"], video').count()) errors.push('Something about Frame, besides the list of questions, is behind a press or a video');
-      await page.locator('.asked summary').click();
-      /* The list opens with a short transition, so wait for its last answer. */
-      await page.locator('.asked li').last().waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
-      if (await page.locator('.asked li:visible').count() !== 6) errors.push('The list of questions does not open to all six');
-      await page.locator('.asked summary').click();
+      if (await page.locator('main details, [role="tab"], video').count()) errors.push('Something about Frame is behind a press or a video');
+      if (await page.locator('.asks ol > li:visible').count() !== 3 || await page.locator('.asks__questions p:not(.asks__label):visible').count() !== 6) errors.push('The table of questions does not show all six in three groups');
       if (await page.getByLabel('Email address').count() !== 1) errors.push('/product/ needs exactly one email field');
       if (!/Coming soon/.test(state.body) || !/still being built/.test(state.body)) errors.push('Pro boundary missing');
       await page.locator('main').getByRole('link', { name: 'Get Frame' }).click();
@@ -182,7 +179,7 @@ for (const viewport of viewports) {
     if (route === '/research/') {
       /* One short page (24 December 2026): it says what was not tested, shows both sets of
          counts and leads to the full record. */
-      if (!/Frame itself hasn’t been tested in a study/.test(state.body) || !/didn’t improve the AI’s judgement/.test(state.body)) errors.push('Research does not say what was not tested, or what was not found');
+      if (!/Frame itself hasn’t been tested in a study/.test(state.body) || !/didn’t beat an AI that was given all the facts/.test(state.body)) errors.push('Research does not say what was not tested, or what was not found');
       if (await page.locator('main table').count() !== 2) errors.push('Research needs its two tables');
       if (await page.locator('main a[href="/benchmark/"]').count() < 1) errors.push('Research does not lead to the full record');
     }
