@@ -74,12 +74,11 @@ const first = cases[0].id;
   .case-panel dt { margin-bottom: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .case-panel dd { margin: 0; text-wrap: pretty; }
   .case-panel dl > .is-better { background: var(--v-tint); }
-  .case-panel .is-better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 26px; line-height: 1.35; }
+  .case-panel .is-better dd { font-weight: var(--vw-title); }
   .cases__note { margin: var(--v-8) 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
   @media (max-width: 860px) {
     .case-panel { grid-template-columns: minmax(0, 1fr); }
     .case-panel h2 { font-size: 26px; }
-    .case-panel .is-better dd { font-size: 21px; }
   }
   @media (max-width: 560px) { .case-panel dl > div { padding: var(--v-4); } }
 </style>

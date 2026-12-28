@@ -6,7 +6,7 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Decided.** A thin line goes under a sub-header, with its text below it, and only where sub-headers sit side by side in columns or title an exhibit. There are no lines above sections, between list items or around boxes: space and the white and grey grounds separate those. On a phone, where columns stack, sub-headers use bold type and space. Data tables and chart axes keep their lines. The rule is written at the layout section of `global-v2.css`, and `v-section--rule` is gone.
 
-**What moved.** Exhibits and the three case charts on Home carry the line under the title, in place of one above it and one above the source. "Common questions" and "Use Frame when" have it under each question or heading. The four questions at the top of each case are now grey blocks, with the better question in soft green.
+**What moved.** Exhibits and the three case charts on Home carry the line under the title, in place of one above it and one above the source. "Common questions" and "Use Frame when" have it under each question or heading. The four questions at the top of each case are now grey blocks, with the better question in soft green and bold, at the same size as the others.
 
 **Left alone.** The two product cards on Home, whose picture the owner approved as drawn; form fields and text to copy; the menu and the footer; the agents block on `/pro/`, which is being redrawn; and the tables and panels on `/benchmark/`.
 

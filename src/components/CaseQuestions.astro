@@ -30,9 +30,9 @@ const { original, frameAsks, better, checkFirst } = item.questions;
   .cq__row dt { margin-bottom: var(--v-1); font-family: var(--vf-mono); font-size: var(--vs-meta); line-height: 1.33; letter-spacing: var(--vt-meta); color: var(--v-ink-soft); }
   .cq__row dd { margin: 0; text-wrap: pretty; }
   .cq__row--better { background: var(--v-tint); }
-  .cq__row--better dd { font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 24px; line-height: 1.33; letter-spacing: -0.01em; }
+  /* The fill and the weight pick it out, so it stays the size of the rows around it (owner, 28 December 2026). */
+  .cq__row--better dd { font-weight: var(--vw-title); }
   @media (max-width: 671px) {
     .cq__head, .cq__row { padding-inline: var(--v-4); }
-    .cq__row--better dd { font-size: 20px; line-height: 1.4; }
   }
 </style>
