@@ -38,7 +38,7 @@ The record is not a cookie and is not sent anywhere on its own. A short label ma
 
 ## How we use your information
 
-- When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it. If you ask to join the Frame Pro list, we send one email asking you to confirm and, once you do, write to you about Frame Pro, including when it goes on sale. Every email after the first includes an unsubscribe link.
+- When you request Frame, we send one email asking you to confirm your address. Once you confirm, we email you the PDF and how to use it. We may also tell you by email when a revised Frame PDF is available. If you ask to join the Frame Pro list, we send one email asking you to confirm and, once you do, write to you about Frame Pro, including when it goes on sale. Every email after the first includes an unsubscribe link.
 - If you do not confirm, we do not add you to a list and we do not write again. Our email provider keeps its own record that the confirmation email was sent.
 - We use technical and usage data, the site events and the browser record to keep the site running, to fix problems, and to understand which pages and links people find useful.
 

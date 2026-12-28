@@ -77,7 +77,7 @@ export const proStages: { name: string; question: string; documents: { name: str
     question: 'Are we on track, and what needs a decision now?',
     documents: [
       { name: 'Status report', text: 'One page that starts with the decision needed today' },
-      { name: 'Program workbook', text: 'The roadmap, the registers and a dashboard' },
+      { name: 'Program workbook', text: 'The registers and a dashboard' },
     ],
   },
 ];

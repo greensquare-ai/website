@@ -96,7 +96,7 @@ export const offer = {
     waitlist: {
       joining: 'We’ll email you when it’s ready. This isn’t an order, and no payment is taken.',
       /** Shown beside the form, before submission. */
-      emailExchange: 'We’ll email you a link to confirm, then write when Frame Pro is ready. Unsubscribe any time.',
+      emailExchange: 'We’ll email you a link to confirm, then write to you about Frame Pro, including when it’s ready. Unsubscribe any time.',
       /** Shown once the link has been sent, after a line that names the address. */
       sent: 'Open it to join the Frame Pro list. No payment is taken.',
     },
