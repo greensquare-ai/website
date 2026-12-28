@@ -15,12 +15,15 @@ const cut = (from: string | undefined, words: string) => {
   return words;
 };
 const [decision, real, option, belief, limits, evidence] = summaryParts;
+const wait = evidence.evidence?.find((e) => e.text.includes('borrowers wait nine days'));
 const unpriced = limits.limits?.find((l) => l.text.includes('smaller fix'));
 const groups: { name: string; questions: string[]; label?: string; finding: string }[] = [
   {
     name: 'Define the decision',
     questions: [decision.question, real.question],
-    finding: cut(decision.text, 'The board’s second deferral has sent management back to write a third paper.'),
+    label: wait?.label,
+    /* It opens the line here, so it takes a capital. */
+    finding: cut(wait?.text, 'borrowers wait nine days for a decision, and the closest rival takes three.').replace(/^b/, 'B'),
   },
   {
     name: 'Widen the options',
@@ -38,7 +41,7 @@ const groups: { name: string; questions: string[]; label?: string; finding: stri
 ---
 <figure class="asks">
   <p class="asks__tag">Exhibit</p>
-  <figcaption>The questions showed the bank what its third paper needs to cover</figcaption>
+  <figcaption>The questions showed the bank what it knew, and what it had only assumed</figcaption>
   <div class="asks__heads" aria-hidden="true"><span></span><span>What Frame asks</span><span>What the bank’s answers showed</span></div>
   <ol>
     {groups.map((g) => (
