@@ -2,6 +2,14 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-28 · Frame Pro on `/product/` shows one question per stage
+
+**Decided.** An exhibit replaces the table of agents: Decide, Plan and Deliver, each with the question it answers and the documents that answer it. The headline is "Once the question is clear, Frame Pro will help you decide, plan and deliver". The agents' names stay on `/pro/`.
+
+**Why.** The table listed agents, whose names are different kinds of thing (a discipline, a piece of software, a document). A reader wants to know what they will end up with. Two other drawings were considered: sample pages from each stage, and every document set out by stage.
+
+**What would reverse it.** The agents being built to make different documents from the ones named here.
+
 ## 2026-12-27 · The bank case gives its condition, and About stops counting questions
 
 **Decided.** The bank case now says "Over ten years, before discounting, replacing was the cheapest option". `/about/` says Frame "helps you frame the decision before you make it", in place of "asks you six questions, one at a time".

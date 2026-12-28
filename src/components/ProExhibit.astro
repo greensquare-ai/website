@@ -1,0 +1,51 @@
+---
+/**
+ * Frame Pro on /product/: one row for each stage, with the question it answers and the documents
+ * that answer it. The headers use the same three solid blocks as SetupExhibit, set as rows so the
+ * two sections don't look alike (owner's pick, 28 December 2026).
+ */
+import { proStages } from '../data/agents';
+---
+<figure class="stages">
+  <p class="stages__tag">Exhibit</p>
+  <figcaption>Each stage will answer the question the next one depends on</figcaption>
+  <ol>
+    {proStages.map((stage) => (
+      <li>
+        <h3>{stage.name}</h3>
+        <p class="stages__question">{stage.question}</p>
+        <dl>{stage.documents.map((d) => <div><dt>{d.name}</dt><dd>{d.text}</dd></div>)}</dl>
+      </li>
+    ))}
+  </ol>
+  <p class="stages__qa"><strong>At every stage,</strong> a QA report will list what to fix before the work goes out.</p>
+  <p class="stages__source"><strong>Source:</strong> GreenSquare AI</p>
+</figure>
+<style>
+  .stages { margin: 0; }
+  .stages p { margin: 0; max-width: none; }
+  .stages strong { font-weight: var(--vw-title); }
+  .stages .stages__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .stages figcaption { margin: 20px 0 24px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .stages ol { list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; }
+  .stages li { display: grid; grid-template-columns: 176px minmax(0, 5fr) minmax(0, 6fr); margin: 0; background: var(--v-paper); }
+  .stages h3 { padding: 28px 20px; font-size: 20px; line-height: 1.4; }
+  .stages li:nth-child(1) h3 { color: var(--v-paper); background: var(--v-gray-60); }
+  .stages li:nth-child(2) h3 { background: var(--v-gray-30); }
+  .stages li:nth-child(3) h3 { color: var(--v-paper); background: var(--v-mark); }
+  .stages .stages__question { padding: 24px 40px 32px 32px; font-family: var(--vf-serif); font-variation-settings: var(--vf-serif-opsz); font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+  .stages dl { display: grid; align-content: start; gap: 16px; margin: 0; padding: 28px 32px 32px 0; }
+  .stages dt { font-size: 17px; line-height: 1.45; font-weight: var(--vw-title); }
+  .stages dd { margin: 0; color: var(--v-ink-soft); }
+  .stages .stages__qa { margin-top: 28px; font-size: 17px; }
+  .stages .stages__source { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+
+  @media (max-width: 860px) {
+    .stages figcaption { margin-top: var(--v-4); font-size: 20px; }
+    .stages ol { gap: 20px; }
+    .stages li { grid-template-columns: minmax(0, 1fr); }
+    .stages h3 { padding-block: 16px; }
+    .stages .stages__question { padding: 20px 20px 4px; font-size: 25px; }
+    .stages dl { padding: 16px 20px 24px; }
+  }
+</style>
