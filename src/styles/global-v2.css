@@ -295,7 +295,7 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .v-footer__col a:hover { color: var(--v-green); text-decoration: underline; }
 .v-footer__brand { display: inline-flex; align-items: center; text-decoration: none; }
 .v-footer__brand img { height: 20px; width: auto; }
-.v-footer__legal { margin-top: var(--v-8); padding-top: var(--v-4); border-top: 1px solid var(--v-line-strong); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--v-3); font-size: var(--vs-meta); color: var(--v-ink-soft); }
+.v-footer__legal { margin-top: var(--v-8); padding-top: var(--v-4); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--v-3); font-size: var(--vs-meta); color: var(--v-ink-soft); }
 .v-footer__legal a { color: inherit; }
 @media (max-width: 800px) {
   .v-footer__top { grid-template-columns: 1fr; gap: var(--v-8); }
@@ -407,7 +407,7 @@ html:not(.js) .capture-island { display: none; }
    A topic line and a meta row around the h1, an "at a glance" panel, example cards and a
    plan path. The leaf marks an evidence class or a status and nothing else, numerals are plain
    figures, and no dot separates two labels. */
-.v-kicker { display: flex; align-items: center; gap: 10px; font-family: var(--vf-mono); font-size: var(--vs-meta); letter-spacing: var(--vt-meta); color: var(--v-ink-soft); margin: 0 0 var(--v-5); max-width: none; }
+.v-kicker { display: flex; align-items: center; gap: 10px; font-size: var(--vs-small); color: var(--v-ink-soft); margin: 0 0 var(--v-5); max-width: none; }
 .v-metarow { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--vs-meta); color: var(--v-ink-soft); margin: var(--v-4) 0 0; max-width: none; }
 .v-metarow > * { display: inline-flex; align-items: center; }
 .v-metarow strong { color: var(--v-ink); font-weight: var(--vw-medium); }
@@ -421,7 +421,7 @@ html:not(.js) .capture-island { display: none; }
 .v-pullquote blockquote p { font-family: var(--vf-serif); font-size: var(--vs-quote); line-height: var(--vl-quote); letter-spacing: var(--vt-quote); color: var(--v-green-ink); margin: 0; max-width: 32ch; }
 .v-pullquote figcaption { margin-top: var(--v-3); font-size: var(--vs-meta); color: var(--v-ink-faint); }
 /* A Carbon inline notice: the page uses it to state a limit or a disclosure. */
-.v-notice { margin: 0; padding: var(--v-3) var(--v-4); border-left: 3px solid var(--v-ink); background: var(--v-layer); font-size: var(--vs-small); line-height: 1.43; max-width: 80ch; }
+.v-notice { margin: 0; padding: var(--v-3) var(--v-4); background: var(--v-layer); font-size: var(--vs-small); line-height: 1.43; max-width: 80ch; }
 .v-notice--on-layer { background: var(--v-paper); }
 .v-sheet { background: var(--v-panel); color: var(--v-ink); border: 1px solid var(--v-line); border-radius: var(--v-radius); overflow: hidden; }
 .v-sheet__bar { display: flex; align-items: center; gap: 7px; padding: 11px 22px; border-bottom: 1px solid var(--v-line); background: var(--v-layer); font-size: var(--vs-meta); font-weight: 500; color: var(--v-ink-soft); }

@@ -212,11 +212,11 @@ try {
 
 try {
   const terms = visibleText(readFileSync(join(DIST, 'legal', 'terms', 'index.html'), 'utf8'));
-  if (!/six-page PDF field guide/.test(terms) || /plain-text method file/i.test(terms)) {
+  if (!/six-page PDF/.test(terms) || /field guide/i.test(terms) || /plain-text method file/i.test(terms)) {
     failures.push({
       route: 'legal/terms',
       rule: 'the legal deliverable differs from the offer record',
-      decision: 'Frame is delivered as a six-page PDF field guide (2026-09-22)',
+      decision: 'Frame is delivered as a six-page PDF (2026-09-22), and is called a PDF, not a field guide (2026-12-28)',
       hits: ['legal description must match the canonical offer'],
       count: 1,
     });

@@ -21,7 +21,7 @@ const providers = [
 ];
 const trouble = [
   {
-    problem: 'The PDF will not attach',
+    problem: 'The PDF won’t attach',
     fix: 'Check that your account and the model you chose accept file attachments in a chat; this varies by plan and model. Try another model in the same account. If none accepts files, open the PDF, copy its text and paste it into the chat above the message in step 3.',
   },
   {
@@ -29,11 +29,11 @@ const trouble = [
     fix: 'Reply: “Stop. Use Frame in the attached PDF. Ask me the first question only, and do not answer the decision yet.”',
   },
   {
-    problem: 'It asks all six questions at once',
+    problem: 'It asks every question at once',
     fix: 'Reply: “Ask the questions one at a time, in order, and wait for my answer each time. Start again from the first.”',
   },
   {
-    problem: 'It states facts you did not give it',
+    problem: 'It states facts you didn’t give it',
     fix: 'Quote the claim back and reply: “I did not tell you this. Mark it Not known, and do not add facts, options, owners or dates.”',
   },
   {
@@ -41,7 +41,7 @@ const trouble = [
     fix: 'Reply: “Frame doesn’t recommend an option. Take the recommendation out and finish with the one-page summary.”',
   },
   {
-    problem: 'The session was interrupted',
+    problem: 'The chat was interrupted',
     fix: 'Start a new chat, attach the PDF again and paste the message in step 3. Then paste the answers you had already given, or the last summary, and ask the AI to continue from the next question.',
   },
   {
@@ -78,6 +78,8 @@ const trouble = [
           <div>
             <h2>Attach it to a new chat</h2>
             <p>Start a new chat in an account your company allows, and attach the PDF. These links open each service; they don’t attach the file. If your company has its own sign-in, use that.</p>
+          </div>
+          <div class="start-act">
             <ul class="start-providers">
               {providers.map((p) => (
                 <li><a class="v-btn" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -91,6 +93,8 @@ const trouble = [
           <div>
             <h2>Paste this message and describe one decision</h2>
             <p>Pick a decision that hasn’t been made yet and that other people have to accept, such as an investment, a date or a change of plan.</p>
+          </div>
+          <div class="start-act">
             <p>Paste this as your first message, with the PDF attached.</p>
             <div class="start-copy">
               <pre class="start-copy__text" id="starter-text">{free.starter}</pre>
@@ -183,7 +187,17 @@ const trouble = [
   .start-hero { padding-bottom: var(--v-4); }
   .start-hero h1 { font-size: var(--vs-h1); }
   .start-steps { list-style: none; display: grid; gap: var(--v-10); margin: 0; padding: 0; }
-  .start-steps > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--v-4); margin: 0; }
+  .start-steps > li { display: grid; grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr); gap: var(--v-5) clamp(24px, 4vw, 64px); margin: 0; }
+  .start-steps > li > span { grid-row: 1; }
+  .start-act { padding-top: 6px; }
+  .start-act > :first-child { margin-top: 0; }
+  @media (max-width: 960px) {
+    .start-steps > li { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--v-5); row-gap: 0; }
+    .start-act { grid-column: 2; padding-top: 0; }
+    .start-act > :first-child { margin-top: var(--v-3); }
+  }
+  .start-steps .d-list__index { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; font-size: 18px; font-weight: var(--vw-title); color: var(--v-paper); background: var(--v-gray-70); }
+  .start-steps h2 { padding-top: 6px; }
   .start-steps h2 { font-family: var(--vf-body); font-weight: var(--vw-title); font-size: var(--vs-h3); line-height: var(--vl-h3); letter-spacing: var(--vt-h3); }
   .start-steps p { max-width: 64ch; margin-top: var(--v-3); }
   .start-providers { list-style: none; margin: var(--v-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--v-3); }
@@ -206,6 +220,8 @@ const trouble = [
   .start-close p { max-width: 62ch; color: var(--v-ink-soft); margin-top: var(--v-3); }
   @media (max-width: 480px) {
     .start-steps > li { grid-template-columns: 1fr; gap: var(--v-2); }
+    .start-steps > li > span { grid-row: auto; }
+    .start-act { grid-column: 1; }
     .start-labels > div, .start-data > div { grid-template-columns: 1fr; }
   }
 </style>

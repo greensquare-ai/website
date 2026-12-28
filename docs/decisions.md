@@ -2,6 +2,45 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-28 · A whole-site review against eight tests
+
+**Decided.** Every section was tested for eight things: whether it would belong on a consulting firm's insights page, whether its visual suits the work it shows, whether the headline says what the reader is looking at and what it means, simplicity, whether an example prompt is what someone would really type, whether a newcomer can follow it, hierarchy, and whether each claim states its condition. The owner agreed thirteen changes and seventeen small fixes on 28 December. The two that follow this entry have their own notes. The rest:
+
+- **Blocks run darkest to lightest.** The three phases and the Frame Pro stages on `/product/`, the question table and the agent map all run grey 70, grey 40, then soft green or white, because the eye lands on the darkest block first and should then read left to right.
+- **First questions are prompts someone would type.** The strategy and program delivery cases now open with a longer, ordinary request, as the bank case did from the day before. The label is "Initial question" everywhere.
+- **Home's second section names the two products.** "Frame makes your AI ask first, and Frame Pro will help with the work that follows", with the old headline as the first sentence under it.
+- **`/pro/` uses the headline `/product/` already uses**, "Once the question is clear, Frame Pro will help you decide, plan and deliver", because the old one stopped at the plan. The agents are one exhibit, a row for each agent under the three stages, and the form sits beside the headline. The three steps are numbered columns, and the four standards are instructions the agents will be given ("Put the answer first..."), not promises about agents that are untested.
+- **`/product/` shows the questions and the bank's answers in the open**, as a table, in place of a folded list. Its first finding is the nine-day wait, marked "Known", because the exhibit above already says the board deferred twice, and its title is "The questions showed the bank what it knew, and what it had only assumed". The "Initial question" heading in the exhibit above is grey 70, like the blocks below it.
+- **A case page has one label above its headline**, no second box repeating the better question, and serif section headings.
+- **The bank exhibit gives the time to a loan decision for each option**, because the case offers the nine-day wait as a reason to approve. The figures for fixing and replacing are fictional, like the rest of the case.
+- **The Start guide numbers its steps in solid squares**, with what to say on the left and what to press or copy on the right.
+- **`/benchmark/` is restyled, not reworded.** Plain labels, no lines between items or around boxes, and no leading zeros. Its dateline now says the counts are current as at 10 August 2026 and gives the date of the last correction to the record, so it no longer sits above later corrections as if nothing had changed. The record's own dates are untouched.
+- **Small fixes.** No count of questions; contractions and "chat" on the Start guide and the not-found page; "AI provider" and "PDF" in the legal pages (the copy check now enforces "six-page PDF" and refuses "field guide"); labels out of typewriter type; no line above the footer's last row; left-aligned section headlines on `/product/`; answers under "Common questions" at body size; no bar on notices.
+
+**A fresh reviewer before every release.** The owner asked for this on 28 December. Someone who hasn't seen the reasoning reads the built pages as a sceptical executive, on desktop and phone, against the same eight tests. Defects are fixed, and anything that would change an approved part goes to the owner. The first run fixed six things: the last column of the `/research/` tables was cut off on a phone, "More" covered a tab in the Benchmark's phone menu, `/pro/` had too little space above its second headline, dates and amounts broke across lines in the cases, the case studies footnote called all four questions Frame's own when only "Frame would ask" is, and the Benchmark dateline said the page, not the record, was last corrected in September.
+
+It also found five things that touched approved wording or the legal pages, and the owner agreed all five the same day. The note under the bank summary on `/product/` says we wrote it, because it read as something Frame produced. The bank's cost exhibit says its totals hold running costs at today's level. Benchmark says "The main counts", because per-case counts for seven checks aren't published. The roadmap comes out of Deliver on `/product/`, because `/pro/` puts it under Plan. The Frame Pro form and the privacy policy now match the terms on which emails we send.
+
+**Left alone.** Sections the owner had approved that fell short of a test were reported and not changed, among them "guardrail for your biggest decisions", "Your strategic planning assistant" and the anonymous About page.
+
+**Reversed by.** The owner. The agent called "Excel" was renamed "Workbook" on the site the same day, at the owner's word, and what it makes now reads "The financial model behind the numbers" so the row doesn't say workbook twice. Page 6 of the Frame PDF still says "Excel" until the PDF is revised. On `/pro/`, a stage an agent doesn't work in is drawn as a white cell with a light grey outline, at the owner's request, so the grid reads as complete: an exception to the rule against lines around boxes. In the same grid the stages stay along the top, because the work happens in that order, and each filled cell takes its stage's colour (owner, the same day). The stage headings are plain text over a line, so the colour sits only where there is work; on a phone they keep the colour as the key. QA checks every stage, so it is one neutral band below the grid.
+
+## 2026-12-28 · The Home cases headline claims a changed decision, not a better outcome
+
+**Decided.** The Home case studies headline is "Three illustrative cases show how a better question changed the decision". It was "Three case studies show how a better question leads to a better outcome".
+
+**Why.** The cases are fictional and Frame isn't used in them, so they can't show an outcome, and `/research/` says we don't claim that Frame leads to better decisions. A headline has to hold under the same test as a figure: the condition is stated with the claim.
+
+**Reversed by.** A study that measures outcomes, or real cases with a result we can cite.
+
+## 2026-12-28 · The bank case says what discounting does to its cost comparison
+
+**Decided.** On `/case-studies/board-paper/` the section heading is "Keeping or fixing the old system would cost less upfront and more to run than a new one", and the paragraph under the exhibit says that, discounted at 8% a year, fixing and replacing cost about the same, and that rising upkeep would favour replacing.
+
+**Why.** Replacing is the cheapest option over ten years only before discounting. At 8% a year the totals are about $54.0 million to fix and $55.5 million to replace, and they are level at about 6.5%. "More over ten years" gave no condition, and "more to run every year" would be untrue during the two build years. The 8% rate is a fictional figure, like the rest of the case.
+
+**Reversed by.** A change to the case's figures, which would need the comparison worked again.
+
 ## 2026-12-28 · Thin lines go under sub-headers, and nowhere else
 
 **Decided.** A thin line goes under a sub-header, with its text below it, and only where sub-headers sit side by side in columns or title an exhibit. There are no lines above sections, between list items or around boxes: space and the white and grey grounds separate those. On a phone, where columns stack, sub-headers use bold type and space. Data tables and chart axes keep their lines. The rule is written at the layout section of `global-v2.css`, and `v-section--rule` is gone.

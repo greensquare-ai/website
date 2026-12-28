@@ -25,7 +25,7 @@ const items = faq.filter((item) => (item.on as readonly string[]).includes(page)
   /* Two questions side by side share one line, level under the longer of them. */
   .faq > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
   .faq h3 { display: flex; align-items: flex-end; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-h4); }
-  .faq p { margin: var(--v-3) 0 0; color: var(--v-ink-soft); font-size: var(--vs-small); }
+  .faq p { margin: var(--v-3) 0 0; color: var(--v-ink-soft); }
   @media (max-width: 760px) {
     .faq { grid-template-columns: 1fr; gap: var(--v-6); }
     .faq > div { display: block; }

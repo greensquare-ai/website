@@ -92,11 +92,11 @@ export const offer = {
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
         pack. Every agent but Frame is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
-    oneLine: 'Frame Pro is the paid version we’re building. It will help you decide on a strategy, plan how to carry it out, then deliver it, with a suite of agents to help at each stage.',
+    oneLine: 'Frame Pro is the paid version we’re building, with a suite of agents to help at each stage.',
     waitlist: {
       joining: 'We’ll email you when it’s ready. This isn’t an order, and no payment is taken.',
       /** Shown beside the form, before submission. */
-      emailExchange: 'We’ll email you a link to confirm, then write when Frame Pro is ready. Unsubscribe any time.',
+      emailExchange: 'We’ll email you a link to confirm, then write to you about Frame Pro, including when it’s ready. Unsubscribe any time.',
       /** Shown once the link has been sent, after a line that names the address. */
       sent: 'Open it to join the Frame Pro list. No payment is taken.',
     },
@@ -108,14 +108,14 @@ export const offer = {
  * an answer that the page already gives elsewhere is not repeated there.
  */
 export const faq = [
-  { id: 'ask', on: ['product'], q: 'Can’t I just ask the AI to question me?', a: 'You can. Frame saves you working out what to ask. It gives the AI six questions in order, tells it to challenge vague answers and tells it not to recommend an option.' },
+  { id: 'ask', on: ['product'], q: 'Can’t I just ask the AI to question me?', a: 'You can. Frame saves you working out what to ask. It gives the AI the questions to ask, in order, tells it to challenge vague answers and tells it not to recommend an option.' },
   { id: 'drift', on: ['product'], q: 'What if the AI ignores the PDF?', a: 'It can happen. If it does,', link: { href: '/start/#troubleshooting', label: 'paste one of these replies', after: ' to bring the chat back.' } },
   { id: 'cost', on: ['product'], q: 'What does it cost?', a: 'Frame is free, with no payment details. The price of Frame Pro isn’t decided yet.' },
   { id: 'tested', on: ['product'], q: 'Has it been tested?', a: 'Not in a study. We tested an earlier version. It made the AI ask first and mark its evidence, but it didn’t make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
   { id: 'pro-first', on: ['pro'], q: 'What can I use today?', a: 'Frame. It covers the first part, the questions before anyone weighs the options, and it costs nothing.', link: { href: '/product/', label: 'See how Frame works' } },
   { id: 'pro-decide', on: ['pro'], q: 'Will it make the decision for me?', a: 'No. It is planned to recommend a course of action and to state the assumptions behind it. You test it, change it and decide.' },
   { id: 'pro-price', on: ['pro'], q: 'What will it cost?', a: 'Neither the price nor the sale date is decided. We’ll publish the price before Frame Pro goes on sale. Joining the list commits you to nothing.' },
-  { id: 'private', on: ['pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame runs inside your own AI account, and GreenSquare AI never sees the chat. Check the data settings on that account before a confidential decision.' },
+  { id: 'private', on: ['pro'], q: 'Who sees my decision?', a: 'The AI provider you choose, under its terms, and anyone your account lets see it, such as your company’s administrators. Frame Pro will run inside your own AI account, as Frame does, and GreenSquare AI will never see the chat. Check the data settings on that account before a confidential decision.' },
   { id: 'pro-tested', on: ['pro'], q: 'Has Frame Pro been tested?', a: 'No. It is still being built, and none of its agents has been tested. We tested an earlier version of the method in our own study, and it did not make the AI a better judge than the same AI given all the facts.', link: { href: '/research/', label: 'Read the evidence' } },
 ] as const;
 

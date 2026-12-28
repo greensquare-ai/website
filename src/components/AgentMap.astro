@@ -1,0 +1,95 @@
+---
+/**
+ * Frame Pro on /pro/: the stages run left to right along the top, because the work happens in that
+ * order, and each agent is a row. A filled cell takes its stage's colour, the ones on /product/, so
+ * the stage headings are plain text and the colour sits only where there is work. A stage an agent
+ * doesn't work in is an outlined white cell. Program delivery is one agent across two stages. QA
+ * checks the work at every stage, so it is a neutral band set apart below the grid, not a sixth row.
+ * No dates, because these are stages of the work and not a timeline (owner, 28 December 2026).
+ */
+import { agentGroups } from '../data/agents';
+
+const stages = agentGroups.filter((g) => g.id !== 'every-stage');
+/** Stages count from 1. Each line sits under the stage it starts in and runs to the bar's end. */
+const agents: { name: string; from: number; to: number; makes: { at: number; end: number; text: string }[] }[] = [
+  { name: 'Strategy', from: 1, to: 1, makes: [{ at: 1, end: 1, text: 'The options compared' }] },
+  { name: 'Workbook', from: 1, to: 1, makes: [{ at: 1, end: 1, text: 'The financial model behind the numbers' }] },
+  { name: 'Board paper', from: 2, to: 2, makes: [{ at: 2, end: 2, text: 'The paper that asks for approval' }] },
+  { name: 'Presentation', from: 2, to: 2, makes: [{ at: 2, end: 2, text: 'The deck for a team, steering committee or board' }] },
+  { name: 'Program delivery', from: 2, to: 3, makes: [
+    { at: 2, end: 2, text: 'The plan and roadmap' },
+    { at: 3, end: 3, text: 'The registers, dashboard and status report' },
+  ] },
+  { name: 'QA', from: 1, to: 3, makes: [{ at: 1, end: 3, text: 'What to fix before anything goes out' }] },
+];
+---
+<figure class="map">
+  <p class="map__tag">Exhibit</p>
+  <figcaption>What each agent will make, by stage</figcaption>
+  <ol class="map__stages">
+    {stages.map((s) => <li class={s.id}><strong>{s.title}</strong><span>{s.purpose}</span></li>)}
+  </ol>
+  <ul class="map__agents">
+    {agents.map((a) => (
+      <li class={a.name === 'QA' ? 'every' : undefined}>
+        <h3>{a.name}</h3>
+        {stages.map((g, n) => {
+          const works = n + 1 >= a.from && a.to >= n + 1;
+          return <i class:list={[works ? g.id : 'none', { joined: works && a.to > n + 1 }]} style={`--at: ${n + 1}`} aria-hidden="true"></i>;
+        })}
+        {a.makes.map((m) => <p class={a.name === 'QA' ? undefined : stages[m.at - 1].id} style={`grid-column: ${m.at + 1} / ${m.end + 2}`}><span class="sr-only">{a.name === 'QA' ? 'Every stage' : stages[m.at - 1].title}: </span>{m.text}</p>)}
+      </li>
+    ))}
+  </ul>
+  <div class="map__notes"><p><strong>Note:</strong> Frame Pro is still being built, and what the agents do may change.</p><p><strong>Source:</strong> GreenSquare AI</p></div>
+</figure>
+<style>
+  .map { margin: 0; --map-cols: 184px repeat(3, minmax(0, 1fr)); }
+  .map p { margin: 0; max-width: none; }
+  .map strong { font-weight: var(--vw-title); }
+  .map .map__tag { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .map figcaption { margin: 6px 0 24px; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .map__stages, .map__agents { list-style: none; margin: 0; padding: 0; }
+  .map__stages, .map__agents li { display: grid; grid-template-columns: var(--map-cols); column-gap: 4px; margin: 0; }
+  .map__stages li { display: grid; align-content: start; gap: 4px; margin: 0; padding: 0 20px 12px 0; border-bottom: 1px solid var(--v-ink); }
+  .map__stages li:nth-child(1) { grid-column: 2; }
+  .map__stages strong { font-size: 22px; line-height: 1.35; }
+  .map__stages span { line-height: 1.45; text-wrap: balance; }
+  .map__agents { display: grid; gap: 8px; margin-top: 8px; }
+  .map__agents li { min-height: 72px; }
+  .map__agents h3 { grid-row: 1; align-self: center; padding-right: 16px; font-size: 17px; line-height: 1.4; font-weight: var(--vw-title); }
+  .map .decide { --stage: var(--v-gray-70); }
+  .map .plan { --stage: var(--v-gray-40); }
+  .map .deliver { --stage: var(--v-tint); }
+  .map__agents .every { --stage: var(--v-gray-20); margin-top: 24px; }
+  .map__agents .every i { --stage: inherit; }
+  .map__agents i { grid-row: 1; grid-column: calc(var(--at) + 1); background: var(--stage); }
+  .map__agents .joined { margin-right: -4px; }
+  .map__agents .none { background: var(--v-paper); border: 1px solid var(--v-line); }
+  .map__agents p { position: relative; grid-row: 1; align-self: center; padding: 12px 20px; font-size: 17px; line-height: 1.4; font-weight: var(--vw-medium); text-wrap: balance; }
+  /* White words carry their own dark ground, so they never depend on the cell behind them. */
+  .map__agents p.decide { display: grid; align-content: center; align-self: stretch; color: var(--v-paper); background: var(--stage); }
+  .map__agents .every p { text-align: center; }
+  .map__notes { margin-top: 32px; font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+
+  @media (max-width: 1100px) {
+    .map { --map-cols: 132px repeat(3, minmax(0, 1fr)); }
+    .map__agents h3, .map__agents p { font-size: 16px; }
+    .map__agents p { padding-inline: 14px; }
+  }
+  /* On a phone the words sit above the bar, and the stage headings carry the colours as the key. */
+  @media (max-width: 760px) {
+    .map { --map-cols: repeat(3, minmax(0, 1fr)); }
+    .map figcaption { font-size: 20px; }
+    .map__stages li { padding: 14px 12px; border: 0; background: var(--stage); }
+    .map__stages li:nth-child(1) { grid-column: auto; color: var(--v-paper); }
+    .map__stages strong { font-size: 17px; }
+    .map__stages span { display: none; }
+    .map__agents { gap: 28px; margin-top: 24px; }
+    .map__agents li { min-height: 0; }
+    .map__agents .every { margin-top: 0; }
+    .map__agents h3 { grid-column: 1 / -1; grid-row: auto; font-size: 17px; }
+    .map__agents li p:nth-child(n) { grid-column: 1 / -1 !important; grid-row: auto; display: block; padding: 0; font-weight: 400; line-height: 1.5; color: inherit; background: none; text-align: left; text-wrap: pretty; }
+    .map__agents i { order: 1; grid-column: var(--at); grid-row: auto; height: 16px; margin-top: 10px; }
+  }
+</style>

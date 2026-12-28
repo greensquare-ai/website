@@ -27,6 +27,8 @@ export interface CostOption {
   rising?: boolean;
   /** Years the old system keeps running, at its own cost, while this option is built. */
   buildYears?: number;
+  /** How long a borrower waits for a loan decision under this option. */
+  decisionTime: string;
   remaining: string;
 }
 
@@ -106,7 +108,15 @@ export interface WorkedCase {
 
 const t = (text: string): CaseBlock => ({ kind: 'text', text });
 
-export const cases: WorkedCase[] = [
+/** Keeps a date, an amount, "re-entered" or "86-page" on one line. The description is for search results, so it stays plain. */
+const tie = <T>(value: T): T =>
+  JSON.parse(JSON.stringify(value), (key, text) =>
+    typeof text !== 'string' || key === 'description' ? text : text
+      .replace(/(\$[\d.,]+) (million)/g, '$1\u00a0$2')
+      .replace(/\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)\b/g, '$1\u00a0$2')
+      .replace(/\b(re|\d+)-(enter|page)/g, '$1-\u2060$2'));
+
+export const cases: WorkedCase[] = tie<WorkedCase[]>([
   {
     id: 'strategy',
     type: 'Strategy',
@@ -121,7 +131,7 @@ export const cases: WorkedCase[] = [
       'Corporate services wrote a paper on that cost, when the problem was the date: July was service delivery’s busiest month, and a rushed start could mean people were paid incorrectly. Once the project director asked what stood in the way, both divisions accepted a start on 1 October, at a cost of about $600,000.',
     ],
     questions: {
-      original: 'What will each month of delay cost us?',
+      original: 'Service delivery still hasn’t signed off the 1 July start for our new payroll system. Help me write a paper on what each month of delay will cost us.',
       frameAsks: 'Which deadlines, budgets or stakeholder positions are verified, and which are assumed?',
       better: 'What would a 1 July start require of service delivery, and is there a date that works for both divisions?',
       checkFirst: 'What service delivery has on in June and July',
@@ -203,7 +213,7 @@ export const cases: WorkedCase[] = [
         ],
       },
       {
-        heading: 'Keeping or fixing the old system would cost less upfront and more over ten years',
+        heading: 'Keeping or fixing the old system would cost less upfront and more to run than a new one',
         blocks: [
           t('Management had shortlisted two suppliers and, after two deferrals, the board asked to hear from both. The first opened with the benefits and promised a simple migration. A director interrupted: “What does it cost us to say no again?”'),
           t('The second supplier had a page on that, comparing the yearly cost of the old system with the cost of a new one. The figures came from a company that wanted the contract, so the chair asked management to have them checked independently and come back in a month with every option on one page (see the exhibit).'),
@@ -212,14 +222,14 @@ export const cases: WorkedCase[] = [
             exhibit: {
               title: 'Replacing the system would cost the most upfront and the least over ten years',
               options: [
-                { name: 'Keep it', resolves: 'None', upfront: 0, annual: 91, rising: true, remaining: 'All of them, and the same decision next year' },
-                { name: 'Fix it', resolves: 'Half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
-                { name: 'Replace it', resolves: 'Most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
+                { name: 'Keep it', resolves: 'None', upfront: 0, annual: 91, rising: true, decisionTime: 'Nine days', remaining: 'All of them, and the same decision next year' },
+                { name: 'Fix it', resolves: 'Half the manual data entry and the worst security gaps', upfront: 70, annual: 70, rising: true, decisionTime: 'About seven days', remaining: 'Half the data entry, rising upkeep and a 17-year-old system at the centre' },
+                { name: 'Replace it', resolves: 'Most of the data entry, the side systems, the rising upkeep and the security gaps', upfront: 230, annual: 33, buildYears: 2, decisionTime: 'About three days', remaining: 'Some data entry, two years of change before any saving starts, and the risk of running late or over budget' },
               ],
-              note: 'Running cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
+              note: 'Running cost covers upkeep, manual data entry and the side systems. The ten-year total for replacing includes two more years of the old system’s costs while the new one is built. The totals hold running costs at today’s level, so they leave out rising upkeep. Part of the saving is staff time released, so the cash saving depends on how many of those roles the bank leaves vacant or avoids hiring for elsewhere.',
             },
           },
-          t('Over ten years, before discounting, replacing was the cheapest option, and rising upkeep would widen the gap. Fixing the old system would have paid for itself sooner. But the bank would still have had to replace it eventually, which would take the upfront cost to $30.0 million.'),
+          t('Over ten years, before discounting, replacing was the cheapest option. Discounted at 8% a year, fixing and replacing cost about the same, and rising upkeep would favour replacing. Fixing would have paid for itself sooner, but the bank would still have had to replace the system eventually, which would take the upfront cost to $30.0 million.'),
         ],
       },
       {
@@ -234,7 +244,7 @@ export const cases: WorkedCase[] = [
               { lead: 'Cyber risk', text: 'the bank was relying on temporary controls to cover security gaps, and its regulator expected those gaps to be fixed.' },
             ],
           },
-          t('Only the running cost could be given a figure, so the $5.8 million left out the other two.'),
+          t('Only the running cost could be given a dollar figure, so the $5.8 million left out the other two.'),
           t('The board approved the $23.0 million, knowing that it couldn’t go to other parts of the business and that no saving would arrive during the two-year build. Management could have brought that page to the first meeting.'),
         ],
       },
@@ -256,7 +266,7 @@ export const cases: WorkedCase[] = [
       'The steering committee wanted to know what could stop the handover, but its 86-page pack left this on page 52 and asked for no decision. Once it was on page one, the committee had a clear choice: pay extra nurses to rush the records, or pay the seller to keep its system running for longer. It chose the seller’s system for 30 days, because it didn’t want medication records re-entered under time pressure. That cost $85,000, against $140,000 for the nurses.',
     ],
     questions: {
-      original: 'How is each workstream tracking?',
+      original: 'Our steering committee meets next week on the six homes we’re acquiring. Summarise how each workstream is tracking for the pack.',
       frameAsks: 'What exactly are you deciding, and why now?',
       better: 'What must we decide today so that all six homes can run safely on 1 July?',
       checkFirst: 'Whether the records have to move by 1 July, or staff only need to reach them from that date',
@@ -318,6 +328,6 @@ export const cases: WorkedCase[] = [
     takeaway: 'When a program has a fixed date, such as day one of an acquisition, list what each function must have in place and whether it is on track. Put the requirement at risk on page one of the steering committee’s report, with the options, their costs and the decision you need. Keep the workstream detail behind that page.',
     description: 'A fictional aged care group is getting six homes ready for day one of an acquisition, and its 86-page pack hides the one decision it needs. An illustrative program delivery case.',
   },
-];
+]);
 
 export const caseById = (id: CaseId) => cases.find((c) => c.id === id)!;

@@ -36,7 +36,7 @@ export const agentGroups: { id: GroupId; title: string; purpose: string }[] = [
 
 export const proAgents: Agent[] = [
   { name: 'Strategy', jobs: [{ group: 'decide', line: 'Will do the research and compare the options.' }] },
-  { name: 'Excel', jobs: [{ group: 'decide', line: 'Will build the workbook behind the numbers.' }] },
+  { name: 'Workbook', jobs: [{ group: 'decide', line: 'Will build the financial model behind the numbers.' }] },
   {
     name: 'Program delivery',
     jobs: [
@@ -77,7 +77,7 @@ export const proStages: { name: string; question: string; documents: { name: str
     question: 'Are we on track, and what needs a decision now?',
     documents: [
       { name: 'Status report', text: 'One page that starts with the decision needed today' },
-      { name: 'Program workbook', text: 'The roadmap, the registers and a dashboard' },
+      { name: 'Program workbook', text: 'The registers and a dashboard' },
     ],
   },
 ];

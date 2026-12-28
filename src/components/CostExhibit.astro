@@ -1,7 +1,7 @@
 ---
 /**
- * The bank's options as one exhibit: the cost columns from Home, with the running cost and the
- * problems each option solves and leaves set out underneath it. Every column is a full ten years,
+ * The bank's options as one exhibit: the cost columns from Home, with the running cost, the time
+ * to a loan decision and the problems each option solves and leaves set out underneath it. Every column is a full ten years,
  * undiscounted. Green is the option the board chose. The totals come from `tenYears` in cases.ts,
  * so the drawing, the numbers and the words cannot disagree.
  */
@@ -37,6 +37,10 @@ const saving = million(keep.annual - replace.annual);
     <div class="cost__row">
       <p class="cost__label">Annual running cost</p>
       {columns.map((o) => <div><span class="cost__who">{o.name}</span><p class="cost__figure">{million(o.annual)}{o.rising && ', rising'}</p>{o.chosen && <p class="cost__saving">{saving} less than keeping it</p>}</div>)}
+    </div>
+    <div class="cost__row">
+      <p class="cost__label">Time to a loan decision</p>
+      {columns.map((o) => <div><span class="cost__who">{o.name}</span><p class="cost__figure">{o.decisionTime}</p>{o.chosen && <p class="cost__saving">Once the new system is live</p>}</div>)}
     </div>
     <div class="cost__row cost__row--words">
       <p class="cost__label">Problems resolved</p>
