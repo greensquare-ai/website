@@ -39,7 +39,7 @@ const uses = [
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="when">
+  <section class="v-section" id="when">
     <div class="v-container">
       <h2 class="product-title">Use Frame when other people have to agree to the decision</h2>
       <ul class="uses">
@@ -138,10 +138,9 @@ const uses = [
   .product-head { margin-bottom: clamp(28px, 3.4vw, 48px); }
   .product-head .v-lead { max-width: none; margin: var(--v-3) 0 0; }
   .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6) var(--v-8); list-style: none; margin: 0; padding: 0; }
-  .uses li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--v-4); border-top: 1px solid var(--v-ink); }
-  .uses h3 { font-size: 20px; line-height: 1.4; font-weight: var(--vw-medium); }
-  .uses p { margin: var(--v-2) 0 var(--v-4); max-width: 40ch; color: var(--v-ink-soft); text-wrap: pretty; }
-  .uses .v-link { margin-top: auto; }
+  .uses li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: start; margin: 0; }
+  .uses h3 { display: flex; align-items: flex-end; justify-self: stretch; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 20px; line-height: 1.4; }
+  .uses p { margin: var(--v-3) 0 var(--v-4); max-width: 40ch; color: var(--v-ink-soft); text-wrap: pretty; }
   .product-title { margin-bottom: clamp(28px, 3.4vw, 48px); text-align: center; }
   .product-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
   .product-two h2 { max-width: 21ch; }
@@ -159,7 +158,7 @@ const uses = [
   .after p { margin: var(--v-1) 0 0; max-width: 72ch; color: var(--v-ink-soft); text-wrap: pretty; }
 
   .start__title { max-width: 24em; margin-bottom: clamp(28px, 3.4vw, 48px); text-wrap: balance; }
-  .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; padding-top: var(--v-4); border-top: 1px solid var(--v-line); }
+  .steps__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--v-1) var(--v-6); margin-top: 40px; }
   .steps__foot p { margin: 0; max-width: none; color: var(--v-ink-soft); }
 
   .pro__status { max-width: none; margin: 0 0 14px; font-size: var(--vs-small); color: var(--v-ink-soft); }
@@ -171,5 +170,8 @@ const uses = [
   @media (max-width: 760px) {
     .product-two, .asked li { grid-template-columns: minmax(0, 1fr); }
     .uses { grid-template-columns: minmax(0, 1fr); }
+    .uses li { display: block; }
+    .uses h3 { display: block; padding-bottom: 0; border-bottom: 0; }
+    .uses p { margin-top: var(--v-2); }
   }
 </style>

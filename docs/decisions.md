@@ -2,6 +2,18 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-28 · Thin lines go under sub-headers, and nowhere else
+
+**Decided.** A thin line goes under a sub-header, with its text below it, and only where sub-headers sit side by side in columns or title an exhibit. There are no lines above sections, between list items or around boxes: space and the white and grey grounds separate those. On a phone, where columns stack, sub-headers use bold type and space. Data tables and chart axes keep their lines. The rule is written at the layout section of `global-v2.css`, and `v-section--rule` is gone.
+
+**What moved.** Exhibits and the three case charts on Home carry the line under the title, in place of one above it and one above the source. "Common questions" and "Use Frame when" have it under each question or heading. The four questions at the top of each case are now grey blocks, with the better question in soft green.
+
+**Left alone.** The two product cards on Home, whose picture the owner approved as drawn; form fields and text to copy; the menu and the footer; the agents block on `/pro/`, which is being redrawn; and the tables and panels on `/benchmark/`.
+
+**Why.** Most lines sat above things, where they divided instead of introducing, and there were too many of them. Consulting papers put the line under the sub-header.
+
+**What would reverse it.** Readers missing where one section ends and the next begins.
+
 ## 2026-12-28 · The bank's first question is a prompt someone would type
 
 **Decided.** The bank case starts from "We need board approval for a $23 million IT system upgrade. So I can start drafting the board paper, what are some pros and cons?", in place of "Should we approve the replacement?". The reframed question is "Should we keep, fix or replace our home loan system, and what would another year of waiting cost us?". On `/product/` two sentences under it say why the board keeps deferring. `/product/`, `/case-studies/` and the bank case page all take both questions from `cases.ts`.

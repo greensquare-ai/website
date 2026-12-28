@@ -1,8 +1,8 @@
 ---
 /**
  * How Frame works, as three phases. Each solid block heads a column: one sentence on what the
- * phase achieves, then its three themes, level with the themes beside them. No lines and no
- * times (owner, 27 December 2026).
+ * phase achieves, then its three themes, level with the themes beside them. No lines
+ * between them and no times (owner, 27 December 2026).
  */
 import { offer } from '../data/offer';
 ---
@@ -20,7 +20,7 @@ import { offer } from '../data/offer';
 </div>
 <style>
   .phases p { margin: 0; max-width: none; }
-  .phases .phases__title { padding: 14px 0 20px; border-top: 1px solid var(--v-ink); font-size: 18px; font-weight: var(--vw-title); }
+  .phases .phases__title { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 18px; font-weight: var(--vw-title); }
   .phases ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--v-1); margin: 0; padding: 0; }
   .phases li { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; margin: 0; }
   .phases li > * { padding-inline: 20px 36px; }

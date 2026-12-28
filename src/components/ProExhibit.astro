@@ -25,8 +25,8 @@ import { proStages } from '../data/agents';
   .stages { margin: 0; }
   .stages p { margin: 0; max-width: none; }
   .stages strong { font-weight: var(--vw-title); }
-  .stages .stages__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .stages figcaption { margin: 20px 0 24px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .stages .stages__tag { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .stages figcaption { margin: 6px 0 24px; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
   .stages ol { list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; }
   .stages li { display: grid; grid-template-columns: 176px minmax(0, 5fr) minmax(0, 6fr); margin: 0; background: var(--v-paper); }
   .stages h3 { padding: 28px 20px; font-size: 20px; line-height: 1.4; }
@@ -38,10 +38,10 @@ import { proStages } from '../data/agents';
   .stages dt { font-size: 17px; line-height: 1.45; font-weight: var(--vw-title); }
   .stages dd { margin: 0; color: var(--v-ink-soft); }
   .stages .stages__qa { margin-top: 28px; font-size: 17px; }
-  .stages .stages__source { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .stages .stages__source { margin-top: 32px; font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
 
   @media (max-width: 860px) {
-    .stages figcaption { margin-top: var(--v-4); font-size: 20px; }
+    .stages figcaption { font-size: 20px; }
     .stages ol { gap: 20px; }
     .stages li { grid-template-columns: minmax(0, 1fr); }
     .stages h3 { padding-block: 16px; }

@@ -54,8 +54,8 @@ if (reframed.length !== 5) throw new Error(`The words to mark are not in the ref
   .led { margin: 0; }
   .led p { margin: 0; max-width: none; }
   .led mark { padding: 0 .14em; margin-inline: -.14em; background: var(--v-tint); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .led__tag { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: var(--vs-small); color: var(--v-ink-soft); }
-  .led__title { margin: 20px 0 24px; font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
+  .led__tag { font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .led__title { margin: 6px 0 24px; padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); font-size: 24px; font-weight: var(--vw-title); line-height: 1.35; text-wrap: balance; }
 
   /* The blocks match the three phases further down the page: same height, same gap, same greys. */
   .led__questions, .led__reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--v-1); margin: 0; }
@@ -78,7 +78,7 @@ if (reframed.length !== 5) throw new Error(`The words to mark are not in the ref
   .led__reasons dd { margin: 6px 0 0; font-size: 20px; line-height: 1.5; font-weight: var(--vw-medium); text-wrap: balance; }
   .led__key { display: flex; align-items: center; gap: 9px; margin-top: 40px !important; padding-left: 20px; font-size: var(--vs-small); line-height: 1.4; }
   .led__key i { flex: none; width: 12px; height: 12px; background: var(--v-tint); }
-  .led__notes { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
+  .led__notes { margin-top: 32px; font-size: var(--vs-small); line-height: 1.5; color: var(--v-ink-soft); }
   .led__notes strong { font-weight: var(--vw-title); }
 
   @media (max-width: 1100px) {
@@ -87,7 +87,7 @@ if (reframed.length !== 5) throw new Error(`The words to mark are not in the ref
     .led__questions > div > *, .led__reasons > div { padding-right: 20px; }
   }
   @media (max-width: 860px) {
-    .led__title { margin-top: var(--v-4); font-size: 20px; }
+    .led__title { font-size: 20px; }
     .led__questions, .led__reasons { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
     .led__to { grid-column: auto; }
     .led__questions p { padding-top: 20px; padding-right: 0; }

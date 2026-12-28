@@ -42,7 +42,7 @@ const org = {
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="products">
+  <section class="v-section" id="products">
     <div class="v-container">
       <div class="home-products">
         <h2>AI can only work with the facts it has</h2>
@@ -52,7 +52,7 @@ const org = {
     </div>
   </section>
 
-  <section class="v-section v-section--rule" id="cases" data-fictional>
+  <section class="v-section" id="cases" data-fictional>
     <div class="v-container">
       <div class="home-head">
         <h2>Three case studies show how a better question leads to a better outcome</h2>
@@ -80,6 +80,6 @@ const org = {
   .home-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--v-4) var(--v-8); margin-bottom: 40px; }
   .home-head h2 { grid-column: 1 / -1; max-width: 34ch; }
   .home-head .v-lead { max-width: 920px; margin: 0; }
-  .home-cases__note { margin: 48px 0 0; padding-top: var(--v-3); border-top: 1px solid var(--v-line); max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
+  .home-cases__note { margin: 48px 0 0; max-width: none; font-size: var(--vs-small); color: var(--v-ink-soft); }
   @media (max-width: 760px) { .home-head { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
 </style>

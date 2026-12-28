@@ -72,9 +72,10 @@ const ready = pack && risk ? [
   </div>
 )}
 <style>
-  .cp { display: flex; flex-direction: column; padding: 20px; background: var(--v-layer); border-top: 1px solid var(--v-ink); }
+  .cp { display: flex; flex-direction: column; padding: 20px; background: var(--v-layer); }
   .cp p { margin: 0; max-width: none; font-size: 13px; line-height: 18px; color: var(--v-ink); }
   .cp strong { display: block; font-weight: var(--vw-title); }
+  .cp .cp__title { padding-bottom: 10px; border-bottom: 1px solid var(--v-ink); }
   /* The same size as the exhibit titles on /product/. */
   .cp .cp__title strong { font-size: 18px; line-height: 24px; }
   .cp i { flex: none; display: block; box-sizing: border-box; }
