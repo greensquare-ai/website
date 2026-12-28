@@ -19,7 +19,7 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Left alone.** Sections the owner had approved that fell short of a test were reported and not changed, among them "guardrail for your biggest decisions", "Your strategic planning assistant" and the anonymous About page.
 
-**Reversed by.** The owner. The agent called "Excel" was renamed "Workbook" on the site the same day, at the owner's word, and what it makes now reads "The financial model behind the numbers" so the row doesn't say workbook twice. Page 6 of the Frame PDF still says "Excel" until the PDF is revised. On `/pro/`, a stage an agent doesn't work in is drawn as a white cell with a light grey outline, at the owner's request, so the grid reads as complete: an exception to the rule against lines around boxes.
+**Reversed by.** The owner. The agent called "Excel" was renamed "Workbook" on the site the same day, at the owner's word, and what it makes now reads "The financial model behind the numbers" so the row doesn't say workbook twice. Page 6 of the Frame PDF still says "Excel" until the PDF is revised. On `/pro/`, a stage an agent doesn't work in is drawn as a white cell with a light grey outline, at the owner's request, so the grid reads as complete: an exception to the rule against lines around boxes. In the same grid the stages stay along the top, because the work happens in that order, and each filled cell takes its stage's colour (owner, the same day). The stage headings are plain text over a line, so the colour sits only where there is work; on a phone they keep the colour as the key. QA checks every stage, so it is one neutral band below the grid.
 
 ## 2026-12-28 · The Home cases headline claims a changed decision, not a better outcome
 
