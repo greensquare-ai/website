@@ -5,7 +5,8 @@
  * home page and at the head of each case, so a reader meets the same block twice.
  *
  * All four show at once. The change from the first question to the better one is the point,
- * and a toggle would hide half of it.
+ * and a toggle would hide half of it. The heading and the last line say which part is Frame's, because
+ * the rest of a case, from the analysis to the decision, is the team's.
  */
 import type { WorkedCase } from '../data/cases';
 export interface Props { item: WorkedCase; }
@@ -13,14 +14,18 @@ const { item } = Astro.props;
 const { original, frameAsks, better, checkFirst } = item.questions;
 ---
 <div class="cq" data-fictional>
+  <h2 class="cq__title">Where Frame fits</h2>
   <dl class="cq__rows">
     <div class="cq__row"><dt>Initial question</dt><dd>{original}</dd></div>
     <div class="cq__row"><dt>Frame would ask</dt><dd>{frameAsks}</dd></div>
     <div class="cq__row cq__row--better"><dt>Better question</dt><dd>{better}</dd></div>
     <div class="cq__row"><dt>Check first</dt><dd>{checkFirst}</dd></div>
   </dl>
+  <p class="cq__stop">Frame stops here. The analysis and the decision are the team’s.</p>
 </div>
 <style>
+  .cq .cq__title { margin: 0 0 var(--v-3); font-family: var(--vf-body); font-size: 18px; font-weight: var(--vw-title); line-height: 1.4; letter-spacing: 0; }
+  .cq .cq__stop { max-width: none; margin: var(--v-3) 0 0; padding-inline: var(--v-5); font-size: var(--vs-small); line-height: 1.43; color: var(--v-ink-soft); }
   .cq__rows { display: grid; gap: 4px; margin: 0; }
   .cq__row { padding: var(--v-4) var(--v-5); background: var(--v-layer); }
   .cq__row dt { margin-bottom: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
@@ -29,6 +34,6 @@ const { original, frameAsks, better, checkFirst } = item.questions;
   /* The fill and the weight pick it out, so it stays the size of the rows around it (owner, 28 December 2026). */
   .cq__row--better dd { font-weight: var(--vw-title); }
   @media (max-width: 671px) {
-    .cq__row { padding-inline: var(--v-4); }
+    .cq__row, .cq .cq__stop { padding-inline: var(--v-4); }
   }
 </style>
