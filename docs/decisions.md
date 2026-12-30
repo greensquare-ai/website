@@ -2,6 +2,21 @@
 
 Current public-site decisions, their rationale and the condition that would reverse them.
 
+## 2026-12-30 · The Frame PDF and the site use a consulting team's words
+
+**Decided.** The owner tested every line of the Frame PDF (draft 6) against one question: would a leading consulting firm publish this on its insights page? The site takes the same wording in the same release, wherever the old wording appeared.
+
+- **Evidence labels** are Verified fact, Our analysis, Working hypothesis and Open question, in plain black type. They replace Known, Worked out, Likely and Not known, which had a leaf and a colour each.
+- **Questions.** 2 is "What underlying problem is this decision meant to solve?", 4 is "Which single assumption would change the decision if it proved wrong?" and 6 is "What is fact, what is analysis, what is hypothesis, and what is still an open question?".
+- **Parts of the summary** are Executive summary (it was "The short version"), The decision, and why now, The underlying problem, The option not yet considered, The critical assumption, Constraints, Facts, hypotheses and open questions, and What to verify first. "Check first" is "verify first" everywhere.
+- **Frame Pro's button** says "Register for the release", because the product isn't out and isn't part of the PDF.
+
+**Why.** The old labels were everyday words where consulting has a term, and the leaf and capitals made them look unserious. An assumption that decides the matter is a critical assumption, and a view that hasn't been tested is a working hypothesis. The reader is an executive who already uses those terms.
+
+**Checked.** Practice chats were run again, because the instructions to the AI changed. Records are with the PDF's source in the private operations repository.
+
+**Reversed by.** Evidence that people using Frame misread a label or can't answer a question as it is now worded.
+
 ## 2026-12-29 · The case studies say what they show, and which part is Frame's
 
 **Decided.** The owner agreed five changes. The Home headline is "Three illustrative cases show how a better question got the decision made". The `/case-studies/` opening says the accurate work "answered the wrong question", that Frame helps find the better one, and that the analysis and the decision stay with the reader. "Where Frame fits" is the heading over the four questions, there and on each case page. Under those questions a case page says "Frame helps with the question. The analysis and the decision are the team's." The three sections of a case are labelled "The problem", "The team's analysis" and "The decision".
