@@ -71,9 +71,9 @@ export const offer = {
     /** The PDF's four labels, as page 4 prints them. */
     evidenceLabels: [
       { label: 'Verified fact', meaning: 'It has been checked.', sounds: '‘The contract says ...’' },
-      { label: 'Our analysis', meaning: 'Calculated from what is known.', sounds: '‘That works out to ...’' },
-      { label: 'Working hypothesis', meaning: 'You believe it, or it follows from what is known, but nobody has checked it.', sounds: '‘If sales hold up, then ...’' },
-      { label: 'Open question', meaning: 'It matters, and nobody knows it yet.', sounds: '‘We haven’t asked them ...’' },
+      { label: 'Our analysis', meaning: 'Calculated from verified facts.', sounds: '‘That comes to ...’' },
+      { label: 'Working hypothesis', meaning: 'A reasoned view that has not been tested.', sounds: '‘If sales hold, then ...’' },
+      { label: 'Open question', meaning: 'It matters to the decision and has not been answered.', sounds: '‘We haven’t asked them ...’' },
     ],
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Resend. Unsubscribing stops the emails; we delete your record on request.' },
