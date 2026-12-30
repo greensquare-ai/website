@@ -23,7 +23,7 @@ export const summaryParts: SummaryPart[] = [
     text: 'Approve $23 million to replace the home loan system. The board’s second deferral has sent management back to write a third paper.',
   },
   {
-    question: 'If this choice went away, what problem would you still have?',
+    question: 'What underlying problem is this decision meant to solve?',
     part: 'The real question',
     text: 'The bank would still have slow loans and rising upkeep. What would another year of that cost?',
   },
@@ -33,7 +33,7 @@ export const summaryParts: SummaryPart[] = [
     text: 'Spend less and fix the worst of the old system. The paper should also show the cost of keeping it, which the board has chosen twice by deferring.',
   },
   {
-    question: 'Which single belief would change the decision if it proved wrong?',
+    question: 'Which single assumption would change the decision if it proved wrong?',
     part: 'The assumption everything rests on',
     text: 'Waiting costs the bank more than acting. If that’s wrong, there is no case for paying this year.',
   },
