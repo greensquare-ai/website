@@ -30,7 +30,7 @@ export function confirmEmail(to: string, list: List, link: string): Email {
   const heading = isFrame ? 'Confirm your email to get Frame' : 'Confirm your email for Frame Pro';
   const what = isFrame
     ? 'Confirm your email and we’ll send you Frame, your strategic planning assistant. It’s a free PDF for Microsoft Copilot, ChatGPT or Claude that helps you frame a decision before you make it.'
-    : 'Confirm your email and we’ll write to you when Frame Pro is ready. This isn’t an order, and no payment is taken.';
+    : 'Confirm your email and we’ll write to you about Frame Pro, including when it’s ready. This isn’t an order, and no payment is taken.';
   const next = 'You can unsubscribe at any time.';
   const ignore = 'The link works for two days. If this wasn’t you, ignore this email and we won’t write again.';
   const label = isFrame ? 'Confirm and get Frame' : 'Confirm my email';
@@ -50,6 +50,7 @@ export function frameEmail(to: string, links: { download: string; start: string;
     'Attach the PDF and paste this: “Use Frame in this PDF. Ask me one question at a time.”',
     'Describe one decision that hasn’t been made yet. Answer its questions one at a time, and the AI writes one page with the better question and what to verify first.',
   ];
+  const why = 'You asked for Frame at greensquare.ai and confirmed this address. The download link works for 30 days.';
   const ask = 'Which decision will you try it on first? Reply and tell us. We read every answer.';
   return {
     to,
@@ -61,10 +62,10 @@ export function frameEmail(to: string, links: { download: string; start: string;
         button(links.download, 'Download Frame') +
         p(ask) +
         p(`<a href="${escape(links.start)}" style="color:#133f26">Read the start guide</a>`),
-      small('You asked for Frame at greensquare.ai and confirmed this address. The download link works for 30 days.') +
+      small(why) +
         small(`${sender} <a href="${escape(links.unsubscribe)}" style="color:#133f26">Unsubscribe</a>`),
     ),
-    text: [intro, ...steps.map((s, i) => `${i + 1}. ${s}`), `Download Frame: ${links.download}`, ask, `Start guide: ${links.start}`, `${sender} Unsubscribe: ${links.unsubscribe}`].join('\n\n'),
+    text: [intro, ...steps.map((s, i) => `${i + 1}. ${s}`), `Download Frame: ${links.download}`, ask, `Start guide: ${links.start}`, why, `${sender} Unsubscribe: ${links.unsubscribe}`].join('\n\n'),
     headers: { 'List-Unsubscribe': `<${links.oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     ...(pdf ? { attachments: [{ filename: 'Frame.pdf', content: pdf }] } : {}),
   };
