@@ -36,7 +36,7 @@ if (reframed.length !== 5) throw new Error(`The words to mark are not in the ref
       <p>{original}</p>
     </div>
     <div class="led__to">
-      <h3>Reframed question</h3>
+      <h3>Better question</h3>
       <p>{reframed.map((words, i) => (i % 2 ? <mark>{words}</mark> : words))}</p>
       <p class="led__context">The board has deferred the $23 million replacement twice. Half the directors would rather spend the money elsewhere while the old system still works.</p>
     </div>

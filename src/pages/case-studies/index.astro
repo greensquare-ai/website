@@ -18,14 +18,14 @@ const first = cases[0].id;
 ---
 <BaseLayoutV2
   title="Case studies | GreenSquare AI"
-  description="Three illustrative case studies: a strategy decision, a board paper and a program delivery. See the question each one started with and the better question Frame leads to."
+  description="Three illustrative case studies: a strategy decision, a board paper and a program delivery. See the question each one started with and the better question Frame would help find."
   current="case-studies"
 >
   <section class="v-section cases" data-fictional>
     <div class="v-container">
       <header class="cases__head">
         <h1>Case studies</h1>
-        <p class="v-lead">Three illustrative cases where accurate work didn’t lead to a decision. The first team hadn’t checked an assumption, the second hadn’t shown the other options, and the third hadn’t asked for a decision.</p>
+        <p class="v-lead">Three illustrative cases where accurate work didn’t lead to a decision, because it answered the wrong question. Frame helps you find the better one. The analysis and the decision are still yours.</p>
         <CaseRow current={first} panels />
       </header>
       {cases.map((c) => (
@@ -36,15 +36,18 @@ const first = cases[0].id;
             <p class="case-panel__summary">{c.brief}</p>
             <a class="v-btn" href={withBase(`/case-studies/${c.id}/`)} data-ff-event="example_selected" data-ff-location={`case_full_${c.id}`}>Read the full case<span class="sr-only">: {c.type.toLowerCase()}</span></a>
           </div>
-          <dl>
-            <div><dt>Initial question</dt><dd>{c.questions.original}</dd></div>
-            <div><dt>Frame would ask</dt><dd>{c.questions.frameAsks}</dd></div>
-            <div class="is-better"><dt>Better question</dt><dd>{c.questions.better}</dd></div>
-            <div><dt>Check first</dt><dd>{c.questions.checkFirst}</dd></div>
-          </dl>
+          <div>
+            <h3>Where Frame fits</h3>
+            <dl>
+              <div><dt>Initial question</dt><dd>{c.questions.original}</dd></div>
+              <div><dt>Frame would ask</dt><dd>{c.questions.frameAsks}</dd></div>
+              <div class="is-better"><dt>Better question</dt><dd>{c.questions.better}</dd></div>
+              <div><dt>Check first</dt><dd>{c.questions.checkFirst}</dd></div>
+            </dl>
+          </div>
         </article>
       ))}
-      <p class="cases__note">The cases are illustrative. The organisations, people and figures are fictional, and none is a customer result. The questions under ‘Frame would ask’ are Frame’s own.</p>
+      <p class="cases__note">The cases are illustrative. The organisations, people and figures are fictional, and none is a customer result. The questions under ‘Frame would ask’ are Frame’s own, and we wrote the rest.</p>
     </div>
   </section>
 
@@ -69,6 +72,7 @@ const first = cases[0].id;
   .case-panel__sector { margin: 0; font-size: var(--vs-small); color: var(--v-ink-soft); }
   .case-panel h2 { margin-top: 20px; font-size: 36px; line-height: 1.2; }
   .case-panel__summary { margin: 20px 0 var(--v-5); max-width: 56ch; color: var(--v-ink-soft); }
+  .case-panel h3 { margin-bottom: var(--v-3); font-size: 18px; line-height: 1.4; }
   .case-panel dl { display: grid; gap: 4px; margin: 0; }
   .case-panel dl > div { padding: 18px var(--v-5); background: var(--v-layer); }
   .case-panel dt { margin-bottom: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
