@@ -29,13 +29,13 @@ const groups: { name: string; questions: string[]; label?: string; finding: stri
     name: 'Widen the options',
     questions: [option.question],
     /* "it" is the old system. The line stands alone here, so the noun is spelled out. */
-    finding: cut(option.text, 'The paper should also show the cost of keeping it, which the board has chosen twice by deferring.').replace('keeping it', 'keeping the old system'),
+    finding: cut(option.text, 'The paper should also show the cost of keeping it, which is what each deferral has meant.').replace('keeping it', 'keeping the old system'),
   },
   {
     name: 'Test the assumptions',
     questions: [belief.question, limits.question, evidence.question],
     label: unpriced?.status,
-    finding: cut(unpriced?.text, 'The whole system has to be replaced. Nobody has priced a smaller fix.'),
+    finding: cut(unpriced?.text, 'A full replacement is needed. No smaller fix has been costed.'),
   },
 ];
 ---

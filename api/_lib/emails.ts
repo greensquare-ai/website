@@ -46,9 +46,9 @@ export function frameEmail(to: string, links: { download: string; start: string;
   const heading = 'Frame, and how to use it';
   const intro = pdf ? 'Frame is attached. Three steps get you started.' : 'Your copy of Frame is ready to download. Three steps get you started.';
   const steps = [
-    'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your company allows.',
+    'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your organisation has approved.',
     'Attach the PDF and paste this: “Use Frame in this PDF. Ask me one question at a time.”',
-    'Describe one decision that hasn’t been made yet. Answer its questions one at a time, and the AI writes one page with the better question and the one thing to check first.',
+    'Describe one decision that hasn’t been made yet. Answer its questions one at a time, and the AI writes one page with the better question and what to verify first.',
   ];
   const ask = 'Which decision will you try it on first? Reply and tell us. We read every answer.';
   return {

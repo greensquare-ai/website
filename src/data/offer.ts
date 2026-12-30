@@ -34,7 +34,7 @@ export const offer = {
     starterTemplate: [
       'The decision I’m working on:',
       'Why it needs deciding now:',
-      'What I know, including any limits:',
+      'What I know, including any constraints:',
       'Who decides, and by when:',
       'What I don’t know:',
     ],
@@ -45,7 +45,7 @@ export const offer = {
         summary: 'Give your AI the instructions it needs to interview you.',
         themes: [
           { title: 'Download Frame', text: 'Enter your email, then open the link we send you.' },
-          { title: 'Upload it to your preferred AI tool', text: 'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your company allows.' },
+          { title: 'Upload it to your preferred AI tool', text: 'Start a new chat in Microsoft Copilot, ChatGPT or Claude, on an account your organisation has approved.' },
           { title: 'Ask your AI to begin', text: 'The instructions in Frame take over, and your AI starts a discovery interview.' },
         ],
       },
@@ -55,16 +55,16 @@ export const offer = {
         themes: [
           { title: 'Define the decision', text: 'It starts with “What exactly are you deciding, and why now?”, then looks for the problem behind it.' },
           { title: 'Widen the options', text: 'It asks for an option you haven’t seriously considered, including doing nothing.' },
-          { title: 'Test the assumptions', text: 'It finds the belief everything rests on, and the limits nobody has checked.' },
+          { title: 'Test the assumptions', text: 'It identifies the critical assumption, and checks which constraints are verified.' },
         ],
       },
       {
         name: 'Synthesis',
         summary: 'Your AI turns your answers into one page you can share with the people making the decision.',
         themes: [
-          { title: 'Reframe the question', text: 'You get a better question, in a short paragraph to paste into a paper or an email.' },
+          { title: 'Reframe the question', text: 'You get a better question, and an executive summary for your paper or email.' },
           { title: 'Separate fact from assumption', text: 'Each important claim is labelled, so others can check your thinking.' },
-          { title: 'Identify what to check first', text: 'It names the missing fact that would most change the answer.' },
+          { title: 'Identify what to verify first', text: 'It names the missing fact that would most change the answer.' },
         ],
       },
     ],
