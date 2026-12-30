@@ -34,7 +34,7 @@ const trouble = [
   },
   {
     problem: 'It states facts you didn’t give it',
-    fix: 'Quote the claim back and reply: “I did not tell you this. Mark it Not known, and do not add facts, options, owners or dates.”',
+    fix: 'Quote the claim back and reply: “I did not tell you this. Mark it Open question, and do not add facts, options, owners or dates.”',
   },
   {
     problem: 'It recommends what to do',
@@ -122,7 +122,7 @@ const trouble = [
       </div>
       <dl class="d-meta start-labels">
         {free.evidenceLabels.map((row) => (
-          <div><dt><span class={`d-tag d-tag--${row.tag}`}>{row.label}</span></dt><dd>{row.meaning} <span class="start-sounds">Sounds like: {row.sounds}</span></dd></div>
+          <div><dt>{row.label}</dt><dd>{row.meaning} <span class="start-sounds">Sounds like: {row.sounds}</span></dd></div>
         ))}
       </dl>
     </div>
@@ -205,10 +205,8 @@ const trouble = [
   .start-copy { margin-top: var(--v-3); max-width: 64ch; }
   .start-copy__text { margin: 0 0 var(--v-3); padding: var(--v-4); background: var(--v-panel); border: 1px solid var(--v-ink); font-family: var(--vf-body); font-size: var(--vs-small); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
   .start-copy__status { margin: var(--v-2) 0 0; font-size: var(--vs-small); color: var(--v-ink); min-height: 1.5em; }
-  .start-labels > div { grid-template-columns: minmax(7rem, 9rem) 1fr; }
-  .start-data > div { grid-template-columns: minmax(8rem, 11rem) 1fr; }
-  .start-data dt { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-medium); letter-spacing: 0; color: var(--v-ink); }
-  .start-labels .d-tag { font-size: 15px; }
+  .start-labels > div, .start-data > div { grid-template-columns: minmax(8rem, 11rem) 1fr; }
+  .start-labels dt, .start-data dt { font-family: var(--vf-body); font-size: var(--vs-small); font-weight: var(--vw-medium); letter-spacing: 0; color: var(--v-ink); }
   .start-sounds { display: block; margin-top: var(--v-1); font-size: var(--vs-small); color: var(--v-ink-soft); }
   .start-gap { margin-top: 0; max-width: 62ch; }
   .start-gap__example { margin-top: var(--v-5); border: 0; background: var(--v-layer); }

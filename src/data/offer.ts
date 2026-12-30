@@ -70,10 +70,10 @@ export const offer = {
     ],
     /** The PDF's four labels, as page 4 prints them. */
     evidenceLabels: [
-      { tag: 'given', label: 'Known', meaning: 'It has been checked.', sounds: '‘The contract says ...’' },
-      { tag: 'derived', label: 'Worked out', meaning: 'Calculated from what is known.', sounds: '‘That works out to ...’' },
-      { tag: 'inferred', label: 'Likely', meaning: 'You believe it, or it follows from what is known, but nobody has checked it.', sounds: '‘If sales hold up, then ...’' },
-      { tag: 'unknown', label: 'Not known', meaning: 'It matters, and nobody knows it yet.', sounds: '‘We haven’t asked them ...’' },
+      { label: 'Verified fact', meaning: 'It has been checked.', sounds: '‘The contract says ...’' },
+      { label: 'Our analysis', meaning: 'Calculated from what is known.', sounds: '‘That works out to ...’' },
+      { label: 'Working hypothesis', meaning: 'You believe it, or it follows from what is known, but nobody has checked it.', sounds: '‘If sales hold up, then ...’' },
+      { label: 'Open question', meaning: 'It matters, and nobody knows it yet.', sounds: '‘We haven’t asked them ...’' },
     ],
     dataFlow: [
       { what: 'Your email address', where: 'Held by our email provider, Resend. Unsubscribing stops the emails; we delete your record on request.' },

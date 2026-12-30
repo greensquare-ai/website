@@ -3,9 +3,6 @@
  * question that fills each part. The bank is the one in the board paper case. The PDF's source
  * is in the private greensquare-ops repository: change the words there first, then here.
  */
-/** Names the colour of the label, not its wording. */
-export type EvidenceTone = 'given' | 'derived' | 'inferred' | 'unknown';
-
 export interface SummaryPart {
   /** The question Frame asks. */
   question: string;
@@ -13,7 +10,7 @@ export interface SummaryPart {
   part: string;
   text?: string;
   limits?: { status: 'Verified' | 'Assumed'; text: string }[];
-  evidence?: { tone: EvidenceTone; label: string; text: string }[];
+  evidence?: { label: string; text: string }[];
 }
 
 export const shortVersion =
@@ -50,13 +47,13 @@ export const summaryParts: SummaryPart[] = [
     ],
   },
   {
-    question: 'What do you know, what have you worked out, what do you think is likely, and what don’t you know?',
+    question: 'What is fact, what is analysis, what is hypothesis, and what is still an open question?',
     part: 'What is known, and what is guessed',
     evidence: [
-      { tone: 'given', label: 'Known', text: 'The system is 17 years old; 30 staff retype loan details by hand; borrowers wait nine days for a decision, and the closest rival takes three.' },
-      { tone: 'derived', label: 'Worked out', text: 'Borrowers wait six days longer than they would at that rival.' },
-      { tone: 'inferred', label: 'Likely', text: 'Upkeep will keep rising, because it has risen every year.' },
-      { tone: 'unknown', label: 'Not known', text: 'What the old system costs each year in full.' },
+      { label: 'Verified fact', text: 'The system is 17 years old; 30 staff retype loan details by hand; borrowers wait nine days for a decision, and the closest rival takes three.' },
+      { label: 'Our analysis', text: 'Borrowers wait six days longer than they would at that rival.' },
+      { label: 'Working hypothesis', text: 'Upkeep will keep rising, because it has risen every year.' },
+      { label: 'Open question', text: 'What the old system costs each year in full.' },
     ],
   },
 ];

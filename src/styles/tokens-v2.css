@@ -45,12 +45,6 @@
   /* the one signal colour: conditions, unknowns, corrections. 7.6:1 on white. */
   --v-signal: #9a3a1c;
 
-  /* evidence classes, used as small marks beside a label rather than as fills */
-  --v-given: var(--v-green);
-  --v-derived: #3f6b4f;
-  --v-inferred: var(--v-gray-70);
-  --v-unknown: var(--v-signal);
-
   /* type and rules */
   --v-ink: var(--v-gray-100);
   --v-ink-soft: var(--v-gray-70);
