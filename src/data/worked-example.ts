@@ -14,7 +14,7 @@ export interface SummaryPart {
 }
 
 export const executiveSummary =
-  'The bank’s home loan system is 17 years old, and borrowers wait nine days for a decision, against three at its closest rival. The board has twice deferred spending $23 million to replace it. Half the directors accept the benefits but would rather spend the money elsewhere while the old system still works. Should the bank keep, fix or replace the system, and what would another year of waiting cost?';
+  'The bank’s home loan system is 17 years old, and borrowers wait nine days for a decision, against three at its closest rival. The board has twice deferred spending $23 million to replace it. The old system still works, but its upkeep costs have risen every year, and no paper has shown the cost of waiting. Should the bank keep, fix or replace the system, and what would another year of waiting cost?';
 
 export const summaryParts: SummaryPart[] = [
   {
@@ -30,7 +30,7 @@ export const summaryParts: SummaryPart[] = [
   {
     question: 'What other option have you not seriously considered, including doing nothing?',
     part: 'The option not yet considered',
-    text: 'Fix the most serious problems in the old system for less. The paper should also show the cost of keeping it, which is what each deferral has meant.',
+    text: 'Fix the most serious problems in the old system for less. Keeping it unchanged is an option the board has chosen twice, without seeing the cost.',
   },
   {
     question: 'Which single assumption would change the decision if it proved wrong?',

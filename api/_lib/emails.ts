@@ -51,7 +51,7 @@ export function frameEmail(to: string, links: { download: string; start: string;
     'Describe one decision that hasn’t been made yet. Answer its questions one at a time, and the AI writes one page with the better question and what to verify first.',
   ];
   const why = 'You asked for Frame at greensquare.ai and confirmed this address. The download link works for 30 days.';
-  const ask = 'Which decision will you try it on first? Reply and tell us. We read every answer.';
+  const ask = 'Did your AI ask you one question at a time? Reply and tell us what worked and what didn’t, but please leave out your decision. We read every reply.';
   return {
     to,
     subject: heading,
