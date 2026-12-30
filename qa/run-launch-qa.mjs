@@ -172,7 +172,7 @@ for (const viewport of viewports) {
       if (!/illustrative/i.test(state.body) || !/fictional/i.test(state.body)) errors.push('The page does not say the cases are illustrative and fictional');
     }
     if (route === '/pro/') {
-      if (await page.getByRole('button', { name: 'Tell me when it’s ready' }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
+      if (await page.getByRole('button', { name: 'Register for the release' }).count() !== 1) errors.push('/pro/ needs exactly one waitlist form');
       /* No price is published since 17 December 2026: Frame Pro reads as coming soon. */
       if (!/coming soon/i.test(state.body) || !/no payment is taken/i.test(state.body) || !/In development/.test(state.body)) errors.push('Pro availability, status or payment line missing');
     }

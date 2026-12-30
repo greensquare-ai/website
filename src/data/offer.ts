@@ -51,7 +51,7 @@ export const offer = {
       },
       {
         name: 'Discovery',
-        summary: 'Your AI asks one question at a time and challenges vague answers, to find out what you’re really deciding.',
+        summary: 'Your AI asks one question at a time and challenges vague answers, until you can state the decision clearly.',
         themes: [
           { title: 'Define the decision', text: 'It starts with “What exactly are you deciding, and why now?”, then looks for the problem behind it.' },
           { title: 'Widen the options', text: 'It asks for an option you haven’t seriously considered, including doing nothing.' },
@@ -88,7 +88,7 @@ export const offer = {
     /** 17 December 2026: the price comes off every page (owner). Frame Pro reads as
         coming soon, and scripts/check-copy.mjs now lets no page show a price. */
     availability: 'Coming soon',
-    cta: 'Tell me when it’s ready',
+    cta: 'Register for the release',
     /** What Pro is for (17 December 2026): the agent suite in src/data/agents.ts, as one
         pack. Every agent but Frame is planned and none is tested, so the lines say what
         Frame Pro is being built to do. */
