@@ -9,7 +9,7 @@
  * the PDF), some cut short, and the build stops if a cut no longer matches. The full summary is in the
  * list under the exhibit.
  */
-import { checkFirst, summaryParts } from '../data/worked-example';
+import { summaryParts, verifyFirst } from '../data/worked-example';
 import { caseById } from '../data/cases';
 
 const cut = (from: string | undefined, words: string) => {
@@ -18,9 +18,9 @@ const cut = (from: string | undefined, words: string) => {
 };
 const [, real, option] = summaryParts;
 const reasons: { part: string; before?: string; text: string; led?: boolean }[] = [
-  { part: real.part, before: cut(real.text, 'The bank would still have slow loans and rising upkeep.'), text: cut(real.text, 'What would another year of that cost?'), led: true },
-  { part: option.part, text: cut(option.text, 'Spend less and fix the worst of the old system.'), led: true },
-  { part: 'The one thing to check first', text: cut(checkFirst, 'Which costs the bank would avoid by starting this year.') },
+  { part: real.part, before: cut(real.text, 'Loan decisions are slow and upkeep costs are rising. No paper has shown'), text: cut(real.text, 'what another year of waiting would cost.'), led: true },
+  { part: option.part, text: cut(option.text, 'Fix the most serious problems in the old system for less.'), led: true },
+  { part: 'What to verify first', text: cut(verifyFirst, 'Which costs the bank would avoid by starting this year.') },
 ];
 const { original, better } = caseById('board-paper').questions;
 /* The words two answers led to are marked. */

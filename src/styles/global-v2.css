@@ -161,18 +161,6 @@ html:has(.v2) { scroll-behavior: smooth; color-scheme: light; background: var(--
 .d-meta dd + dd { margin-top: var(--v-1); }
 @media (max-width: 480px) { .d-meta > div { grid-template-columns: 1fr; gap: var(--v-1); } }
 
-/* Evidence-class marks: a square swatch and the class name. Four classes, one shape. */
-.d-tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--vs-meta); font-weight: 500; color: var(--v-ink-soft); white-space: nowrap; font-family: var(--vf-body); }
-.d-tag::before { content: ''; width: 9px; height: 9px; flex: none; border: 1px solid currentColor; border-radius: var(--v-leaf); background: transparent; }
-.d-tag--given { color: var(--v-given); }
-.d-tag--given::before { background: var(--v-given); }
-.d-tag--derived { color: var(--v-derived); }
-.d-tag--derived::before { background: color-mix(in srgb, var(--v-derived) 45%, transparent); }
-.d-tag--inferred { color: var(--v-inferred); }
-.d-tag--unknown { color: var(--v-unknown); }
-.d-tag--unknown::before { background: var(--v-unknown); }
-.v-green .d-tag, .v-black .d-tag { color: var(--v-cream-soft); }
-
 /* Status words: a fixed vocabulary, set as text with a mark, never as a coloured pill. */
 .d-status { display: inline-flex; align-items: center; gap: 7px; font-size: var(--vs-meta); font-weight: var(--vw-medium); white-space: nowrap; }
 .d-status::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: var(--v-leaf); }

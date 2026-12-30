@@ -336,7 +336,7 @@ await check('a slow answer shows progress and sends once', async () => {
 });
 await check('an old link explains itself and offers a new one on the right list', async () => {
   reset();
-  for (const [query, button] of [['', 'Get Frame'], ['?list=pro&token=x', 'Tell me when it’s ready']]) {
+  for (const [query, button] of [['', 'Get Frame'], ['?list=pro&token=x', 'Register for the release']]) {
     const { page, close } = await open(`/confirm/${query}`);
     if (query) await page.getByRole('button', { name: 'Confirm my email' }).click();
     await page.getByRole('heading', { name: 'This link no longer works' }).waitFor();

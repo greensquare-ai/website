@@ -18,7 +18,7 @@ export const products: Product[] = [
     id: 'frame',
     name: 'Frame',
     status: 'Free, available now',
-    line: 'Your strategic planning assistant. It helps you frame a decision before you make it, and gives you one page with the better question and the one thing to check first.',
+    line: 'Your strategic planning assistant. It helps you frame a decision before you make it, and gives you one page with the better question and what to verify first.',
     picture: 'question',
   },
   {
