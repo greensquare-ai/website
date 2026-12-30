@@ -15,6 +15,8 @@ Current public-site decisions, their rationale and the condition that would reve
 
 **Checked.** Practice chats were run again, because the instructions to the AI changed. Records are with the PDF's source in the private operations repository.
 
+**After the fresh reviewer.** The bank example on page 5 follows the instructions on page 2: the executive summary no longer says how the directors felt, because the user could show that paragraph to them, and the option row no longer says what the paper should do, because Frame gives no advice. `/product/` shows the same line. The email that sends the PDF no longer asks which decision the reader will try, because the site says GreenSquare AI never sees it: it asks how the chat went, and asks people to leave the decision out. The start guide tells the AI to take out a claim it made up, because an invented claim isn't an open question. The Frame Pro email and confirmation page promise the same emails as the form.
+
 **Reversed by.** Evidence that people using Frame misread a label or can't answer a question as it is now worded.
 
 ## 2026-12-29 · The case studies say what they show, and which part is Frame's
