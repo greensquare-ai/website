@@ -14,6 +14,10 @@ export const knownSources = [
 
 export const knownMediums = ['social', 'email', 'cpc', 'paid', 'organic', 'referral', 'partner', 'display', 'video', 'qr'] as const;
 
-export const knownCampaigns = ['greensquare-free', 'frame-free-launch'] as const;
+export const knownCampaigns = [
+  'greensquare-free', 'frame-free-launch',
+  /* One id per social post, so sign-ups can be told apart. utm_content isn't reported. */
+  'post-1-options', 'post-2-bank-case', 'post-3-questions',
+] as const;
 
 export const knownContents: readonly string[] = [];
